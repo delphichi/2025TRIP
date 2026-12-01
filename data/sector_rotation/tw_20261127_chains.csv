@@ -1,0 +1,21 @@
+supply_chain,as_of_date,stock_count,point,breadth_pct,breadth_up,breadth_total,inst_net_20d_est_NTD_M,inst_net_20d_est_NTD_M_per_stock,node_count,resonance_pct,z_point,z_capital,cpd,cpd_quadrant
+Biotech / Innovative Drug / CDMO,2026-11-27,1,23.35,0.0,0,1,6447.9,6447.9,1,,2.17,0.51,-1.66,🚀 Confirmed
+CCL / High-Speed Materials,2026-11-27,4,16.28,0.0,0,4,-38286.6,-9571.65,3,33.3,1.76,0.11,-1.65,🚀 Confirmed
+Shipping / Logistics,2026-11-27,5,8.38,40.0,2,5,14534.8,2906.96,2,100.0,1.31,0.59,-0.72,🚀 Confirmed
+Cloud / Data Center / Cybersecurity,2026-11-27,8,-1.99,12.5,1,8,14604.7,1825.59,4,50.0,0.71,0.59,-0.12,🚀 Confirmed
+Thermal / Liquid Cooling,2026-11-27,4,-4.48,0.0,0,4,-36654.2,-9163.55,2,50.0,0.56,0.12,-0.44,🚀 Confirmed
+Steel,2026-11-27,2,-4.61,0.0,0,2,-3570.9,-1785.45,2,0.0,0.56,0.42,-0.13,🚀 Confirmed
+AI / HPC Semiconductor,2026-11-27,7,-7.23,14.3,1,7,-363973.2,-51996.17,6,16.7,0.41,-2.83,-3.24,⚠️ Price Leading
+Display & Optical,2026-11-27,3,-9.11,0.0,0,3,4100.6,1366.87,2,0.0,0.3,0.49,0.2,🚀 Confirmed
+Robotics / Automation,2026-11-27,3,-10.47,0.0,0,3,391.7,130.57,2,50.0,0.22,0.46,0.24,🚀 Confirmed
+AI Server / ODM,2026-11-27,13,-12.59,7.7,1,13,-25010.8,-1923.91,6,16.7,0.1,0.23,0.13,🚀 Confirmed
+Optical Communication / AI Networking,2026-11-27,2,-15.37,0.0,0,2,-1147.0,-573.5,2,0.0,-0.06,0.45,0.51,💰 Capital Leading
+EV / Auto Electronics,2026-11-27,4,-22.0,25.0,1,4,-31504.9,-7876.23,3,0.0,-0.45,0.17,0.62,💰 Capital Leading
+PCB / HDI / IC Substrate,2026-11-27,10,-23.13,0.0,0,10,-74920.9,-7492.09,7,0.0,-0.51,-0.22,0.29,❄️ Weak
+Advanced Packaging,2026-11-27,8,-27.06,0.0,0,8,-371070.9,-46383.86,3,0.0,-0.74,-2.89,-2.16,❄️ Weak
+Semiconductor Equipment & Materials,2026-11-27,7,-28.55,0.0,0,7,125.9,17.99,5,0.0,-0.83,0.46,1.28,💰 Capital Leading
+Smart Grid / Transformer,2026-11-27,4,-28.65,0.0,0,4,-886.3,-221.58,3,0.0,-0.83,0.45,1.28,💰 Capital Leading
+Memory / HBM,2026-11-27,4,-28.78,0.0,0,4,-17227.6,-4306.9,4,0.0,-0.84,0.3,1.14,💰 Capital Leading
+Data Center Power / PSU,2026-11-27,4,-33.91,0.0,0,4,-38321.8,-9580.45,4,0.0,-1.13,0.11,1.24,💰 Capital Leading
+Energy Storage / Battery,2026-11-27,1,-35.81,0.0,0,1,-37471.0,-37471.0,1,,-1.24,0.12,1.36,💰 Capital Leading
+Passive Components,2026-11-27,1,-39.4,0.0,0,1,-8931.2,-8931.2,1,,-1.45,0.37,1.83,💰 Capital Leading
