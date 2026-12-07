@@ -1,0 +1,525 @@
+<title>FeelFul CalmQuest</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800&display=swap">
+<style>
+/* Layout: one-screen game. The scene canvas fills the stage; the HUD floats over it in a narrow centre column (same idea as the 9:16 video column); menus are glass sheets over the live scene. Single committed look: dusk-to-night ocean. */
+:root{
+  --ink:#2a1f55;
+  --night:#14123a;
+  --lilac:#c9a2ff;
+  --pink:#f79ac0;
+  --gold:#ffd25e;
+  --cream:#fff6ea;
+  --glass:rgba(30,22,78,.78);
+  --line:rgba(255,255,255,.16);
+  --muted:rgba(255,246,234,.72);
+  --display:"Baloo 2","Arial Rounded MT Bold",ui-rounded,system-ui,sans-serif;
+  --body:"Nunito",ui-rounded,system-ui,sans-serif;
+  color-scheme:dark;
+}
+html,body{height:100%}
+body{background:var(--night);color:var(--cream);font-family:var(--body);font-size:15px;overflow:hidden;-webkit-user-select:none;user-select:none}
+.app{position:relative;height:100%;display:flex;flex-direction:column}
+.top{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.brand{display:flex;flex-direction:column;line-height:1}
+.brand b{font-family:var(--display);font-weight:800;font-size:26px;letter-spacing:.5px;background:linear-gradient(180deg,#ffd6f0,var(--lilac));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1.5px #6a3fd8}
+.brand span{font-size:11px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted);margin-top:3px}
+.tools{display:flex;gap:8px;align-items:center}
+.chip{font:800 13px var(--body);color:var(--cream);background:rgba(255,255,255,.1);border:1px solid var(--line);border-radius:999px;padding:7px 12px;cursor:pointer}
+.chip[aria-pressed="true"]{background:rgba(201,162,255,.28);border-color:var(--lilac)}
+.chip:focus-visible,.opt:focus-visible,.go:focus-visible,.hold:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+select.chip{appearance:none;-webkit-appearance:none;padding-right:12px}
+.stage{position:relative;flex:1;min-height:0}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.hud{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;align-items:center;padding-top:64px}
+.score{position:absolute;top:58px;right:max(16px,env(safe-area-inset-right,0px));text-align:right;font-family:var(--display);font-weight:800;line-height:1.05}
+.score small{display:block;font:800 11px var(--body);letter-spacing:1.4px;text-transform:uppercase;color:var(--muted)}
+.score b{font-size:26px;font-variant-numeric:tabular-nums;color:#fff;-webkit-text-stroke:4px var(--ink);paint-order:stroke fill}
+.big{margin-top:clamp(18px,5vh,48px);font-family:var(--display);font-weight:800;font-size:clamp(46px,9vh,84px);line-height:1;color:#efe8ff;-webkit-text-stroke:8px var(--ink);paint-order:stroke fill;font-variant-numeric:tabular-nums;text-align:center}
+.sub{margin-top:4px;font-weight:800;font-size:15px;letter-spacing:2.4px;text-transform:uppercase;color:#f6f0ff;-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-align:center}
+.round{margin-top:6px;font-weight:800;font-size:12px;letter-spacing:1.2px;color:var(--muted);font-variant-numeric:tabular-nums}
+.dock{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;gap:8px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-bottom:max(18px,env(safe-area-inset-bottom,0px))}
+.hold{pointer-events:auto;touch-action:none;width:min(340px,100%);font:800 18px var(--display);letter-spacing:.4px;color:var(--ink);background:linear-gradient(180deg,#ffe9f4,#f5b6d6);border:3px solid var(--ink);border-radius:999px;padding:14px 18px;cursor:pointer;box-shadow:0 6px 0 var(--ink);transition:transform .08s,box-shadow .08s}
+.hold.on{transform:translateY(4px);box-shadow:0 2px 0 var(--ink);background:linear-gradient(180deg,#fff6c8,var(--gold))}
+.hint{font-size:12px;color:var(--muted);text-align:center;max-width:36ch;text-wrap:balance}
+.sheet{position:absolute;inset:0;z-index:6;display:grid;place-items:center;overflow-y:auto;background:rgba(14,10,40,.3);padding-block:72px 24px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.card{width:100%;max-width:440px;background:var(--glass);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.card h1{margin:0;font-family:var(--display);font-weight:800;font-size:30px;line-height:1.05;text-wrap:balance}
+.card p{margin:0;color:var(--muted);line-height:1.5}
+.label{font-size:11px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted)}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.opt{min-width:0;text-align:left;font:inherit;color:var(--cream);background:rgba(255,255,255,.07);border:1.5px solid var(--line);border-radius:14px;padding:10px;cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.opt[aria-pressed="true"]{border-color:var(--gold);background:rgba(255,210,94,.14)}
+.opt .sw{height:30px;border-radius:9px;margin-bottom:6px}
+.opt b{font-family:var(--display);font-size:15px;line-height:1.1}
+.opt span{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.lens{display:flex;gap:8px}
+.lens .opt{flex:1;align-items:center;text-align:center}
+.go{font:800 20px var(--display);color:var(--ink);background:var(--gold);border:3px solid var(--ink);border-radius:999px;padding:12px;cursor:pointer;box-shadow:0 5px 0 var(--ink)}
+.go:active{transform:translateY(3px);box-shadow:0 2px 0 var(--ink)}
+.ghost{font:800 14px var(--body);color:var(--cream);background:none;border:1.5px solid var(--line);border-radius:999px;padding:10px;cursor:pointer}
+.note{font-size:12px;color:var(--muted);line-height:1.45;border-top:1px solid var(--line);padding-top:12px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat{background:rgba(255,255,255,.07);border-radius:14px;padding:10px;text-align:center}
+.stat b{display:block;font-family:var(--display);font-size:26px;font-variant-numeric:tabular-nums;line-height:1.1}
+.stat span{font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+@media (max-width:380px){.opts{grid-template-columns:1fr}.opt{flex-direction:row;align-items:center;gap:10px}.opt .sw{width:34px;height:34px;margin:0;flex:none}}
+</style>
+
+<div class="app">
+  <header class="top">
+    <div class="brand"><b>FeelFul</b><span id="tag">CalmQuest · Breathing game</span></div>
+    <div class="tools">
+      <select id="lang" class="chip" aria-label="Language">
+        <option value="en">EN</option><option value="zh">中文</option><option value="es">ES</option>
+      </select>
+      <button id="snd" class="chip" aria-pressed="true">♪ Sound</button>
+    </div>
+  </header>
+
+  <div class="stage" id="stage">
+    <canvas id="cv"></canvas>
+    <div class="hud" id="hud" hidden>
+      <div class="score"><small>Awaluz7</small><b id="score">★ 0000</b></div>
+      <div class="big" id="big">READY</div>
+      <div class="sub" id="sub"></div>
+      <div class="round" id="round"></div>
+    </div>
+    <div class="dock" id="dock" hidden>
+      <button class="hold" id="hold" type="button">Hold to breathe in</button>
+      <div class="hint" id="hint"></div>
+    </div>
+
+    <div class="sheet" id="menu">
+      <div class="card">
+        <h1 id="m_title">Breathe with Awaluz7</h1>
+        <p id="m_lead">Hold to float up and catch stars. Let go to sink down and blow bubbles.</p>
+        <div class="label" id="m_choose">Pick a rhythm</div>
+        <div class="opts" id="pats"></div>
+        <div class="label" id="m_len">How long</div>
+        <div class="lens" id="lens"></div>
+        <button class="go" id="start" type="button">Start breathing</button>
+        <div class="note" id="m_note"></div>
+      </div>
+    </div>
+
+    <div class="sheet" id="end" hidden>
+      <div class="card">
+        <h1 id="e_title">Nice and slow.</h1>
+        <div class="stats">
+          <div class="stat"><b id="e_score">0</b><span id="e_scoreL">Score</span></div>
+          <div class="stat"><b id="e_stars">0</b><span id="e_starsL">Stars</span></div>
+          <div class="stat"><b id="e_sync">0%</b><span id="e_syncL">In rhythm</span></div>
+        </div>
+        <p id="e_best"></p>
+        <button class="go" id="again" type="button">Again</button>
+        <button class="ghost" id="tomenu" type="button">Change rhythm</button>
+        <div class="note" id="e_note"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+"use strict";
+// ── 文案（三語）──
+const T = {
+  en: { tag: "CalmQuest · Breathing game", title: "Breathe with Awaluz7", lead: "Hold to float up and catch stars. Let go to sink down and blow bubbles.",
+    choose: "Pick a rhythm", len: "How long", min: "min", start: "Start breathing", sound: "Sound",
+    hold: "Hold to breathe in", keep: "Keep holding", release: "Let go, breathe out", wait: "Get ready",
+    IN: "IN", HOLD: "HOLD", OUT: "OUT", READY: "READY", subIn: "Breathe in", subHold: "Hold still", subOut: "Breathe out", subReady: "Follow the glowing ring",
+    hint: "Hold the button, the screen or Space while you breathe in. Let go to breathe out.",
+    round: (a, b) => `Round ${a} / ${b}`, done: "Nice and slow.", score: "Score", stars: "Stars", sync: "In rhythm",
+    best: (b, isNew) => isNew ? `New best for this rhythm: ${b}` : `Best for this rhythm: ${b}`, again: "Again", menu: "Change rhythm", full: "Full breath +50",
+    note: "FeelFul helps you relax. It is not medical care. If you feel dizzy, stop and breathe normally.",
+    pats: { calm: ["Sunset canoe", "In 4 · Out 6"], deep: ["Deep sea", "In 4 · Out 8"], sleep: ["Night sky", "4-7-8 sleep"] } },
+  zh: { tag: "CalmQuest · 呼吸小遊戲", title: "跟 Awaluz7 一起呼吸", lead: "按住往上浮、吃星星；放開往下沉、吐泡泡。",
+    choose: "選一種節奏", len: "多久", min: "分鐘", start: "開始呼吸", sound: "聲音",
+    hold: "按住，吸氣", keep: "繼續按住", release: "放開，吐氣", wait: "準備好",
+    IN: "吸", HOLD: "停", OUT: "吐", READY: "準備", subIn: "慢慢吸氣", subHold: "停住不動", subOut: "慢慢吐氣", subReady: "跟著發光的圈圈",
+    hint: "吸氣時按住按鈕、畫面或空白鍵；吐氣時放開。",
+    round: (a, b) => `第 ${a} / ${b} 輪`, done: "慢慢來，做得很好。", score: "分數", stars: "星星", sync: "跟上節奏",
+    best: (b, isNew) => isNew ? `這個節奏的新紀錄：${b}` : `這個節奏的最高分：${b}`, again: "再一次", menu: "換節奏", full: "吸飽 +50",
+    note: "FeelFul 幫助你放鬆，不能取代醫療。如果覺得頭暈，就停下來正常呼吸。",
+    pats: { calm: ["傍晚獨木舟", "吸 4・吐 6"], deep: ["深海", "吸 4・吐 8"], sleep: ["夜晚星空", "睡前 4-7-8"] } },
+  es: { tag: "CalmQuest · Juego de respiración", title: "Respira con Awaluz7", lead: "Mantén pulsado para subir y atrapar estrellas. Suelta para bajar y soplar burbujas.",
+    choose: "Elige un ritmo", len: "Duración", min: "min", start: "Empezar", sound: "Sonido",
+    hold: "Mantén para inhalar", keep: "Sigue manteniendo", release: "Suelta, exhala", wait: "Prepárate",
+    IN: "INHALA", HOLD: "PAUSA", OUT: "EXHALA", READY: "LISTO", subIn: "Inhala despacio", subHold: "Quédate quieto", subOut: "Exhala despacio", subReady: "Sigue el anillo brillante",
+    hint: "Mantén pulsado el botón, la pantalla o Espacio mientras inhalas. Suelta para exhalar.",
+    round: (a, b) => `Ronda ${a} / ${b}`, done: "Muy bien, despacio.", score: "Puntos", stars: "Estrellas", sync: "En ritmo",
+    best: (b, isNew) => isNew ? `Nuevo récord en este ritmo: ${b}` : `Récord en este ritmo: ${b}`, again: "Otra vez", menu: "Cambiar ritmo", full: "Respiración llena +50",
+    note: "FeelFul te ayuda a relajarte. No sustituye la atención médica. Si te mareas, para y respira con normalidad.",
+    pats: { calm: ["Canoa al atardecer", "Inhala 4 · Exhala 6"], deep: ["Mar profundo", "Inhala 4 · Exhala 8"], sleep: ["Cielo nocturno", "4-7-8 para dormir"] } },
+};
+const PATS = {
+  calm: { in: 4, hold: 0, out: 6, scene: "sunset", sw: "linear-gradient(180deg,#4b3a8f,#c46aa0 55%,#ffab7a)" },
+  deep: { in: 4, hold: 0, out: 8, scene: "deep", sw: "linear-gradient(180deg,#1d5a8c,#0a1a38)" },
+  sleep: { in: 4, hold: 7, out: 8, scene: "night", sw: "linear-gradient(180deg,#2a2f6e,#0b0d24)" },
+};
+const LENS = [1, 3, 5];
+const READY_S = 4;
+const STAR_LV = [0.3, 0.55, 0.85];
+
+const store = {
+  get(k, d) { try { const v = localStorage.getItem("feelful." + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem("feelful." + k, JSON.stringify(v)); } catch {} },
+};
+const navLang = (navigator.language || "en").toLowerCase();
+const S = {
+  lang: store.get("lang", navLang.startsWith("zh") ? "zh" : navLang.startsWith("es") ? "es" : "en"),
+  pat: store.get("pat", "calm"), mins: store.get("mins", 3), sound: store.get("sound", true),
+  mode: "menu", t: 0, level: 0, holding: false, score: 0, starsGot: 0, syncT: 0, totalT: 0, syncAcc: 0,
+  rounds: 0, stars: [], bubbles: [], pops: [], key: "", bubbleAcc: 0, clock: 0,
+};
+const $ = (id) => document.getElementById(id);
+const L = () => T[S.lang];
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// ── 版面文字 ──
+function renderText() {
+  const l = L();
+  document.documentElement.lang = S.lang === "zh" ? "zh-Hant" : S.lang;
+  $("lang").value = S.lang;
+  $("tag").textContent = l.tag; $("m_title").textContent = l.title; $("m_lead").textContent = l.lead;
+  $("m_choose").textContent = l.choose; $("m_len").textContent = l.len; $("start").textContent = l.start;
+  $("m_note").textContent = l.note; $("e_note").textContent = l.note; $("hint").textContent = l.hint;
+  $("e_scoreL").textContent = l.score; $("e_starsL").textContent = l.stars; $("e_syncL").textContent = l.sync;
+  $("again").textContent = l.again; $("tomenu").textContent = l.menu; $("e_title").textContent = l.done;
+  $("snd").textContent = (S.sound ? "♪ " : "✕ ") + l.sound; $("snd").setAttribute("aria-pressed", String(S.sound));
+  $("pats").innerHTML = Object.keys(PATS).map((k) => `<button class="opt" type="button" data-pat="${k}" aria-pressed="${S.pat === k}"><i class="sw" style="background:${PATS[k].sw}"></i><b>${l.pats[k][0]}</b><span>${l.pats[k][1]}</span></button>`).join("");
+  $("lens").innerHTML = LENS.map((m) => `<button class="opt" type="button" data-min="${m}" aria-pressed="${S.mins === m}"><b>${m}</b><span>${l.min}</span></button>`).join("");
+}
+$("pats").addEventListener("click", (e) => { const b = e.target.closest("[data-pat]"); if (!b) return; S.pat = b.dataset.pat; store.set("pat", S.pat); renderText(); });
+$("lens").addEventListener("click", (e) => { const b = e.target.closest("[data-min]"); if (!b) return; S.mins = +b.dataset.min; store.set("mins", S.mins); renderText(); });
+$("lang").addEventListener("change", (e) => { S.lang = e.target.value; store.set("lang", S.lang); renderText(); });
+$("snd").addEventListener("click", () => { S.sound = !S.sound; store.set("sound", S.sound); if (A.master) A.master.gain.setTargetAtTime(S.sound ? 0.7 : 0, A.ctx.currentTime, 0.1); renderText(); });
+
+// ── 聲音（WebAudio 現場合成：氛圍 pad＋跟著呼吸開合的氣息聲＋吃星星鈴聲）──
+const A = {};
+function audioInit() {
+  if (A.ctx) { A.ctx.resume?.(); return; }
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)(); A.ctx = ctx;
+    A.master = ctx.createGain(); A.master.gain.value = S.sound ? 0.7 : 0; A.master.connect(ctx.destination);
+    const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 900;
+    A.pad = ctx.createGain(); A.pad.gain.value = 0; lp.connect(A.pad); A.pad.connect(A.master);
+    [196, 246.94, 293.66, 392.9].forEach((f, i) => { const o = ctx.createOscillator(); o.type = i % 2 ? "triangle" : "sine"; o.frequency.value = f; const g = ctx.createGain(); g.gain.value = 0.045; o.connect(g); g.connect(lp); o.start(); });
+    const n = ctx.sampleRate * 2, buf = ctx.createBuffer(1, n, ctx.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+    const src = ctx.createBufferSource(); src.buffer = buf; src.loop = true;
+    A.bf = ctx.createBiquadFilter(); A.bf.type = "bandpass"; A.bf.Q.value = 0.8; A.bf.frequency.value = 400;
+    A.breath = ctx.createGain(); A.breath.gain.value = 0;
+    src.connect(A.bf); A.bf.connect(A.breath); A.breath.connect(A.master); src.start();
+  } catch { A.ctx = null; }
+}
+function chime(freqs, vol = 0.12, dur = 0.9) {
+  if (!A.ctx || !S.sound) return;
+  const t = A.ctx.currentTime;
+  freqs.forEach((f, i) => {
+    const o = A.ctx.createOscillator(), g = A.ctx.createGain(); o.type = "sine"; o.frequency.value = f;
+    g.gain.setValueAtTime(0, t + i * 0.04); g.gain.linearRampToValueAtTime(vol, t + i * 0.04 + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + i * 0.04 + dur);
+    o.connect(g); g.connect(A.master); o.start(t + i * 0.04); o.stop(t + i * 0.04 + dur + 0.05);
+  });
+}
+function audioFrame(P) {
+  if (!A.ctx) return;
+  const t = A.ctx.currentTime;
+  A.pad.gain.setTargetAtTime(S.mode === "play" ? 0.55 : 0.3, t, 0.6);
+  const moving = S.mode === "play" && (P.ph === "in" || P.ph === "out");
+  A.breath.gain.setTargetAtTime(moving ? 0.05 + 0.03 * (P.ph === "in" ? S.level : 1 - S.level) : 0, t, 0.25);
+  A.bf.frequency.setTargetAtTime(280 + 900 * S.level, t, 0.2);
+}
+
+// ── 節奏時間軸 ──
+function pat() { return PATS[S.pat]; }
+function cycleLen() { const p = pat(); return p.in + p.hold + p.out; }
+function phaseAt(t) {
+  const p = pat();
+  if (t < READY_S) return { ph: "ready", remain: Math.ceil(READY_S - t - 1e-3), target: 0, c: -1 };
+  const u = t - READY_S, Lc = cycleLen(), c = Math.floor(u / Lc);
+  if (c >= S.rounds) return { ph: "end", c };
+  const r = u - c * Lc;
+  if (r < p.in) return { ph: "in", k: r / p.in, remain: Math.ceil(p.in - r - 1e-3), target: r / p.in, c };
+  if (r < p.in + p.hold) return { ph: "hold", remain: Math.ceil(p.in + p.hold - r - 1e-3), target: 1, c };
+  const k = (r - p.in - p.hold) / p.out;
+  return { ph: "out", k, remain: Math.ceil(Lc - r - 1e-3), target: 1 - k, c };
+}
+
+// ── 開始／結束 ──
+let wake = null;
+async function keepAwake() { try { wake = await navigator.wakeLock?.request("screen"); } catch {} }
+function start() {
+  audioInit(); keepAwake();
+  Object.assign(S, { mode: "play", t: 0, level: 0, score: 0, starsGot: 0, syncT: 0, totalT: 0, syncAcc: 0, stars: [], bubbles: [], pops: [], key: "" });
+  S.rounds = Math.max(2, Math.floor((S.mins * 60 - READY_S) / cycleLen()));
+  $("menu").hidden = true; $("end").hidden = true; $("hud").hidden = false; $("dock").hidden = false;
+  $("hold").focus({ preventScroll: true });
+}
+function finish() {
+  S.mode = "end"; S.holding = false;
+  $("hud").hidden = true; $("dock").hidden = true; $("end").hidden = false;
+  const k = "best." + S.pat, prev = store.get(k, 0), isNew = S.score > prev;
+  if (isNew) store.set(k, S.score);
+  $("e_score").textContent = S.score; $("e_stars").textContent = S.starsGot;
+  $("e_sync").textContent = Math.round(100 * S.syncT / Math.max(1, S.totalT)) + "%";
+  $("e_best").textContent = L().best(Math.max(prev, S.score), isNew);
+  chime([523.25, 659.25, 783.99, 1046.5], 0.1, 1.6);
+  try { wake?.release(); } catch {} wake = null;
+}
+$("start").addEventListener("click", start);
+$("again").addEventListener("click", start);
+$("tomenu").addEventListener("click", () => { S.mode = "menu"; $("end").hidden = true; $("menu").hidden = false; renderText(); });
+
+// ── 輸入：按鈕、畫面、空白鍵 ──
+const setHold = (v) => { if (S.mode !== "play") return; S.holding = v; $("hold").classList.toggle("on", v); };
+for (const el of [$("hold"), $("cv")]) {
+  el.addEventListener("pointerdown", (e) => { if (S.mode !== "play") return; e.preventDefault(); try { el.setPointerCapture(e.pointerId); } catch {} setHold(true); });
+  for (const ev of ["pointerup", "pointercancel", "lostpointercapture"]) el.addEventListener(ev, () => setHold(false));
+}
+$("hold").addEventListener("contextmenu", (e) => e.preventDefault());
+addEventListener("keydown", (e) => { if (e.code === "Space" && S.mode === "play") { e.preventDefault(); if (!e.repeat) setHold(true); } });
+addEventListener("keyup", (e) => { if (e.code === "Space") { e.preventDefault(); setHold(false); } });
+addEventListener("blur", () => setHold(false));
+document.addEventListener("visibilitychange", () => { if (document.hidden) setHold(false); else if (S.mode === "play") keepAwake(); });
+
+// ── 每一幀的遊戲邏輯 ──
+function step(dt) {
+  S.clock += dt;
+  if (S.mode !== "play") {
+    // 選單和結算時：示範呼吸（4 吸 6 吐）
+    const u = S.clock % 10; S.level = u < 4 ? u / 4 : 1 - (u - 4) / 6;
+    return { ph: u < 4 ? "in" : "out", target: S.level };
+  }
+  S.t += dt;
+  const P = phaseAt(S.t), p = pat();
+  if (P.ph === "end") { finish(); return P; }
+  const key = P.ph + P.c;
+  if (key !== S.key) {
+    const prevPh = S.key.replace(/-?\d+$/, "");
+    if (prevPh === "in" && S.level > 0.8) { S.score += 50; S.pops.push({ txt: L().full, lv: S.level, age: 0, big: true }); chime([523.25, 1046.5], 0.08, 1.4); }
+    if (P.ph === "in") S.stars = STAR_LV.map((lv) => ({ lv, got: false, age: 0, fade: 0 }));
+    if (P.ph === "out" || P.ph === "hold") S.stars.forEach((s) => { s.fading = true; });
+    S.key = key;
+  }
+  if (P.ph === "in" || P.ph === "out" || P.ph === "ready") {
+    const rate = S.holding ? 1 / p.in : -1 / p.out;
+    S.level = Math.min(1, Math.max(0, S.level + rate * dt * (P.ph === "ready" ? 1 : 1)));
+  } // 停住：角色完全靜止（系列規則）
+  if (P.ph !== "ready") {
+    S.totalT += dt;
+    const ok = P.ph === "hold" ? S.holding : Math.abs(S.level - P.target) < 0.16;
+    if (ok) { S.syncT += dt; S.syncAcc += dt; while (S.syncAcc >= 0.5) { S.syncAcc -= 0.5; S.score += 1; } }
+  }
+  if (P.ph === "in") S.stars.forEach((s, i) => {
+    if (!s.got && S.level >= s.lv - 0.05) {
+      s.got = true; S.score += 10; S.starsGot++;
+      S.pops.push({ txt: "+10", lv: s.lv, age: 0 });
+      chime([[784, 988, 1175][i] * 1.0], 0.1, 0.7);
+      try { navigator.vibrate?.(12); } catch {}
+    }
+  });
+  S.stars.forEach((s) => { s.age += dt; if (s.got || s.fading) s.fade = Math.min(1, s.fade + dt * 2.5); });
+  S.pops.forEach((q) => { q.age += dt; }); S.pops = S.pops.filter((q) => q.age < 1.4);
+  return P;
+}
+
+// ── 畫面 ──
+const cv = $("cv"), ctx = cv.getContext("2d");
+let W = 0, H = 0, DPR = 1;
+function resize() { const r = cv.getBoundingClientRect(); DPR = Math.min(2, devicePixelRatio || 1); W = r.width; H = r.height; cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR); }
+addEventListener("resize", resize);
+
+const rnd = (() => { let s = 7; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
+const FIELD = Array.from({ length: 90 }, () => ({ x: rnd(), y: rnd(), r: rnd(), p: rnd() * 6.28 }));
+const JELLY = Array.from({ length: 6 }, () => ({ x: rnd(), y: 0.2 + rnd() * 0.6, s: 0.6 + rnd() * 0.6, p: rnd() * 6.28, hue: rnd() }));
+const INK = "#3b2466";
+
+function sparkle(x, y, R, a) {
+  ctx.save(); ctx.globalAlpha = a; ctx.translate(x, y);
+  ctx.fillStyle = "rgba(255,255,255,.18)"; ctx.beginPath(); ctx.arc(0, 0, R * 0.9, 0, 6.283); ctx.fill();
+  ctx.fillStyle = "#fffbe8"; ctx.beginPath(); ctx.moveTo(0, -R * 2.2);
+  ctx.quadraticCurveTo(R * 0.22, -R * 0.22, R * 2.2, 0); ctx.quadraticCurveTo(R * 0.22, R * 0.22, 0, R * 2.2);
+  ctx.quadraticCurveTo(-R * 0.22, R * 0.22, -R * 2.2, 0); ctx.quadraticCurveTo(-R * 0.22, -R * 0.22, 0, -R * 2.2); ctx.fill();
+  ctx.restore();
+}
+function scene(name, t) {
+  const tm = reduce ? 0 : t;
+  if (name === "sunset") {
+    const hz = H * 0.5;
+    let g = ctx.createLinearGradient(0, 0, 0, hz); g.addColorStop(0, "#4b3a8f"); g.addColorStop(0.5, "#c46aa0"); g.addColorStop(0.88, "#ffab7a"); g.addColorStop(1, "#ffd2a0");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, hz);
+    FIELD.slice(0, 14).forEach((s, i) => sparkle(s.x * W, s.y * hz * 0.45, 1.5 + s.r * 2, 0.4 + 0.5 * Math.abs(Math.sin(tm * 0.6 + s.p))));
+    const sun = ctx.createRadialGradient(W / 2, hz, 0, W / 2, hz, Math.min(W, H) * 0.42);
+    sun.addColorStop(0, "#fff2c8"); sun.addColorStop(0.3, "rgba(255,201,138,.9)"); sun.addColorStop(1, "rgba(255,154,122,0)");
+    ctx.fillStyle = sun; ctx.fillRect(0, 0, W, hz);
+    ctx.fillStyle = "#ffcf8a"; ctx.beginPath(); ctx.arc(W / 2, hz, Math.min(W, H) * 0.12, Math.PI, 0); ctx.fill();
+    g = ctx.createLinearGradient(0, hz, 0, H); g.addColorStop(0, "#e8829a"); g.addColorStop(0.35, "#8a5fb8"); g.addColorStop(1, "#2c2a6e");
+    ctx.fillStyle = g; ctx.fillRect(0, hz, W, H - hz);
+    for (let i = 0; i < 12; i++) { const w = (Math.min(W, 600) * 0.45) * (1 - i / 14) + Math.sin(tm + i) * 12; ctx.globalAlpha = 0.5 - i * 0.035; ctx.fillStyle = "#ffd9a0"; ctx.fillRect(W / 2 - w / 2 + Math.sin(tm * 0.7 + i) * 8, hz + 14 + i * (H - hz) / 14, w, 5); }
+    ctx.globalAlpha = 0.35; ctx.strokeStyle = "#ffe0ec"; ctx.lineWidth = 2;
+    FIELD.slice(20, 60).forEach((s) => { const x = ((s.x * W + tm * 8) % (W + 60)) - 30, y = hz + 20 + s.y * (H - hz - 20); ctx.beginPath(); ctx.moveTo(x - 20, y); ctx.quadraticCurveTo(x - 10, y - 5, x, y); ctx.quadraticCurveTo(x + 10, y + 5, x + 20, y); ctx.stroke(); });
+    ctx.globalAlpha = 1;
+  } else if (name === "deep") {
+    const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#1d5a8c"); g.addColorStop(0.5, "#0f2f5a"); g.addColorStop(1, "#08162e");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    ctx.save(); ctx.globalCompositeOperation = "lighter";
+    for (let i = 0; i < 5; i++) { const x = W * (0.15 + i * 0.18) + Math.sin(tm * 0.2 + i) * 30; const rg = ctx.createLinearGradient(0, 0, 0, H * 0.8); rg.addColorStop(0, "rgba(160,220,255,.12)"); rg.addColorStop(1, "rgba(160,220,255,0)"); ctx.fillStyle = rg; ctx.beginPath(); ctx.moveTo(x - 20, 0); ctx.lineTo(x + 20, 0); ctx.lineTo(x + 120, H * 0.8); ctx.lineTo(x - 60, H * 0.8); ctx.fill(); }
+    ctx.restore();
+    ctx.fillStyle = "#cfe8ff";
+    FIELD.forEach((s) => { const y = (s.y * H + tm * (6 + s.r * 10)) % H; ctx.globalAlpha = 0.25 + s.r * 0.35; ctx.beginPath(); ctx.arc(s.x * W + Math.sin(tm * 0.5 + s.p) * 6, y, 1 + s.r * 1.6, 0, 6.283); ctx.fill(); });
+    JELLY.forEach((j) => {
+      const x = j.x * W, y = ((j.y * H - tm * 10 * j.s) % H + H) % H, k = Math.min(W, H) / 900 * j.s, pul = 1 + 0.08 * Math.sin(tm * 2 + j.p);
+      ctx.globalAlpha = 0.45; ctx.fillStyle = j.hue > 0.5 ? "#f6a9d6" : "#9fe0f0"; ctx.strokeStyle = ctx.fillStyle; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.ellipse(x, y, 34 * k * pul, 26 * k / pul, 0, Math.PI, 0); ctx.fill();
+      for (let i = -2; i <= 2; i++) { ctx.beginPath(); ctx.moveTo(x + i * 10 * k, y); ctx.quadraticCurveTo(x + i * 10 * k + Math.sin(tm * 2 + i) * 8 * k, y + 40 * k, x + i * 10 * k, y + 80 * k); ctx.stroke(); }
+    });
+    ctx.globalAlpha = 1;
+    for (let i = 0; i < 18; i++) { const x = (i + 0.5) / 18 * W, h = 30 + (i * 37 % 50); ctx.strokeStyle = i % 2 ? "#3fd0a0" : "#e07ab8"; ctx.globalAlpha = 0.5; ctx.lineWidth = 4; ctx.lineCap = "round"; ctx.beginPath(); ctx.moveTo(x, H); ctx.quadraticCurveTo(x + Math.sin(tm + i) * 12, H - h / 2, x + Math.sin(tm * 0.8 + i) * 6, H - h); ctx.stroke(); }
+    ctx.globalAlpha = 1;
+  } else {
+    const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#0b0d24"); g.addColorStop(0.6, "#1a1f4e"); g.addColorStop(1, "#2a2560");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    const neb = ctx.createRadialGradient(W * 0.25, H * 0.45, 0, W * 0.25, H * 0.45, Math.max(W, H) * 0.4); neb.addColorStop(0, "rgba(160,90,190,.22)"); neb.addColorStop(1, "rgba(160,90,190,0)");
+    ctx.fillStyle = neb; ctx.fillRect(0, 0, W, H);
+    FIELD.forEach((s, i) => { if (i % 3) { ctx.globalAlpha = 0.3 + 0.4 * s.r; ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(s.x * W, s.y * H * 0.85, 0.8 + s.r, 0, 6.283); ctx.fill(); } });
+    ctx.globalAlpha = 1;
+    FIELD.slice(0, 22).forEach((s) => sparkle(((s.x * 1.7) % 1) * W, ((s.y * 1.3) % 1) * H * 0.8, 1.6 + s.r * 2.6, 0.45 + 0.55 * Math.abs(Math.sin(tm * 0.55 + s.p))));
+    const mx = W * 0.82, my = H * 0.2, mr = Math.min(W, H) * 0.07;
+    ctx.fillStyle = "rgba(255,246,208,.1)"; ctx.beginPath(); ctx.arc(mx, my, mr * 2.1, 0, 6.283); ctx.fill();
+    ctx.fillStyle = "#fff6d0"; ctx.beginPath(); ctx.arc(mx, my, mr, 0, 6.283); ctx.fill();
+    ctx.fillStyle = "#12153a"; ctx.beginPath(); ctx.arc(mx + mr * 0.45, my - mr * 0.2, mr * 0.9, 0, 6.283); ctx.fill();
+    ctx.fillStyle = "#3a3270"; ctx.beginPath(); ctx.moveTo(0, H);
+    for (let x = 0; x <= W; x += 20) ctx.lineTo(x, H * 0.93 - Math.sin(x / 90) * 10 - Math.sin(x / 37) * 4);
+    ctx.lineTo(W, H); ctx.fill();
+  }
+}
+
+// Awaluz7：吸氣上升時變瘦拉高、腳收攏（像真的頭足類噴射）；吐氣放鬆回復；停住時不動
+function octo(x, y, s, f, ph, t) {
+  const sx = 1 - 0.12 * f, sy = 1 + 0.2 * f, spread = 1 - 0.8 * f, still = ph === "hold" ? 0 : 1;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sx, s * sy);
+  ctx.lineCap = "round"; ctx.lineJoin = "round";
+  const order = [0, 7, 1, 6, 2, 5, 3, 4];
+  for (const i of order) {
+    const u = (i - 3.5) / 3.5, bx = u * 66, by = 82;
+    const ang = u * (0.12 + 0.95 * spread);
+    const len = 128 + (1 - Math.abs(u)) * 22;
+    const sw = Math.sin(t * 2.3 + i * 0.9) * 0.22 * still * (0.35 + 0.65 * (1 - f));
+    const ex = bx + Math.sin(ang + sw) * len, ey = by + Math.cos(ang + sw) * len * 0.92;
+    const mx = bx + Math.sin(ang * 0.4 - sw * 0.6) * len * 0.5, my = by + len * 0.5;
+    const cdir = u < 0 ? -1 : 1;
+    ctx.beginPath(); ctx.moveTo(bx, by); ctx.quadraticCurveTo(mx, my, ex, ey); ctx.quadraticCurveTo(ex + cdir * 16, ey + 14, ex + cdir * 24, ey - 2);
+    ctx.strokeStyle = INK; ctx.lineWidth = 32; ctx.stroke();
+    ctx.strokeStyle = "#f4a3c8"; ctx.lineWidth = 20; ctx.stroke();
+    ctx.fillStyle = "#ffe0ee";
+    for (let k = 1; k <= 3; k++) { const q = k / 4.2; const px = (1 - q) * (1 - q) * bx + 2 * (1 - q) * q * mx + q * q * ex, py = (1 - q) * (1 - q) * by + 2 * (1 - q) * q * my + q * q * ey; ctx.beginPath(); ctx.arc(px - cdir * 4, py, 3.4, 0, 6.283); ctx.fill(); }
+  }
+  // 頭
+  const hg = ctx.createRadialGradient(-35, -70, 10, 0, -10, 140);
+  hg.addColorStop(0, "#ffe1ee"); hg.addColorStop(0.5, "#f9a9cb"); hg.addColorStop(1, "#e47aa6");
+  ctx.fillStyle = hg; ctx.strokeStyle = INK; ctx.lineWidth = 7;
+  ctx.beginPath(); ctx.ellipse(0, -8, 104, 112, 0, 0, 6.283); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = "rgba(214,98,150,.35)";
+  [[48, -70, 9], [66, -40, 6], [30, -92, 5], [72, -78, 4]].forEach(([a, b, r]) => { ctx.beginPath(); ctx.arc(a, b, r, 0, 6.283); ctx.fill(); });
+  ctx.fillStyle = "rgba(255,255,255,.75)"; ctx.beginPath(); ctx.ellipse(-46, -78, 26, 15, -0.55, 0, 6.283); ctx.fill();
+  // 護目鏡
+  const lens = () => { ctx.beginPath(); ctx.moveTo(-88, 0); ctx.quadraticCurveTo(-90, -34, -56, -36); ctx.lineTo(56, -36); ctx.quadraticCurveTo(90, -34, 88, 0); ctx.lineTo(86, 34); ctx.quadraticCurveTo(84, 60, 56, 60); ctx.lineTo(24, 60); ctx.quadraticCurveTo(0, 46, -24, 60); ctx.lineTo(-56, 60); ctx.quadraticCurveTo(-84, 60, -86, 34); ctx.closePath(); };
+  [-1, 1].forEach((d) => { ctx.fillStyle = "#fffaff"; ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(d > 0 ? 88 : -106, -14, 18, 46, 7) : ctx.rect(d > 0 ? 88 : -106, -14, 18, 46); ctx.fill(); ctx.stroke(); });
+  ctx.save(); ctx.translate(0, 12);
+  lens(); ctx.fillStyle = "rgba(255,255,255,.2)"; ctx.fill();
+  // 眼睛
+  [-1, 1].forEach((d) => {
+    const ex = d * 40, ey = 12;
+    if (ph === "out" || ph === "hold") {
+      ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(ex - 20, ey); ctx.quadraticCurveTo(ex, ey + 14, ex + 20, ey); ctx.stroke();
+      ctx.lineWidth = 3; [-1, 0, 1].forEach((k) => { ctx.beginPath(); ctx.moveTo(ex + k * 9, ey + 8); ctx.lineTo(ex + k * 11, ey + 14); ctx.stroke(); });
+    } else {
+      const eg = ctx.createRadialGradient(ex, ey + 10, 2, ex, ey, 30); eg.addColorStop(0, "#f0b8ff"); eg.addColorStop(0.35, "#b08cff"); eg.addColorStop(0.7, "#6a3fd8"); eg.addColorStop(1, "#1f0f55");
+      ctx.fillStyle = eg; ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.beginPath(); ctx.ellipse(ex, ey, 23, 27, 0, 0, 6.283); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(ex - 8, ey - 10, 7.5, 0, 6.283); ctx.fill(); ctx.beginPath(); ctx.arc(ex + 8, ey + 9, 3.5, 0, 6.283); ctx.fill();
+      sparkle(ex + 7, ey - 2, 1.6, 0.9);
+    }
+  });
+  lens(); ctx.strokeStyle = INK; ctx.lineWidth = 20; ctx.stroke(); ctx.strokeStyle = "#fffaff"; ctx.lineWidth = 11; ctx.stroke();
+  ctx.fillStyle = "rgba(255,255,255,.25)"; ctx.beginPath(); ctx.moveTo(-62, -28); ctx.lineTo(-44, -28); ctx.lineTo(-70, 52); ctx.lineTo(-82, 50); ctx.fill();
+  ctx.restore();
+  // 腮紅、嘴
+  ctx.fillStyle = "rgba(255,143,178,.6)"; [-1, 1].forEach((d) => { ctx.beginPath(); ctx.ellipse(d * 74, 78, 17, 9, 0, 0, 6.283); ctx.fill(); });
+  ctx.fillStyle = INK; ctx.strokeStyle = INK; ctx.lineWidth = 5;
+  if (ph === "in") { ctx.beginPath(); ctx.ellipse(0, 88, 7 + 4 * f, 6 + 5 * f, 0, 0, 6.283); ctx.fill(); }
+  else if (ph === "out") { ctx.beginPath(); ctx.ellipse(0, 88, 6, 7, 0, 0, 6.283); ctx.fill(); }
+  else { ctx.beginPath(); ctx.moveTo(-12, 84); ctx.quadraticCurveTo(0, 96, 12, 84); ctx.stroke(); }
+  ctx.restore();
+}
+function starShape(x, y, r, rot, a) {
+  ctx.save(); ctx.globalAlpha = a; ctx.translate(x, y); ctx.rotate(rot);
+  ctx.beginPath();
+  for (let i = 0; i < 8; i++) { const R = i % 2 ? r * 0.38 : r, an = i * Math.PI / 4 - Math.PI / 2; ctx[i ? "lineTo" : "moveTo"](Math.cos(an) * R, Math.sin(an) * R); }
+  ctx.closePath(); ctx.fillStyle = "#ffe27a"; ctx.strokeStyle = "#c98a12"; ctx.lineWidth = 3; ctx.fill(); ctx.stroke();
+  ctx.fillStyle = "#fff8d8"; ctx.beginPath(); ctx.arc(0, 0, r * 0.3, 0, 6.283); ctx.fill();
+  ctx.restore();
+}
+
+function draw(P) {
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  const sc = S.mode === "play" ? pat().scene : PATS[S.pat].scene;
+  scene(sc, S.clock);
+  const s = Math.max(0.28, Math.min(H / 1650, W / 820));
+  const yLo = H * 0.64, yHi = H * 0.34, cx = W / 2;
+  const yAt = (lv) => yLo - (yLo - yHi) * lv;
+  const ph = S.mode === "play" ? P.ph : P.ph;
+  const sway = reduce ? 0 : Math.sin(S.clock * 0.8) * 10 * (ph === "hold" ? 0 : 1);
+  const ox = cx + sway, oy = yAt(S.level);
+  // 目標光圈
+  if (S.mode === "play" && P.ph !== "end") {
+    const ty = yAt(P.target ?? 0), r = 150 * s;
+    const glow = 0.55 + 0.45 * Math.sin(S.clock * 4);
+    ctx.save(); ctx.setLineDash([10, 9]); ctx.lineWidth = 4; ctx.strokeStyle = `rgba(255,236,170,${0.5 + 0.3 * glow})`;
+    ctx.shadowColor = "rgba(255,220,140,.8)"; ctx.shadowBlur = 14;
+    ctx.beginPath(); ctx.ellipse(cx, ty, r, r * 1.05, 0, 0, 6.283); ctx.stroke(); ctx.restore();
+  }
+  // 星星
+  S.stars.forEach((st, i) => {
+    const a = 1 - st.fade; if (a <= 0) return;
+    const pop = st.got ? 1 + st.fade * 0.8 : 1;
+    starShape(cx + (i - 1) * 26 * s, yAt(st.lv) - 150 * s - (st.got ? st.fade * 30 : 0), 30 * s * pop * Math.min(1, st.age * 4), S.clock * 1.2 + i, a);
+  });
+  // 泡泡
+  if (ph === "out" && S.mode !== "end") { S.bubbleAcc += 1 / 60; if (S.bubbleAcc > 0.22) { S.bubbleAcc = 0; S.bubbles.push({ x: ox + 10 * s, y: oy + 96 * s * (1 + 0.2 * S.level), r: (6 + Math.random() * 10) * s * 2, age: 0, dx: (Math.random() - 0.3) * 30 }); } }
+  S.bubbles.forEach((b) => { b.age += 1 / 60; const a = 1 - b.age / 2.6; if (a <= 0) return; const y = b.y - b.age * 70, x = b.x + b.dx * b.age + Math.sin(b.age * 3) * 6; ctx.globalAlpha = a; ctx.strokeStyle = "#fff"; ctx.lineWidth = 2.5; ctx.fillStyle = "rgba(255,255,255,.18)"; ctx.beginPath(); ctx.arc(x, y, b.r, 0, 6.283); ctx.fill(); ctx.stroke(); ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(x - b.r * 0.35, y - b.r * 0.35, b.r * 0.22, 0, 6.283); ctx.fill(); });
+  ctx.globalAlpha = 1; S.bubbles = S.bubbles.filter((b) => b.age < 2.6);
+  octo(ox, oy, s, S.level, ph, S.clock);
+  // 分數飄字
+  S.pops.forEach((q) => { ctx.save(); ctx.globalAlpha = 1 - q.age / 1.4; ctx.font = `800 ${q.big ? 22 : 18}px "Baloo 2", ui-rounded, system-ui, sans-serif`; ctx.textAlign = "center"; ctx.lineWidth = 5; ctx.strokeStyle = INK; ctx.fillStyle = q.big ? "#ffd25e" : "#fff"; const y = yAt(q.lv) - 190 * s - q.age * 40; ctx.strokeText(q.txt, cx + 90 * s, y); ctx.fillText(q.txt, cx + 90 * s, y); ctx.restore(); });
+}
+
+function hud(P) {
+  if (S.mode !== "play" || P.ph === "end") return;
+  const l = L();
+  const big = P.ph === "ready" ? l.READY + " " + P.remain : (P.ph === "in" ? l.IN : P.ph === "hold" ? l.HOLD : l.OUT) + " " + P.remain;
+  const sub = P.ph === "ready" ? l.subReady : P.ph === "in" ? l.subIn : P.ph === "hold" ? l.subHold : l.subOut;
+  if ($("big").textContent !== big) $("big").textContent = big;
+  if ($("sub").textContent !== sub) $("sub").textContent = sub;
+  const rd = P.ph === "ready" ? "" : l.round(P.c + 1, S.rounds);
+  if ($("round").textContent !== rd) $("round").textContent = rd;
+  const sc = "★ " + String(S.score).padStart(4, "0");
+  if ($("score").textContent !== sc) $("score").textContent = sc;
+  const btn = P.ph === "ready" ? (S.holding ? l.hold : l.wait) : P.ph === "in" ? l.hold : P.ph === "hold" ? l.keep : l.release;
+  if ($("hold").textContent !== btn) $("hold").textContent = btn;
+}
+
+let last = performance.now();
+function loop(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  if (!W) resize();
+  const P = step(dt);
+  draw(P); hud(P); audioFrame(P);
+  requestAnimationFrame(loop);
+}
+renderText(); resize(); requestAnimationFrame(loop);
+})();
+</script>

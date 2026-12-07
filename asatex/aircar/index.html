@@ -1,0 +1,140 @@
+<!doctype html><html><head><meta charset="utf-8"><title>章魚空中車大賽 · 分鏡</title>
+<style>html,body{margin:0;background:#9fd3ff}canvas{display:block}#ov{position:absolute;left:0;top:0}</style>
+<script type="importmap">{"imports":{"three":"../park/vendor/three.module.js"}}</script>
+<script src="../品牌/角色標準/awaluz7.js"></script><script src="../品牌/角色標準/family.js"></script>
+</head><body><canvas id="c"></canvas><canvas id="ov" width="1920" height="1080"></canvas>
+<script type="module">
+// FeelFul：章魚空中車大賽 分鏡（2026-12-04）。原創「泡泡艙」四旋翼個人飛行器（不用任何真實品牌外型）。
+//   規則：吸 4＝旋翼加速、艙往上升；吐 6＝往前衝、穿過光圈。一口氣一個光圈，5 口一圈。
+//   ?v=start|inhale|exhale|fpv|overtake|finish
+import * as T from 'three';
+const W = 1920, H = 1080, view = new URLSearchParams(location.search).get('v') || 'start';
+let sd = 11; const R = () => (sd = (sd * 16807) % 2147483647) / 2147483647, rr = (a, b) => a + (b - a) * R();
+const rd = new T.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true, preserveDrawingBuffer: true });
+rd.setSize(W, H, false); rd.shadowMap.enabled = true; rd.shadowMap.type = T.PCFSoftShadowMap; rd.toneMapping = T.ACESFilmicToneMapping; rd.toneMappingExposure = 1.05; rd.outputColorSpace = T.SRGBColorSpace;
+const S = new T.Scene(); S.fog = new T.Fog(0xcfe6f2, 200, 1400);
+const cvTex = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; return t; };
+S.background = cvTex(4, 256, (g) => { const gr = g.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, '#5fa8e0'); gr.addColorStop(0.6, '#a9d6f2'); gr.addColorStop(1, '#f3e9d8'); g.fillStyle = gr; g.fillRect(0, 0, 4, 256); });
+S.add(new T.HemisphereLight(0xeaf4ff, 0x3f7a6a, 1.3));
+const sun = new T.DirectionalLight(0xfff0d8, 2.6); sun.position.set(-60, 90, 40); sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096);
+Object.assign(sun.shadow.camera, { left: -80, right: 80, top: 80, bottom: -80, near: 1, far: 400 }); sun.shadow.bias = -0.0004; S.add(sun, sun.target);
+const M = (c, o = {}) => new T.MeshStandardMaterial({ color: c, roughness: 0.7, flatShading: true, ...o });
+const add = (geo, m, x = 0, y = 0, z = 0, p = S) => { const e = new T.Mesh(geo, m); e.position.set(x, y, z); e.castShadow = e.receiveShadow = true; p.add(e); return e; };
+// ── 海＋小島＋燈塔 ──
+{ const geo = new T.PlaneGeometry(3000, 3000, 200, 200); geo.rotateX(-Math.PI / 2); const p = geo.attributes.position;
+  for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i); p.setY(i, Math.sin(x * 0.07 + z * 0.05) * 0.4 + Math.sin(x * 0.02 - z * 0.11) * 0.5); }
+  geo.computeVertexNormals(); const w = add(geo, M(0x2a9bb5, { roughness: 0.2, metalness: 0.1 })); w.castShadow = false; }
+const island = (x, z, r, h) => { const g = new T.CylinderGeometry(r * 0.55, r, h, 9, 3), p = g.attributes.position;
+  for (let i = 0; i < p.count; i++) { const vx = p.getX(i), vz = p.getZ(i), a = Math.atan2(vz, vx), k = 1 + 0.18 * Math.sin(a * 3 + x) + 0.08 * Math.sin(a * 7 + z); p.setXYZ(i, vx * k, p.getY(i), vz * k); }
+  const rock = add(g, M(0xb07a52), x, h / 2 - 1, z); const top = add(new T.CylinderGeometry(r * 0.6, r * 0.62, 1.2, 9), M(0x6db35a), x, h - 0.4, z);
+  add(new T.CylinderGeometry(r * 1.15, r * 1.2, 1, 12), M(0xf1dca3), x, 0.1, z);   // 沙灘
+  for (let k = 0; k < r / 3; k++) { const a = rr(0, 6.28), d = rr(0, r * 0.45), tx = x + Math.cos(a) * d, tz = z + Math.sin(a) * d;
+    add(new T.ConeGeometry(rr(1.6, 2.6), rr(4, 7), 6), M([0x3f8f4a, 0x56a65a, 0x2f7a44][k % 3]), tx, h + 2.4, tz); } return rock; };
+for (const [x, z, r, h] of [[-60, -90, 34, 22], [110, -150, 46, 34], [260, -40, 30, 18], [210, 120, 40, 26], [-120, 140, 28, 16], [420, 60, 60, 44], [-260, -40, 50, 30], [60, 260, 36, 20], [520, -200, 70, 50]]) island(x, z, r, h);
+// 燈塔（彎道地標）
+{ const g = new T.Group(); g.position.set(150, 0, 30); S.add(g); add(new T.CylinderGeometry(16, 20, 8, 9), M(0x8a6a4c), 0, 3, 0, g);
+  for (let k = 0; k < 5; k++) add(new T.CylinderGeometry(3.2 - k * 0.25, 3.45 - k * 0.25, 5, 12), M(k % 2 ? 0xd94a3a : 0xffffff), 0, 9.5 + k * 5, 0, g);
+  add(new T.CylinderGeometry(2.4, 2.4, 3, 10), M(0xfff3b0, { emissive: 0xffd76a, emissiveIntensity: 0.8 }), 0, 35.5, 0, g); add(new T.ConeGeometry(3, 3, 10), M(0x2c3e50), 0, 38.5, 0, g); }
+// ── 賽道：光圈 ──
+const PATH = new T.CatmullRomCurve3([[0, 3, 0], [40, 10, -4], [85, 16, -10], [125, 20, 0], [155, 22, 40 - 18], [140, 20, 70], [100, 16, 85], [55, 12, 70], [20, 8, 40], [0, 4, 10]].map((a) => new T.Vector3(...a)), true);
+const RINGS = [0.1, 0.27, 0.45, 0.63, 0.82].map((u, i) => { const p = PATH.getPointAt(u), tg = PATH.getTangentAt(u), g = new T.Group(); g.position.copy(p); g.lookAt(p.clone().add(tg)); S.add(g);
+  const col = [0xffd34d, 0x6ef0ff, 0xff8fd0, 0x9dff7a, 0xffb347][i];
+  add(new T.TorusGeometry(5.2, 0.45, 10, 40), new T.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: 1.3, roughness: 0.3 }), 0, 0, 0, g);
+  const glow = new T.Mesh(new T.CircleGeometry(5, 40), new T.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.12, side: T.DoubleSide, depthWrite: false })); g.add(glow);
+  // 號碼牌
+  const nt = cvTex(128, 128, (c) => { c.fillStyle = '#fff'; c.beginPath(); c.arc(64, 64, 60, 0, 7); c.fill(); c.fillStyle = '#16324a'; c.font = '900 84px sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(String(i + 1), 64, 70); });
+  for (const ry of [0, Math.PI]) { const nb = new T.Mesh(new T.CircleGeometry(1.1, 24), new T.MeshBasicMaterial({ map: nt })); nb.position.set(0, 6.6, 0); nb.rotation.y = ry; g.add(nb); } return { g, u, p, tg, col }; });
+// ── 起跑平台 ──
+{ add(new T.CylinderGeometry(16, 17, 2, 32), M(0xe8edf2), 0, 0.6, 0); const ck = cvTex(512, 512, (c) => { c.fillStyle = '#2b3e50'; c.fillRect(0, 0, 512, 512); c.strokeStyle = '#ffd34d'; c.lineWidth = 14; c.beginPath(); c.arc(256, 256, 236, 0, 7); c.stroke();
+    for (let k = 0; k < 5; k++) { c.fillStyle = '#ffffff'; c.globalAlpha = 0.85; c.beginPath(); c.arc(130 + k * 63, 300, 26, 0, 7); c.fill(); }
+    c.globalAlpha = 1; for (let k = 0; k < 16; k++) { c.fillStyle = k % 2 ? '#fff' : '#111'; c.fillRect(96 + k * 20, 200, 20, 20); c.fillStyle = k % 2 ? '#111' : '#fff'; c.fillRect(96 + k * 20, 220, 20, 20); } });
+  const top = new T.Mesh(new T.CircleGeometry(15.6, 48).rotateX(-Math.PI / 2), new T.MeshStandardMaterial({ map: ck, roughness: 0.6 })); top.position.y = 1.62; top.receiveShadow = true; S.add(top);
+  for (let k = 0; k < 8; k++) { const a = k / 8 * 6.28; add(new T.CylinderGeometry(0.2, 0.2, 3, 6), M(0xcccccc), Math.cos(a) * 16, 3, Math.sin(a) * 16); const fl = add(new T.PlaneGeometry(1.6, 1), new T.MeshStandardMaterial({ color: [0xff6b6b, 0xffd34d, 0x6ef0ff, 0x9dff7a][k % 4], side: T.DoubleSide }), Math.cos(a) * 16 + 0.8, 4, Math.sin(a) * 16); } }
+// ── 角色貼圖 ──
+const svgT = (inner, vb = '-480 -420 960 1000') => new Promise((ok) => { const im = new Image(); im.onload = () => { const c = document.createElement('canvas'); c.width = 1152; c.height = 1200; c.getContext('2d').drawImage(im, 0, 0, 1152, 1200); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; ok(t); };
+  im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="1152" height="1200" viewBox="${vb}">${inner}</svg>`); });
+const SQ = '-547 -560 1094 1140';
+const A7 = (o) => window.awaluz7({ x: 0, y: 0, s: 1, f: 6, fill: 0.6, lively: 1, ...o }), FM = (o) => window.aw7family({ x: 0, y: 0, s: 1, f: 6, fill: 0.6, lively: 1, ...o });
+const PIL = {
+  aw: await svgT(A7({ state: view === 'inhale' ? 'in' : view === 'exhale' || view === 'overtake' ? 'out' : 'happy', pose: view === 'inhale' ? 'stretch' : view === 'finish' ? 'wave' : 'idle', fill: view === 'inhale' ? 1 : 0.5 })),
+  calmar: await svgT(FM({ who: 'calmar', state: view === 'overtake' ? 'in' : 'happy' }), SQ), sereno: await svgT(FM({ who: 'sereno', state: 'happy' }), SQ), aire: await svgT(FM({ who: 'aire', state: 'happy' }), SQ), scallop: await svgT(FM({ who: 'scallop', state: 'happy' })) };
+// ── 泡泡艙（原創）：透明圓泡＋彩色底盤＋四支斜臂旋翼 ──
+const blurT = cvTex(256, 256, (c) => { const gr = c.createRadialGradient(128, 128, 20, 128, 128, 128); gr.addColorStop(0, 'rgba(255,255,255,.05)'); gr.addColorStop(0.75, 'rgba(255,255,255,.45)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = gr; c.fillRect(0, 0, 256, 256);
+  c.strokeStyle = 'rgba(40,50,60,.35)'; c.lineWidth = 10; for (let k = 0; k < 2; k++) { c.beginPath(); c.arc(128, 128, 100, k * 3.14 + 0.2, k * 3.14 + 0.9); c.stroke(); } });
+const PODS = [];
+const pod = (who, col, num, x, y, z, o = {}) => { const g = new T.Group(); g.position.set(x, y, z); S.add(g);
+  const glass = new T.Mesh(new T.SphereGeometry(1.35, 32, 20, 0, 6.29, 0, 2.1), new T.MeshPhysicalMaterial({ color: 0xdff6ff, transparent: true, opacity: 0.28, roughness: 0.05, metalness: 0, clearcoat: 1, side: T.DoubleSide, depthWrite: false })); glass.position.y = 0.45; g.add(glass);
+  add(new T.CylinderGeometry(1.25, 0.9, 0.55, 24), M(col, { roughness: 0.35, flatShading: false }), 0, -0.2, 0, g);
+  add(new T.TorusGeometry(1.25, 0.09, 8, 32).rotateX(Math.PI / 2), M(0xffffff, { roughness: 0.3 }), 0, 0.08, 0, g);
+  const nt = cvTex(128, 64, (c) => { c.fillStyle = '#fff'; c.font = '900 52px sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(num, 64, 34); });
+  const nb = new T.Mesh(new T.PlaneGeometry(0.8, 0.4), new T.MeshBasicMaterial({ map: nt, transparent: true })); nb.position.set(0, -0.2, 1.2); g.add(nb);
+  const rotors = [];
+  for (let k = 0; k < 4; k++) { const a = Math.PI / 4 + k * Math.PI / 2, ex = Math.cos(a) * 2.3, ez = Math.sin(a) * 2.3;
+    const arm = add(new T.BoxGeometry(2.0, 0.14, 0.22), M(0xf5f7fa), Math.cos(a) * 1.55, -0.05, Math.sin(a) * 1.55, g); arm.rotation.y = -a;
+    add(new T.CylinderGeometry(0.22, 0.26, 0.4, 12), M(col, { roughness: 0.3 }), ex, 0.05, ez, g);
+    add(new T.TorusGeometry(0.98, 0.06, 6, 28).rotateX(Math.PI / 2), M(0xffffff), ex, 0.2, ez, g);   // 護罩
+    const disc = new T.Mesh(new T.CircleGeometry(0.95, 32).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({ map: blurT, transparent: true, depthWrite: false, opacity: o.spin ?? 0.9 })); disc.position.set(ex, 0.27, ez); disc.rotation.y = R() * 6; g.add(disc); rotors.push(disc); }
+  add(new T.SphereGeometry(0.18, 10, 8), new T.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: 2 }), 0, -0.55, 0, g);   // 底燈
+  const sq = who !== 'aw' && who !== 'scallop', h = who === 'scallop' ? 0.8 : 1.25, s2 = sq ? 1.14 : 1;
+  const pl = new T.Mesh(new T.PlaneGeometry(h * 0.96 * s2, h * s2), new T.MeshBasicMaterial({ map: PIL[who], transparent: true, alphaTest: 0.08, toneMapped: false })); pl.position.y = 0.05 + h * (sq ? 0.35 : 0.28); pl.renderOrder = 2; g.add(pl);
+  const p = { g, pl, rotors, who }; PODS.push(p); return p; };
+// 下吹氣流波紋
+const wakeT = cvTex(256, 256, (c) => { c.strokeStyle = 'rgba(255,255,255,.8)'; for (let k = 0; k < 4; k++) { c.lineWidth = 6 - k; c.globalAlpha = 1 - k * 0.22; c.beginPath(); c.arc(128, 128, 40 + k * 26, 0, 7); c.stroke(); } });
+const wake = (x, z, s) => { const m = new T.Mesh(new T.PlaneGeometry(s, s).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({ map: wakeT, transparent: true, depthWrite: false })); m.position.set(x, 0.75, z); S.add(m); };
+// 速度線（貼在鏡頭前）
+const speed = (cam, n = 70) => { const g = new T.Group(); for (let k = 0; k < n; k++) { const a = rr(0, 6.28), r = rr(2.2, 5); const l = new T.Mesh(new T.BoxGeometry(0.02, 0.02, rr(1.5, 4)), new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: rr(0.25, 0.7), fog: false }));
+    l.position.set(Math.cos(a) * r, Math.sin(a) * r * 0.6, -rr(4, 12)); g.add(l); } cam.add(g); S.add(cam); };
+// ── 分鏡 ──
+const cam = new T.PerspectiveCamera(42, W / H, 0.1, 3000);
+const on = (u, side = 0, up = 0, fwd = 0) => { const p = PATH.getPointAt(u), t = PATH.getTangentAt(u), sdv = new T.Vector3(-t.z, 0, t.x).normalize(); return p.clone().add(sdv.multiplyScalar(side)).add(new T.Vector3(0, up, 0)).add(t.clone().multiplyScalar(fwd)); };
+const face = (p, u) => { const t = PATH.getTangentAt(u); p.g.rotation.y = Math.atan2(-t.z, t.x) - Math.PI / 2 * 0; p.g.rotation.z = 0; };
+const POD5 = [['aw', 0xff8fc8, '7'], ['calmar', 0xf2f2f2, '2'], ['sereno', 0x8b7cf0, '3'], ['aire', 0x6fd6c5, '4'], ['scallop', 0xffb347, '5']];
+const hud = { breath: null, ring: 0, title: null, fpv: false };
+if (view === 'start') {
+  POD5.forEach(([w, c, n], i) => pod(w, c, n, -7.5 + i * 3.8, 2.75, i % 2 ? 2.5 : 4.5, { spin: 0.25 }));
+  PODS[0].g.position.set(0, 2.75, 8);
+  cam.position.set(2.5, 4.6, 17); cam.lookAt(0, 3.6, 2); hud.ring = undefined; hud.title = ['章魚空中車大賽', 'Octopus Sky Pod Race'];
+} else if (view === 'inhale') {
+  const a = pod('aw', 0xff8fc8, '7', 0, 9, 4); wake(0, 4, 14); POD5.slice(1).forEach(([w, c, n], i) => pod(w, c, n, -9 + i * 5.2, 2.75 + (i === 1 ? 3 : 0), -2, { spin: 0.6 }));
+  cam.position.set(0.8, 10.6, 11.5); cam.lookAt(0, 8.6, 3.5); hud.breath = ['in', 3, 4]; hud.ring = 0; hud.cap = ['吸氣——旋翼加速，往上升', 'Breathe in — rotors spin up, rise'];
+} else if (view === 'exhale') {
+  const u = RINGS[1].u - 0.012, p = on(u, 0, 0, 0); const a = pod('aw', 0xff8fc8, '7', p.x, p.y, p.z); a.g.lookAt(on(u + 0.02)); a.g.rotateX(-0.25);
+  const q = on(u - 0.05, 4, -1.5); const b = pod('sereno', 0x8b7cf0, '3', q.x, q.y, q.z); b.g.lookAt(on(u)); b.g.rotateX(-0.2);
+  const c = on(u - 0.012, 0, 2.2, -9); cam.position.copy(c); cam.lookAt(on(u + 0.02, 0, 0.6)); speed(cam); hud.breath = ['out', 4, 6]; hud.ring = 2; hud.cap = ['吐氣——往前衝，穿過光圈', 'Breathe out — dash through the ring'];
+} else if (view === 'fpv') {
+  const u = RINGS[1].u - 0.035; cam.position.copy(on(u, 0, 0.6)); cam.lookAt(on(RINGS[1].u, 0, 0.2)); cam.fov = 70; cam.updateProjectionMatrix();
+  const q = on(u + 0.016, -3.2, 0.5); const b = pod('calmar', 0xf2f2f2, '2', q.x, q.y, q.z); b.g.lookAt(on(u + 0.05)); speed(cam, 40);
+  hud.fpv = true; hud.breath = ['out', 2, 6]; hud.ring = 2;
+} else if (view === 'overtake') {
+  const u = 0.53; const p1 = on(u, -2.2, 0.3), p2 = on(u - 0.004, 2.4, -0.6); const a = pod('aw', 0xff8fc8, '7', p1.x, p1.y, p1.z), b = pod('calmar', 0xf2f2f2, '2', p2.x, p2.y, p2.z);
+  a.g.lookAt(on(u + 0.02, -2.2)); a.g.rotateZ(0.35); b.g.lookAt(on(u + 0.02, 2.4)); b.g.rotateZ(0.3);
+  cam.position.copy(on(u + 0.004, -12, 3)); cam.lookAt(on(u - 0.004, 1, 0.3)); speed(cam, 30); hud.breath = ['out', 5, 6]; hud.ring = 3; hud.cap = ['燈塔彎道——吐長一點，就超過去', 'Lighthouse bend — longer exhale, overtake'];
+} else {
+  const r = RINGS[4], p = on(r.u + 0.008, 0, 0.6); const a = pod('aw', 0xff8fc8, '7', p.x, p.y, p.z); a.g.lookAt(on(r.u + 0.03));
+  POD5.slice(1).forEach(([w, c, n], i) => { const q = on(r.u - 0.03 - i * 0.012, (i % 2 ? 3 : -3), 0.5 + i * 0.3); const b = pod(w, c, n, q.x, q.y, q.z); b.g.lookAt(on(r.u)); });
+  // 煙火
+  for (let f = 0; f < 6; f++) { const c = on(r.u + 0.02, rr(-18, 18), rr(14, 26), rr(10, 30)), col = [0xffd34d, 0xff8fd0, 0x6ef0ff, 0x9dff7a][f % 4];
+    for (let k = 0; k < 40; k++) { const d = new T.Vector3(rr(-1, 1), rr(-1, 1), rr(-1, 1)).normalize(); const s = new T.Mesh(new T.SphereGeometry(0.18, 6, 4), new T.MeshBasicMaterial({ color: col, fog: false })); s.position.copy(c).add(d.multiplyScalar(rr(3, 5))); S.add(s); } }
+  cam.position.copy(on(r.u + 0.05, 3, 2)); cam.lookAt(on(r.u, 0, 1.2)); hud.ring = 5; hud.cap = ['5 口氣，一整圈！', 'Five breaths, one lap!'];
+}
+for (const p of PODS) p.pl.lookAt(cam.position.clone().setY(p.pl.getWorldPosition(new T.Vector3()).y)), p.pl.quaternion.premultiply(p.g.getWorldQuaternion(new T.Quaternion()).invert()), p.pl.lookAt(cam.position);
+sun.position.copy(cam.position).add(new T.Vector3(-60, 90, 40)); sun.target.position.copy(cam.position);
+rd.render(S, cam);
+// ── 2D HUD ──
+const g = document.getElementById('ov').getContext('2d');
+const txt = (s, x, y, size, col = '#fff', al = 'center', w = 900) => { g.save(); g.font = `${w} ${size}px "PingFang TC",sans-serif`; g.textAlign = al; g.textBaseline = 'middle'; g.lineJoin = 'round'; g.strokeStyle = 'rgba(20,30,55,.75)'; g.lineWidth = size * 0.16; g.strokeText(s, x, y); g.fillStyle = col; g.fillText(s, x, y); g.restore(); };
+if (hud.fpv) {   // 面罩視角：白色外框、內緣灰反光（品牌規則）
+  g.save(); g.fillStyle = '#ffffff'; g.beginPath(); g.rect(0, 0, W, H); g.roundRect(70, 60, W - 140, H - 120, 260); g.fill('evenodd');
+  g.strokeStyle = 'rgba(150,160,170,.7)'; g.lineWidth = 18; g.beginPath(); g.roundRect(80, 70, W - 160, H - 140, 250); g.stroke();
+  const gr = g.createLinearGradient(0, 0, W, H); gr.addColorStop(0, 'rgba(200,205,210,.22)'); gr.addColorStop(0.25, 'rgba(200,205,210,0)'); g.fillStyle = gr; g.fillRect(0, 0, W, H); g.restore();
+  g.strokeStyle = 'rgba(120,255,240,.85)'; g.lineWidth = 4; g.beginPath(); g.arc(W / 2, H / 2, 34, 0, 7); g.moveTo(W / 2 - 60, H / 2); g.lineTo(W / 2 - 40, H / 2); g.moveTo(W / 2 + 40, H / 2); g.lineTo(W / 2 + 60, H / 2); g.stroke();
+  txt('高度 22 m', 250, 200, 34, '#9ffcf2', 'left', 800); txt('速度 68 km/h', 250, 250, 34, '#9ffcf2', 'left', 800); txt('第 2 個光圈', W - 250, 200, 34, '#ffe07a', 'right', 800); }
+if (hud.title) { txt(hud.title[0], W / 2, 150, 92, '#ffe07a'); txt(hud.title[1], W / 2, 235, 40, '#fff', 'center', 700); }
+if (hud.cap) { txt(hud.cap[0], W / 2, H - 120, 56); txt(hud.cap[1], W / 2, H - 62, 30, '#d9f3ff', 'center', 600); }
+if (hud.ring !== undefined && !hud.fpv) { for (let k = 0; k < 5; k++) { g.beginPath(); g.arc(90 + k * 54, 90, 20, 0, 7); g.lineWidth = 6; g.strokeStyle = '#fff'; g.stroke(); if (k < hud.ring) { g.fillStyle = '#ffd34d'; g.fill(); } } txt('光圈', 90 + 5 * 54 + 10, 90, 30, '#fff', 'left', 800); }
+if (hud.breath) { const [k, n, N] = hud.breath, inn = k === 'in', u = inn ? n / N : 1 - n / N, cx = W - 170, cy = H - (hud.fpv ? 260 : 190);
+  g.beginPath(); g.arc(cx, cy, 104, 0, 7); g.fillStyle = 'rgba(15,61,76,.5)'; g.fill(); g.lineWidth = 4; g.strokeStyle = 'rgba(255,255,255,.6)'; g.stroke();
+  g.beginPath(); g.arc(cx, cy, 46 + 56 * u, 0, 7); g.fillStyle = inn ? 'rgba(255,214,110,.9)' : 'rgba(140,220,255,.9)'; g.fill();
+  txt(inn ? '吸氣' : '吐氣', cx, cy - 18, 40); txt(String(n), cx, cy + 30, 44); }
+window.done = true;
+</script></body></html>

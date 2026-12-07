@@ -1,0 +1,116 @@
+{
+  "errors": [],
+  "requests": [
+    [
+      "failure",
+      "https://vincentwei1021.github.io/video-shotcraft/media/assemble-then-type-flyin.mp4?v=1790980736765",
+      {
+        "errorText": "net::ERR_ABORTED"
+      }
+    ],
+    [
+      "failure",
+      "https://vincentwei1021.github.io/video-shotcraft/media/aurora-bloom-bg-flip.mp4?v=1790980736766",
+      {
+        "errorText": "net::ERR_ABORTED"
+      }
+    ],
+    [
+      "failure",
+      "https://vincentwei1021.github.io/video-shotcraft/media/autolayout-gap-dial.mp4?v=1790980736767",
+      {
+        "errorText": "net::ERR_ABORTED"
+      }
+    ],
+    [
+      "response",
+      206,
+      "https://vincentwei1021.github.io/video-shotcraft/media/research-card-stack-scroll.mp4?v=1790980736854"
+    ],
+    [
+      "response",
+      206,
+      "https://vincentwei1021.github.io/video-shotcraft/media/card-stack.mp4?v=1790980736783"
+    ],
+    [
+      "failure",
+      "https://vincentwei1021.github.io/video-shotcraft/media/card-stack.mp4?v=1790980736783",
+      {
+        "errorText": "net::ERR_ABORTED"
+      }
+    ],
+    [
+      "failure",
+      "https://vincentwei1021.github.io/video-shotcraft/media/research-card-stack-scroll.mp4?v=1790980736854",
+      {
+        "errorText": "net::ERR_ABORTED"
+      }
+    ],
+    [
+      "failure",
+      "https://vincentwei1021.github.io/video-shotcraft/media/panel-to-canvas.mp4?v=1790980736779",
+      {
+        "errorText": "net::ERR_ABORTED"
+      }
+    ],
+    [
+      "response",
+      206,
+      "https://vincentwei1021.github.io/video-shotcraft/media/diagram-cascade.mp4?v=1790980736780"
+    ],
+    [
+      "response",
+      206,
+      "https://vincentwei1021.github.io/video-shotcraft/media/card-stack.mp4?v=1790980736783"
+    ],
+    [
+      "response",
+      206,
+      "https://vincentwei1021.github.io/video-shotcraft/media/spotlight-hero-card.mp4?v=1790980736873"
+    ],
+    [
+      "response",
+      206,
+      "https://vincentwei1021.github.io/video-shotcraft/media/segmented-thumb-hero.mp4?v=1790980736864"
+    ]
+  ],
+  "cards": 124,
+  "videoElements": 124,
+  "galleryPlayback": {
+    "src": "https://vincentwei1021.github.io/video-shotcraft/media/card-stack.mp4?v=1790980736783",
+    "time": 1.644786,
+    "width": 1920,
+    "height": 1080,
+    "paused": false
+  },
+  "variantChoices": 2,
+  "switchedPlayback": {
+    "src": "https://vincentwei1021.github.io/video-shotcraft/media/diagram-cascade.mp4?v=1790980736780",
+    "time": 0.975197,
+    "width": 1920,
+    "paused": false
+  },
+  "candidates": 3,
+  "candidatePlayback": [
+    {
+      "time": 1.130443,
+      "width": 1920,
+      "paused": false,
+      "othersPaused": true
+    },
+    {
+      "time": 0.50864,
+      "width": 1920,
+      "paused": false,
+      "othersPaused": true
+    },
+    {
+      "time": 0.832705,
+      "width": 1920,
+      "paused": false,
+      "othersPaused": true
+    }
+  ],
+  "selected": "请告诉 Agent：我选 B，spotlight-hero-card / spotlight-hero-card。",
+  "pass": true
+}

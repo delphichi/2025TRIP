@@ -1,0 +1,74 @@
+{
+ "ep": 4,
+ "slug": "star",
+ "answer": [
+  "聖誕帽星星",
+  "A Santa-hat star",
+  "Una estrella navideña"
+ ],
+ "pattern": "ep04_star.txt",
+ "table": "#1f3f5c",
+ "board": "#d4dde3",
+ "peg": "#eef2f5",
+ "colors": {
+  "H": "#fbf6ee",
+  "K": "#1b1b1b",
+  "R": "#d9302c",
+  "Y": "#f7cf3a"
+ },
+ "order": [
+  "H",
+  "K",
+  "R",
+  "Y"
+ ],
+ "names": {
+  "H": [
+   "白色",
+   "white",
+   "blanco"
+  ],
+  "K": [
+   "黑色",
+   "black",
+   "negro"
+  ],
+  "R": [
+   "紅色",
+   "red",
+   "rojo"
+  ],
+  "Y": [
+   "黃色",
+   "yellow",
+   "amarillo"
+  ]
+ },
+ "hints": [
+  [
+   "白色一條線……？",
+   "A white line…?",
+   "¿Una línea blanca…?"
+  ],
+  [
+   "兩隻眼睛？",
+   "Two eyes?",
+   "¿Dos ojos?"
+  ],
+  [
+   "紅色尖尖的……",
+   "Something red and pointy…",
+   "Algo rojo y puntiagudo…"
+  ],
+  [
+   "最後一口，揭曉！",
+   "Last one — reveal!",
+   "¡Última: revelación!"
+  ]
+ ],
+ "titles": {
+  "zh": "專注呼吸｜吸4吐6・猜猜我拼什麼？3D 拼豆猜圖 EP4 🎄 🐙 FeelFul",
+  "en": "Focus Breathing | 4-6 — Guess the Bead Picture! 3D Perler Puzzle EP4 🎄 🐙 FeelFul",
+  "es": "Respiración para concentrarse | 4-6: ¡Adivina el dibujo de cuentas! EP4 🎄 🐙 FeelFul"
+ }
+}

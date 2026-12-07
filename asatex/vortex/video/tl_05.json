@@ -1,0 +1,162 @@
+{
+ "k": "05",
+ "name": "一口氣傳給家人",
+ "NB": 4,
+ "ph": [
+  [
+   "in",
+   4
+  ],
+  [
+   "out",
+   6
+  ]
+ ],
+ "t0": 9.0,
+ "end0": 49.0,
+ "total": 59.0,
+ "caps": [
+  {
+   "t0": 0.4,
+   "t1": 8.8,
+   "zh": "家裡氣氛很僵？",
+   "en": "Tense at home?",
+   "es": "¿Tensión en casa?",
+   "kind": "q"
+  },
+  {
+   "t0": 3.3,
+   "t1": 8.8,
+   "zh": "家人呼吸：吸氣存一口，吐氣傳給家人",
+   "en": "Family breathing: save a breath, pass it on",
+   "es": "En familia: guarda un aliento y pásalo",
+   "kind": "a"
+  },
+  {
+   "t0": 6.3,
+   "t1": 8.8,
+   "zh": "能傳到最小的小扇貝嗎？",
+   "en": "Can it reach Little Scallop?",
+   "es": "¿Llegará a la Pequeña Vieira?",
+   "kind": "c"
+  },
+  {
+   "t0": 9.0,
+   "t1": 13.0,
+   "zh": "吸氣，替家人存一口",
+   "en": "Breathe in, save a breath for family",
+   "es": "Inhala, guarda un aliento para tu familia",
+   "kind": "",
+   "n": 1,
+   "p": "in"
+  },
+  {
+   "t0": 13.0,
+   "t1": 19.0,
+   "zh": "吐氣，把這口氣送給 Calmar",
+   "en": "Breathe out, send it to Calmar",
+   "es": "Exhala, envíaselo a Calmar",
+   "kind": "",
+   "n": 1,
+   "p": "out"
+  },
+  {
+   "t0": 19.0,
+   "t1": 23.0,
+   "zh": "吸氣，替家人存一口",
+   "en": "Breathe in, save a breath for family",
+   "es": "Inhala, guarda un aliento para tu familia",
+   "kind": "",
+   "n": 2,
+   "p": "in"
+  },
+  {
+   "t0": 23.0,
+   "t1": 29.0,
+   "zh": "吐氣，把這口氣送給 Sereno",
+   "en": "Breathe out, send it to Sereno",
+   "es": "Exhala, envíaselo a Sereno",
+   "kind": "",
+   "n": 2,
+   "p": "out"
+  },
+  {
+   "t0": 29.0,
+   "t1": 33.0,
+   "zh": "吸氣，替家人存一口",
+   "en": "Breathe in, save a breath for family",
+   "es": "Inhala, guarda un aliento para tu familia",
+   "kind": "",
+   "n": 3,
+   "p": "in"
+  },
+  {
+   "t0": 33.0,
+   "t1": 39.0,
+   "zh": "吐氣，把這口氣送給 Aire",
+   "en": "Breathe out, send it to Aire",
+   "es": "Exhala, envíaselo a Aire",
+   "kind": "",
+   "n": 3,
+   "p": "out"
+  },
+  {
+   "t0": 39.0,
+   "t1": 43.0,
+   "zh": "吸氣，替家人存一口",
+   "en": "Breathe in, save a breath for family",
+   "es": "Inhala, guarda un aliento para tu familia",
+   "kind": "",
+   "n": 4,
+   "p": "in"
+  },
+  {
+   "t0": 43.0,
+   "t1": 49.0,
+   "zh": "吐氣，最小的小扇貝也收到了",
+   "en": "Breathe out, even Little Scallop got it",
+   "es": "Exhala, hasta la Pequeña Vieira lo recibió",
+   "kind": "",
+   "n": 4,
+   "p": "out"
+  },
+  {
+   "t0": 49.3,
+   "t1": 53.8,
+   "zh": "給自己一分鐘，好好呼吸。",
+   "en": "Give yourself a minute. Breathe well.",
+   "es": "Regálate un minuto. Respira bien.",
+   "kind": "end"
+  },
+  {
+   "t0": 53.9,
+   "t1": 58.6,
+   "zh": "留言：你想把這口氣送給誰？",
+   "en": "Who would you send this breath to?",
+   "es": "¿A quién le enviarías este aliento?",
+   "kind": "end2"
+  }
+ ],
+ "tags": [
+  "待辦 12",
+  "帳單",
+  "沒回的訊息",
+  "那句話",
+  "睡不著",
+  "明天的會"
+ ],
+ "names": [
+  "媽媽",
+  "老朋友",
+  "第一個老師",
+  "幫你開門的人",
+  "以前的同事",
+  "今天的自己"
+ ],
+ "who": [
+  "Calmar",
+  "Sereno",
+  "Aire",
+  "小扇貝"
+ ]
+}

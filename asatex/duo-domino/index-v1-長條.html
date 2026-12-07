@@ -1,0 +1,151 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#24262b}canvas{display:block}
+#cap{position:absolute;left:56px;bottom:44px;color:#e9e4f7;font:400 26px "PingFang TC",sans-serif;letter-spacing:.06em;opacity:.85;text-shadow:0 2px 10px #000}</style>
+<script type="importmap">{"imports":{"three":"../evolution/vendor/three.module.js","three/addons/":"../evolution/vendor/addons/"}}</script>
+</head><body>
+<div id="cap">示意：Awaluz7 踢倒第一支 → 折疊手機一路倒下，追著她跑</div>
+<script type="module">
+// Awaluz7 × 折疊手機骨牌 — 關鍵畫面靜態示意（2026-10-24）
+// 手機＝「長得像 iPhone Duo 的折疊機」，不放 Apple 標誌與字樣。Awaluz7＝10/24 品牌版：Vision Pro 風透亮面罩＋星星眼。
+// 用法：在 asatex/ 開 python3 -m http.server 8765，再開 http://localhost:8765/duo-domino/  （?wave=36 調整骨牌倒到哪）
+import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+const W = 1920, H = 1080, Q = new URLSearchParams(location.search);
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(W, H);
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.1;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.prepend(renderer.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x24262b); scene.fog = new THREE.FogExp2(0x24262b, 0.022);
+
+// ── 光 ──
+scene.add(new THREE.HemisphereLight(0xe8eefc, 0x2a2420, 0.9));
+const key = new THREE.DirectionalLight(0xfff4e6, 2.6); key.position.set(10, 18, 8); key.castShadow = true;
+key.shadow.mapSize.set(4096, 4096); Object.assign(key.shadow.camera, { left: -30, right: 30, top: 30, bottom: -30, near: 1, far: 80 }); key.shadow.bias = -0.0004; key.shadow.normalBias = 0.02;
+scene.add(key);
+const rim = new THREE.DirectionalLight(0xb9a8ff, 1.2); rim.position.set(-8, 6, -14); scene.add(rim);
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(300, 300), new THREE.MeshStandardMaterial({ color: 0x45484e, roughness: 0.82 }));
+floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+
+// ── 小工具 ──
+const sh = m => { m.castShadow = true; m.receiveShadow = true; return m; };
+function rrShape(w, h, r) { const s = new THREE.Shape(), x = -w / 2, y = -h / 2; s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r); s.lineTo(x + w, y + h - r); s.quadraticCurveTo(x + w, y + h, x + w - r, y + h); s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r); s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y); return s; }
+function sweep(points, radiusFn, seg = 60, rad = 14) {
+  const curve = new THREE.CatmullRomCurve3(points), fr = curve.computeFrenetFrames(seg, false), pos = [], idx = [];
+  for (let i = 0; i <= seg; i++) { const u = i / seg, P = curve.getPointAt(u), N = fr.normals[i], Bn = fr.binormals[i], r = radiusFn(u);
+    for (let j = 0; j <= rad; j++) { const v = j / rad * Math.PI * 2, c = Math.cos(v) * r, s = Math.sin(v) * r; pos.push(P.x + N.x * c + Bn.x * s, P.y + N.y * c + Bn.y * s, P.z + N.z * c + Bn.z * s); } }
+  for (let i = 0; i < seg; i++) for (let j = 0; j < rad; j++) { const a = i * (rad + 1) + j, b = a + rad + 1; idx.push(a, b, a + 1, b, b + 1, a + 1); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); return { geo: g, curve };
+}
+
+// ── 折疊手機（闔上狀態）──
+const PW = 0.78, PH = 1.62, PT = 0.075;
+const bodyGeo = new THREE.ExtrudeGeometry(rrShape(PW, PH, 0.13), { depth: PT, bevelEnabled: true, bevelSize: 0.02, bevelThickness: 0.02, bevelSegments: 4, curveSegments: 16 });
+bodyGeo.translate(0, PH / 2, -PT - 0.02);              // 底邊在 y=0，背面（有鏡頭那面）在 z=0 附近朝 +z
+const bumpGeo = new THREE.ExtrudeGeometry(rrShape(0.5, 0.21, 0.105), { depth: 0.03, bevelEnabled: true, bevelSize: 0.01, bevelThickness: 0.01, bevelSegments: 3 });
+const lensGeo = new THREE.CylinderGeometry(0.07, 0.07, 0.04, 32); lensGeo.rotateX(Math.PI / 2);
+const ringGeo = new THREE.TorusGeometry(0.075, 0.012, 10, 32);
+const metal = new THREE.MeshStandardMaterial({ color: 0xd9dbe0, metalness: 0.85, roughness: 0.28 });
+const glassBlack = new THREE.MeshPhysicalMaterial({ color: 0x0b0b12, roughness: 0.05, metalness: 0.2, clearcoat: 1 });
+const screenMat = new THREE.MeshStandardMaterial({ color: 0x0d0f16, roughness: 0.15, metalness: 0.3 });
+const backMats = { pearl: 0xf3f1ec, lav: 0xd3c6f3, pink: 0xf6c0da };
+function phone(kind) {
+  const g = new THREE.Group();
+  const back = new THREE.MeshPhysicalMaterial({ color: backMats[kind], roughness: 0.32, clearcoat: 0.8, clearcoatRoughness: 0.2 });
+  g.add(sh(new THREE.Mesh(bodyGeo, [back, metal])));
+  const bump = new THREE.Mesh(bumpGeo, back); bump.position.set(-0.08, PH - 0.2, 0.0); g.add(sh(bump));
+  for (const x of [-0.24, -0.06]) { const l = new THREE.Mesh(lensGeo, glassBlack); l.position.set(x, PH - 0.2, 0.05); const r = new THREE.Mesh(ringGeo, metal); r.position.set(x, PH - 0.2, 0.06); g.add(l, r); }
+  const fl = new THREE.Mesh(new THREE.CircleGeometry(0.02, 16), new THREE.MeshBasicMaterial({ color: 0xfff6d8 })); fl.position.set(0.1, PH - 0.2, 0.045); g.add(fl);
+  const scr = new THREE.Mesh(new THREE.PlaneGeometry(PW - 0.08, PH - 0.08), screenMat); scr.rotation.y = Math.PI; scr.position.set(0, PH / 2, -PT - 0.045); g.add(scr);
+  return g;
+}
+
+// ── 骨牌排列：從遠（第 0 支，被踢倒）到近；往 +z（鏡頭方向）倒 ──
+const WAVE = parseFloat(Q.get('wave') || '38'), SP = 0.95, N = Math.round(WAVE) + 3 + 7;  // 她前面只留 6 支站著
+const xs = i => 2.4 * Math.sin(i * 0.085), zs = i => -(N - 1 - i) * SP;
+const deg = Math.PI / 180;
+const tilt = i => { const s = WAVE - i + 0.6; if (s <= 0) return 0; if (s < 1) return 34 * s * deg; return Math.min(82, 34 + (s - 1) * 9) * deg; };
+const kinds = i => (i % 7 === 3 ? 'pink' : i % 4 === 1 ? 'lav' : 'pearl');
+for (let i = 0; i < N; i++) {
+  const piv = new THREE.Group(); piv.rotation.order = 'YXZ';
+  const head = Math.atan2(2.4 * 0.085 * Math.cos(i * 0.085), SP);
+  piv.position.set(xs(i), 0, zs(i)); piv.rotation.y = head; piv.rotation.x = tilt(i);
+  piv.add(phone(kinds(i))); scene.add(piv);
+}
+// 浪頭的灰塵
+for (let k = 0; k < 14; k++) { const d = new THREE.Mesh(new THREE.SphereGeometry(0.08 + Math.random() * 0.12, 12, 8), new THREE.MeshStandardMaterial({ color: 0xbfc3cc, transparent: true, opacity: 0.25, roughness: 1 }));
+  const i = WAVE - 0.5 + (Math.random() - 0.5) * 2; d.position.set(xs(i) + (Math.random() - 0.5) * 1.2, 0.1 + Math.random() * 0.5, zs(i) + (Math.random() - 0.5) * 0.8); scene.add(d); }
+
+// ── Awaluz7（品牌版：透亮曲面面罩＋星星眼）──
+function awaluz() {
+  const g = new THREE.Group();
+  const pink = new THREE.MeshStandardMaterial({ color: 0xffa9cf, roughness: 0.4, emissive: 0x7a2050, emissiveIntensity: 0.45 });
+  const head = new THREE.Mesh(new THREE.SphereGeometry(1, 56, 40), pink); head.scale.set(1, 1.12, 0.97); head.position.y = 1.05; g.add(sh(head));
+  const hl = new THREE.Mesh(new THREE.SphereGeometry(0.18, 16, 12), new THREE.MeshBasicMaterial({ color: 0xffe9f3, transparent: true, opacity: 0.7 })); hl.scale.set(1.7, 0.6, 0.4); hl.position.set(-0.35, 1.9, 0.6); hl.rotation.z = 0.4; g.add(hl);
+  // 星星眼（在面罩玻璃後面）
+  const iris = new THREE.MeshStandardMaterial({ color: 0x6a3fd8, emissive: 0x3a1f8a, emissiveIntensity: 0.45, roughness: 0.25 });
+  const star = (() => { const s = new THREE.Shape(), r = 0.06, q = 0.017; s.moveTo(0, r); s.lineTo(q, q); s.lineTo(r, 0); s.lineTo(q, -q); s.lineTo(0, -r); s.lineTo(-q, -q); s.lineTo(-r, 0); s.lineTo(-q, q); s.closePath(); return new THREE.ShapeGeometry(s); })();
+  for (const x of [-0.33, 0.33]) {
+    const e = new THREE.Mesh(new THREE.SphereGeometry(0.2, 32, 20), iris); e.scale.set(1, 1.12, 0.45); e.position.set(x, 1.1, 0.86); g.add(e);
+    const w = new THREE.Mesh(new THREE.SphereGeometry(0.06, 16, 10), new THREE.MeshBasicMaterial({ color: 0xffffff })); w.scale.set(1.2, 0.9, 0.4); w.position.set(x + 0.06, 1.2, 0.95); g.add(w);
+    const st = new THREE.Mesh(star, new THREE.MeshBasicMaterial({ color: 0xffffff })); st.position.set(x - 0.06, 1.04, 0.955); g.add(st);
+  }
+  // 面罩：鵝卵石形外框（中間挖空）＋透亮玻璃，往兩側彎
+  const k = 0.0069, P = (x, y, sx = 1, sy = 1) => [x * k * sx, -y * k * sy];
+  const visorPath = (sx, sy, path) => { const p = path; p.moveTo(...P(-150, 0, sx, sy));
+    p.bezierCurveTo(...P(-150, -56, sx, sy), ...P(-116, -80, sx, sy), ...P(-60, -84, sx, sy)); p.bezierCurveTo(...P(-20, -87, sx, sy), ...P(20, -87, sx, sy), ...P(60, -84, sx, sy));
+    p.bezierCurveTo(...P(116, -80, sx, sy), ...P(150, -56, sx, sy), ...P(150, 0, sx, sy)); p.bezierCurveTo(...P(150, 48, sx, sy), ...P(122, 68, sx, sy), ...P(80, 68, sx, sy));
+    p.bezierCurveTo(...P(50, 68, sx, sy), ...P(36, 56, sx, sy), ...P(22, 42, sx, sy)); p.bezierCurveTo(...P(12, 32, sx, sy), ...P(-12, 32, sx, sy), ...P(-22, 42, sx, sy));
+    p.bezierCurveTo(...P(-36, 56, sx, sy), ...P(-50, 68, sx, sy), ...P(-80, 68, sx, sy)); p.bezierCurveTo(...P(-122, 68, sx, sy), ...P(-150, 48, sx, sy), ...P(-150, 0, sx, sy)); return p; };
+  const bend = geo => { const p = geo.attributes.position; for (let i = 0; i < p.count; i++) p.setZ(i, p.getZ(i) - p.getX(i) ** 2 * 0.55); geo.computeVertexNormals(); return geo; };
+  const outer = visorPath(1, 1, new THREE.Shape()); outer.holes.push(visorPath(0.89, 0.86, new THREE.Path()));
+  const frame = new THREE.Mesh(bend(new THREE.ExtrudeGeometry(outer, { depth: 0.09, bevelEnabled: true, bevelSize: 0.02, bevelThickness: 0.02, bevelSegments: 3, curveSegments: 24 })), new THREE.MeshStandardMaterial({ color: 0xeef0f5, metalness: 0.55, roughness: 0.25 }));
+  const glass = new THREE.Mesh(bend(new THREE.ExtrudeGeometry(visorPath(0.9, 0.87, new THREE.Shape()), { depth: 0.015, bevelEnabled: false, curveSegments: 24 })), new THREE.MeshPhysicalMaterial({ color: 0xd9d2ff, transparent: true, opacity: 0.28, roughness: 0.04, metalness: 0.1, clearcoat: 1, depthWrite: false }));
+  glass.position.z = 0.05;
+  const visor = new THREE.Group(); visor.add(frame, glass); visor.position.set(0, 1.12, 0.93); g.add(visor);
+  const strap = new THREE.Mesh(new THREE.TorusGeometry(1.0, 0.06, 10, 72, Math.PI * 1.15), new THREE.MeshStandardMaterial({ color: 0xb9b2d6, roughness: 0.6 })); strap.rotation.x = Math.PI / 2; strap.rotation.z = Math.PI - 0.07 * Math.PI;  // 只在兩側和後腦，不穿過臉 strap.position.y = 1.12; strap.scale.set(1.02, 0.99, 1); g.add(strap);
+  // 慌張的「喔」嘴＋腮紅＋汗滴
+  const mouth = new THREE.Mesh(new THREE.SphereGeometry(0.1, 20, 12), new THREE.MeshStandardMaterial({ color: 0x3a1630, roughness: 0.5 })); mouth.scale.set(1, 0.85, 0.35); mouth.position.set(0, 0.6, 0.93); g.add(mouth);
+  for (const x of [-0.55, 0.55]) { const b = new THREE.Mesh(new THREE.SphereGeometry(0.12, 14, 10), new THREE.MeshBasicMaterial({ color: 0xff6f9f, transparent: true, opacity: 0.5 })); b.scale.set(1.4, 0.65, 0.4); b.position.set(x, 0.7, 0.8); g.add(b); }
+  const drop = new THREE.Mesh(new THREE.SphereGeometry(0.09, 16, 12), new THREE.MeshPhysicalMaterial({ color: 0xbfe8ff, roughness: 0.05, clearcoat: 1, transparent: true, opacity: 0.85 })); drop.scale.set(0.8, 1.2, 0.8); drop.position.set(1.0, 1.75, 0.35); g.add(drop);
+  // 觸手：兩隻前伸擺動、兩隻踩在手機頂邊、四隻往後飄（跑步）
+  const T = [
+    [[-0.55, 0.35, 0.35], [-1.15, 0.7, 0.9], [-1.4, 1.25, 1.05], [-1.25, 1.5, 0.9]],
+    [[0.55, 0.35, 0.35], [1.2, 0.55, 0.75], [1.55, 0.95, 0.6], [1.5, 1.25, 0.45]],
+    [[-0.22, 0.25, 0.2], [-0.25, -0.35, 0.45], [-0.18, -0.85, 0.35], [-0.05, -0.9, 0.55]],
+    [[0.22, 0.25, 0.2], [0.3, -0.3, 0.1], [0.25, -0.85, -0.05], [0.42, -0.9, 0.1]],
+    [[-0.45, 0.3, -0.4], [-0.95, 0.15, -1.2], [-1.35, 0.5, -1.9], [-1.2, 0.8, -2.05]],
+    [[0.45, 0.3, -0.4], [0.95, 0.2, -1.15], [1.4, 0.6, -1.8], [1.3, 0.9, -1.95]],
+    [[-0.15, 0.25, -0.55], [-0.35, -0.1, -1.4], [-0.5, 0.3, -2.2], [-0.35, 0.55, -2.35]],
+    [[0.15, 0.25, -0.55], [0.4, -0.05, -1.45], [0.6, 0.35, -2.25], [0.45, 0.6, -2.4]],
+  ];
+  const sucker = new THREE.MeshStandardMaterial({ color: 0xfde3f0, roughness: 0.5 });
+  T.forEach((pts, n) => {
+    const s = sweep(pts.map(p => new THREE.Vector3(...p)), u => 0.21 * (1 - 0.78 * u));
+    g.add(sh(new THREE.Mesh(s.geo, pink)));
+    if (n < 2) for (let j = 1; j <= 5; j++) { const u = 0.18 + j * 0.13, p = s.curve.getPointAt(u); const m = new THREE.Mesh(new THREE.SphereGeometry(0.075 * (1 - 0.7 * u) * (j % 2 ? 1 : 0.7), 12, 8), sucker); m.position.copy(p).add(new THREE.Vector3(0, -0.13 * (1 - 0.7 * u), 0)); g.add(m); }
+  });
+  return g;
+}
+const AI = Math.round(WAVE) + 3;   // 她站在浪頭前 3 支
+const AS = 0.5, awa = awaluz(); awa.scale.setScalar(AS);
+awa.position.set(xs(AI), PH + 0.9 * AS, zs(AI)); awa.rotation.y = 0.55; awa.rotation.x = 0.1; scene.add(awa);
+
+// ── 鏡頭＋景深 ──
+const camera = new THREE.PerspectiveCamera(36, W / H, 0.1, 300);
+const target = new THREE.Vector3(xs(AI) - 1.6, 1.4, zs(AI) - 4.5);   // 看向她身後一路倒下的骨牌
+camera.position.set(xs(AI) + 5.2, 3.0, zs(AI) + 4.6); camera.lookAt(target);
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+composer.addPass(new BokehPass(scene, camera, { focus: camera.position.distanceTo(awa.position), aperture: 0.0012, maxblur: 0.007 }));
+composer.addPass(new OutputPass());
+composer.render();
+document.title = 'done';
+</script>
+</body></html>

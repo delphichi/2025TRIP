@@ -1,0 +1,51 @@
+1
+00:00:00,400 --> 00:00:08,800
+Tense at home?
+
+2
+00:00:03,300 --> 00:00:08,800
+Family breathing: save a breath, pass it on
+
+3
+00:00:06,300 --> 00:00:08,800
+Can it reach Little Scallop?
+
+4
+00:00:09,000 --> 00:00:13,000
+Breathe in, save a breath for family
+
+5
+00:00:13,000 --> 00:00:19,000
+Breathe out, send it to Calmar
+
+6
+00:00:19,000 --> 00:00:23,000
+Breathe in, save a breath for family
+
+7
+00:00:23,000 --> 00:00:29,000
+Breathe out, send it to Sereno
+
+8
+00:00:29,000 --> 00:00:33,000
+Breathe in, save a breath for family
+
+9
+00:00:33,000 --> 00:00:39,000
+Breathe out, send it to Aire
+
+10
+00:00:39,000 --> 00:00:43,000
+Breathe in, save a breath for family
+
+11
+00:00:43,000 --> 00:00:49,000
+Breathe out, even Little Scallop got it
+
+12
+00:00:49,300 --> 00:00:53,800
+Give yourself a minute. Breathe well.
+
+13
+00:00:53,900 --> 00:00:58,600
+Who would you send this breath to?

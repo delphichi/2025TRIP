@@ -1,0 +1,40 @@
+{
+  "goal": "",
+  "audience": "",
+  "input_materials": [],
+  "material_analysis_file": "material-analysis.json",
+  "batch_plan_file": "batch-plan.json",
+  "duration_seconds": null,
+  "total_duration_estimate_seconds_range": null,
+  "max_batch_seconds": 60,
+  "current_batch_id": null,
+  "preview_seconds": 10,
+  "aspect_ratio": "16:9",
+  "language": "中文",
+  "visual_style_id": null,
+  "motion_ids": [],
+  "narration_required": true,
+  "sfx_required": true,
+  "renderer": "HyperFrames",
+  "deliverables": [
+    "当前段 MP4",
+    "可编辑源文件",
+    "字幕",
+    "来源记录",
+    "分批进度"
+  ],
+  "exclude": [],
+  "confirmed_decisions": [],
+  "open_questions": [],
+  "motion_selection": "three-combined-style-motion-preview-options",
+  "video_script": "由 defaults.json 确定",
+  "subtitle_policy": "去普通标点，保留必要数值符号；TTS 原稿保留标点",
+  "current_step": "资料分析",
+  "next_user_action": "",
+  "confirmations": {
+    "style_and_motion": false,
+    "current_batch_scope_duration": false,
+    "storyboard_and_display_captions": false,
+    "preview": false
+  }
+}

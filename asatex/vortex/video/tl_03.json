@@ -1,0 +1,202 @@
+{
+ "k": "03",
+ "name": "呼吸光譜環",
+ "NB": 6,
+ "ph": [
+  [
+   "in",
+   5
+  ],
+  [
+   "out",
+   5
+  ]
+ ],
+ "t0": 9.0,
+ "end0": 69.0,
+ "total": 79.0,
+ "caps": [
+  {
+   "t0": 0.4,
+   "t1": 8.8,
+   "zh": "一整天都很緊繃？",
+   "en": "Tense all day?",
+   "es": "¿Tenso todo el día?",
+   "kind": "q"
+  },
+  {
+   "t0": 3.3,
+   "t1": 8.8,
+   "zh": "共振呼吸：吸 5 秒收光、吐 5 秒放光",
+   "en": "Coherent breathing: 5 in, 5 out",
+   "es": "Respiración coherente: 5 y 5",
+   "kind": "a"
+  },
+  {
+   "t0": 6.3,
+   "t1": 8.8,
+   "zh": "能跟完一整分鐘嗎？",
+   "en": "Can you follow a full minute?",
+   "es": "¿Aguantas un minuto completo?",
+   "kind": "c"
+  },
+  {
+   "t0": 9.0,
+   "t1": 14.0,
+   "zh": "吸氣，把光收進來",
+   "en": "Breathe in, gather the light",
+   "es": "Inhala, recoge la luz",
+   "kind": "",
+   "n": 1,
+   "p": "in"
+  },
+  {
+   "t0": 14.0,
+   "t1": 19.0,
+   "zh": "吐氣，讓它一圈圈放出去",
+   "en": "Breathe out, let it ripple out",
+   "es": "Exhala, deja que se expanda",
+   "kind": "",
+   "n": 1,
+   "p": "out"
+  },
+  {
+   "t0": 19.0,
+   "t1": 24.0,
+   "zh": "吸氣，把光收進來",
+   "en": "Breathe in, gather the light",
+   "es": "Inhala, recoge la luz",
+   "kind": "",
+   "n": 2,
+   "p": "in"
+  },
+  {
+   "t0": 24.0,
+   "t1": 29.0,
+   "zh": "吐氣，讓它一圈圈放出去",
+   "en": "Breathe out, let it ripple out",
+   "es": "Exhala, deja que se expanda",
+   "kind": "",
+   "n": 2,
+   "p": "out"
+  },
+  {
+   "t0": 29.0,
+   "t1": 34.0,
+   "zh": "吸氣，把光收進來",
+   "en": "Breathe in, gather the light",
+   "es": "Inhala, recoge la luz",
+   "kind": "",
+   "n": 3,
+   "p": "in"
+  },
+  {
+   "t0": 34.0,
+   "t1": 39.0,
+   "zh": "吐氣，讓它一圈圈放出去",
+   "en": "Breathe out, let it ripple out",
+   "es": "Exhala, deja que se expanda",
+   "kind": "",
+   "n": 3,
+   "p": "out"
+  },
+  {
+   "t0": 39.0,
+   "t1": 44.0,
+   "zh": "吸氣，把光收進來",
+   "en": "Breathe in, gather the light",
+   "es": "Inhala, recoge la luz",
+   "kind": "",
+   "n": 4,
+   "p": "in"
+  },
+  {
+   "t0": 44.0,
+   "t1": 49.0,
+   "zh": "吐氣，讓它一圈圈放出去",
+   "en": "Breathe out, let it ripple out",
+   "es": "Exhala, deja que se expanda",
+   "kind": "",
+   "n": 4,
+   "p": "out"
+  },
+  {
+   "t0": 49.0,
+   "t1": 54.0,
+   "zh": "吸氣，把光收進來",
+   "en": "Breathe in, gather the light",
+   "es": "Inhala, recoge la luz",
+   "kind": "",
+   "n": 5,
+   "p": "in"
+  },
+  {
+   "t0": 54.0,
+   "t1": 59.0,
+   "zh": "吐氣，讓它一圈圈放出去",
+   "en": "Breathe out, let it ripple out",
+   "es": "Exhala, deja que se expanda",
+   "kind": "",
+   "n": 5,
+   "p": "out"
+  },
+  {
+   "t0": 59.0,
+   "t1": 64.0,
+   "zh": "吸氣，把光收進來",
+   "en": "Breathe in, gather the light",
+   "es": "Inhala, recoge la luz",
+   "kind": "",
+   "n": 6,
+   "p": "in"
+  },
+  {
+   "t0": 64.0,
+   "t1": 69.0,
+   "zh": "吐氣……一分鐘跟完了",
+   "en": "Breathe out… a full minute, done",
+   "es": "Exhala… un minuto completo",
+   "kind": "",
+   "n": 6,
+   "p": "out"
+  },
+  {
+   "t0": 69.3,
+   "t1": 73.8,
+   "zh": "給自己一分鐘，好好呼吸。",
+   "en": "Give yourself a minute. Breathe well.",
+   "es": "Regálate un minuto. Respira bien.",
+   "kind": "end"
+  },
+  {
+   "t0": 73.9,
+   "t1": 78.6,
+   "zh": "留言：你哪個時段最需要這一分鐘？",
+   "en": "When do you need this minute most?",
+   "es": "¿Cuándo necesitas más este minuto?",
+   "kind": "end2"
+  }
+ ],
+ "tags": [
+  "待辦 12",
+  "帳單",
+  "沒回的訊息",
+  "那句話",
+  "睡不著",
+  "明天的會"
+ ],
+ "names": [
+  "媽媽",
+  "老朋友",
+  "第一個老師",
+  "幫你開門的人",
+  "以前的同事",
+  "今天的自己"
+ ],
+ "who": [
+  "Calmar",
+  "Sereno",
+  "Aire",
+  "小扇貝"
+ ]
+}

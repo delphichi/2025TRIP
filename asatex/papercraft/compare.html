@@ -1,0 +1,170 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- 厚卡紙剪紙風試作（2026-11-26）：同一格〈② 因果循環・吸 4 拿起一顆種子〉用新畫法重畫，跟感恩呼吸 EP01 對照。
+     新畫法五件事：①每層往右下偏移的實心陰影（厚度）②飽和平塗不描線 ③撕紙邊露白色紙芯 ④整張紙纖維 ⑤角色紙化（paperize，造型不改）
+     章魚＝品牌/角色標準/awaluz7.js（固定 IP，只換材質） -->
+<style>html,body{margin:0;background:#000}svg{display:block}</style>
+<script src="../品牌/角色標準/awaluz7.js"></script>
+</head><body>
+<svg id="S" xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script>
+const W = 1080, H = 1920;
+// 固定亂數（每次畫出一樣）
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647; const rr = (a, b) => a + (b - a) * rnd();
+
+const DEFS = `
+<filter id="cut" x="-20%" y="-20%" width="140%" height="150%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="3" result="n"/>
+  <feDisplacementMap in="SourceGraphic" in2="n" scale="3" result="g"/>
+  <feGaussianBlur in="g" stdDeviation="0.4" result="gs"/>
+  <feOffset in="gs" dx="5" dy="8" result="o"/><feGaussianBlur in="o" stdDeviation="2.6" result="ob"/>
+  <feColorMatrix in="ob" type="matrix" values="0 0 0 0 .16  0 0 0 0 .10  0 0 0 0 .06  0 0 0 .55 0" result="sh"/>
+  <feMerge><feMergeNode in="sh"/><feMergeNode in="g"/></feMerge>
+</filter>
+<filter id="tear" x="-10%" y="-20%" width="120%" height="150%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="9" result="n"/>
+  <feDisplacementMap in="SourceGraphic" in2="n" scale="12" result="g"/>
+  <feMorphology in="g" operator="dilate" radius="4" result="d"/>
+  <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="21" result="n2"/>
+  <feDisplacementMap in="d" in2="n2" scale="9" result="dd"/>
+  <feFlood flood-color="#fbf6ec"/><feComposite in2="dd" operator="in" result="core"/>
+  <feOffset in="dd" dx="6" dy="10" result="o"/><feGaussianBlur in="o" stdDeviation="3.2" result="ob"/>
+  <feColorMatrix in="ob" type="matrix" values="0 0 0 0 .14  0 0 0 0 .09  0 0 0 0 .05  0 0 0 .5 0" result="sh"/>
+  <feMerge><feMergeNode in="sh"/><feMergeNode in="core"/><feMergeNode in="g"/></feMerge>
+</filter>
+<filter id="piece" x="-30%" y="-30%" width="160%" height="170%">
+  <feOffset in="SourceAlpha" dx="4" dy="7" result="o"/><feGaussianBlur in="o" stdDeviation="2" result="ob"/>
+  <feColorMatrix in="ob" type="matrix" values="0 0 0 0 .25  0 0 0 0 .08  0 0 0 0 .16  0 0 0 .55 0" result="sh"/>
+  <feMerge><feMergeNode in="sh"/><feMergeNode in="SourceGraphic"/></feMerge>
+</filter>
+<filter id="sheet" x="-15%" y="-15%" width="130%" height="135%">
+  <feMorphology in="SourceAlpha" operator="dilate" radius="7" result="d"/>
+  <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="5" result="n"/>
+  <feDisplacementMap in="d" in2="n" scale="6" result="dd"/>
+  <feFlood flood-color="#fffaf1"/><feComposite in2="dd" operator="in" result="core"/>
+  <feOffset in="dd" dx="8" dy="14" result="o"/><feGaussianBlur in="o" stdDeviation="5" result="ob"/>
+  <feColorMatrix in="ob" type="matrix" values="0 0 0 0 .15  0 0 0 0 .08  0 0 0 0 .05  0 0 0 .5 0" result="sh"/>
+  <feMerge><feMergeNode in="sh"/><feMergeNode in="core"/><feMergeNode in="SourceGraphic"/></feMerge>
+</filter>
+<filter id="fiber" x="0" y="0" width="100%" height="100%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="2" result="a"/>
+  <feTurbulence type="fractalNoise" baseFrequency="0.02 0.12" numOctaves="2" seed="8" result="b"/>
+  <feComposite in="a" in2="b" operator="arithmetic" k2="0.8" k3="0.3" result="m"/>
+  <feColorMatrix in="m" type="matrix" values="0 0 0 0 .45  0 0 0 0 .38  0 0 0 0 .3  -1.4 0 0 0 .78"/>
+</filter>
+<radialGradient id="light" cx="0.35" cy="0.25" r="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#2a1a10" stop-opacity=".22"/></radialGradient>`;
+
+const out = [];
+const P = (pts) => 'M' + pts.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' L') + ' Z';
+const wavy = (y0, amp, freq, ph, bottom) => { const pts = [[-60, bottom]]; for (let x = -60; x <= W + 60; x += 12) pts.push([x, y0 - amp * Math.sin(x * freq + ph) - amp * 0.35 * Math.sin(x * freq * 2.7 + ph * 2)]); pts.push([W + 60, bottom]); return P(pts); };
+
+// ── 天空：一大張藍卡紙，再疊兩條撕過的淺色紙帶 ──
+out.push(`<rect width="${W}" height="${H}" fill="#9fd0e6"/>`);
+out.push(`<path d="${wavy(560, 10, 0.012, 1, 860)}" fill="#b6dcec" filter="url(#tear)"/>`);
+out.push(`<path d="${wavy(760, 8, 0.016, 3, 1000)}" fill="#c7e5f1" filter="url(#tear)"/>`);
+
+// ── 太陽：一片片射線＋圓 ──
+const sx = 820, sy = 560;
+for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2 + 0.1; const r0 = 98, r1 = 150 + (i % 2) * 18;
+  const pts = [[sx + Math.cos(a - 0.09) * r0, sy + Math.sin(a - 0.09) * r0], [sx + Math.cos(a) * r1, sy + Math.sin(a) * r1], [sx + Math.cos(a + 0.09) * r0, sy + Math.sin(a + 0.09) * r0]];
+  out.push(`<path d="${P(pts)}" fill="${i % 2 ? '#f6a531' : '#f8c03c'}" filter="url(#cut)"/>`); }
+out.push(`<circle cx="${sx}" cy="${sy}" r="100" fill="#f9b934" filter="url(#cut)"/><circle cx="${sx - 6}" cy="${sy - 6}" r="74" fill="#fcd04f" filter="url(#cut)"/>`);
+
+// ── 雲：白卡紙圓塊組 ──
+function cloud(x, y, k) { const bumps = [[-70, 10, 46], [-20, -18, 58], [40, -6, 50], [86, 14, 38], [0, 22, 52]];
+  out.push(`<g filter="url(#tear)">${bumps.map(([a, b, r]) => `<circle cx="${x + a * k}" cy="${y + b * k}" r="${r * k}" fill="#fffdf7"/>`).join('')}</g>`); }
+cloud(250, 440, 1.05); cloud(600, 330, 0.7);
+
+// ── 山：三層，越前面越深越厚 ──
+out.push(`<path d="${wavy(930, 70, 0.006, 0.6, 1300)}" fill="#8cc68a" filter="url(#tear)"/>`);
+out.push(`<path d="${wavy(1010, 55, 0.009, 2.4, 1300)}" fill="#66ad66" filter="url(#tear)"/>`);
+
+// ── 穀倉 ──
+const bx = 70, by = 960;
+out.push(`<rect x="${bx}" y="${by}" width="190" height="170" fill="#d9473a" filter="url(#cut)"/>`);
+for (let i = 1; i < 6; i++) out.push(`<rect x="${bx + 6}" y="${by + i * 28}" width="178" height="5" fill="#b8352b" filter="url(#piece)"/>`);
+out.push(`<path d="${P([[bx - 22, by + 6], [bx + 95, by - 92], [bx + 212, by + 6]])}" fill="#8e2c25" filter="url(#cut)"/>`);
+out.push(`<rect x="${bx + 66}" y="${by + 66}" width="60" height="104" fill="#fbf3e4" filter="url(#cut)"/>`);
+out.push(`<path d="${P([[bx + 70, by + 70], [bx + 78, by + 70], [bx + 122, by + 160], [bx + 114, by + 166]])}" fill="#d9473a" filter="url(#piece)"/><path d="${P([[bx + 114, by + 70], [bx + 122, by + 74], [bx + 78, by + 166], [bx + 70, by + 162]])}" fill="#d9473a" filter="url(#piece)"/>`);
+
+// ── 圍籬 ──
+for (let x = 640; x <= 1060; x += 92) out.push(`<rect x="${x}" y="1020" width="20" height="130" rx="3" fill="#c98a4f" filter="url(#cut)"/>`);
+out.push(`<rect x="610" y="1050" width="480" height="16" fill="#b5773f" filter="url(#cut)"/><rect x="610" y="1096" width="480" height="16" fill="#b5773f" filter="url(#cut)"/>`);
+
+// ── 前景草：鋸齒綠紙條 ──
+{ const pts = [[-40, 1230]]; for (let x = -40; x <= W + 40; x += 26) pts.push([x, 1150 - (x / 26 % 2 ? 26 : 4) * rr(0.7, 1.1)]); pts.push([W + 40, 1230]);
+  out.push(`<path d="${P(pts)}" fill="#4f9a52" filter="url(#cut)"/>`); }
+
+// ── 田：土色厚紙＋撕過的深色田溝 ──
+out.push(`<path d="${wavy(1200, 6, 0.01, 0, H + 40)}" fill="#9a6a45" filter="url(#tear)"/>`);
+[1330, 1560, 1790].forEach((y, r) => {
+  out.push(`<path d="${wavy(y, 5, 0.02, r, y + 56)}" fill="#6e4429" filter="url(#tear)"/>`);
+  const n = r ? 8 : 4, x0 = r ? 70 : 190, dx = r ? 134 : 220;
+  for (let i = 0; i < n; i++) out.push(`<ellipse cx="${x0 + i * dx}" cy="${y + 36 + (r ? 0 : 6)}" rx="${r ? 34 : 44}" ry="${r ? 11 : 14}" fill="#4a2c1a"/>`);
+});
+
+// ── Awaluz7 紙化：拿掉描線、漸層變平塗、每塊各自有陰影，最外圈一圈白色紙芯（像從一張紙剪下來）──
+function paperize(svgStr) {
+  const tmp = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  tmp.innerHTML = svgStr;
+  const flat = {};
+  tmp.querySelectorAll('linearGradient,radialGradient').forEach(gr => {
+    const stops = [...gr.querySelectorAll('stop')].filter(s => (s.getAttribute('stop-opacity') ?? '1') !== '0');
+    const op = stops.every(s => +(s.getAttribute('stop-opacity') ?? 1) >= 0.99);
+    if (!op) return;                                                   // 半透明的（面罩玻璃）留著，像描圖紙
+    const mid = stops.reduce((b, s) => Math.abs(+s.getAttribute('offset') - 0.5) < Math.abs(+b.getAttribute('offset') - 0.5) ? s : b);
+    flat[gr.id] = mid.getAttribute('stop-color');
+  });
+  tmp.querySelectorAll('*').forEach(el => {
+    if (el.closest('defs')) return;
+    const fill = el.getAttribute('fill');
+    const m = fill && fill.match(/url\(#([^)]+)\)/);
+    if (m && flat[m[1]]) el.setAttribute('fill', flat[m[1]]);
+    const op = +(el.getAttribute('opacity') ?? 1);
+    const hasFill = el.getAttribute('fill') && el.getAttribute('fill') !== 'none';
+    if (hasFill && el.getAttribute('stroke')) { el.removeAttribute('stroke'); el.removeAttribute('stroke-width'); }   // 有填色的拿掉描線
+    if (['path', 'ellipse', 'circle', 'rect', 'polygon'].includes(el.tagName) && hasFill && op > 0.5) el.setAttribute('filter', 'url(#piece)');
+    if (el.getAttribute('fill') === 'none' && el.getAttribute('stroke') === '#3b2466' && +el.getAttribute('stroke-width') >= 9) { el.remove(); return; }   // 頭和面罩的粗外框線（紙靠剪邊不靠描線）
+    const white = ['#fff', '#ffffff'].includes(el.getAttribute('fill')) || ['#fff', '#ffffff'].includes(el.getAttribute('stroke'));
+    if (op < 0.9 && !el.closest('[data-keep]') && (white || op < 0.4)) el.remove();   // 亮面反光、半透明陰影（塑膠感）拿掉；紙靠真的陰影
+  });
+  return tmp.innerHTML;
+}
+const octo = awaluz7({ state: 'in', pose: 'idle', x: 0, y: 0, s: 1, f: 0, fill: 0.85, lively: 0.6 });
+// 11/26 用戶定案：環境用厚卡紙，Awaluz7 維持原本 2D（不紙化）。?paper=1 才看紙化版
+const PAPER_OCTO = new URLSearchParams(location.search).get('paper') === '1';
+const OCTO_SVG = (PAPER_OCTO ? `<g transform="translate(520,1110) scale(0.62)"><g filter="url(#sheet)">${paperize(octo)}</g></g>`
+  : `<g transform="translate(520,1110) scale(0.62)" style="filter:drop-shadow(6px 12px 8px rgba(35,20,10,.35))">${octo}</g>`);   // 2D 章魚放在紙纖維上面，保持乾淨的原樣
+if (PAPER_OCTO) out.push(OCTO_SVG);
+
+// ── 驚訝碎紙（參考圖頭上那幾片紅紙）──
+[[330, 860, -30], [380, 770, 20], [520, 720, 0], [670, 770, -20], [720, 870, 30], [300, 960, 10], [745, 975, -12]].forEach(([x, y, a]) =>
+  out.push(`<rect x="${x - 14}" y="${y - 7}" width="${rr(38, 52)}" height="18" fill="#e5533c" transform="rotate(${a + rr(-15, 15)},${x},${y})" filter="url(#cut)"/>`));
+
+// ── 種子（拿在觸手邊）──
+out.push(`<ellipse cx="700" cy="1190" rx="30" ry="40" fill="#9a6a3a" transform="rotate(20,700,1190)" filter="url(#cut)"/><path d="M692,1168 Q712,1192 698,1214" stroke="#6b4423" stroke-width="5" fill="none" filter="url(#piece)"/>`);
+
+// ── 標籤卡：白卡紙＋紙膠帶 ──
+function card(x, y, w, h, text, size, rot) {
+  out.push(`<g transform="rotate(${rot},${x + w / 2},${y + h / 2})"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#fffaf0" filter="url(#cut)"/>
+    <rect x="${x + w / 2 - 44}" y="${y - 16}" width="88" height="30" fill="#f3d98b" opacity=".85" transform="rotate(-4,${x + w / 2},${y})"/>
+    <text x="${x + w / 2}" y="${y + h / 2 + size * 0.36}" text-anchor="middle" font-family="Hiragino Maru Gothic ProN, PingFang TC, sans-serif" font-size="${size}" font-weight="700" fill="#2b2420">${text}</text></g>`); }
+card(80, 270, 360, 92, '② 因果循環', 52, -2);
+card(210, 1430, 520, 92, '吸 4 · 拿起一顆種子', 50, 1);
+
+// ── 呼吸圈：紙圓盤＋青色紙條弧 ──
+out.push(`<circle cx="840" cy="318" r="84" fill="#fffaf0" filter="url(#cut)"/>`);
+{ const pts = []; for (let i = 0; i <= 40; i++) { const a = -Math.PI / 2 + i / 40 * Math.PI * 1.25; pts.push([840 + Math.cos(a) * 70, 318 + Math.sin(a) * 70]); }
+  for (let i = 40; i >= 0; i--) { const a = -Math.PI / 2 + i / 40 * Math.PI * 1.25; pts.push([840 + Math.cos(a) * 56, 318 + Math.sin(a) * 56]); }
+  out.push(`<path d="${P(pts)}" fill="#2f9e93" filter="url(#piece)"/>`); }
+out.push(`<text x="840" y="318" text-anchor="middle" font-family="Hiragino Maru Gothic ProN, sans-serif" font-size="50" font-weight="700" fill="#2b2420">吸</text><text x="840" y="366" text-anchor="middle" font-family="Hiragino Maru Gothic ProN, sans-serif" font-size="34" fill="#5a4e44">4</text>`);
+
+// ── 整張紙纖維＋打光 ──
+out.push(`<rect width="${W}" height="${H}" filter="url(#fiber)" style="mix-blend-mode:multiply" opacity=".55"/>`);
+out.push(`<rect width="${W}" height="${H}" fill="url(#light)"/>`);
+if (!PAPER_OCTO) out.push(OCTO_SVG);
+
+document.getElementById('S').innerHTML = `<defs>${DEFS}</defs>` + out.join('\n');
+window.ready = true;
+</script>
+</body></html>

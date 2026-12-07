@@ -1,0 +1,236 @@
+{
+ "k": "02",
+ "name": "呼吸漏斗",
+ "NB": 5,
+ "ph": [
+  [
+   "in",
+   4
+  ],
+  [
+   "hold",
+   4
+  ],
+  [
+   "out",
+   8
+  ]
+ ],
+ "t0": 9.0,
+ "end0": 89.0,
+ "total": 99.0,
+ "caps": [
+  {
+   "t0": 0.4,
+   "t1": 8.8,
+   "zh": "睡前還在想明天的事？",
+   "en": "Still thinking about tomorrow?",
+   "es": "¿Piensas en mañana antes de dormir?",
+   "kind": "q"
+  },
+  {
+   "t0": 3.3,
+   "t1": 8.8,
+   "zh": "漏斗呼吸：吸 4、輕停 4、吐 8",
+   "en": "Funnel breathing: in 4, gentle pause 4, out 8",
+   "es": "Embudo: inhala 4, pausa 4, exhala 8",
+   "kind": "a"
+  },
+  {
+   "t0": 6.3,
+   "t1": 8.8,
+   "zh": "能把 5 件事都放下嗎？",
+   "en": "Can you let all 5 things go?",
+   "es": "¿Puedes soltar las 5 cosas?",
+   "kind": "c"
+  },
+  {
+   "t0": 9.0,
+   "t1": 13.0,
+   "zh": "吸氣，把雜事倒進漏斗",
+   "en": "Breathe in, pour the clutter in",
+   "es": "Inhala, vierte el desorden",
+   "kind": "",
+   "n": 1,
+   "p": "in"
+  },
+  {
+   "t0": 13.0,
+   "t1": 17.0,
+   "zh": "輕輕停一下，全部收在這一點",
+   "en": "Pause gently, gather it here",
+   "es": "Pausa suave, reúnelo aquí",
+   "kind": "",
+   "n": 1,
+   "p": "hold"
+  },
+  {
+   "t0": 17.0,
+   "t1": 25.0,
+   "zh": "吐氣，讓它慢慢漏下去",
+   "en": "Breathe out, let it slowly drain",
+   "es": "Exhala, deja que se vacíe",
+   "kind": "",
+   "n": 1,
+   "p": "out"
+  },
+  {
+   "t0": 25.0,
+   "t1": 29.0,
+   "zh": "吸氣，把雜事倒進漏斗",
+   "en": "Breathe in, pour the clutter in",
+   "es": "Inhala, vierte el desorden",
+   "kind": "",
+   "n": 2,
+   "p": "in"
+  },
+  {
+   "t0": 29.0,
+   "t1": 33.0,
+   "zh": "輕輕停一下，全部收在這一點",
+   "en": "Pause gently, gather it here",
+   "es": "Pausa suave, reúnelo aquí",
+   "kind": "",
+   "n": 2,
+   "p": "hold"
+  },
+  {
+   "t0": 33.0,
+   "t1": 41.0,
+   "zh": "吐氣，讓它慢慢漏下去",
+   "en": "Breathe out, let it slowly drain",
+   "es": "Exhala, deja que se vacíe",
+   "kind": "",
+   "n": 2,
+   "p": "out"
+  },
+  {
+   "t0": 41.0,
+   "t1": 45.0,
+   "zh": "吸氣，把雜事倒進漏斗",
+   "en": "Breathe in, pour the clutter in",
+   "es": "Inhala, vierte el desorden",
+   "kind": "",
+   "n": 3,
+   "p": "in"
+  },
+  {
+   "t0": 45.0,
+   "t1": 49.0,
+   "zh": "輕輕停一下，全部收在這一點",
+   "en": "Pause gently, gather it here",
+   "es": "Pausa suave, reúnelo aquí",
+   "kind": "",
+   "n": 3,
+   "p": "hold"
+  },
+  {
+   "t0": 49.0,
+   "t1": 57.0,
+   "zh": "吐氣，讓它慢慢漏下去",
+   "en": "Breathe out, let it slowly drain",
+   "es": "Exhala, deja que se vacíe",
+   "kind": "",
+   "n": 3,
+   "p": "out"
+  },
+  {
+   "t0": 57.0,
+   "t1": 61.0,
+   "zh": "吸氣，把雜事倒進漏斗",
+   "en": "Breathe in, pour the clutter in",
+   "es": "Inhala, vierte el desorden",
+   "kind": "",
+   "n": 4,
+   "p": "in"
+  },
+  {
+   "t0": 61.0,
+   "t1": 65.0,
+   "zh": "輕輕停一下，全部收在這一點",
+   "en": "Pause gently, gather it here",
+   "es": "Pausa suave, reúnelo aquí",
+   "kind": "",
+   "n": 4,
+   "p": "hold"
+  },
+  {
+   "t0": 65.0,
+   "t1": 73.0,
+   "zh": "吐氣，讓它慢慢漏下去",
+   "en": "Breathe out, let it slowly drain",
+   "es": "Exhala, deja que se vacíe",
+   "kind": "",
+   "n": 4,
+   "p": "out"
+  },
+  {
+   "t0": 73.0,
+   "t1": 77.0,
+   "zh": "吸氣，把雜事倒進漏斗",
+   "en": "Breathe in, pour the clutter in",
+   "es": "Inhala, vierte el desorden",
+   "kind": "",
+   "n": 5,
+   "p": "in"
+  },
+  {
+   "t0": 77.0,
+   "t1": 81.0,
+   "zh": "輕輕停一下，全部收在這一點",
+   "en": "Pause gently, gather it here",
+   "es": "Pausa suave, reúnelo aquí",
+   "kind": "",
+   "n": 5,
+   "p": "hold"
+  },
+  {
+   "t0": 81.0,
+   "t1": 89.0,
+   "zh": "吐氣，最後一件也放下了",
+   "en": "Breathe out, the last one is let go",
+   "es": "Exhala, sueltas lo último",
+   "kind": "",
+   "n": 5,
+   "p": "out"
+  },
+  {
+   "t0": 89.3,
+   "t1": 93.8,
+   "zh": "給自己一分鐘，好好呼吸。",
+   "en": "Give yourself a minute. Breathe well.",
+   "es": "Regálate un minuto. Respira bien.",
+   "kind": "end"
+  },
+  {
+   "t0": 93.9,
+   "t1": 98.6,
+   "zh": "留言：你今天放下了哪件事？",
+   "en": "What did you let go of today?",
+   "es": "¿Qué soltaste hoy?",
+   "kind": "end2"
+  }
+ ],
+ "tags": [
+  "待辦 12",
+  "帳單",
+  "沒回的訊息",
+  "那句話",
+  "睡不著",
+  "明天的會"
+ ],
+ "names": [
+  "媽媽",
+  "老朋友",
+  "第一個老師",
+  "幫你開門的人",
+  "以前的同事",
+  "今天的自己"
+ ],
+ "who": [
+  "Calmar",
+  "Sereno",
+  "Aire",
+  "小扇貝"
+ ]
+}

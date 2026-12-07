@@ -1,0 +1,78 @@
+1
+00:00:00,100 --> 00:00:03,000
+¿Los niños no se quedan quietos? Extiende una mano
+
+2
+00:00:05,700 --> 00:00:08,450
+Hoy: 6 respiraciones, un arcoíris de 6 colores
+
+3
+00:00:08,500 --> 00:00:12,450
+Inhala 4, sube la mano. Exhala 6, pinta un arcoíris en el aire. Puedes hacerlo sentado, sin aguantar el aire.
+
+4
+00:00:12,500 --> 00:00:16,450
+Trazo 1: rojo
+Inhala 4 · sube la mano, moja rojo
+
+5
+00:00:16,500 --> 00:00:22,450
+Exhala 6 · pinta de izquierda a derecha
+
+6
+00:00:22,500 --> 00:00:26,450
+Trazo 2: naranja
+Inhala 4 · sube la mano, moja naranja
+
+7
+00:00:26,500 --> 00:00:32,450
+Exhala 6 · despacio, sigue el pincel
+
+8
+00:00:32,500 --> 00:00:36,450
+Trazo 3: amarillo
+Inhala 4 · sube la mano, moja amarillo
+
+9
+00:00:36,500 --> 00:00:38,250
+Exhala 6 · pinta de izquierda a derecha
+
+10
+00:00:38,300 --> 00:00:42,450
+Si sale torcido no importa. Se convierte en nube.
+
+11
+00:00:42,500 --> 00:00:46,450
+¡Cambia de mano! Trazo 4: verde
+Inhala 4 · cambia de mano, moja verde
+
+12
+00:00:46,500 --> 00:00:52,450
+Exhala 6 · pinta de derecha a izquierda
+
+13
+00:00:52,500 --> 00:00:56,450
+Trazo 5: azul
+Inhala 4 · sube la mano, moja azul
+
+14
+00:00:56,500 --> 00:01:02,450
+Exhala 6 · más lento, más firme
+
+15
+00:01:02,500 --> 00:01:06,450
+Último trazo: violeta
+Inhala 4 · el último, moja violeta
+
+16
+00:01:06,500 --> 00:01:12,450
+Exhala 6 · exhala hasta el final
+
+17
+00:01:12,500 --> 00:01:17,950
+6 respiraciones, un arcoíris
+
+18
+00:01:18,000 --> 00:01:22,000
+¿De qué color fue tu primer trazo? Cuéntame.
+

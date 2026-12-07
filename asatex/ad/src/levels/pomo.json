@@ -1,0 +1,235 @@
+{
+ "long": {
+  "total": 1850,
+  "focus0": 15,
+  "focus1": 1515,
+  "reward1": 1535,
+  "break0": 1535,
+  "breath0": 1543,
+  "break1": 1833,
+  "half": 765.0,
+  "phone": [
+   375,
+   1095
+  ],
+  "breaths": [
+   {
+    "t0": 1543,
+    "in": 4,
+    "out": 6
+   },
+   {
+    "t0": 1553,
+    "in": 4,
+    "out": 6
+   },
+   {
+    "t0": 1563,
+    "in": 4,
+    "out": 6
+   },
+   {
+    "t0": 1573,
+    "in": 4,
+    "out": 6
+   },
+   {
+    "t0": 1583,
+    "in": 4,
+    "out": 6
+   },
+   {
+    "t0": 1593,
+    "in": 4,
+    "out": 6
+   },
+   {
+    "t0": 1603,
+    "in": 4,
+    "out": 6
+   },
+   {
+    "t0": 1613,
+    "in": 4,
+    "out": 6
+   },
+   {
+    "t0": 1623,
+    "in": 4,
+    "out": 6
+   },
+   {
+    "t0": 1633,
+    "in": 4,
+    "out": 6
+   },
+   {
+    "t0": 1643,
+    "in": 4,
+    "out": 6
+   },
+   {
+    "t0": 1653,
+    "in": 4,
+    "out": 6
+   },
+   {
+    "t0": 1663,
+    "in": 4,
+    "out": 6
+   },
+   {
+    "t0": 1673,
+    "in": 4,
+    "out": 6
+   },
+   {
+    "t0": 1683,
+    "in": 4,
+    "out": 6
+   },
+   {
+    "t0": 1693,
+    "in": 4,
+    "out": 6
+   },
+   {
+    "t0": 1703,
+    "in": 4,
+    "out": 6
+   },
+   {
+    "t0": 1713,
+    "in": 4,
+    "out": 6
+   },
+   {
+    "t0": 1723,
+    "in": 4,
+    "out": 6
+   },
+   {
+    "t0": 1733,
+    "in": 4,
+    "out": 6
+   },
+   {
+    "t0": 1743,
+    "in": 4,
+    "out": 6
+   },
+   {
+    "t0": 1753,
+    "in": 4,
+    "out": 6
+   },
+   {
+    "t0": 1763,
+    "in": 4,
+    "out": 6
+   },
+   {
+    "t0": 1773,
+    "in": 4,
+    "out": 6
+   },
+   {
+    "t0": 1783,
+    "in": 4,
+    "out": 6
+   },
+   {
+    "t0": 1793,
+    "in": 4,
+    "out": 6
+   },
+   {
+    "t0": 1803,
+    "in": 4,
+    "out": 6
+   },
+   {
+    "t0": 1813,
+    "in": 4,
+    "out": 6
+   },
+   {
+    "t0": 1823,
+    "in": 4,
+    "out": 6
+   }
+  ],
+  "vo": [
+   {
+    "id": "p01",
+    "t": 6.0,
+    "text": "Let's focus for twenty-five minutes. I'll stay right here with you."
+   },
+   {
+    "id": "p02",
+    "t": 766.0,
+    "text": "Halfway there. Keep going."
+   },
+   {
+    "id": "p03",
+    "t": 1517.5,
+    "text": "You did it! Here's a shell for you. Look, a new rug."
+   },
+   {
+    "id": "p04",
+    "t": 1535.5,
+    "text": "Close the laptop. Breathe with me. In for four, out for six."
+   },
+   {
+    "id": "p05",
+    "t": 1834.0,
+    "text": "Ready for another round? Comment your name, and I'll put it on the wall."
+   }
+  ]
+ },
+ "short": {
+  "total": 58,
+  "hook": 3,
+  "rounds": [
+   {
+    "t0": 3,
+    "race": 8
+   },
+   {
+    "t0": 13,
+    "race": 8
+   },
+   {
+    "t0": 23,
+    "race": 8
+   },
+   {
+    "t0": 33,
+    "race": 8
+   }
+  ],
+  "breath": {
+   "t0": 43,
+   "in": 4,
+   "out": 6
+  },
+  "end0": 53,
+  "vo": [
+   {
+    "id": "q01",
+    "t": 0.2,
+    "text": "Study with me until this room is complete."
+   },
+   {
+    "id": "q02",
+    "t": 43.2,
+    "text": "Now breathe with me. In, and out."
+   },
+   {
+    "id": "q03",
+    "t": 53.3,
+    "text": "The full twenty-five minute session is on the channel."
+   }
+  ]
+ }
+}

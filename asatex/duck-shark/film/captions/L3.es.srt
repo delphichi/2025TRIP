@@ -1,0 +1,40 @@
+1
+00:00:00,300 --> 00:00:02,430
+¡ALERTA! ¡El jefe se acerca otra vez!
+
+2
+00:00:03,400 --> 00:00:05,880
+¡Callejón sin salida! ¿¡Y ahora!?
+
+3
+00:00:07,300 --> 00:00:12,140
+¡Espera! Escaneando... ¡ruta oculta encontrada!
+
+4
+00:00:12,000 --> 00:00:13,520
+¡ACERTIJO ACTIVADO!
+
+5
+00:00:18,200 --> 00:00:19,600
+CÁMARA LENTA ACTIVADA
+
+6
+00:00:26,600 --> 00:00:30,700
+¡Primera casilla desbloqueada! ¡Sigue cargando!
+
+7
+00:00:32,300 --> 00:00:35,270
+¿Por qué se congeló? ¿Es un bug del juego?
+
+8
+00:00:36,300 --> 00:00:40,080
+¡Olvida el bug! ¡Ruta dos, abierta!
+
+9
+00:00:55,600 --> 00:00:57,000
+¡SINCRONÍA 100%! ¡CAMINO DESBLOQUEADO!
+
+10
+00:00:57,600 --> 00:01:00,910
+¡Corre! ¡Al siguiente punto de control!
+

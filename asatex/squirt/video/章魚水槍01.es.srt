@@ -1,0 +1,57 @@
+1
+00:00:00,100 --> 00:00:02,450
+El pulpo es en realidad una pistola de agua: toma agua y la lanza por un tubito.
+
+2
+00:00:02,500 --> 00:00:04,450
+Inhala 3: llénate y apunta. Exhala: cuanto más exhalas, más firme. ¡Fijado!
+
+3
+00:00:04,500 --> 00:00:07,450
+Objetivo 1: inhala 3, llénate y apunta
+
+4
+00:00:07,500 --> 00:00:10,500
+Exhala 3 segundos, firme…
+
+5
+00:00:10,800 --> 00:00:13,750
+Objetivo 2: inhala 3, llénate y apunta
+
+6
+00:00:13,800 --> 00:00:17,800
+Exhala 4 segundos, firme…
+
+7
+00:00:18,100 --> 00:00:21,050
+Objetivo 3: inhala 3, llénate y apunta
+
+8
+00:00:21,100 --> 00:00:25,100
+Exhala 4 segundos, firme…
+
+9
+00:00:25,400 --> 00:00:28,350
+Objetivo 4: inhala 3, llénate y apunta
+
+10
+00:00:28,400 --> 00:00:33,400
+Exhala 5 segundos, firme…
+
+11
+00:00:33,700 --> 00:00:36,650
+Objetivo 5: inhala 3, llénate y apunta
+
+12
+00:00:36,700 --> 00:00:42,700
+Exhala 6 segundos, firme…
+
+13
+00:00:43,000 --> 00:00:45,450
+¡Los 5 acertados!
+
+14
+00:00:45,500 --> 00:00:48,500
+¿Cuántos acertaste? Cuéntame en los comentarios.
+Date un minuto para respirar.
+

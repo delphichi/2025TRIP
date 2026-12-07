@@ -1,0 +1,335 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#000}canvas,svg{display:block}</style>
+</head><body><div id="root"></div><svg id="probe" width="0" height="0" style="position:absolute"></svg>
+<script>
+// 一口氣穿越藝術史 — 靜態樣張 v2。用法：era_frames.html?era=cave|ukiyoe|pixel&b=0.6
+// 構圖鎖定：共用幾何（右 Awaluz7 觸手拿杯、中桌子、左下 Operla、左上牆畫、右上年份標題）。
+// 每個時代：主角照該時代人物畫法重畫＋時代邊飾＋牆上掛「海」的名作梗＋一個小笑點。
+const W = 1920, H = 1080;
+const Q = new URLSearchParams(location.search);
+const ERA = Q.get('era') || 'cave';
+const B = parseFloat(Q.get('b') || '0.6');
+
+// ── 共用幾何 ──
+const HEAD = "M1160,540 C1150,330 1250,260 1330,260 C1410,260 1510,330 1500,540 C1495,610 1440,640 1330,640 C1220,640 1165,610 1160,540 Z";
+const TENTS = [
+  "M1205,600 C1110,650 1010,560 918,606",
+  "M1240,625 C1215,715 1150,765 1125,835 C1115,865 1150,880 1165,858",
+  "M1282,636 C1278,745 1228,815 1248,875 C1258,900 1290,895 1285,870",
+  "M1318,640 C1320,755 1298,835 1322,895",
+  "M1352,640 C1362,755 1395,835 1372,895",
+  "M1392,636 C1415,745 1470,815 1452,875 C1442,900 1410,895 1416,870",
+  "M1430,625 C1470,715 1545,760 1572,830 C1582,862 1545,878 1532,855",
+  "M1462,598 C1545,610 1610,650 1630,715 C1640,750 1600,758 1595,733",
+];
+const LENS = [[1268, 472], [1392, 472]];
+const CUP = "M848,588 L912,588 L904,640 L856,640 Z";
+const HANDLE = "M912,600 C936,600 936,628 908,628";
+const STEAM = [
+  "M864,578 C848,552 880,532 864,506 C848,480 878,466 868,444",
+  "M882,572 C898,546 866,526 882,500 C898,474 868,458 880,432",
+  "M900,578 C916,552 884,532 900,506 C916,480 886,466 896,444",
+];
+const SCALLOP = "M326,900 C316,796 378,752 430,752 C482,752 544,796 534,900 Z";
+const RIBS = [-60, -36, -12, 12, 36, 60].map(a => {
+  const r = a * Math.PI / 180;
+  return `M430,896 L${430 + Math.sin(r) * 112},${896 - Math.cos(r) * 135}`;
+});
+const breath = `translate(1330,640) scale(${1 + 0.05 * B},${1 + 0.07 * B}) translate(-1330,-640)`;
+const rrect = (cx, cy, w, h, r, a) => `<rect x="${cx - w / 2}" y="${cy - h / 2}" width="${w}" height="${h}" rx="${r}" ${a}/>`;
+const map = (arr, fn) => arr.map(fn).join('');
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+// 沿路徑取點（給吸盤用）
+function samples(d, n, t0, t1) {
+  const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  p.setAttribute('d', d); document.getElementById('probe').appendChild(p);
+  const L = p.getTotalLength(), out = [];
+  for (let i = 0; i < n; i++) {
+    const l = L * (t0 + (t1 - t0) * i / (n - 1));
+    const a = p.getPointAtLength(l), b = p.getPointAtLength(Math.min(L, l + 2));
+    const dx = b.x - a.x, dy = b.y - a.y, m = Math.hypot(dx, dy) || 1;
+    out.push({ x: a.x, y: a.y, nx: -dy / m, ny: dx / m, k: i / (n - 1) });
+  }
+  p.remove(); return out;
+}
+
+// ═════════ 30,000 BC 洞穴壁畫 ═════════
+function cave() {
+  const ochre = '#9c3a1e', yellow = '#c8892e', coal = '#2a1a10', pale = '#e2c08a';
+  const stencil = (id, x, y, rot, s, shape) => `
+    <mask id="${id}"><rect width="${W}" height="${H}" fill="#fff"/>
+      <g transform="translate(${x},${y}) rotate(${rot}) scale(${s})" stroke="#000" stroke-linecap="round" fill="#000">${shape}</g></mask>
+    <circle cx="${x}" cy="${y - 30 * s}" r="${125 * s}" fill="${ochre}" opacity="0.8" filter="url(#blur)" mask="url(#${id})"/>`;
+  const HAND = `<ellipse cx="0" cy="0" rx="38" ry="46"/><g stroke-width="20"><line x1="-30" y1="10" x2="-72" y2="-28"/><line x1="-22" y1="-30" x2="-30" y2="-98"/><line x1="0" y1="-34" x2="0" y2="-112"/><line x1="20" y1="-30" x2="28" y2="-100"/><line x1="34" y1="-20" x2="52" y2="-78"/></g>`;
+  // 笑點：手印堆裡混一個觸手印
+  const TENT = `<path d="M0,40 C10,-30 -40,-70 0,-120 C30,-150 70,-130 60,-100 C52,-80 30,-88 34,-104" fill="none" stroke-width="26"/>`;
+  const cracks = ["M60,0 C90,140 40,260 120,420 C160,500 140,620 210,700", "M1080,0 C1060,120 1120,200 1090,330", "M1500,1080 C1520,960 1460,880 1520,760 C1560,690 1620,660 1700,640", "M700,1080 C720,1000 680,950 720,880"];
+  return `<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="noise" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.006" numOctaves="6" seed="7"/><feColorMatrix type="saturate" values="0"/></filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="4"/><feColorMatrix type="saturate" values="0"/></filter>
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="turbulence" baseFrequency="0.035" numOctaves="2" seed="2" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="10" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <filter id="pig" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="5" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2.4 0 0 0 1.75" result="a"/><feComposite in="SourceGraphic" in2="a" operator="in"/></filter>
+    <filter id="blur"><feGaussianBlur stdDeviation="16"/></filter>
+    <radialGradient id="torch" cx="0.55" cy="0.55" r="0.75"><stop offset="0" stop-color="#ffd9a0" stop-opacity="0.25"/><stop offset="0.55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#1a0800" stop-opacity="0.75"/></radialGradient>
+  </defs>
+  <rect width="${W}" height="${H}" fill="#bf8a56"/>
+  <rect width="${W}" height="${H}" filter="url(#noise)" opacity="0.6" style="mix-blend-mode:multiply"/>
+  <rect width="${W}" height="${H}" filter="url(#grain)" opacity="0.22" style="mix-blend-mode:multiply"/>
+  ${map(cracks, d => `<path d="${d}" fill="none" stroke="#5a3a22" stroke-width="2.5" opacity="0.6"/>`)}
+  ${stencil('s1', 880, 190, -10, 0.85, HAND)}${stencil('s2', 1010, 170, 14, 0.75, TENT)}${stencil('s3', 70, 760, 20, 0.8, HAND)}${stencil('s4', 1840, 560, -16, 0.85, HAND)}${stencil('s5', 1800, 820, 8, 0.7, HAND)}
+  <g filter="url(#rough)">
+    <!-- 牆畫：鯨魚與魚群（像畫野牛那樣畫海）-->
+    <g filter="url(#pig)">
+      <path d="M110,250 C140,170 320,150 420,190 C460,205 490,228 512,214 L556,172 L550,250 L512,240 C470,282 370,300 250,300 C170,300 110,290 110,250 Z" fill="#7a3a22"/>
+      ${map([[300, 380], [390, 410], [480, 378]], ([x, y]) => `<path d="M${x - 40},${y} C${x - 15},${y - 22} ${x + 15},${y - 22} ${x + 30},${y} C${x + 15},${y + 22} ${x - 15},${y + 22} ${x - 40},${y} Z" fill="${yellow}"/>`)}
+    </g>
+    <path d="M110,250 C140,170 320,150 420,190 C460,205 490,228 512,214 L556,172 L550,250 L512,240 C470,282 370,300 250,300 C170,300 110,290 110,250 Z M140,262 C170,270 210,268 240,258 M300,190 C320,220 320,260 300,290" fill="none" stroke="${coal}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="165" cy="238" r="8" fill="${coal}"/>
+    <path d="M200,150 C190,120 215,105 205,80 M222,152 C232,120 210,108 224,84" fill="none" stroke="${coal}" stroke-width="6" stroke-linecap="round"/>
+    ${map([[300, 380], [390, 410], [480, 378]], ([x, y]) => `<path d="M${x - 40},${y} C${x - 15},${y - 22} ${x + 15},${y - 22} ${x + 30},${y} C${x + 15},${y + 22} ${x - 15},${y + 22} ${x - 40},${y} Z M${x + 30},${y} L${x + 52},${y - 16} L${x + 52},${y + 16} Z" fill="none" stroke="${coal}" stroke-width="7" stroke-linejoin="round"/>`)}
+    <path d="M110,460 l30,-18 l30,18 l30,-18 l30,18 l30,-18 l30,18 l30,-18 l30,18" fill="none" stroke="${coal}" stroke-width="6" stroke-linecap="round"/>
+    <!-- 石桌與陶碗 -->
+    <g filter="url(#pig)"><path d="M722,628 L1068,620 L1074,662 L716,666 Z" fill="${yellow}"/><path d="M770,666 L790,900 L880,900 L862,666 Z M930,666 L920,900 L1010,900 L1022,666 Z" fill="${yellow}" opacity="0.75"/></g>
+    <path d="M722,628 L1068,620 L1074,662 L716,666 Z M770,666 L790,900 L880,900 L862,666 M930,666 L920,900 L1010,900 L1022,666" fill="none" stroke="${coal}" stroke-width="8" stroke-linejoin="round"/>
+    <path d="M846,592 Q880,656 914,592 Z" fill="${ochre}" stroke="${coal}" stroke-width="8" stroke-linejoin="round"/>
+    ${map(STEAM, d => `<path d="${d}" fill="none" stroke="${pale}" stroke-width="11" stroke-linecap="round" stroke-dasharray="1 20"/>`)}
+    <!-- 小扇貝 -->
+    <g filter="url(#pig)"><path d="${SCALLOP}" fill="${yellow}"/></g>
+    <path d="${SCALLOP}" fill="none" stroke="${coal}" stroke-width="9" stroke-linejoin="round"/>
+    ${map(RIBS, d => `<path d="${d}" stroke="${coal}" stroke-width="6" stroke-linecap="round"/>`)}
+    <circle cx="405" cy="852" r="9" fill="${coal}"/><circle cx="455" cy="852" r="9" fill="${coal}"/>
+    <!-- Awaluz7：剪影＋炭筆單線（洞穴人畫法）-->
+    <g filter="url(#pig)">${map(TENTS, d => `<path d="${d}" fill="none" stroke="${ochre}" stroke-width="30" stroke-linecap="round" opacity="0.75"/>`)}</g>
+    ${map(TENTS, d => `<path d="${d}" fill="none" stroke="${coal}" stroke-width="12" stroke-linecap="round"/>`)}
+    <g transform="${breath}">
+      <g filter="url(#pig)"><path d="${HEAD}" fill="${ochre}"/></g>
+      <path d="${HEAD}" fill="none" stroke="${coal}" stroke-width="7" opacity="0.8"/>
+      <path d="M1150,472 L1510,472" stroke="${coal}" stroke-width="30" stroke-linecap="round"/>
+      ${map(LENS, ([x, y]) => rrect(x, y, 124, 100, 30, `fill="${pale}" stroke="${coal}" stroke-width="14"`) + `<circle cx="${x + 6}" cy="${y + 6}" r="17" fill="${coal}"/>`)}
+      <path d="M1312,574 Q1330,590 1348,574" fill="none" stroke="${coal}" stroke-width="7" stroke-linecap="round"/>
+    </g>
+  </g>
+  <rect width="${W}" height="${H}" fill="url(#torch)"/>
+  <!-- 年份標題 -->
+  <g filter="url(#rough)">
+    <text x="1860" y="168" text-anchor="end" font-family="Chalkduster" font-size="128" fill="#6b2a14" opacity="0.92">30,000 BC</text>
+    <text x="1856" y="232" text-anchor="end" font-family="Chalkboard SE" font-size="46" fill="${coal}">Cave Painting · 洞穴壁畫</text>
+    <path d="M1600,300 l0,62 M1622,300 l0,62 M1644,300 l0,62 M1666,300 l0,62 M1590,354 l100,-44 M1720,300 l0,62 M1742,300 l0,62" stroke="${coal}" stroke-width="7" stroke-linecap="round"/>
+  </g>
+  </svg>`;
+}
+
+// ═════════ 1831 浮世繪 ═════════
+function ukiyoe() {
+  const ink = '#1b1b1b', indigo = '#24476e', pink = '#e98ca0', red = '#c8372d', paper = '#f2e6c9';
+  const vchars = (s, x, y0, size, fill) => map([...s], (c, i) => `<text x="${x}" y="${y0 + i * size * 1.1}" text-anchor="middle" font-family="Songti TC, STSong, serif" font-weight="700" font-size="${size}" fill="${fill}">${c}</text>`);
+  const claws = (pts) => map(pts, ([x, y, r]) => `<path d="M${x},${y} c${-6 * r},${-10 * r} ${-18 * r},${-8 * r} ${-20 * r},${2 * r}" fill="none" stroke="#fff" stroke-width="${3.5 * r}" stroke-linecap="round"/>`);
+  // 吸盤：每隻觸手內側一排
+  const suckers = map(TENTS, (d, i) => map(samples(d, 9, 0.22, 0.96), p => {
+    const side = i < 4 ? 1 : -1, r = 9 - 5 * p.k;
+    return `<circle cx="${p.x + p.nx * 9 * side}" cy="${p.y + p.ny * 9 * side}" r="${r}" fill="#f8d2da" stroke="${ink}" stroke-width="2"/>`;
+  }));
+  seed = 11;
+  const spots = Array.from({ length: 26 }, () => {
+    const a = rnd() * Math.PI * 2, rr = Math.sqrt(rnd()); const x = 1330 + Math.cos(a) * 135 * rr, y = 400 + Math.sin(a) * 150 * rr;
+    return (y > 420 && y < 528) ? '' : `<circle cx="${x}" cy="${y}" r="${3 + rnd() * 5}" fill="#c4566f" opacity="0.55"/>`;
+  }).join('');
+  return `<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="fiber" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.004 0.35" numOctaves="3" seed="9"/><feColorMatrix type="saturate" values="0"/></filter>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${indigo}" stop-opacity="0.95"/><stop offset="1" stop-color="${indigo}" stop-opacity="0"/></linearGradient>
+    <linearGradient id="headg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cf5f7a"/><stop offset="0.45" stop-color="${pink}"/></linearGradient>
+    <pattern id="sei" width="28" height="14" patternUnits="userSpaceOnUse">
+      <rect width="28" height="14" fill="${indigo}"/>
+      <path d="M0,14 a14,14 0 0 1 28,0 M5,14 a9,9 0 0 1 18,0 M10,14 a4,4 0 0 1 8,0" fill="none" stroke="#e8dcc0" stroke-width="1.6"/>
+      <path d="M-14,7 a14,14 0 0 1 28,0 M14,7 a14,14 0 0 1 28,0" fill="none" stroke="#e8dcc0" stroke-width="1.6" transform="translate(0,7)" opacity="0.6"/>
+    </pattern>
+    <clipPath id="img"><rect x="40" y="40" width="${W - 80}" height="${H - 80}"/></clipPath>
+  </defs>
+  <rect width="${W}" height="${H}" fill="#e7d9b6"/>
+  <g clip-path="url(#img)">
+    <rect width="${W}" height="${H}" fill="${paper}"/>
+    <rect width="${W}" height="300" fill="url(#sky)"/>
+    <!-- 障子 -->
+    ${map([170, 490, 810, 1130, 1450, 1770], x => `<line x1="${x}" y1="270" x2="${x}" y2="900" stroke="#cdb88c" stroke-width="7"/>`)}
+    <line x1="40" y1="270" x2="${W}" y2="270" stroke="#cdb88c" stroke-width="7"/>
+    <rect x="0" y="900" width="${W}" height="180" fill="#cdb57a"/>
+    <rect x="0" y="900" width="${W}" height="14" fill="#2f4a2e"/>
+    ${map([640, 1280], x => `<line x1="${x}" y1="914" x2="${x}" y2="1080" stroke="#2f4a2e" stroke-width="10"/>`)}
+    <!-- 掛軸：大浪惡搞，浪裡伸出觸手 -->
+    <rect x="250" y="102" width="440" height="382" fill="#3b5a7a" stroke="${ink}" stroke-width="5"/>
+    <rect x="270" y="132" width="400" height="320" fill="#efe2c2" stroke="${ink}" stroke-width="3"/>
+    <path d="M570,440 L605,395 L640,440 Z" fill="#6f8fa8" stroke="${ink}" stroke-width="3"/><path d="M592,412 L605,395 L618,412 L610,408 L605,414 L599,408 Z" fill="#fff"/>
+    <path d="M276,446 C284,360 340,286 428,272 C496,262 548,292 566,328 C534,306 494,314 480,340 C470,362 484,382 506,386 C474,404 430,394 418,362 C396,402 416,440 470,446 Z" fill="${indigo}" stroke="${ink}" stroke-width="4"/>
+    <path d="M330,446 C340,390 380,340 430,320" fill="none" stroke="#9fc0dc" stroke-width="5"/>
+    ${claws([[566, 328, 1], [552, 312, 1], [536, 302, 0.9], [518, 296, 0.8], [500, 294, 0.7]])}
+    <path d="M384,330 C360,280 380,220 420,214 C450,210 456,240 436,246" fill="none" stroke="${ink}" stroke-width="20" stroke-linecap="round"/>
+    <path d="M384,330 C360,280 380,220 420,214 C450,210 456,240 436,246" fill="none" stroke="${pink}" stroke-width="12" stroke-linecap="round"/>
+    <path d="M520,446 C540,416 584,404 616,420 C636,430 652,426 664,414 L664,446 Z" fill="${indigo}" stroke="${ink}" stroke-width="3"/>
+    <rect x="236" y="90" width="468" height="16" rx="8" fill="${ink}"/><rect x="236" y="480" width="468" height="16" rx="8" fill="${ink}"/>
+    <!-- 漆器矮桌、茶碗、糰子 -->
+    <rect x="720" y="636" width="340" height="28" fill="#7a1f1f" stroke="${ink}" stroke-width="6"/>
+    <path d="M760,664 L760,900 M1020,664 L1020,900" stroke="${ink}" stroke-width="18"/><path d="M760,664 L760,900 M1020,664 L1020,900" stroke="#7a1f1f" stroke-width="9"/>
+    <path d="${CUP}" fill="#9fc3a8" stroke="${ink}" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M854,606 L908,606" stroke="${indigo}" stroke-width="7"/>
+    <path d="${HANDLE}" fill="none" stroke="${ink}" stroke-width="7" stroke-linecap="round"/>
+    <path d="M750,628 L830,612" stroke="#8a6a3a" stroke-width="5"/>
+    ${map([[770, 624, '#f3b7c4'], [792, 620, '#f7f2e4'], [814, 615, '#9cc48a']], ([x, y, c]) => `<circle cx="${x}" cy="${y}" r="11" fill="${c}" stroke="${ink}" stroke-width="3"/>`)}
+    ${map(STEAM, d => `<path d="${d}" fill="none" stroke="#8d8577" stroke-width="6" stroke-linecap="round"/>`)}
+    <path d="M868,444 c-14,-4 -16,-22 0,-24 c12,0 12,14 2,14 M896,444 c14,-4 16,-22 0,-24 c-12,0 -12,14 -2,14" fill="none" stroke="#8d8577" stroke-width="6" stroke-linecap="round"/>
+    <!-- 小扇貝 -->
+    <path d="${SCALLOP}" fill="#f0a86a" stroke="${ink}" stroke-width="6" stroke-linejoin="round"/>
+    ${map(RIBS, d => `<path d="${d}" stroke="${ink}" stroke-width="3.5"/>`)}
+    <circle cx="405" cy="852" r="9" fill="${ink}"/><circle cx="455" cy="852" r="9" fill="${ink}"/>
+    <!-- Awaluz7：粗墨線、平塗、吸盤、頭上斑點（江戶畫章魚的畫法）-->
+    ${map(TENTS, d => `<path d="${d}" fill="none" stroke="${ink}" stroke-width="54" stroke-linecap="round" stroke-linejoin="round"/>`)}
+    ${map(TENTS, d => `<path d="${d}" fill="none" stroke="${pink}" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/>`)}
+    ${suckers}
+    <g transform="${breath}">
+      <path d="${HEAD}" fill="url(#headg)" stroke="${ink}" stroke-width="8"/>
+      ${spots}
+      <path d="M1236,330 C1260,300 1300,288 1330,290" fill="none" stroke="#f6c3cd" stroke-width="10" stroke-linecap="round"/>
+      <rect x="1154" y="454" width="354" height="36" fill="url(#sei)" stroke="${ink}" stroke-width="5"/>
+      ${map(LENS, ([x, y]) => rrect(x, y, 122, 98, 34, `fill="#f7f1e3" stroke="${ink}" stroke-width="7"`))}
+      ${map(LENS, ([x, y]) => rrect(x, y, 92, 70, 24, `fill="#7fb0cf" stroke="${ink}" stroke-width="3"`))}
+      ${map(LENS, ([x, y]) => `<circle cx="${x + 4}" cy="${y + 6}" r="22" fill="${ink}"/><circle cx="${x - 4}" cy="${y - 2}" r="7" fill="#fff"/>`)}
+      <ellipse cx="1220" cy="556" rx="26" ry="12" fill="${red}" opacity="0.45"/><ellipse cx="1440" cy="556" rx="26" ry="12" fill="${red}" opacity="0.45"/>
+      <path d="M1310,574 Q1330,592 1350,574" fill="none" stroke="${ink}" stroke-width="6" stroke-linecap="round"/>
+    </g>
+    <!-- 題簽「蛸の一服」＋年份＋印章 -->
+    <rect x="1744" y="70" width="88" height="330" fill="#f8efd8" stroke="${ink}" stroke-width="4"/>
+    <rect x="1752" y="78" width="72" height="314" fill="none" stroke="${ink}" stroke-width="1.5"/>
+    ${vchars('蛸の一服', 1788, 134, 62, ink)}
+    <text x="1712" y="160" text-anchor="end" font-family="Songti TC, serif" font-weight="700" font-size="112" fill="${indigo}">1831</text>
+    <text x="1712" y="216" text-anchor="end" font-family="Songti TC, serif" font-size="40" fill="#3b2a1a">Ukiyo-e · 浮世繪</text>
+    <rect x="1638" y="248" width="70" height="70" fill="${red}"/>${vchars('極', 1673, 300, 48, '#f8efd8')}
+    <circle cx="1586" cy="283" r="32" fill="none" stroke="${red}" stroke-width="5"/>${vchars('呼', 1586, 298, 40, red)}
+    <rect width="${W}" height="${H}" filter="url(#fiber)" opacity="0.13" style="mix-blend-mode:multiply"/>
+  </g>
+  <rect x="40" y="40" width="${W - 80}" height="${H - 80}" fill="none" stroke="${ink}" stroke-width="4"/>
+  </svg>`;
+}
+
+// ═════════ 1985 8-bit ═════════
+const PAL = ['#000000', '#fcfcfc', '#bcbcbc', '#7c7c7c', '#f83800', '#fca044', '#f8b800', '#58d854', '#00a800', '#3cbcfc', '#0078f8', '#0000bc', '#6844fc', '#d800cc', '#f878f8', '#f8b8f8', '#a81000', '#503000', '#ac7c00', '#fce0a8', '#e45c10', '#181878', '#004058'];
+const PALRGB = PAL.map(c => [1, 3, 5].map(k => parseInt(c.slice(k, k + 2), 16)));
+function bgSvg() {
+  return `<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
+  <rect width="${W}" height="${H}" fill="#181878"/>
+  ${map([[40, 300], [700, 120], [920, 200], [1160, 260], [1400, 330], [620, 520], [1700, 420]], ([x, y]) => `<rect x="${x}" y="${y}" width="16" height="16" fill="#fcfcfc"/>`)}
+  <rect x="0" y="900" width="${W}" height="180" fill="#ac7c00"/>
+  ${Array.from({ length: 24 }, (_, i) => `<rect x="${i * 80 + (i % 2) * 40}" y="900" width="8" height="80" fill="#503000"/><rect x="${i * 80 + 40 - (i % 2) * 40}" y="988" width="8" height="92" fill="#503000"/>`).join('')}
+  <rect x="0" y="980" width="${W}" height="8" fill="#503000"/><rect x="0" y="900" width="${W}" height="8" fill="#fce0a8"/>
+  <!-- 牆畫：海底關卡 -->
+  <rect x="232" y="142" width="476" height="316" fill="#f8b800"/><rect x="248" y="158" width="444" height="284" fill="#ac7c00"/>
+  <rect x="264" y="174" width="412" height="252" fill="#0078f8"/>
+  <rect x="264" y="174" width="412" height="56" fill="#3cbcfc"/>
+  <rect x="264" y="370" width="412" height="56" fill="#fce0a8"/>
+  ${map([300, 340, 600, 640], x => `<rect x="${x}" y="300" width="16" height="72" fill="#00a800"/><rect x="${x + 16}" y="320" width="16" height="16" fill="#58d854"/>`)}
+  <rect x="430" y="270" width="72" height="40" fill="#f83800"/><rect x="502" y="262" width="24" height="56" fill="#f83800"/><rect x="446" y="278" width="12" height="12" fill="#fcfcfc"/>
+  ${map([[560, 250], [580, 220], [552, 196]], ([x, y]) => `<rect x="${x}" y="${y}" width="16" height="16" fill="#fcfcfc"/>`)}
+  <!-- 桌子 -->
+  <rect x="720" y="636" width="340" height="32" fill="#e45c10"/><rect x="720" y="660" width="340" height="8" fill="#a81000"/>
+  <rect x="752" y="668" width="24" height="232" fill="#a81000"/><rect x="1004" y="668" width="24" height="232" fill="#a81000"/>
+  </svg>`;
+}
+function charSvg() {
+  return `<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
+  <path d="${CUP}" fill="#fcfcfc"/><path d="${HANDLE}" fill="none" stroke="#fcfcfc" stroke-width="16"/>
+  <rect x="856" y="604" width="48" height="12" fill="#0078f8"/>
+  <path d="${SCALLOP}" fill="#fca044"/>
+  ${map(RIBS, d => `<path d="${d}" stroke="#e45c10" stroke-width="12"/>`)}
+  <rect x="396" y="842" width="18" height="24" fill="#000"/><rect x="446" y="842" width="18" height="24" fill="#000"/>
+  ${map(TENTS, d => `<path d="${d}" fill="none" stroke="#d800cc" stroke-width="50" stroke-linecap="round"/>`)}
+  ${map(TENTS, d => `<path d="${d}" fill="none" stroke="#f878f8" stroke-width="30" stroke-linecap="round"/>`)}
+  <g transform="${breath}">
+    <path d="${HEAD}" fill="#f878f8" stroke="#d800cc" stroke-width="16"/>
+    <path d="M1240,330 C1262,300 1300,290 1330,292" fill="none" stroke="#f8b8f8" stroke-width="20"/>
+    <rect x="1150" y="456" width="360" height="34" fill="#bcbcbc"/>
+    ${map(LENS, ([x, y]) => `<rect x="${x - 64}" y="${y - 52}" width="128" height="104" fill="#fcfcfc"/><rect x="${x - 46}" y="${y - 36}" width="92" height="72" fill="#6844fc"/><rect x="${x - 18}" y="${y - 14}" width="40" height="46" fill="#000"/><rect x="${x - 14}" y="${y - 10}" width="16" height="16" fill="#fcfcfc"/>`)}
+    <rect x="1192" y="548" width="44" height="16" fill="#f83800"/><rect x="1424" y="548" width="44" height="16" fill="#f83800"/>
+    <rect x="1306" y="570" width="16" height="14" fill="#000"/><rect x="1322" y="582" width="20" height="14" fill="#000"/><rect x="1342" y="570" width="16" height="14" fill="#000"/>
+  </g>
+  </svg>`;
+}
+const F = {
+  A: '01110 10001 10001 11111 10001 10001 10001', B: '11110 10001 10001 11110 10001 10001 11110', C: '01110 10001 10000 10000 10000 10001 01110',
+  D: '11110 10001 10001 10001 10001 10001 11110', E: '11111 10000 10000 11110 10000 10000 11111', F: '11111 10000 10000 11110 10000 10000 10000',
+  G: '01110 10001 10000 10111 10001 10001 01111', H: '10001 10001 10001 11111 10001 10001 10001', I: '01110 00100 00100 00100 00100 00100 01110',
+  J: '00111 00010 00010 00010 00010 10010 01100', K: '10001 10010 10100 11000 10100 10010 10001', L: '10000 10000 10000 10000 10000 10000 11111',
+  M: '10001 11011 10101 10101 10001 10001 10001', N: '10001 11001 10101 10011 10001 10001 10001', O: '01110 10001 10001 10001 10001 10001 01110',
+  P: '11110 10001 10001 11110 10000 10000 10000', Q: '01110 10001 10001 10001 10101 10010 01101', R: '11110 10001 10001 11110 10100 10010 10001',
+  S: '01111 10000 10000 01110 00001 00001 11110', T: '11111 00100 00100 00100 00100 00100 00100', U: '10001 10001 10001 10001 10001 10001 01110',
+  V: '10001 10001 10001 10001 10001 01010 00100', W: '10001 10001 10001 10101 10101 10101 01010', X: '10001 10001 01010 00100 01010 10001 10001',
+  Y: '10001 10001 01010 00100 00100 00100 00100', Z: '11111 00001 00010 00100 01000 10000 11111',
+  0: '01110 10001 10011 10101 11001 10001 01110', 1: '00100 01100 00100 00100 00100 00100 01110', 2: '01110 10001 00001 00010 00100 01000 11111',
+  3: '11110 00001 00001 01110 00001 00001 11110', 4: '00010 00110 01010 10010 11111 00010 00010', 5: '11111 10000 11110 00001 00001 10001 01110',
+  6: '00110 01000 10000 11110 10001 10001 01110', 7: '11111 00001 00010 00100 01000 01000 01000', 8: '01110 10001 10001 01110 10001 10001 01110',
+  9: '01110 10001 10001 01111 00001 00010 01100', '!': '00100 00100 00100 00100 00100 00000 00100', '.': '00000 00000 00000 00000 00000 01100 01100',
+  ':': '00000 01100 01100 00000 01100 01100 00000', '+': '00000 00100 00100 11111 00100 00100 00000', '-': '00000 00000 00000 11111 00000 00000 00000',
+  ' ': '00000 00000 00000 00000 00000 00000 00000', '>': '01000 00100 00010 00001 00010 00100 01000',
+};
+function glyph(ctx, rows, x, y, color, s = 1, shadow = true) {
+  // 先畫完整個陰影，再畫字，陰影才不會蓋到字
+  const cells = []; rows.forEach((r, j) => [...r].forEach((c, i) => { if (c === '1') cells.push([i, j]); }));
+  if (shadow) { ctx.fillStyle = '#000'; cells.forEach(([i, j]) => ctx.fillRect(x + i * s + Math.max(1, s / 2 | 0), y + j * s + Math.max(1, s / 2 | 0), s, s)); }
+  ctx.fillStyle = color; cells.forEach(([i, j]) => ctx.fillRect(x + i * s, y + j * s, s, s));
+}
+function text8(ctx, s, x, y, color, sc = 1, shadow = true) {
+  if (shadow) [...s].forEach((ch, k) => glyph(ctx, (F[ch] || F[' ']).split(' '), x + k * 6 * sc, y, '#000', sc, true));
+  [...s].forEach((ch, k) => glyph(ctx, (F[ch] || F[' ']).split(' '), x + k * 6 * sc, y, color, sc, false));
+}
+const HEART = ['0110110', '1111111', '1111111', '0111110', '0011100', '0001000'];
+function quantize(ctx, w, h, alphaCut) {
+  const d = ctx.getImageData(0, 0, w, h), p = d.data;
+  for (let i = 0; i < p.length; i += 4) {
+    if (alphaCut && p[i + 3] < alphaCut) { p[i + 3] = 0; continue; }
+    let best = 0, bd = 1e9;
+    PALRGB.forEach((c, k) => { const dd = (p[i] - c[0]) ** 2 + (p[i + 1] - c[1]) ** 2 + (p[i + 2] - c[2]) ** 2; if (dd < bd) { bd = dd; best = k; } });
+    [p[i], p[i + 1], p[i + 2]] = PALRGB[best]; p[i + 3] = 255;
+  }
+  return d;
+}
+const loadSvg = s => new Promise(res => { const im = new Image(); im.onload = () => res(im); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s); });
+async function pixel() {
+  const S = 8, w = W / S, h = H / S;
+  const mk = () => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+  const [bgI, chI] = await Promise.all([loadSvg(bgSvg()), loadSvg(charSvg())]);
+  const bg = mk(), bx = bg.getContext('2d'); bx.imageSmoothingQuality = 'high'; bx.drawImage(bgI, 0, 0, w, h); bx.putImageData(quantize(bx, w, h), 0, 0);
+  const ch = mk(), cx = ch.getContext('2d'); cx.imageSmoothingQuality = 'high'; cx.drawImage(chI, 0, 0, w, h);
+  const cd = quantize(cx, w, h, 110), cp = cd.data;
+  // 角色加 1 像素黑框（真的 8-bit 精靈圖畫法）
+  const solid = (x, y) => x >= 0 && y >= 0 && x < w && y < h && cp[(y * w + x) * 4 + 3] > 0;
+  const outline = [];
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (!solid(x, y) && (solid(x - 1, y) || solid(x + 1, y) || solid(x, y - 1) || solid(x, y + 1))) outline.push([x, y]);
+  cx.putImageData(cd, 0, 0); cx.fillStyle = '#000'; outline.forEach(([x, y]) => cx.fillRect(x, y, 1, 1));
+  bx.drawImage(ch, 0, 0);
+  // 像素熱氣
+  bx.fillStyle = '#bcbcbc';
+  [[107, 70], [109, 67], [107, 64], [110, 61], [108, 58], [111, 55], [109, 52]].forEach(([x, y], i) => { if (i % 2 === 0) bx.fillRect(x, y, 2, 2); else bx.fillRect(x + 2, y, 2, 2); });
+  // HUD
+  text8(bx, 'SCORE 001985', 4, 4, '#fcfcfc');
+  text8(bx, 'BREATH', 84, 4, '#fcfcfc');
+  bx.fillStyle = '#000'; bx.fillRect(122, 4, 42, 8); bx.fillStyle = '#fcfcfc'; bx.fillRect(123, 5, 40, 6);
+  bx.fillStyle = '#7c7c7c'; bx.fillRect(124, 6, 38, 4); bx.fillStyle = '#58d854'; bx.fillRect(124, 6, Math.round(38 * B), 4);
+  // 年份大標題（右上）
+  text8(bx, '1985', w - 4 - 4 * 12 + 2, 3, '#f8b800', 2);
+  text8(bx, '8-BIT GAME', w - 4 - 10 * 6 + 1, 21, '#fcfcfc');
+  // RPG 對話框（笑點）
+  const bx0 = 4, by0 = 113, bw = 120, bh = 21;
+  bx.fillStyle = '#000'; bx.fillRect(bx0, by0, bw, bh); bx.fillStyle = '#fcfcfc';
+  bx.fillRect(bx0 + 1, by0 + 1, bw - 2, 1); bx.fillRect(bx0 + 1, by0 + bh - 2, bw - 2, 1); bx.fillRect(bx0 + 1, by0 + 1, 1, bh - 2); bx.fillRect(bx0 + bw - 2, by0 + 1, 1, bh - 2);
+  text8(bx, 'AWALUZ7 SIPS TEA.', bx0 + 5, by0 + 4, '#fcfcfc', 1, false);
+  text8(bx, 'CALM +1!', bx0 + 5, by0 + 13, '#f8b800', 1, false);
+  const big = document.createElement('canvas'); big.width = W; big.height = H;
+  const g = big.getContext('2d'); g.imageSmoothingEnabled = false; g.drawImage(bg, 0, 0, W, H);
+  document.getElementById('root').appendChild(big);
+}
+
+if (ERA === 'pixel') pixel();
+else document.getElementById('root').innerHTML = ({ cave, ukiyoe })[ERA]();
+</script>
+</body></html>

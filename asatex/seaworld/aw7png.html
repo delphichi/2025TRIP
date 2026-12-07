@@ -1,0 +1,6 @@
+<!doctype html><html><head><meta charset="utf-8"><script src="../品牌/角色標準/awaluz7.js"></script><style>html,body{margin:0;background:transparent}</style></head><body><script>
+const q=new URLSearchParams(location.search);
+const gsv = awaluz7({ state: q.get('state')||'out', pose: q.get('pose')||'stretch', x:0,y:0,s:1,f:0,fill:.3,lively:.6 });
+const tmp=document.createElementNS('http://www.w3.org/2000/svg','svg');tmp.innerHTML=gsv;document.body.appendChild(tmp);const bb=tmp.getBBox();const p=20;
+tmp.setAttribute('viewBox',`${bb.x-p} ${bb.y-p} ${bb.width+2*p} ${bb.height+2*p}`);tmp.setAttribute('width',(bb.width+2*p)*2);tmp.setAttribute('height',(bb.height+2*p)*2);tmp.id='aw';document.title='done';
+</script></body></html>

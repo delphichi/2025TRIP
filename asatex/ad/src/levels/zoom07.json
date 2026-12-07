@@ -1,0 +1,471 @@
+{
+ "id": "zoom07",
+ "series": {
+  "zh": "呼吸之旅",
+  "en": "Breath Journey",
+  "es": "Viaje de respiración"
+ },
+ "ep": 7,
+ "name": {
+  "zh": "吐一口氣世界大十倍",
+  "en": "Breathe Out Zoom Out",
+  "es": "Exhala y aléjate"
+ },
+ "tech": "zoom",
+ "voices": {
+  "zh": {
+   "awa": "e855dc04a51f48549b484e41c4d4d4cc",
+   "sys": "a71c7dc48a9f4dc3b69df54f63769d63"
+  },
+  "en": {
+   "awa": "a325095a7cc049cebf39b1de9464fc73",
+   "sys": "say:Daniel"
+  }
+ },
+ "versions": {
+  "long": {
+   "w": 1920,
+   "h": 1080,
+   "intro": 24,
+   "end": 36,
+   "steps": [
+    [
+     "in",
+     4
+    ],
+    [
+     "out",
+     6
+    ]
+   ],
+   "rounds": 31,
+   "total": 460.0,
+   "out": [
+    24.0,
+    10.0,
+    31
+   ],
+   "edge": [
+    334,
+    364
+   ],
+   "home": [
+    364,
+    10,
+    6
+   ]
+  },
+  "short": {
+   "w": 1080,
+   "h": 1920,
+   "intro": 7,
+   "end": 4.5,
+   "steps": [
+    [
+     "in",
+     3
+    ],
+    [
+     "out",
+     5
+    ]
+   ],
+   "rounds": 6,
+   "total": 59.5,
+   "out": [
+    7.0,
+    8.0,
+    6
+   ]
+  }
+ },
+ "banners": [],
+ "labels": {},
+ "meta": {},
+ "lines": [
+  {
+   "v": "long",
+   "id": "i1",
+   "who": "awa",
+   "at": 0.5,
+   "zh": "這是你肺裡的一個小氣泡，叫肺泡。",
+   "en": "This is a tiny air sac inside your lung.",
+   "es": "Esto es un pequeño saco de aire dentro de tu pulmón.",
+   "tag": "[whisper] ",
+   "zh_say": "這是你肺裡的一個小氣泡，叫費泡。"
+  },
+  {
+   "v": "long",
+   "id": "i2",
+   "who": "awa",
+   "at": 5.0,
+   "zh": "你有大約四億八千萬個。每一口氣，都經過它們。",
+   "en": "You have about 480 million of them. Every breath passes through them.",
+   "es": "Tienes unos 480 millones. Cada respiración pasa por ellos.",
+   "tag": "[soft] "
+  },
+  {
+   "v": "long",
+   "id": "i3",
+   "who": "awa",
+   "at": 11.2,
+   "zh": "接下來，每吐一口氣，我們看到的世界，就大十倍。",
+   "en": "From here, every time you breathe out, the world we see gets ten times bigger.",
+   "es": "Desde aquí, cada vez que exhales, el mundo que vemos será diez veces más grande.",
+   "tag": "[soft] ",
+   "zh_say": "接下來，每土一口氣，我們看到的世界，就大十倍。"
+  },
+  {
+   "v": "long",
+   "id": "i4",
+   "who": "awa",
+   "at": 17.3,
+   "zh": "猜猜看：要吐幾口氣，才看得到整個宇宙？",
+   "en": "Guess: how many breaths out until we see the whole universe?",
+   "es": "Adivina: ¿cuántas exhalaciones hasta ver todo el universo?",
+   "tag": "[curious] ",
+   "zh_say": "猜猜看：要土幾口氣，才看得到整個宇宙？"
+  },
+  {
+   "v": "long",
+   "id": "i5",
+   "who": "awa",
+   "at": 22.0,
+   "zh": "準備好，吸氣。",
+   "en": "Ready. Breathe in.",
+   "es": "Listo. Inhala.",
+   "tag": "[calm] "
+  },
+  {
+   "v": "long",
+   "id": "n1",
+   "who": "awa",
+   "at": 28.2,
+   "zh": "慢慢吐——",
+   "en": "Slowly breathe out.",
+   "es": "Exhala despacio.",
+   "tag": "[calm] ",
+   "zh_say": "慢慢土——"
+  },
+  {
+   "v": "long",
+   "id": "n2",
+   "who": "awa",
+   "at": 34.3,
+   "zh": "吸氣，停在這裡。",
+   "en": "Breathe in. Stay here.",
+   "es": "Inhala. Quédate aquí.",
+   "tag": "[calm] "
+  },
+  {
+   "v": "long",
+   "id": "n3",
+   "who": "awa",
+   "at": 38.2,
+   "zh": "吐氣，往外。",
+   "en": "Breathe out. Further out.",
+   "es": "Exhala. Más afuera.",
+   "tag": "[calm] ",
+   "zh_say": "土氣，往外。"
+  },
+  {
+   "v": "long",
+   "id": "s4",
+   "who": "awa",
+   "at": 54.3,
+   "zh": "這是我的臉。你剛剛，在我的肺裡。",
+   "en": "That's my face. You were just inside my lungs.",
+   "es": "Esa es mi cara. Estabas dentro de mis pulmones.",
+   "tag": "[happy] "
+  },
+  {
+   "v": "long",
+   "id": "s6",
+   "who": "awa",
+   "at": 74.3,
+   "zh": "我漂在夜晚的海上，身邊都是會發光的浮游生物。",
+   "en": "I'm floating on the night sea, surrounded by glowing plankton.",
+   "es": "Floto en el mar nocturno, rodeado de plancton que brilla.",
+   "tag": "[soft] "
+  },
+  {
+   "v": "long",
+   "id": "s8",
+   "who": "awa",
+   "at": 94.3,
+   "zh": "一座小島。有人還醒著。",
+   "en": "A small island. Someone's still awake.",
+   "es": "Una pequeña isla. Alguien sigue despierto.",
+   "tag": "[soft] "
+  },
+  {
+   "v": "long",
+   "id": "s10",
+   "who": "awa",
+   "at": 114.3,
+   "zh": "雲，一朵一朵飄過去。",
+   "en": "Clouds drifting by.",
+   "es": "Nubes que pasan despacio.",
+   "tag": "[soft] "
+  },
+  {
+   "v": "long",
+   "id": "s12",
+   "who": "awa",
+   "at": 134.3,
+   "zh": "地球。所有你擔心的事，都在這上面。",
+   "en": "Earth. Everything you've ever worried about is down there.",
+   "es": "La Tierra. Todo lo que alguna vez te preocupó está ahí abajo.",
+   "tag": "[soft] "
+  },
+  {
+   "v": "long",
+   "id": "s14",
+   "who": "awa",
+   "at": 154.3,
+   "zh": "月亮。三十八萬公里，光走一秒多。",
+   "en": "The Moon. 384,000 kilometers. Light takes just over a second.",
+   "es": "La Luna. 384.000 kilómetros. La luz tarda poco más de un segundo.",
+   "tag": "[soft] "
+  },
+  {
+   "v": "long",
+   "id": "s16",
+   "who": "awa",
+   "at": 174.3,
+   "zh": "太陽。它的光，要八分鐘才到地球。",
+   "en": "The Sun. Its light takes eight minutes to reach Earth.",
+   "es": "El Sol. Su luz tarda ocho minutos en llegar a la Tierra.",
+   "tag": "[soft] "
+  },
+  {
+   "v": "long",
+   "id": "s18",
+   "who": "awa",
+   "at": 194.3,
+   "zh": "整個太陽系。地球，已經小到看不見了。",
+   "en": "The whole solar system. Earth is too small to see now.",
+   "es": "Todo el sistema solar. La Tierra ya es demasiado pequeña para verla.",
+   "tag": "[soft] "
+  },
+  {
+   "v": "long",
+   "id": "s21",
+   "who": "awa",
+   "at": 224.3,
+   "zh": "一光年。光要走一整年。",
+   "en": "One light-year. Light travels a whole year to cross it.",
+   "es": "Un año luz. La luz viaja un año entero para cruzarlo.",
+   "tag": "[soft] "
+  },
+  {
+   "v": "long",
+   "id": "s22",
+   "who": "awa",
+   "at": 234.3,
+   "zh": "最近的恆星，南門二，四光年多。",
+   "en": "The nearest stars, Alpha Centauri. A little over four light-years.",
+   "es": "Las estrellas más cercanas, Alfa Centauri. Algo más de cuatro años luz.",
+   "tag": "[soft] "
+  },
+  {
+   "v": "long",
+   "id": "s24",
+   "who": "awa",
+   "at": 254.3,
+   "zh": "如果你分心了，沒關係。下一口氣，再回來。",
+   "en": "If your mind wandered, that's okay. Come back on the next breath.",
+   "es": "Si te distrajiste, no pasa nada. Vuelve en la próxima respiración.",
+   "tag": "[soft] "
+  },
+  {
+   "v": "long",
+   "id": "s26",
+   "who": "awa",
+   "at": 274.3,
+   "zh": "銀河系，十萬光年寬。我們在這裡。",
+   "en": "The Milky Way. A hundred thousand light-years across. We're here.",
+   "es": "La Vía Láctea. Cien mil años luz de ancho. Estamos aquí.",
+   "tag": "[soft] "
+  },
+  {
+   "v": "long",
+   "id": "s28",
+   "who": "awa",
+   "at": 294.3,
+   "zh": "仙女座星系，兩百五十萬光年，正慢慢朝我們靠近。",
+   "en": "Andromeda. Two and a half million light-years away, slowly coming our way.",
+   "es": "Andrómeda. A dos millones y medio de años luz, acercándose despacio.",
+   "tag": "[soft] "
+  },
+  {
+   "v": "long",
+   "id": "s30",
+   "who": "awa",
+   "at": 314.3,
+   "zh": "星系連成一張網。每一個光點，都是一整個銀河。",
+   "en": "Galaxies form a web. Every dot is a whole galaxy.",
+   "es": "Las galaxias forman una red. Cada punto es una galaxia entera.",
+   "tag": "[soft] "
+  },
+  {
+   "v": "long",
+   "id": "e1",
+   "who": "awa",
+   "at": 335.0,
+   "zh": "到了。這是我們看得到的全部，九百三十億光年。",
+   "en": "We're here. Everything we can see. Ninety-three billion light-years.",
+   "es": "Llegamos. Todo lo que podemos ver. Noventa y tres mil millones de años luz.",
+   "tag": "[whisper] "
+  },
+  {
+   "v": "long",
+   "id": "e2",
+   "who": "awa",
+   "at": 343.5,
+   "zh": "答案是：三十一口氣。",
+   "en": "The answer: thirty-one breaths.",
+   "es": "La respuesta: treinta y una respiraciones.",
+   "tag": "[happy] "
+  },
+  {
+   "v": "long",
+   "id": "e3",
+   "who": "awa",
+   "at": 348.0,
+   "zh": "我的煩惱，沒有變小……",
+   "en": "My worries didn't get any smaller...",
+   "es": "Mis preocupaciones no se hicieron más pequeñas...",
+   "tag": "[soft] "
+  },
+  {
+   "v": "long",
+   "id": "e4",
+   "who": "awa",
+   "at": 352.6,
+   "zh": "是我看見的世界，變大了。",
+   "en": "...the world I can see got bigger.",
+   "es": "...el mundo que puedo ver se hizo más grande.",
+   "tag": "[soft] "
+  },
+  {
+   "v": "long",
+   "id": "e5",
+   "who": "awa",
+   "at": 358.0,
+   "zh": "現在，我們回家。吐氣，往回走。",
+   "en": "Now let's go home. Breathe out, and head back.",
+   "es": "Ahora volvamos a casa. Exhala, y de regreso.",
+   "tag": "[calm] ",
+   "zh_say": "現在，我們回家。土氣，往回走。"
+  },
+  {
+   "v": "long",
+   "id": "h1",
+   "who": "awa",
+   "at": 384.3,
+   "zh": "經過銀河……經過太陽……",
+   "en": "Past the galaxy... past the Sun...",
+   "es": "Pasando la galaxia... pasando el Sol...",
+   "tag": "[whisper] "
+  },
+  {
+   "v": "long",
+   "id": "h2",
+   "who": "awa",
+   "at": 404.3,
+   "zh": "地球……小島……海……",
+   "en": "Earth... the island... the sea...",
+   "es": "La Tierra... la isla... el mar...",
+   "tag": "[whisper] "
+  },
+  {
+   "v": "long",
+   "id": "f1",
+   "who": "awa",
+   "at": 425.5,
+   "zh": "歡迎回來。",
+   "en": "Welcome back.",
+   "es": "Bienvenido de vuelta.",
+   "tag": "[whisper] "
+  },
+  {
+   "v": "long",
+   "id": "f2",
+   "who": "awa",
+   "at": 429.0,
+   "zh": "下次腦袋太擠的時候，吐一口氣，往外看大十倍。",
+   "en": "Next time your head feels crowded, breathe out, and look ten times wider.",
+   "es": "La próxima vez que tu cabeza esté llena, exhala y mira diez veces más lejos.",
+   "tag": "[soft] ",
+   "zh_say": "下次腦袋太擠的時候，土一口氣，往外看大十倍。"
+  },
+  {
+   "v": "long",
+   "id": "f3",
+   "who": "awa",
+   "at": 438.0,
+   "zh": "下一次，我們往裡面走，走到比原子還小。",
+   "en": "Next time, we go inward. Smaller than an atom.",
+   "es": "La próxima vez, vamos hacia adentro. Más pequeño que un átomo.",
+   "tag": "[curious] "
+  },
+  {
+   "v": "long",
+   "id": "f4",
+   "who": "awa",
+   "at": 444.5,
+   "zh": "訂閱 FeelFul，一起去。",
+   "en": "Subscribe to FeelFul, and come along.",
+   "es": "Suscríbete a FeelFul y ven con nosotros.",
+   "tag": "[happy] ",
+   "zh_say": "訂閱 Feel Full，一起去。"
+  },
+  {
+   "v": "short",
+   "id": "q1",
+   "who": "awa",
+   "at": 0.3,
+   "zh": "這是你肺裡的一個氣泡。",
+   "en": "This is an air sac in your lung.",
+   "es": "Esto es un saco de aire en tu pulmón.",
+   "tag": "[whisper] "
+  },
+  {
+   "v": "short",
+   "id": "q2",
+   "who": "awa",
+   "at": 3.2,
+   "zh": "吐六口氣，看到整個宇宙。",
+   "en": "Six breaths out, and you'll see the whole universe.",
+   "es": "Seis exhalaciones y verás todo el universo.",
+   "tag": "[soft] ",
+   "zh_say": "土六口氣，看到整個宇宙。"
+  },
+  {
+   "v": "short",
+   "id": "q3",
+   "who": "awa",
+   "at": 54.3,
+   "zh": "這是全部。你的煩惱沒變小，是世界變大了。",
+   "en": "That's everything. Your worries didn't shrink. The world got bigger.",
+   "es": "Eso es todo. Tus preocupaciones no se encogieron. El mundo se hizo más grande.",
+   "tag": "[whisper] "
+  }
+ ],
+ "titles": {
+  "en": "Breathe Out, Zoom Out ✨ From One Breath to the Edge of the Universe in 31 Exhales | FeelFul",
+  "zh": "吐一口氣，世界大十倍 ✨ 從肺泡到宇宙邊緣，31 口氣的呼吸練習｜FeelFul 呼吸練習電玩",
+  "es": "Exhala y aléjate ✨ De un alveolo al borde del universo en 31 respiraciones | FeelFul"
+ },
+ "desc": {
+  "zh": "🫁 一個用「吐氣」旅行的呼吸練習：吸氣 4 秒，停在原地；吐氣 6 秒，我們看到的世界就大十倍。從你肺裡的一個肺泡出發，經過小章魚 Awaluz7、夜海、小島、地球、月亮、太陽系、最近的恆星、銀河、仙女座，一直到可觀測宇宙的邊緣——猜猜看要幾口氣？\n\n0:00 從一個肺泡開始\n0:24 每吐一口氣，大十倍\n0:54 Awaluz7 的臉\n1:34 小島\n2:14 地球\n2:34 月亮\n2:54 太陽與太陽系\n3:44 光年與最近的恆星\n4:34 銀河系\n4:54 仙女座\n5:14 宇宙網\n5:34 可觀測宇宙（答案）\n5:58 6 口氣回家\n7:05 下一趟：往裡面走\n\n📏 尺度都是真實的：肺泡約 0.2 毫米（成人約 4.8 億個，Ochs 等 2004）、地球直徑 12,742 公里、地月距離 38.4 萬公里、太陽光到地球約 8 分 20 秒、南門二 4.37 光年、銀河系約 10 萬光年、仙女座約 250 萬光年、可觀測宇宙直徑約 930 億光年。畫面上天體的位置與方向為示意。\n\n🧠 為什麼看大的東西會讓人平靜一點？心理學把它叫「敬畏感（awe）」：研究發現，人在面對很大的事物時，比較會覺得「自己小小的」（Bai 等，2017）。這支影片不是治療，只是陪你換個尺度看看。\n\n※ 吐氣慢慢的、不用憋氣；頭暈就恢復自然呼吸。\n\n👉 訂閱 FeelFul，深呼吸，用遊戲學習：https://www.youtube.com/@FeelFul?sub_confirmation=1\n\n#呼吸練習 #放鬆 #宇宙 #睡前 #焦慮 #冥想 #FeelFul",
+  "en": "🫁 A breathing exercise that travels on your exhale. Breathe in for 4 and stay put; breathe out for 6 and the world we see gets ten times bigger. Start inside a single air sac in your lung, then pass Awaluz7 the tiny octopus, the night sea, an island, Earth, the Moon, the solar system, the nearest stars, the Milky Way and Andromeda — all the way to the edge of the observable universe. How many breaths do you think it takes?\n\n0:00 Starting inside one air sac\n0:24 Each breath out: 10× bigger\n0:54 Awaluz7's face\n1:34 The island\n2:14 Earth\n2:34 The Moon\n2:54 The Sun & solar system\n3:44 Light-years & the nearest stars\n4:34 The Milky Way\n4:54 Andromeda\n5:14 The cosmic web\n5:34 The observable universe (the answer)\n5:58 Six breaths home\n7:05 Next: going inward\n\n📏 The scales are real: an alveolus is about 0.2 mm (adults have roughly 480 million — Ochs et al., 2004); Earth is 12,742 km across; the Moon is 384,400 km away; sunlight takes about 8 min 20 s to reach us; Alpha Centauri is 4.37 light-years away; the Milky Way is about 100,000 light-years wide; Andromeda is about 2.5 million light-years away; the observable universe is about 93 billion light-years across. Positions and directions on screen are illustrative.\n\n🧠 Why does looking at something huge feel calming? Psychologists call it awe: studies find that people feel a \"smaller self\" in front of vast things (Bai et al., 2017). This isn't therapy — just a change of scale for a few minutes.\n\n※ Breathe out slowly, no breath-holding. If you feel dizzy, go back to normal breathing.\n\n👉 Subscribe to FeelFul — breathe deep, learn through play: https://www.youtube.com/@FeelFul?sub_confirmation=1\n\n#breathingexercise #relaxing #universe #powerstoscale #sleep #anxiety #meditation #FeelFul",
+  "es": "🫁 Un ejercicio de respiración que viaja con tu exhalación. Inhala 4 y quédate; exhala 6 y el mundo que vemos se hace diez veces más grande. Empezamos dentro de un alveolo de tu pulmón y pasamos por Awaluz7, el pulpito, el mar nocturno, una isla, la Tierra, la Luna, el sistema solar, las estrellas más cercanas, la Vía Láctea y Andrómeda, hasta el borde del universo observable. ¿Cuántas respiraciones crees que hacen falta?\n\n0:00 Desde un alveolo\n0:24 Cada exhalación: 10× más grande\n0:54 La cara de Awaluz7\n1:34 La isla\n2:14 La Tierra\n2:34 La Luna\n2:54 El Sol y el sistema solar\n3:44 Años luz y estrellas cercanas\n4:34 La Vía Láctea\n4:54 Andrómeda\n5:14 La red cósmica\n5:34 El universo observable (la respuesta)\n5:58 Seis respiraciones a casa\n7:05 Próximo: hacia adentro\n\n📏 Las escalas son reales (alveolo ≈ 0,2 mm; ~480 millones en un adulto, Ochs et al. 2004; Tierra 12.742 km; Luna 384.400 km; luz del Sol ≈ 8 min 20 s; Alfa Centauri 4,37 años luz; Vía Láctea ≈ 100.000 años luz; Andrómeda ≈ 2,5 millones de años luz; universo observable ≈ 93.000 millones de años luz). Posiciones ilustrativas.\n\n🧠 Asombro (awe): ante algo enorme, nos sentimos \"más pequeños\" (Bai et al., 2017). No es terapia.\n\n※ Exhala despacio, sin retener el aire. Si te mareas, respira normal.\n\n👉 Suscríbete a FeelFul: https://www.youtube.com/@FeelFul?sub_confirmation=1\n\n#respiracion #relajacion #universo #meditacion #FeelFul"
+ },
+ "short_titles": {
+  "en": "Breathe Out 6 Times and See the Whole Universe 🌌 #shorts",
+  "zh": "吐 6 口氣，看到整個宇宙 🌌 從肺泡到宇宙邊緣 #shorts",
+  "es": "Exhala 6 veces y verás todo el universo 🌌 #shorts"
+ }
+}

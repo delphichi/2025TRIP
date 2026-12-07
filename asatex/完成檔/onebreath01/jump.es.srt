@@ -1,0 +1,44 @@
+1
+00:00:00,300 --> 00:00:05,000
+Segundos exhalando = metros de altura
+
+2
+00:00:05,000 --> 00:00:09,000
+Salto 1 · Aire8 · inhala, agáchate
+
+3
+00:00:09,000 --> 00:00:16,000
+Acompáñalo: inhala por la nariz y tararea “Mmm—” con la boca cerrada
+
+4
+00:00:16,000 --> 00:00:20,000
+Salto 2 · Calmar4 · inhala, agáchate
+
+5
+00:00:20,000 --> 00:00:28,000
+6 segundos — síguelo, o elige otro pulpo
+
+6
+00:00:28,000 --> 00:00:32,000
+Salto 3 · Sereno6 · inhala, agáchate
+
+7
+00:00:32,000 --> 00:00:41,000
+7 segundos — ¿mareo? Para y respira normal
+
+8
+00:00:41,000 --> 00:00:45,000
+Salto 4 · Awaluz7 · inhala, agáchate
+
+9
+00:00:45,000 --> 00:00:55,000
+Awaluz7: 8 tentáculos, 8 segundos, 8 metros
+
+10
+00:00:55,000 --> 00:00:59,000
+Sin ganadores: tu altura es tu puntaje
+
+11
+00:00:59,000 --> 00:01:03,000
+Comenta: ¿cuántos metros saltaste?
+

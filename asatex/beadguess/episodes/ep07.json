@@ -1,0 +1,62 @@
+{
+ "ep": 7,
+ "slug": "stocking",
+ "answer": [
+  "聖誕襪",
+  "A Christmas stocking",
+  "Una bota navideña"
+ ],
+ "pattern": "ep07_stocking.txt",
+ "table": "#1f3f5c",
+ "board": "#d4dde3",
+ "peg": "#eef2f5",
+ "colors": {
+  "Y": "#f7cf3a",
+  "H": "#fbf6ee",
+  "R": "#d9302c"
+ },
+ "order": [
+  "Y",
+  "H",
+  "R"
+ ],
+ "names": {
+  "Y": [
+   "黃色",
+   "yellow",
+   "amarillo"
+  ],
+  "H": [
+   "白色",
+   "white",
+   "blanco"
+  ],
+  "R": [
+   "紅色",
+   "red",
+   "rojo"
+  ]
+ },
+ "hints": [
+  [
+   "一顆小黃星……？",
+   "A tiny yellow star…?",
+   "¿Una estrellita…?"
+  ],
+  [
+   "白色的邊……",
+   "White edges…",
+   "Bordes blancos…"
+  ],
+  [
+   "最後一口，揭曉！",
+   "Last one — reveal!",
+   "¡Última: revelación!"
+  ]
+ ],
+ "titles": {
+  "zh": "專注呼吸｜吸4吐6・猜猜我拼什麼？3D 拼豆猜圖 EP7 🎄 🐙 FeelFul",
+  "en": "Focus Breathing | 4-6 — Guess the Bead Picture! 3D Perler Puzzle EP7 🎄 🐙 FeelFul",
+  "es": "Respiración para concentrarse | 4-6: ¡Adivina el dibujo de cuentas! EP7 🎄 🐙 FeelFul"
+ }
+}

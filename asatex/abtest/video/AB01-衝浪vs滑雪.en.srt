@@ -1,0 +1,61 @@
+1
+00:00:00,100 --> 00:00:02,950
+Surf or ski? Try both breaths, then choose.
+
+2
+00:00:03,000 --> 00:00:04,450
+First, feel your heartbeat. Remember how fast it is.
+
+3
+00:00:04,500 --> 00:00:06,450
+A, surf: in 4, out 4. B, ski: in 4, out 8. Which one feels calmer?
+
+4
+00:00:06,500 --> 00:00:10,450
+Surf · breath 1
+In 4, paddle up the wave
+
+5
+00:00:10,500 --> 00:00:14,450
+Out 4, ride down the wave
+
+6
+00:00:14,500 --> 00:00:18,450
+Surf · breath 2
+In 4, paddle up the wave
+
+7
+00:00:18,500 --> 00:00:22,450
+Out 4, ride down the wave
+
+8
+00:00:22,500 --> 00:00:23,950
+Switch to B, ski: a longer out-breath, count to 8.
+
+9
+00:00:24,000 --> 00:00:27,950
+Ski · breath 1
+In 4, stand tall
+
+10
+00:00:28,000 --> 00:00:35,950
+Out 8, crouch and glide
+
+11
+00:00:36,000 --> 00:00:39,950
+Ski · breath 2
+In 4, stand tall
+
+12
+00:00:40,000 --> 00:00:47,950
+Out 8, crouch and glide
+
+13
+00:00:48,000 --> 00:00:51,450
+Feel your heartbeat again. Which one felt calmer?
+
+14
+00:00:51,500 --> 00:00:56,000
+Comment A or B!
+Give yourself one minute to breathe.
+

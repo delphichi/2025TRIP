@@ -1,0 +1,211 @@
+1
+00:00:02,609 --> 00:00:06,472
+Octopus Roam · Taipei: 6 paradas en un día, 6 sellos para coleccionar
+
+2
+00:00:06,522 --> 00:00:09,080
+Ruta de hoy: 1. Templo Longshan · Mañana
+
+3
+00:00:09,130 --> 00:00:11,689
+Ruta de hoy: 2. Casa Roja de Ximen · Media mañana
+
+4
+00:00:11,739 --> 00:00:14,298
+Ruta de hoy: 3. Salón Conmemorativo de Chiang Kai-shek · Mediodía
+
+5
+00:00:14,348 --> 00:00:16,907
+Ruta de hoy: 4. Teleférico de Maokong · Tarde
+
+6
+00:00:16,957 --> 00:00:19,515
+Ruta de hoy: 5. Puente de los Enamorados de Tamsui · Atardecer
+
+7
+00:00:19,565 --> 00:00:22,124
+Ruta de hoy: 6. Taipei 101 · Noche
+
+8
+00:00:22,174 --> 00:00:24,733
+Practica una respiración: inhala durante 4 pasos
+
+9
+00:00:24,783 --> 00:00:28,646
+Exhala durante 6 pasos
+
+10
+00:00:28,696 --> 00:00:31,254
+¡Vamos!
+
+11
+00:00:31,300 --> 00:00:36,467
+Buenos días, Taipéi: inhala 4 pasos, exhala 6
+
+12
+00:00:59,996 --> 00:01:05,163
+El gato del callejón nos sigue
+
+13
+00:01:18,257 --> 00:01:23,424
+Llegamos: templo Longshan
+
+14
+00:01:24,126 --> 00:01:29,293
+Próxima parada: Casa Roja de Ximen
+
+15
+00:01:30,000 --> 00:01:35,167
+Buenos días, Ximending: inhala 4 pasos, exhala 6
+
+16
+00:01:56,087 --> 00:02:01,254
+Las burbujas de un artista callejero flotan sobre nosotros
+
+17
+00:02:16,957 --> 00:02:22,124
+Llegamos: Casa Roja de Ximen
+
+18
+00:02:22,826 --> 00:02:27,993
+Próxima parada: Salón Conmemorativo de Chiang Kai-shek
+
+19
+00:02:28,700 --> 00:02:33,867
+Buenas tardes, Taipéi: inhala 4 pasos, exhala 6
+
+20
+00:02:42,396 --> 00:02:47,563
+Cruzamos la puerta de la Plaza de la Libertad
+
+21
+00:02:53,483 --> 00:02:58,650
+Qué plaza tan grande: alguien vuela una cometa
+
+22
+00:03:07,830 --> 00:03:12,998
+Última respiración: un paso, un escalón
+
+23
+00:03:15,657 --> 00:03:20,824
+Llegamos: Salón Conmemorativo de Chiang Kai-shek
+
+24
+00:03:21,526 --> 00:03:26,693
+Próxima parada: Teleférico de Maokong
+
+25
+00:03:27,400 --> 00:03:32,567
+Buenas tardes, Maokong: inhala 4 pasos, exhala 6, por el sendero del té
+
+26
+00:03:41,748 --> 00:03:46,915
+Arriba, los teleféricos pasan despacio
+
+27
+00:03:53,487 --> 00:03:58,654
+El aroma del té de la casa de té
+
+28
+00:03:58,704 --> 00:04:03,872
+A lo lejos se ve el Taipei 101
+
+29
+00:04:14,357 --> 00:04:19,524
+Llegamos: Teleférico de Maokong
+
+30
+00:04:20,226 --> 00:04:25,393
+Próxima parada: Puente de los Enamorados de Tamsui
+
+31
+00:04:26,100 --> 00:04:31,267
+Buenas tardes, Tamsui: inhala 4 pasos, exhala 6, junto al río
+
+32
+00:04:39,143 --> 00:04:44,311
+Puestos de comida de la calle vieja, bien calientes
+
+33
+00:04:49,578 --> 00:04:54,746
+Una gaviota vuela con nosotros
+
+34
+00:05:02,622 --> 00:05:07,789
+El sol se está hundiendo en el mar
+
+35
+00:05:13,057 --> 00:05:18,224
+Llegamos: Puente de los Enamorados de Tamsui
+
+36
+00:05:18,926 --> 00:05:24,093
+Próxima parada: Taipei 101
+
+37
+00:05:24,800 --> 00:05:29,967
+Buenas noches, Taipéi: inhala 4 pasos, exhala 6, por la pasarela hasta el 101
+
+38
+00:05:37,843 --> 00:05:43,011
+Las luces de los coches fluyen bajo nuestros pies
+
+39
+00:05:48,278 --> 00:05:53,446
+Con cada exhalación se ilumina una sección del 101
+
+40
+00:06:01,322 --> 00:06:06,489
+El último tramo: mira hacia arriba
+
+41
+00:06:11,757 --> 00:06:16,924
+Llegamos: Taipei 101
+
+42
+00:06:17,626 --> 00:06:22,793
+Taipéi: ¡los 6 sellos completos!
+
+43
+00:06:23,500 --> 00:06:26,059
+El paseo de hoy
+
+44
+00:06:26,435 --> 00:06:28,667
++1 sello · Templo Longshan · Mañana
+
+45
+00:06:29,043 --> 00:06:31,276
++1 sello · Casa Roja de Ximen · Media mañana
+
+46
+00:06:31,652 --> 00:06:33,885
++1 sello · Salón Conmemorativo de Chiang Kai-shek · Mediodía
+
+47
+00:06:34,261 --> 00:06:36,493
++1 sello · Teleférico de Maokong · Tarde
+
+48
+00:06:36,870 --> 00:06:39,102
++1 sello · Puente de los Enamorados de Tamsui · Atardecer
+
+49
+00:06:39,478 --> 00:06:41,711
++1 sello · Taipei 101 · Noche
+
+50
+00:06:41,761 --> 00:06:45,624
+¡Los 6 sellos completos!
+
+51
+00:06:45,674 --> 00:06:48,233
+Una última respiración juntos: inhala durante 4 pasos
+
+52
+00:06:48,283 --> 00:06:52,146
+Exhala durante 6 pasos
+
+53
+00:06:55,130 --> 00:06:58,667
+¿A dónde vamos ahora? Comenta tu ciudad: el próximo álbum de sellos podría ser el tuyo

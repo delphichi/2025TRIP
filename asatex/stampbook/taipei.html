@@ -1,0 +1,67 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- v3（11/27）：龍山寺重畫＋郵票下方寫地名。
+     〈章魚漫遊・城市集郵〉台北郵冊靜態示意（2026-11-27）
+     每座城 6 枚郵票＝6 個景點；示意狀態：01–03 已蓋章（彩色）、04 正在蓋郵戳、05–06 灰色未解鎖。
+     郵票畫風＝我們的網版印刷風（平塗＋黑墨線＋顆粒），不照參考 App 的灰階寫實插畫。 -->
+<style>html,body{margin:0;background:#000}svg{display:block}</style>
+<script src="../品牌/角色標準/awaluz7.js"></script>
+<script src="taipei_stamps.js"></script>
+</head><body>
+<svg id="S" xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080"></svg>
+<script>
+const STATE = ['done', 'done', 'done', 'stamping', 'locked', 'locked'];
+// 郵票：齒孔邊（白紙＋邊緣挖半圓）＋圖＋編號
+function stamp(i, x, y, rot) {
+  const w = 340, h = 290, st = STATE[i], g = st === 'locked';
+  let s = `<g transform="translate(${x},${y}) rotate(${rot},${w / 2},${h / 2})" filter="url(#shadow)">`;
+  s += `<rect width="${w}" height="${h}" fill="${g ? '#efe9dc' : CREAM}"/>`;
+  for (let k = 0; k <= 17; k++) s += `<circle cx="${k * w / 17}" cy="0" r="7" fill="${PAPER}"/><circle cx="${k * w / 17}" cy="${h}" r="7" fill="${PAPER}"/>`;
+  for (let k = 0; k <= 14; k++) s += `<circle cx="0" cy="${k * h / 14}" r="7" fill="${PAPER}"/><circle cx="${w}" cy="${k * h / 14}" r="7" fill="${PAPER}"/>`;
+  s += `<g transform="translate(20,20)"><clipPath id="c${i}"><rect width="300" height="240"/></clipPath><g clip-path="url(#c${i})" ${g ? 'filter="url(#gray)" opacity=".7"' : ''}>${ART[i]()}</g>`;
+  s += `<rect width="300" height="240" fill="none" stroke="${K}" stroke-width="3"/></g>`;
+  s += txt(30, 284, `0${i + 1}`, 22, g ? '#9a9286' : '#b8312a', 'start', 800) + txt(w - 26, 284, SPOTS[i].split('・')[0], 20, g ? '#9a9286' : K, 'end', 600);
+  if (g) s += `<g opacity=".85"><circle cx="${w / 2}" cy="140" r="34" fill="${CREAM}" stroke="#9a9286" stroke-width="3"/><path d="M${w / 2 - 12},146 h24 v18 h-24 Z M${w / 2 - 8},146 v-10 a8,8 0 0 1 16,0 v10" fill="none" stroke="#9a9286" stroke-width="4"/></g>`;
+  s += '</g>';
+  // 郵戳：已蓋＝淡紫圓戳；正在蓋＝深色、微放大、旁邊有印章
+  if (st !== 'locked') {
+    const cx = x + w - 54, cy = y + 56, now = st === 'stamping', col = now ? '#5b2a7a' : '#6b3a6a', op = now ? .95 : .85;
+    s += `<g transform="rotate(-14,${cx},${cy})" opacity="${op}" filter="url(#ink)"><circle cx="${cx}" cy="${cy}" r="52" fill="none" stroke="${col}" stroke-width="4"/><circle cx="${cx}" cy="${cy}" r="40" fill="none" stroke="${col}" stroke-width="2"/>
+      ${txt(cx, cy - 8, 'TAIPEI', 15, col, 'middle', 800)}${txt(cx, cy + 14, '2026.12', 14, col, 'middle', 700)}
+      ${[0, 1, 2].map(k => `<path d="M${cx + 56},${cy - 14 + k * 14} q20,-8 40,0 t40,0" stroke="${col}" stroke-width="3" fill="none"/>`).join('')}</g>`;
+    if (now) s += `<g transform="translate(${cx + 70},${cy - 150}) rotate(18)" filter="url(#shadow)"><rect x="-26" y="0" width="52" height="70" rx="12" fill="#c8553d"/><rect x="-40" y="70" width="80" height="22" rx="4" fill="#6b3a26"/><circle cx="0" cy="-8" r="20" fill="#e8b13a"/></g>` +
+      [...Array(8)].map((_, k) => { const a = k / 8 * 6.283; return `<path d="M${cx + Math.cos(a) * 64},${cy + Math.sin(a) * 64} L${cx + Math.cos(a) * 80},${cy + Math.sin(a) * 80}" stroke="#e8b13a" stroke-width="5" stroke-linecap="round"/>` }).join('');
+  }
+  return s;
+}
+// ── 郵冊（攤開兩頁）──
+out.push(`<rect width="${W}" height="${H}" fill="#5a3b2c"/>`);
+out.push(`<rect x="40" y="40" width="1840" height="1000" rx="18" fill="#7a2f2a" filter="url(#shadow)"/>`);
+out.push(`<rect x="66" y="58" width="890" height="964" fill="${PAPER}"/><rect x="964" y="58" width="890" height="964" fill="${PAPER}"/>`);
+out.push(`<rect x="940" y="58" width="40" height="964" fill="url(#dots)" opacity=".12"/>`);
+// 左頁：封面標題＋清單
+out.push(txt(120, 130, '章魚漫遊', 40, '#b8312a', 'start', 800));
+out.push(txt(120, 255, '台北', 96, K, 'start', 900));
+out.push(txt(120, 305, '一天走 6 站・吸 4 步 吐 6 步', 32, '#5a4e44', 'start', 600));
+out.push(`<path d="M120,340 H880" stroke="${K}" stroke-width="2" stroke-dasharray="4 8"/>`);
+out.push(`<path d="M104,398 V${398 + 5 * 76}" stroke="#d6402f" stroke-width="10" stroke-linecap="round"/>`);
+SPOTS.forEach((n, i) => { const y = 410 + i * 76, st = STATE[i];
+  out.push(`<circle cx="104" cy="${y - 12}" r="13" fill="${st === 'locked' ? '#fff' : '#d6402f'}" stroke="#d6402f" stroke-width="5"/>`);
+  out.push(txt(135, y, `0${i + 1}.`, 30, '#b8312a', 'start', 800) + txt(198, y, n, 34, st === 'locked' ? '#9a9286' : K, 'start', 700));
+  const lab = st === 'done' ? '已蓋章' : st === 'stamping' ? '蓋章中…' : '還沒走到', bg = st === 'done' ? '#3fa596' : st === 'stamping' ? '#e8b13a' : '#ddd5c6';
+  out.push(`<rect x="700" y="${y - 34}" width="170" height="46" rx="23" fill="${bg}"/>` + txt(785, y - 3, lab, 24, st === 'locked' ? '#7a7266' : '#fff', 'middle', 700));
+  out.push(`<path d="M120,${y + 26} H880" stroke="#d9ccb2" stroke-width="2"/>`) });
+out.push(txt(120, 960, '從早到晚，每站最後一口氣吐完，就蓋一枚郵戳', 26, '#5a4e44', 'start', 500));
+// Awaluz7 拿著郵冊（左頁右下）
+out.push(`<g transform="translate(820,${1000 - 316 * .26}) scale(.26)">${awaluz7({ x: 0, y: 0, s: 1, f: 0, state: 'happy', pose: 'wave', fill: .3, lively: .6 })}</g>`);
+// 右頁：2×3 郵票
+const pos = [[1010, 95, -2], [1450, 90, 1.5], [1005, 445, 1], [1455, 440, -1.5], [1010, 795, -1], [1450, 790, 2]];
+// 第三列只放得下一半：郵票縮小排
+out.push(`<g transform="translate(980,0) scale(.84) translate(-980,0)">`);
+pos.forEach(([x, y, r], i) => out.push(stamp(i, x + 30, y, r)));
+out.push(`</g>`);
+out.push(`<rect width="${W}" height="${H}" filter="url(#paper)" style="mix-blend-mode:multiply" opacity=".28"/>`);
+out.push(`<rect x="1560" y="1000" width="330" height="44" rx="8" fill="#3a2f4a"/>` + txt(1725, 1030, '靜態示意・狀態：第 4 站蓋章中', 20, '#f6dfa8', 'middle', 500));
+document.getElementById('S').innerHTML = `<defs>${DEFS}</defs>` + out.join('\n');
+window.ready = true;
+</script></body></html>

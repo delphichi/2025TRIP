@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><title>海底躲避 影片</title>
+<style>
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#1b7fa6;font-family:'PingFang TC',sans-serif}
+canvas,svg{display:block;position:absolute;left:0;top:0}
+</style></head>
+<body>
+<svg id="v" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../品牌/角色標準/awaluz7.js"></script>
+<script type="module">
+// 運動呼吸 EP03〈海底躲避〉間歇呼吸 影片頁（2026-11-20）：window.setFrame(t)；?lang=en；?t=秒。世界＝dodge25d.html 分鏡，一次建好、障礙會動。
+// 每關 32 秒＝恢復 20（踏步、吸4吐6×2）→ 看時機 2（站穩、輕輕吸）→ 衝刺 10（原地快跑、吐2吸2 從吐開始）。全程不憋氣。時間軸跟 music/fitness03_music.py 一致。
+import * as THREE from '../park/vendor/three.module.js';
+const W = 1080, H = 1920, QS = new URLSearchParams(location.search), EN = QS.get('lang') === 'en';
+const SEG = 16, NO = 5, OBZ = k => -(k * SEG + 12), GOALZ = -(NO * SEG + 8), HP = k => OBZ(k) + (k === 2 ? 5.5 : 3.4), DE = k => OBZ(k) - 7;
+const T = { B0: 5, REP: 32, N: 5, REC: 20, HOLD: 2, DASH: 10 }; T.CL = T.B0 + T.REP * T.N; T.CA = T.CL + 6; T.TOTAL = T.CA + 3.5;
+window.TOTAL = T.TOTAL;
+const RUN = { a0: [44, 10, 26, 4, 36, 22], curl: [210, 120, 190, 110, 200, 150], len: [.95, 1.05, .9, 1.05, .95, 1], dy: -10, sq: 1, rot: 0 };
+const RUNM = { ...RUN, a0: [...RUN.a0].reverse(), curl: [...RUN.curl].reverse(), len: [...RUN.len].reverse() };
+const DASH = { a0: [20, 8, 4, 4, 8, 20], curl: [60, 50, 40, 40, 50, 60], len: [1.2, 1.25, 1.3, 1.3, 1.25, 1.2], dy: -20, sq: 1.04, rot: 0 };
+const DASH2 = { a0: [34, 4, 14, 2, 22, 10], curl: [110, 40, 90, 30, 100, 60], len: [1.1, 1.3, 1.15, 1.3, 1.1, 1.25], dy: -26, sq: 1.05, rot: 0 };
+
+const L = EN ? {
+  pill: 'Breath Fitness', rep: ['Level ', ' / 5'], rec: (io, n) => `Recover · ${io ? 'In' : 'Out'} ${n}`, hold: n => `Watch · Breathe in ${n}`, dash: (io, n) => `Sprint · ${io ? 'In' : 'Out'} ${n}`,
+  lab: { rec: 'Recover · March', hold: 'Watch · Still', dash: 'Sprint · Run' }, labfs: 26, left: (ph, s) => `${ph} · ${s}s left`, phn: { rec: 'Recover', hold: 'Watch', dash: 'Sprint' },
+  wait: 'Wait…', go: 'GO!', waitfs: 40,
+  subs: [['March in place · walk slowly to the first pufferfish', 'The pufferfish puffed up · wait for it to shrink', 'It shrank · sprint past it!'],
+    ['The clam opens and closes · breathe with it', 'The shells are shut · wait a moment', 'The clam door opens · go!'],
+    ['A coral arch ahead · walk slowly', 'The anchors are swinging · time it', 'Sprint between the two anchors'],
+    ['Halfway · walking slower is fine', 'Two pufferfish puff up together · wait', 'They both shrank · through the middle!'],
+    ['Last level · recover well', 'The giant clam is shut · one last wait', 'The giant clam opens · final sprint!']],
+  ep: 'BREATH FITNESS · EP03', title: 'REEF DODGE', tsz: 100, sub: 'Dodge 5 obstacles with the octopus · pufferfish, clams, swinging anchors', sfs: 24,
+  iv: 'Interval breathing · 32 s × 5 levels', i: ['Recover 20s · in 4 out 6', 'Watch 2s · in', 'Sprint 10s · out 2 in 2'], ifs: 22,
+  safe: 'Do it in place · no breath holding, even when sprinting · tired? just walk', safefs: 23,
+  done: ['5 intervals done!', 'Recovered 5 times · sprinted 5 times'], cardA: 'Breathe in · Dream out', cardB: 'Breath Fitness · Reef Dodge', ask: 'Which level was hardest? Tell me!', askfs: 40,
+} : {
+  pill: '運動呼吸 · 躲避', rep: ['第 ', ' / 5 關'], rec: (io, n) => `恢復 · ${io ? '吸' : '吐'} ${n}`, hold: n => `看時機 · 吸 ${n}`, dash: (io, n) => `衝刺 · ${io ? '吸' : '吐'} ${n}`,
+  lab: { rec: '恢復 · 踏步', hold: '看時機 · 站穩', dash: '衝刺 · 快跑' }, labfs: 30, left: (ph, s) => `${ph} 還剩 ${s} 秒`, phn: { rec: '恢復', hold: '看時機', dash: '衝刺' },
+  wait: '等一下…', go: '衝！', waitfs: 40,
+  subs: [['原地踏步 · 慢慢走到第一隻河豚', '河豚吸飽氣脹大了 · 等它消氣', '河豚消氣了 · 從旁邊衝過去'],
+    ['大蚌一開一合 · 跟著它呼吸', '蚌殼關起來了 · 等一下', '蚌門打開 · 衝！'],
+    ['前面是珊瑚拱門 · 慢慢走', '錨盪過來了 · 看準時機', '從兩支錨中間衝過去'],
+    ['一半了 · 走慢一點也可以', '兩隻河豚一起脹大 · 等', '一起消氣了 · 從中間衝！'],
+    ['最後一關 · 好好恢復', '巨蚌關著 · 最後一次等', '巨蚌門打開 · 最後衝刺！']],
+  ep: '運動呼吸 · EP03', title: '海底躲避', tsz: 110, sub: '跟著章魚躲過 5 關 · 河豚、大蚌、擺盪的錨', sfs: 34,
+  iv: '間歇呼吸 · 每關 32 秒 × 5 關', i: ['恢復 20 秒 吸4吐6', '看時機 2 秒 吸', '衝刺 10 秒 吐2吸2'], ifs: 28,
+  safe: '原地做就好 · 衝刺也不憋氣 · 累了就用走的', safefs: 26,
+  done: ['5 組間歇完成！', '恢復 5 次 · 衝刺 5 次'], cardA: '深呼吸，用遊戲學習', cardB: '運動呼吸 · 海底躲避', ask: '哪一關最難躲？留言告訴我', askfs: 46,
+};
+
+const fr = x => x - Math.floor(x), R = i => fr(Math.sin(i * 12.9898 + 4.1) * 43758.5453);
+const lerp = (a, b, u) => a + (b - a) * u, clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), sm = u => u * u * (3 - 2 * u);
+const nz = (a, b) => Math.sin(a * 1.3 + b * .7) * .5 + Math.sin(a * 2.9 - b * 1.7) * .25 + Math.sin(a * .37 + b * 2.3) * .35;
+const V3 = THREE.Vector3;
+const LV0 = k => T.B0 + k * T.REP, DS = k => LV0(k) + T.REC + T.HOLD;   // 第 k 關開始／衝刺開始
+const openAt = (k, t) => sm(clamp((t - DS(k)) / .7));                  // 障礙在衝刺開始時打開
+
+// ═════ 章魚在哪 ═════
+function octoAt(t) {
+  if (t < T.B0) return { ph: 'intro', k: 0, tp: t, x: 0, z: 6, y: .12 };
+  const k = Math.min(NO - 1, Math.floor((t - T.B0) / T.REP)), tl = t - LV0(k);
+  if (tl < T.REC) { const z0 = k ? DE(k - 1) : 6, u = .3 * sm(tl / T.REC) + .7 * tl / T.REC, io = (tl % 10) < 4;
+    return { ph: 'rec', k, tp: tl, io, n: io ? Math.floor(tl % 10) + 1 : Math.floor(tl % 10 - 4) + 1, x: 0, z: lerp(z0, HP(k), u), y: .12 + .07 * Math.abs(Math.sin(tl * Math.PI * 1.8)) }; }
+  if (tl < T.REC + T.HOLD) { const tp = tl - T.REC; return { ph: 'hold', k, tp, io: true, n: Math.floor(tp) + 1, x: 0, z: HP(k), y: .12 }; }
+  const tp = tl - T.REC - T.HOLD, u = (tp < .6 ? tp * tp / 1.2 : tp - .3) / 9.7, z = lerp(HP(k), DE(k), u), c = Math.floor(tp / 2), io = c % 2 === 1;
+  return { ph: 'dash', k, tp, io, n: Math.floor(tp % 2) + 1, x: k === 0 ? -1.0 * Math.exp(-(((z - OBZ(0)) / 2.6) ** 2)) : 0, z, y: .12 + .12 * Math.abs(Math.sin(tp * Math.PI * 3.2)) };
+}
+
+// ═════ 3D 世界（一次建好）═════
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(W, H); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.15; renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; document.body.prepend(renderer.domElement);
+const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(55, W / H, .1, 300);
+const tex = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; };
+const M = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: .8, ...o });
+const scr = v => { const p = v.clone().project(camera); return [(p.x + 1) / 2 * W, (1 - p.y) / 2 * H]; };
+const cast = m => { m.castShadow = m.receiveShadow = true; return m; };
+scene.background = tex(4, 512, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#d8fff4'); gr.addColorStop(.25, '#7fe0d8'); gr.addColorStop(.55, '#2a9cb8'); gr.addColorStop(1, '#0d4f78'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+scene.fog = new THREE.FogExp2(0x3aa8c0, .028);
+scene.add(new THREE.HemisphereLight(0xe0fff8, 0x2a5a6a, 1.5));
+const sun = new THREE.DirectionalLight(0xfff6e0, 2.0); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -25, right: 25, top: 25, bottom: -25, near: 1, far: 120 }); scene.add(sun); scene.add(sun.target);
+const sand = tex(512, 512, (g, w, h) => { g.fillStyle = '#e6d6a8'; g.fillRect(0, 0, w, h); for (let i = 0; i < 6000; i++) { g.fillStyle = R(i) < .5 ? `rgba(255,250,230,${.3 * R(i + 1)})` : `rgba(150,130,90,${.25 * R(i + 2)})`; g.fillRect(R(i + 3) * w, R(i + 4) * h, 2, 2); }
+  g.strokeStyle = 'rgba(255,255,240,.5)'; g.lineWidth = 4; for (let i = 0; i < 60; i++) { const x = R(i + 9) * w, y = R(i + 19) * h, r = 18 + 26 * R(i + 29); g.beginPath(); g.ellipse(x, y, r, r * .7, R(i) * 3, 0, 6.3); g.stroke(); } });
+sand.wrapS = sand.wrapT = THREE.RepeatWrapping; sand.repeat.set(30, 30);
+{ const geo = new THREE.PlaneGeometry(200, 200, 120, 120); geo.rotateX(-Math.PI / 2); const P = geo.attributes.position;
+  for (let i = 0; i < P.count; i++) { const x = P.getX(i), z = P.getZ(i); P.setY(i, Math.abs(x) < 2.6 ? -.02 : .5 * clamp((Math.abs(x) - 2.6) / 6) * (1 + nz(x * .2, z * .2))); }
+  geo.computeVertexNormals(); const m = new THREE.Mesh(geo, M(0xffffff, { map: sand })); m.position.z = -50; m.receiveShadow = true; scene.add(m); }
+const path = tex(256, 1024, (g, w, h) => { g.fillStyle = '#f4ead0'; g.fillRect(0, 0, w, h); for (let y = 0; y < h; y += 64) for (let x = (y / 64) % 2 ? -32 : 0; x < w; x += 64) { g.fillStyle = `hsl(40,${30 + 20 * R(x + y)}%,${78 + 8 * R(x * y + 1)}%)`; g.beginPath(); g.roundRect(x + 3, y + 3, 58, 58, 14); g.fill(); } });
+path.wrapT = THREE.RepeatWrapping; path.repeat.set(1, 26);
+{ const m = new THREE.Mesh(new THREE.PlaneGeometry(4, 120), M(0xffffff, { map: path, roughness: .9 })); m.rotation.x = -Math.PI / 2; m.position.set(0, .01, -50); m.receiveShadow = true; scene.add(m); }
+for (let z = 6; z > -110; z -= .9) for (const s of [-1, 1]) { const r = .35 + .2 * R(z * 7 + s), b = cast(new THREE.Mesh(new THREE.DodecahedronGeometry(r, 1), M(new THREE.Color().setHSL(.55, .15, .55 + .15 * R(z + s)), { flatShading: true }))); b.position.set(s * (2.3 + .2 * R(z * 3)), r * .5, z + .3 * R(z * 5)); scene.add(b); }
+const CC = [0xff7fa6, 0xffa25c, 0xb48bff, 0x5fd6c8, 0xffd25c], sway = [];
+for (let i = 0; i < 70; i++) { const s = i % 2 ? 1 : -1, x = s * (3.4 + 5 * R(i)), z = 6 - R(i + 3) * 110, c = CC[i % 5], g = new THREE.Group();
+  if (i % 3 === 0) for (let j = 0; j < 7; j++) { const h = .6 + 1.2 * R(i * 9 + j), t = cast(new THREE.Mesh(new THREE.CylinderGeometry(.08, .14, h, 7), M(c, { emissive: c, emissiveIntensity: .12 }))); const a = j * .9; t.position.set(Math.cos(a) * .35, h / 2, Math.sin(a) * .35); t.rotation.set(Math.sin(a) * .4, 0, Math.cos(a) * .4); g.add(t); }
+  else if (i % 3 === 1) { const b = cast(new THREE.Mesh(new THREE.SphereGeometry(.7 + .5 * R(i), 18, 12), M(c, { roughness: .95 }))); b.scale.y = .7; b.position.y = .35; g.add(b); }
+  else { for (let j = 0; j < 5; j++) { const f = cast(new THREE.Mesh(new THREE.CircleGeometry(.6 + .4 * R(i + j), 12), M(c, { side: THREE.DoubleSide }))); f.position.set((j - 2) * .25, .7 + .3 * R(j), 0); f.rotation.set(-.3 + .6 * R(i * j), j * .6, 0); g.add(f); } sway.push(g); g.userData.n = i; }
+  g.position.set(x, 0, z); scene.add(g); }
+const rays = [];
+{ const RAY = tex(64, 256, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+  for (let i = 0; i < 16; i++) { const m = new THREE.Mesh(new THREE.PlaneGeometry(1 + R(i) * 2, 30), new THREE.MeshBasicMaterial({ map: RAY, color: 0xfff6d0, transparent: true, opacity: .1 + .08 * R(i + 2), blending: THREE.AdditiveBlending, depthWrite: false, fog: false, side: THREE.DoubleSide }));
+    m.position.set(-9 + 18 * R(i + 5), 12, 4 - 90 * R(i + 7)); m.rotation.z = .2; m.userData.o = m.material.opacity; scene.add(m); rays.push(m); } }
+
+// ── 障礙（建一次，每格改狀態）──
+function puffer(k) {
+  const g = new THREE.Group(), spikes = [];
+  const body = cast(new THREE.Mesh(new THREE.SphereGeometry(1, 32, 24), M(0xffd66a, { roughness: .5 }))); g.add(body);
+  g.add(new THREE.Mesh(new THREE.SphereGeometry(1.002, 32, 24, 0, 6.29, 1.9, 1.3), M(0xfff6e0, { roughness: .6 })));
+  for (let i = 0; i < 26; i++) { const a = R(i + k) * 6.28, b = Math.acos(2 * R(i + 40 + k) - 1), n = new V3(Math.sin(b) * Math.cos(a), Math.cos(b), Math.sin(b) * Math.sin(a));
+    if (n.z > .55 && Math.abs(n.y) < .5) continue; const sp = new THREE.Mesh(new THREE.ConeGeometry(.07, .4, 5), M(0xe8a83a)); sp.position.copy(n); sp.quaternion.setFromUnitVectors(new V3(0, 1, 0), n); g.add(sp); spikes.push(sp); }
+  for (const s of [-1, 1]) { const e = new THREE.Mesh(new THREE.SphereGeometry(.24, 16, 12), M(0xffffff, { roughness: .3 })); e.position.set(s * .38, .32, .82); g.add(e); const p = new THREE.Mesh(new THREE.SphereGeometry(.13, 12, 10), M(0x1a1030, { roughness: .2 })); p.position.set(s * .4, .32, 1.0); g.add(p);
+    const fin = new THREE.Mesh(new THREE.CircleGeometry(.3, 10), M(0xffb84a, { side: THREE.DoubleSide })); fin.position.set(s * .98, 0, .1); fin.rotation.y = s * 1.2; g.add(fin); }
+  const mouth = new THREE.Mesh(new THREE.TorusGeometry(.1, .04, 8, 16), M(0xd06a3a)); mouth.position.set(0, -.08, 1.0); g.add(mouth);
+  const tail = new THREE.Mesh(new THREE.ConeGeometry(.3, .5, 4), M(0xffb84a)); tail.rotation.x = Math.PI / 2; tail.position.set(0, 0, -1.1); g.add(tail);
+  for (let i = 0; i < 8; i++) { const sp = new THREE.Mesh(new THREE.SphereGeometry(.07, 8, 6), M(0xc88a2a)); const a = 1 + i * .4; sp.position.set(Math.cos(a) * .7, .5 + .2 * Math.sin(i), -Math.sin(a) * .5); g.add(sp); }
+  scene.add(g); return { g, spikes };
+}
+function setPuffer(P, x, z, inflate, t, n) {
+  const r = lerp(.55, 1.85, inflate); P.g.scale.setScalar(r); P.g.position.set(x, r + .2 + .15 * Math.sin(t * 1.3 + n), z);
+  P.spikes.forEach(s => s.scale.y = (.18 + .22 * inflate) / .4); P.g.rotation.y = lerp(x > 0 ? -1.2 : 1.2, x > 0 ? -.35 : .35, inflate) + .1 * Math.sin(t * .9 + n);
+}
+function clamGate(z, big) {
+  const s = big ? 1.5 : 1, halves = [];
+  for (const side of [-1, 1]) { const g = new THREE.Group();
+    const shell = cast(new THREE.Mesh(new THREE.SphereGeometry(2.2 * s, 32, 16, 0, Math.PI, 0, Math.PI), M(big ? 0xc89bff : 0x8fd0e8, { roughness: .45, side: THREE.DoubleSide })));
+    const P = shell.geometry.attributes.position; for (let i = 0; i < P.count; i++) { const x = P.getX(i), y = P.getY(i), zz = P.getZ(i), a = Math.atan2(y, x); const k = 1 + .06 * Math.cos(a * 14); P.setXYZ(i, x * k, y * k, zz * .45); } shell.geometry.computeVertexNormals();
+    shell.rotation.y = side > 0 ? -Math.PI / 2 : Math.PI / 2; g.add(shell);
+    const lip = new THREE.Mesh(new THREE.TorusGeometry(2.2 * s, .08, 8, 40, Math.PI), M(0xffffff, { roughness: .3 })); lip.rotation.y = Math.PI / 2; lip.rotation.z = -Math.PI / 2; g.add(lip);
+    g.userData = { side, s }; g.position.z = z; scene.add(g); halves.push(g); }
+  let pearl = null; if (big) { pearl = new THREE.Mesh(new THREE.SphereGeometry(.35, 24, 16), new THREE.MeshStandardMaterial({ color: 0xfff1c8, emissive: 0xffe08a, emissiveIntensity: 1, toneMapped: false })); pearl.position.set(0, 4.2, z); scene.add(pearl); }
+  return { halves, pearl };
+}
+const setClam = (C, open) => C.halves.forEach(g => { const { side, s } = g.userData; g.position.x = side * lerp(1.1 * s, 3.2 * s, open); g.rotation.y = side * lerp(0, .9, open); });
+function anchors(z) {
+  const arch = cast(new THREE.Mesh(new THREE.TorusGeometry(4.2, .45, 12, 40, Math.PI), M(0xff8f7a, { flatShading: true, roughness: .9 }))); arch.position.set(0, 0, z); scene.add(arch);
+  return [-1.3, 1.3].map(x => { const g = new THREE.Group();
+    for (let i = 0; i < 9; i++) { const l = new THREE.Mesh(new THREE.TorusGeometry(.13, .04, 6, 12), M(0x8a8f9a, { metalness: .6, roughness: .4 })); l.position.y = -.25 * i; l.rotation.y = i % 2 ? Math.PI / 2 : 0; g.add(l); }
+    const sh = cast(new THREE.Mesh(new THREE.CylinderGeometry(.1, .1, 1.6, 10), M(0x5a6070, { metalness: .6, roughness: .4 }))); sh.position.y = -3.0; g.add(sh);
+    const arm = cast(new THREE.Mesh(new THREE.TorusGeometry(.75, .11, 8, 24, Math.PI), M(0x5a6070, { metalness: .6, roughness: .4 }))); arm.rotation.z = Math.PI; arm.position.y = -3.6; g.add(arm);
+    for (const s of [-1, 1]) { const tip = new THREE.Mesh(new THREE.ConeGeometry(.18, .35, 4), M(0x5a6070, { metalness: .6 })); tip.position.set(s * .75, -3.5, 0); g.add(tip); }
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(.22, .06, 8, 16), M(0x5a6070, { metalness: .6 })); ring.position.y = -2.15; g.add(ring);
+    g.position.set(x, 4.2, z); scene.add(g); return g; });
+}
+{ const z = GOALZ, arch = cast(new THREE.Mesh(new THREE.TorusGeometry(3.4, .5, 14, 40, Math.PI), M(0xffb84a, { emissive: 0xff8a20, emissiveIntensity: .25 }))); arch.position.set(0, 0, z); scene.add(arch);
+  for (let i = 0; i < 12; i++) { const a = i / 11 * Math.PI, c = CC[i % 5], b = new THREE.Mesh(new THREE.SphereGeometry(.28, 12, 10), M(c, { emissive: c, emissiveIntensity: .5 })); b.position.set(Math.cos(a) * 3.4, Math.sin(a) * 3.4, z + .4); scene.add(b); } }
+const PF0 = puffer(0), PF3a = puffer(7), PF3b = puffer(13), CL1 = clamGate(OBZ(1), false), ANC = anchors(OBZ(2)), CL4 = clamGate(OBZ(4), true);
+const pulse = t => .88 + .12 * Math.sin(2 * Math.PI * t / 3.2);       // 河豚自己也在呼吸
+const clamCycle = (k, t) => { const tl = t - LV0(k); if (tl >= T.REC) return 0; return .75 * (.5 - .5 * Math.cos(2 * Math.PI * tl / 5)); };
+function obstacles(t) {
+  { const o = openAt(0, t); setPuffer(PF0, lerp(.6, 1.6, o), OBZ(0), (1 - o) * pulse(t), t, 0); }
+  { const o = openAt(3, t); setPuffer(PF3a, lerp(-.9, -1.9, o), OBZ(3), (1 - o) * pulse(t + .4), t, 7); setPuffer(PF3b, lerp(.9, 1.9, o), OBZ(3) - 1.5, (1 - o) * pulse(t + 1.1), t, 13); }
+  setClam(CL1, Math.max(openAt(1, t), clamCycle(1, t))); setClam(CL4, Math.max(openAt(4, t), clamCycle(4, t)));
+  if (CL4.pearl) CL4.pearl.position.y = 4.2 + .12 * Math.sin(t * 2);
+  // 錨：一直擺；第 3 關衝刺時盪到兩邊停住讓路，章魚過了再擺
+  const osc = .55 * Math.sin(2 * Math.PI * t / 2.6), dp = t - DS(2), hold = dp < 0 ? 0 : dp < .6 ? sm(dp / .6) : dp < 4.5 ? 1 : 1 - sm(clamp((dp - 4.5) / 1));
+  const a = lerp(osc, -.6, hold); ANC[0].rotation.z = a; ANC[1].rotation.z = -a * .9;
+  sway.forEach(g => g.rotation.z = .06 * Math.sin(t * .8 + g.userData.n));
+  rays.forEach((m, i) => m.material.opacity = m.userData.o * (.75 + .25 * Math.sin(t * .5 + i)));
+}
+
+// ═════ 2D ═════
+let out = ''; const add = s => out += s;
+const txt = (x, y, s, fs, col = '#2b2150', w = 900) => `<text x="${x}" y="${y}" text-anchor="middle" font-size="${fs}" font-weight="${w}" fill="${col}">${s}</text>`;
+const DEFS = `<defs><radialGradient id="glow"><stop offset="0" stop-color="#ffe04a" stop-opacity=".95"/><stop offset=".4" stop-color="#ffe04a" stop-opacity=".45"/><stop offset="1" stop-color="#ffe04a" stop-opacity="0"/></radialGradient>
+  <linearGradient id="cb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a9cb8"/><stop offset="1" stop-color="#0b3566"/></linearGradient></defs>`;
+function bubbles(t) { for (let i = 0; i < 40; i++) { const y = 1900 - fr(R(i + 50) + t * (.03 + .03 * R(i + 2))) * 1800, x = R(i) * 1080 + 20 * Math.sin(t + i); add(`<circle cx="${x}" cy="${y}" r="${3 + 8 * R(i + 9)}" fill="none" stroke="#fff" stroke-width="2" opacity="${.15 + .35 * R(i + 4)}"/>`); } }
+function world2d(t, o) {
+  bubbles(t);
+  if (o.ph === 'hold' || (o.ph === 'dash' && o.tp < 1)) { const [x, y] = scr(new V3(0, o.k === 2 ? 4.9 : o.k === 4 ? 4.9 : 4.2, OBZ(o.k))), yy = Math.max(y, 380);
+    if (o.ph === 'hold') { const a = clamp(o.tp / .25), sc = .8 + .2 * sm(a); add(`<g opacity="${a}" transform="translate(${x} ${yy}) scale(${sc})"><rect x="-130" y="-66" width="260" height="76" rx="38" fill="#9b7bff" opacity=".94"/>${txt(0, -14, L.wait, L.waitfs, '#fff')}</g>`); }
+    else { const a = 1 - o.tp, sc = 1 + .4 * o.tp; add(`<g opacity="${a}" transform="translate(${x} ${yy}) scale(${sc})"><rect x="-110" y="-66" width="220" height="76" rx="38" fill="#ff8a4c"/>${txt(0, -14, L.go, 44, '#fff')}</g>`); } }
+  if (o.k === 4 && t > DS(4) - 2) { const [x, y] = scr(new V3(0, 4.2, OBZ(4))); if (y > 0) add(`<circle cx="${x}" cy="${y}" r="${80 + 10 * Math.sin(t * 4)}" fill="url(#glow)"/>`); }
+  const O = new V3(o.x, o.y, o.z), [fx, fy] = scr(O), ppu = fy - scr(O.clone().add(new V3(0, 1, 0)))[1], s7 = ppu / 147 * .3;
+  const [sx, sy] = scr(new V3(o.x, .1, o.z)); add(`<ellipse cx="${sx}" cy="${sy}" rx="${120 * s7 / .42}" ry="${22 * s7 / .42}" fill="#0a3040" opacity=".25"/>`);
+  if (o.ph === 'dash') { const v = clamp(o.tp / .6) * clamp((10 - o.tp) / .8);
+    for (let i = 0; i < 9; i++) { const x = fx - 300 + i * 75 + 20 * R(i), dy = fr(t * 2.5 + R(i)) * 160; add(`<line x1="${x}" y1="${fy - 300 - 120 * R(i) + dy}" x2="${x}" y2="${fy + 20 - 60 * R(i) + dy}" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity="${.45 * v}"/>`); }
+    for (let j = 0; j < 22; j++) { const age = fr(t * 1.4 + j / 22), [bx, by] = [fx + (R(j + 80) - .5) * 160 * (1 + age), fy - 40 - 140 * age + 120 * age * age]; add(`<circle cx="${bx}" cy="${by + 80 * age}" r="${(5 + 10 * R(j + 40)) * (1 + .6 * age)}" fill="#e8f7ff" fill-opacity=".2" stroke="#fff" stroke-width="3" opacity="${.8 * (1 - age) * v}"/>`); } }
+  if (o.ph === 'rec') for (let i = 0; i < 5; i++) { const age = fr(o.tp * 1.8 + i / 5); add(`<circle cx="${fx + (R(i) - .5) * 200 * s7 / .42}" cy="${fy + 6 + age * 30}" r="${(6 + 10 * R(i + 4)) * (.5 + age)}" fill="#f4ead0" opacity="${.45 * (1 - age)}"/>`); }
+  let pose, st, fill;
+  if (o.ph === 'intro') { pose = aw7PoseAt([[0, 'idle'], [1, 'wave'], [2.6, 'wave'], [3.4, 'idle']], t); st = 'happy'; fill = .5; }
+  else if (o.ph === 'rec') { pose = aw7Tween(RUN, RUNM, .5 + .5 * Math.sin(o.tp * Math.PI * 1.8)); const c = o.tp % 10; st = o.io ? 'in' : 'out'; fill = o.io ? lerp(.3, 1, sm(c / 4)) : lerp(1, .3, sm((c - 4) / 6)); }
+  else if (o.ph === 'hold') { pose = aw7Tween(RUN, 'crouch', o.tp / .5); st = 'in'; fill = lerp(.4, .8, o.tp / 2); }
+  else { pose = aw7Tween(DASH, DASH2, .5 + .5 * Math.sin(o.tp * Math.PI * 3.2)); st = o.io ? 'in' : 'out'; const c = o.tp % 2 / 2; fill = o.io ? lerp(.3, .9, c) : lerp(.9, .3, c); }
+  add(awaluz7({ state: st, view: 'back', x: fx, y: fy - 335 * s7, s: s7, f: t * 30, fill, pose }));
+}
+function stick(pose, x, y, col, k = 1, alt = 0) {
+  const J = {
+    march: alt ? { h: [0, -168], legs: [[[0, -58], [-2, -10], [-2, 40], [22, 40]], [[0, -58], [30, -52], [24, -4]]], arms: [[[0, -132], [-14, -100], [-10, -70]], [[0, -132], [14, -100], [10, -70]]], body: [[0, -142], [0, -58]] }
+      : { h: [0, -168], legs: [[[0, -58], [30, -52], [24, -4]], [[0, -58], [-2, -10], [-2, 40], [22, 40]]], arms: [[[0, -132], [14, -100], [10, -70]], [[0, -132], [-14, -100], [-10, -70]]], body: [[0, -142], [0, -58]] },
+    hold: { h: [0, -168], legs: [[[0, -58], [-14, -8], [-16, 40], [6, 40]], [[0, -58], [14, -8], [16, 40], [38, 40]]], arms: [[[0, -132], [-28, -96], [-30, -60]], [[0, -132], [28, -96], [30, -60]]], body: [[0, -142], [0, -58]] },
+    jog: alt ? { h: [14, -166], legs: [[[4, -58], [-14, -14], [-30, 30], [-8, 34]], [[4, -58], [40, -48], [30, 0]]], arms: [[[8, -132], [-16, -104], [-30, -122]], [[8, -132], [32, -108], [52, -128]]], body: [[10, -142], [4, -58]] }
+      : { h: [14, -166], legs: [[[4, -58], [40, -48], [30, 0]], [[4, -58], [-14, -14], [-30, 30], [-8, 34]]], arms: [[[8, -132], [32, -108], [52, -128]], [[8, -132], [-16, -104], [-30, -122]]], body: [[10, -142], [4, -58]] },
+  }[pose];
+  const P = ([a, b]) => `${x + a * k},${y + b * k}`, pl = pts => `<polyline points="${pts.map(P).join(' ')}"/>`;
+  return `<g stroke="${col}" stroke-width="${12 * k}" stroke-linecap="round" stroke-linejoin="round" fill="none">${pl(J.body)}${J.legs.map(pl).join('')}${J.arms.map(pl).join('')}</g><circle cx="${x + J.h[0] * k}" cy="${y + J.h[1] * k}" r="${22 * k}" fill="${col}"/>` + (pose === 'jog' ? [0, 1, 2].map(i => `<line x1="${x - 60 * k}" y1="${y - (130 - i * 40) * k}" x2="${x - 100 * k}" y2="${y - (130 - i * 40) * k}" stroke="${col}" stroke-width="${7 * k}" stroke-linecap="round" opacity=".6"/>`).join('') : '');
+}
+const PH = { rec: ['#3fc48a', 'march', T.REC, '#1f8a5a'], hold: ['#9b7bff', 'hold', T.HOLD, '#6a4fd0'], dash: ['#ff8a4c', 'jog', T.DASH, '#c25a1e'] };
+function hud(t, o) {
+  const goal = o.ph === 'goal';
+  add(`<rect x="40" y="64" width="300" height="64" rx="32" fill="#ffffff" opacity=".9"/>${txt(190, 108, L.pill, 32)}<rect x="250" y="150" width="580" height="190" rx="40" fill="rgba(10,50,80,.45)"/>`);
+  if (o.ph !== 'intro') add(`<text x="540" y="230" text-anchor="middle" font-weight="900" fill="#fff" style="paint-order:stroke" stroke="rgba(0,40,70,.55)" stroke-width="10"><tspan font-size="40">${L.rep[0]}</tspan><tspan font-size="92">${goal ? 5 : o.k + 1}</tspan><tspan font-size="44" fill="#e8fff8">${L.rep[1]}</tspan></text>`);
+  const seg = [['#3fc48a', 66, T.REC], ['#9b7bff', 8, T.HOLD], ['#ff8a4c', 34, T.DASH]], ph = { rec: 0, hold: 1, dash: 2 }[o.ph] ?? -1;
+  let x = 290; for (let k = 0; k < 5; k++) { seg.forEach(([c, w, d], j) => { const done = goal || k < o.k || (k === o.k && j < ph), now = !goal && k === o.k && j === ph, h = now ? 26 : 14, y = now ? 266 : 272;
+    add(`<rect x="${x}" y="${y}" width="${w - 3}" height="${h}" rx="7" fill="${c}" opacity="${done ? 1 : .3}" ${now ? 'stroke="#fff" stroke-width="3"' : ''}/>`);
+    if (now) add(`<rect x="${x}" y="${y}" width="${(w - 3) * clamp(o.tp / d)}" height="${h}" rx="7" fill="${c}"/>`); x += w; }); x += 4; }
+  if (ph >= 0) { const d = seg[ph][2], left = Math.ceil(d - o.tp - 1e-6); add(txt(540, 325, L.left(L.phn[o.ph], left), 26, '#e8fff8', 800)); }
+  else if (goal) add(txt(540, 325, '★ ★ ★ ★ ★', 26, '#ffd23a'));
+  if (o.ph === 'intro' || goal) return;
+  const [col, pose, dur, dark] = PH[o.ph], prog = clamp(o.tp / dur);
+  const title = o.ph === 'rec' ? L.rec(o.io, o.n) : o.ph === 'hold' ? L.hold(o.n) : L.dash(o.io, o.n), sub = L.subs[o.k][{ rec: 0, hold: 1, dash: 2 }[o.ph]];
+  const ca = o.k === 0 && o.ph === 'rec' ? clamp(o.tp / .3) : 1, alt = Math.floor(o.tp * (o.ph === 'dash' ? 3.2 : 1.8)) % 2;
+  add(`<g opacity="${ca}"><rect x="130" y="1600" width="820" height="200" rx="40" fill="#ffffff" opacity=".94"/>${txt(540, 1680, title, 56, dark)}${txt(540, 1732, sub, 30, '#6b6190', 700)}
+    <rect x="200" y="1760" width="680" height="16" rx="8" fill="#e6e2f2"/><rect x="200" y="1760" width="${680 * prog}" height="16" rx="8" fill="${col}"/>
+    <rect x="806" y="1270" width="234" height="292" rx="34" fill="#ffffff" opacity=".9"/>${stick(pose, 916, 1462, col, .85, alt)}${txt(923, 1542, L.lab[o.ph], L.labfs)}</g>`);
+}
+function intro(t) {
+  const a = clamp(t / .4) * clamp((T.B0 - .1 - t) / .5), alt = Math.floor(t * 2) % 2;
+  add(`<g opacity="${a}"><rect x="90" y="330" width="900" height="600" rx="48" fill="#ffffff" opacity=".93"/>
+    ${txt(540, 430, L.ep, 36, '#6b6190', 700).replace('<text', '<text letter-spacing="8"')}${txt(540, 540, L.title, L.tsz)}${txt(540, 610, L.sub, L.sfs, '#6b6190', 700)}${txt(540, 665, L.iv, 30)}
+    ${stick('march', 240, 805, '#3fc48a', .72, alt)}${stick('hold', 540, 805, '#9b7bff', .72)}${stick('jog', 840, 805, '#ff8a4c', .72, Math.floor(t * 3.2) % 2)}
+    ${txt(250, 866, L.i[0], L.ifs, '#3fc48a')}${txt(540, 866, L.i[1], L.ifs, '#9b7bff')}${txt(830, 866, L.i[2], L.ifs, '#ff8a4c')}
+    ${txt(540, 908, L.safe, L.safefs, '#8a80a8', 700)}</g>`);
+}
+function goal2d(t) {
+  const ts = t - T.CL; bubbles(t);
+  const O = new V3(0, .12, GOALZ - 1.5), [fx, fy] = scr(O), ppu = fy - scr(O.clone().add(new V3(0, 1, 0)))[1], s7 = ppu / 147 * .3;
+  for (let i = 0; i < 26; i++) { const a = R(i + 7) * 6.28, v = 300 + 450 * R(i + 9), tt = ts - .3; if (tt < 0 || tt > 2.6) continue;
+    const x = fx + Math.cos(a) * v * tt * .7, y = fy - 320 + Math.sin(a) * v * tt * .5 - 300 * tt; add(`<circle cx="${x}" cy="${y}" r="${(8 + 12 * R(i)) * (1 + .3 * tt)}" fill="${['#ffd23a', '#ff8a4c', '#3fc48a', '#9b7bff', '#ff7fa6'][i % 5]}" stroke="#fff" stroke-width="3" opacity="${1 - tt / 2.6}"/>`); }
+  add(`<ellipse cx="${fx}" cy="${fy + 4}" rx="${120 * s7 / .42}" ry="${22 * s7 / .42}" fill="#0a3040" opacity=".25"/>`);
+  add(awaluz7({ state: 'happy', view: 'front', x: fx, y: fy - 335 * s7 - (ts < .7 ? 70 * Math.sin(Math.PI * ts / .7) : 0), s: s7, f: ts * 30, fill: .6, pose: aw7PoseAt([[0, 'jump'], [.7, 'crouch'], [1.1, 'wave'], [3, 'wave'], [3.6, 'stretch'], [4.4, 'wave']], ts) }));
+  const ca = clamp((ts - .6) / .4);
+  add(`<g opacity="${ca}"><rect x="130" y="1600" width="820" height="200" rx="40" fill="#ffffff" opacity=".94"/>${txt(540, 1690, L.done[0], 60)}${txt(540, 1750, L.done[1], 32, '#6b6190', 700)}</g>`);
+}
+function card(t) {
+  const a = clamp((t - T.CA) / .5);
+  add(`<g opacity="${a}"><rect width="1080" height="1920" fill="url(#cb)"/><image href="../品牌/logo-simple-color-whitevisor.svg" x="260" y="420" width="560" height="560"/>
+    ${txt(540, 1100, 'FeelFul', 96, '#fff')}${txt(540, 1180, L.cardA, 44, '#d8f6ff', 700)}${txt(540, 1250, L.cardB, 34, '#aee6ff', 700)}
+    <rect x="140" y="1420" width="800" height="130" rx="40" fill="#ffffff" opacity=".94"/>${txt(540, 1505, L.ask, L.askfs)}</g>`);
+}
+
+window.setFrame = async function (t) {
+  out = DEFS; obstacles(t);
+  let O;
+  if (t < T.CL) { const o = octoAt(t); O = new V3(o.x, o.y, o.z);
+    const sh = o.ph === 'dash' ? .04 * Math.sin(t * 37) * clamp(o.tp / .5) * clamp((10 - o.tp) / 1) : 0;
+    camera.position.set(o.x * .4 + .3 + sh, .12 + 3.0 + sh, o.z + 7.5 + (o.ph === 'dash' ? .6 * clamp(o.tp / 1) * clamp((10 - o.tp) / 1.5) : 0)); camera.lookAt(o.x * .4, .12 + 1.4, o.z - 8);
+    camera.fov = 55 + (o.ph === 'dash' ? 5 * clamp(o.tp / 1) * clamp((10 - o.tp) / 1.5) : 0); camera.updateProjectionMatrix();
+    sun.position.copy(O).add(new V3(-8, 30, -14)); sun.target.position.copy(O); renderer.render(scene, camera);
+    world2d(t, o); hud(t, o); if (t < T.B0) intro(t);
+    const fl = clamp(1 - (T.CL - t) / .35); if (fl > 0) add(`<rect width="1080" height="1920" fill="#fff" opacity="${fl}"/>`);
+  } else { const ts = t - T.CL; O = new V3(0, .12, GOALZ - 1.5);
+    camera.fov = 55; camera.updateProjectionMatrix(); camera.position.set(-.8 + .2 * ts, 2.6, O.z - 7 + .2 * ts); camera.lookAt(0, 1.8, O.z + 4);
+    sun.position.copy(O).add(new V3(-8, 30, -14)); sun.target.position.copy(O); renderer.render(scene, camera);
+    goal2d(t); hud(t, { ph: 'goal', k: 4 });
+    const fl = clamp(1 - ts / .4); if (fl > 0) add(`<rect width="1080" height="1920" fill="#fff" opacity="${fl}"/>`);
+    if (t >= T.CA) card(t); }
+  document.getElementById('v').innerHTML = out;
+  await new Promise(r => requestAnimationFrame(() => r()));
+};
+await new Promise(r => { const im = new Image(); im.onload = im.onerror = r; im.src = '../品牌/logo-simple-color-whitevisor.svg'; });
+await window.setFrame(+(QS.get('t') || 0));
+window.ready = true;
+</script>
+</body></html>

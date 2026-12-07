@@ -1,0 +1,92 @@
+1
+00:00:00,300 --> 00:00:04,900
+Gratitude Breathing · Block Island · Day 1 · Quest: make it through your first night · Win or fail, say thank you · In 4, out 6, no breath holding
+
+2
+00:00:05,000 --> 00:00:09,000
+① Gather · In 4 · Knock the tree three times
+
+3
+00:00:09,000 --> 00:00:15,000
+① Gather · Out 6 · Thank you, tree · ✓ Got wood
+
+4
+00:00:15,000 --> 00:00:19,000
+① Gather · In 4 · Tap the stone
+
+5
+00:00:19,000 --> 00:00:25,000
+① Gather · Out 6 · Thank you, stone · ✓ Got stone
+
+6
+00:00:25,000 --> 00:00:29,000
+② Craft · In 4 · Put materials in the grid
+
+7
+00:00:29,000 --> 00:00:35,000
+② Craft · Out 6 · Thank you, failure · ✗ Failed · wrong recipe
+
+8
+00:00:35,000 --> 00:00:39,000
+② Craft · In 4 · Try a new layout
+
+9
+00:00:39,000 --> 00:00:45,000
+② Craft · Out 6 · Thank you for trying again · ✓ Made a little shovel
+
+10
+00:00:45,000 --> 00:00:49,000
+③ Build · In 4 · Stack it block by block
+
+11
+00:00:49,000 --> 00:00:55,000
+③ Build · Out 6 · Thank you for showing me · ✗ A roof corner fell
+
+12
+00:00:55,000 --> 00:00:59,000
+③ Build · In 4 · Add a pillar, put the roof back
+
+13
+00:00:59,000 --> 00:01:05,000
+③ Build · Out 6 · Thank you, every block · ✓ The hut is done
+
+14
+00:01:05,000 --> 00:01:09,000
+④ Farm · In 4 · Till the soil, dig a channel
+
+15
+00:01:09,000 --> 00:01:15,000
+④ Farm · Out 6 · Thank you, water · ✗ Water ran wild, field flooded
+
+16
+00:01:15,000 --> 00:01:19,000
+④ Farm · In 4 · Fix the channel, sow seeds
+
+17
+00:01:19,000 --> 00:01:25,000
+④ Farm · Out 6 · Thank you, soil and water · ✓ Seeds sprouted
+
+18
+00:01:25,000 --> 00:01:29,000
+⑤ First Night · In 4 · Night falls, set a lamp
+
+19
+00:01:29,000 --> 00:01:35,000
+⑤ First Night · Out 6 · Thank you, light · ✓ First lamp is lit
+
+20
+00:01:35,000 --> 00:01:39,000
+⑤ First Night · In 4 · Sit down, look at your island
+
+21
+00:01:39,000 --> 00:01:45,000
+⑤ First Night · Out 6 · Thank you, wins and fails · ✓ Made it through the first night
+
+22
+00:01:45,300 --> 00:01:49,000
+10 breaths · 10 thank-yous · 3 failures · Day one, thank you
+
+23
+00:01:49,000 --> 00:01:52,500
+Day 2: what should we build? A Dock / B Garden / C Lighthouse · Tell me in the comments
+

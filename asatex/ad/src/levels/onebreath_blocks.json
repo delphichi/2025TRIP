@@ -1,0 +1,147 @@
+{
+ "fps": 30,
+ "total": 41.5,
+ "in": 4.0,
+ "res": 34.5,
+ "rounds": [
+  {
+   "id": "squid",
+   "n": 3,
+   "p0": 0,
+   "s": 5.0,
+   "ex": 9.0,
+   "end": 12.0,
+   "next": 13.5,
+   "drops": [
+    {
+     "L": "A",
+     "at": 10.0
+    },
+    {
+     "L": "B",
+     "at": 11.0
+    },
+    {
+     "L": "C",
+     "at": 12.0
+    }
+   ],
+   "done": null
+  },
+  {
+   "id": "octo",
+   "n": 5,
+   "p0": 0,
+   "s": 13.5,
+   "ex": 17.5,
+   "end": 22.5,
+   "next": 25.0,
+   "drops": [
+    {
+     "L": "A",
+     "at": 18.5
+    },
+    {
+     "L": "B",
+     "at": 19.5
+    },
+    {
+     "L": "C",
+     "at": 20.5
+    },
+    {
+     "L": "D",
+     "at": 21.5
+    },
+    {
+     "L": "E",
+     "at": 22.5
+    }
+   ],
+   "done": 22.5
+  },
+  {
+   "id": "squid",
+   "n": 3,
+   "p0": 3,
+   "s": 25.0,
+   "ex": 29.0,
+   "end": 32.0,
+   "next": 34.5,
+   "drops": [
+    {
+     "L": "D",
+     "at": 30.0
+    },
+    {
+     "L": "E",
+     "at": 31.0
+    }
+   ],
+   "done": 31.0
+  }
+ ],
+ "captions": [
+  {
+   "a": 0.3,
+   "b": 5,
+   "zh": "吐氣每 1 秒，放 1 塊",
+   "en": "One block for every second you breathe out",
+   "es": "Un bloque por cada segundo exhalando"
+  },
+  {
+   "a": 5.0,
+   "b": 9.0,
+   "zh": "Calmar4 · 吸氣，看下一塊",
+   "en": "Calmar4 · breathe in, look at the next block",
+   "es": "Calmar4 · inhala, mira el siguiente bloque"
+  },
+  {
+   "a": 9.0,
+   "b": 13.5,
+   "zh": "吐 3 秒 → 放 3 塊",
+   "en": "3 seconds out → 3 blocks",
+   "es": "3 segundos → 3 bloques"
+  },
+  {
+   "a": 13.5,
+   "b": 17.5,
+   "zh": "換 Awaluz7 · 跟牠一起吸 4 秒",
+   "en": "Awaluz7's turn · breathe in with it for 4",
+   "es": "Turno de Awaluz7 · inhala 4 segundos"
+  },
+  {
+   "a": 17.5,
+   "b": 25.0,
+   "zh": "吐 5 秒 → 一口氣拼完！",
+   "en": "5 seconds out → done in one breath!",
+   "es": "5 segundos → ¡listo en una respiración!"
+  },
+  {
+   "a": 25.0,
+   "b": 29.0,
+   "zh": "Calmar4 再吸一口",
+   "en": "Calmar4 takes one more breath",
+   "es": "Calmar4 respira una vez más"
+  },
+  {
+   "a": 29.0,
+   "b": 34.5,
+   "zh": "吐短的也拼得完，只是多呼吸幾次",
+   "en": "Short breaths finish too — just a few more of them",
+   "es": "Las respiraciones cortas también terminan"
+  },
+  {
+   "a": 34.5,
+   "b": 41.5,
+   "zh": "你吐幾秒？留言告訴我們",
+   "en": "How many seconds can you breathe out? Comment below",
+   "es": "¿Cuántos segundos exhalas? Comenta"
+  }
+ ],
+ "titles": {
+  "zh": "放鬆呼吸｜一口氣 你能拼幾塊？🐙 章魚方塊拼圖賽 · FeelFul",
+  "en": "Relaxing Breath | How Many Blocks in One Breath? 🐙 Octopus Block Puzzle · FeelFul",
+  "es": "Respiración relajante | ¿Cuántos bloques en una respiración? 🐙 Pulpos · FeelFul"
+ }
+}

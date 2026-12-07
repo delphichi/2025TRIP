@@ -1,0 +1,74 @@
+{
+ "ep": 2,
+ "slug": "fox",
+ "answer": [
+  "小狐狸",
+  "A little fox",
+  "Un zorrito"
+ ],
+ "pattern": "ep02_fox.txt",
+ "table": "#3fb6b0",
+ "colors": {
+  "P": "#f59ab5",
+  "K": "#1b1b1b",
+  "H": "#fbf6ee",
+  "O": "#f08a1c"
+ },
+ "order": [
+  "P",
+  "K",
+  "H",
+  "O"
+ ],
+ "names": {
+  "P": [
+   "粉紅",
+   "pink",
+   "rosa"
+  ],
+  "K": [
+   "黑色",
+   "black",
+   "negro"
+  ],
+  "H": [
+   "白色",
+   "white",
+   "blanco"
+  ],
+  "O": [
+   "橘色",
+   "orange",
+   "naranja"
+  ]
+ },
+ "hints": [
+  [
+   "兩對粉紅小點……？",
+   "Two pairs of pink dots…?",
+   "¿Dos pares de puntos rosa…?"
+  ],
+  [
+   "尖尖的黑色……",
+   "Pointy black bits…",
+   "Puntas negras…"
+  ],
+  [
+   "一張白白的臉？",
+   "A white face?",
+   "¿Una cara blanca?"
+  ],
+  [
+   "最後一口，揭曉！",
+   "Last one — reveal!",
+   "¡Última: revelación!"
+  ]
+ ],
+ "titles": {
+  "zh": "專注呼吸｜吸4吐6・猜猜我拼什麼？3D 拼豆猜圖 EP2 🐙 FeelFul",
+  "en": "Focus Breathing | 4-6 — Guess the Bead Picture! 3D Perler Puzzle EP2 🐙 FeelFul",
+  "es": "Respiración para concentrarse | 4-6: ¡Adivina el dibujo de cuentas! EP2 🐙 FeelFul"
+ },
+ "board": "#8ccfca",
+ "peg": "#b9e6e2"
+}

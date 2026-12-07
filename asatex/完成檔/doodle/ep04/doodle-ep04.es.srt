@@ -1,0 +1,60 @@
+1
+00:00:00,500 --> 00:00:10,200
+Toma un lápiz: ocho tentáculos
+
+2
+00:00:10,500 --> 00:00:14,500
+Inhala: aparece la cabeza
+
+3
+00:00:14,500 --> 00:00:20,500
+Exhala: recorre y pon la visera
+
+4
+00:00:20,500 --> 00:00:24,500
+Inhala: tentáculos 1-2
+
+5
+00:00:24,500 --> 00:00:30,500
+Exhala: fluye como cabello
+
+6
+00:00:30,500 --> 00:00:34,500
+Inhala: tentáculos 3-4
+
+7
+00:00:34,500 --> 00:00:40,500
+Exhala: hasta la punta
+
+8
+00:00:40,500 --> 00:00:44,500
+Inhala: tentáculos 5-6
+
+9
+00:00:44,500 --> 00:00:50,500
+Exhala: hasta la punta
+
+10
+00:00:50,500 --> 00:00:54,500
+Inhala: tentáculos 7-8
+
+11
+00:00:54,500 --> 00:01:00,500
+Exhala: hasta la punta
+
+12
+00:01:00,500 --> 00:01:04,500
+Inhala: escamas en la cabeza
+
+13
+00:01:04,500 --> 00:01:10,500
+Exhala: suben burbujas
+
+14
+00:01:10,500 --> 00:01:14,500
+Sombrea. ¿Cuál es tu favorito? 🐙
+
+15
+00:01:14,500 --> 00:01:18,000
+Otro dibujo la próxima vez
+

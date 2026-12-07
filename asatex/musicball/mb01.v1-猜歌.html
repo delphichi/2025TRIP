@@ -1,0 +1,72 @@
+<!doctype html><meta charset="utf-8">
+<!-- 章魚音樂階梯 EP01《Jingle Bells》（2026-12-03 用戶設計：每個階梯一個音，撥到哪個音 Awaluz7 跳到哪一階）
+     曲：James Lord Pierpont 1857（公有領域），副歌照原譜 C 大調 16 小節。逐格 setFrame(i)；?t=秒 看單格 -->
+<style>body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#0b1630}svg{position:fixed;inset:0}</style>
+<script src="../品牌/角色標準/awaluz7.js"></script>
+<svg id="sv" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script>
+const FPS=30,F="'PingFang TC','Noto Sans TC',sans-serif",INK='#3b2466';
+const BPM=108,BT=60/BPM,INTRO=3.2,PX=170,CX=330;
+// 旋律 [音高 0=Do(C4) 1=Re 2=Mi 3=Fa 4=Sol, 拍數]
+const C=0,D=1,E=2,Fa=3,G=4;
+const BARS=[[[E,1],[E,1],[E,2]],[[E,1],[E,1],[E,2]],[[E,1],[G,1],[C,1.5],[D,.5]],[[E,4]],
+[[Fa,1],[Fa,1],[Fa,1.5],[Fa,.5]],[[Fa,1],[E,1],[E,1],[E,.5],[E,.5]],[[E,1],[D,1],[D,1],[E,1]],[[D,2],[G,2]],
+[[E,1],[E,1],[E,2]],[[E,1],[E,1],[E,2]],[[E,1],[G,1],[C,1.5],[D,.5]],[[E,4]],
+[[Fa,1],[Fa,1],[Fa,1.5],[Fa,.5]],[[Fa,1],[E,1],[E,1],[E,.5],[E,.5]],[[G,1],[G,1],[Fa,1],[D,1]],[[C,4]]];
+const LYR=['Jingle bells, jingle bells, jingle all the way','Oh what fun it is to ride in a one-horse open sleigh, hey!','Jingle bells, jingle bells, jingle all the way','Oh what fun it is to ride in a one-horse open sleigh'];
+const NAME=['Do','Re','Mi','Fa','Sol'],COL=['#ff5a5f','#ff9f43','#ffd93d','#4cd97b','#38c6f4'],FREQ=[261.63,293.66,329.63,349.23,392];
+const N=[];let bb=0;BARS.forEach((bar,k)=>bar.forEach(([p,d])=>{N.push({p,d,b:bb,bar:k});bb+=d}));const TOTB=bb,SONG0=INTRO+BT,SONG1=SONG0+TOTB*BT,OUT=SONG1+1.2,TOTAL=OUT+4.8;
+window.TL={FPS,TOTAL,BPM,BT,SONG0,SONG1,OUT};
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ez=u=>{u=cl(u);return u*u*(3-2*u)},mix=(a,b,u)=>a+(b-a)*u,bk=u=>{u=cl(u);const c=1.9;return 1+(c+1)*Math.pow(u-1,3)+c*Math.pow(u-1,2)},R=v=>Math.round(v*10)/10;
+const tx=(s,x,y,z,c='#fff',w=900,a='middle',o=1)=>`<text x="${x}" y="${y}" font-family="${F}" font-size="${z}" font-weight="${w}" fill="${c}" text-anchor="${a}" opacity="${R(o)}">${s}</text>`;
+const st=(s,x,y,z,c='#fff',o=1)=>`<text x="${x}" y="${y}" font-family="${F}" font-size="${z}" font-weight="900" text-anchor="middle" fill="${c}" stroke="rgba(8,20,45,.9)" stroke-width="${R(z*.17)}" paint-order="stroke" stroke-linejoin="round" opacity="${R(o)}">${s}</text>`;
+const stepY=p=>1330-p*125,stepX=b=>b*PX;
+// 角色在世界座標的位置：落在每個音的開頭；長音先停住，最後一拍才跳
+function charAt(beat){
+  if(beat<0){return{x:stepX(0)+40-PX*1.2,y:stepY(N[0].p)+40,air:0,land:-1,u:0}}
+  let i=N.length-1;for(let k=0;k<N.length;k++)if(N[k].b>beat){i=k-1;break}
+  if(i<0)i=0;const n=N[i],nx=N[i+1];
+  if(!nx)return{x:stepX(n.b)+40,y:stepY(n.p),air:0,land:beat-n.b,i};
+  const j0=n.b+Math.max(0,n.d-1),u=cl((beat-j0)/(nx.b-j0));
+  if(beat<j0)return{x:stepX(n.b)+40+Math.min(1,(beat-n.b)/Math.max(.01,n.d-1))*(n.d>1?PX*(n.d-1)*.7:0),y:stepY(n.p),air:0,land:beat-n.b,i};
+  const x0=stepX(n.b)+40+(n.d>1?PX*(n.d-1)*.7:0),x1=stepX(nx.b)+40,y0=stepY(n.p),y1=stepY(nx.p),H=45+40*(nx.b-j0)+Math.max(0,y0-y1)*.3;
+  return{x:mix(x0,x1,u),y:mix(y0,y1,u)-H*4*u*(1-u),air:1,u,land:beat-n.b,i}}
+const hat=(x,y,s,r)=>`<g transform="translate(${R(x)},${R(y)}) rotate(${R(r)}) scale(${s})"><path d="M-150,0 C-120,-150 40,-260 170,-200 C90,-170 60,-90 120,0Z" fill="#e63946" stroke="${INK}" stroke-width="10"/><rect x="-175" y="-30" width="320" height="62" rx="31" fill="#fff" stroke="${INK}" stroke-width="10"/><circle cx="178" cy="-200" r="38" fill="#fff" stroke="${INK}" stroke-width="10"/></g>`;
+function scene(t){
+  const beat=(t-SONG0)/BT,c=charAt(Math.min(beat,TOTB-.001)),camX=c.x-CX;let s='';
+  s+=`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1630"/><stop offset=".6" stop-color="#1d3366"/><stop offset="1" stop-color="#3a4f8a"/></linearGradient><radialGradient id="glow"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="1080" height="1920" fill="url(#sky)"/>`;
+  for(let i=0;i<70;i++){const x=(i*157.3)%1080,y=(i*97.1)%900,tw=.4+.6*Math.abs(Math.sin(t*1.3+i));s+=`<circle cx="${R(x)}" cy="${R(y)}" r="${i%5?2:3.2}" fill="#fff" opacity="${R(tw)}"/>`}
+  s+=`<circle cx="840" cy="330" r="90" fill="#fff6d8"/><circle cx="840" cy="330" r="150" fill="url(#glow)" opacity=".35"/>`;
+  // 遠山＋樹＋小屋（視差）
+  const par=(k,base,col,h)=>{const o=(camX*k)%240;let d=`M-240,1920 L-240,${base}`;for(let i=-1;i<7;i++){const x=i*240-o;d+=` L${R(x+120)},${R(base-h*(.55+.45*Math.abs(Math.sin((i+Math.floor(camX*k/240))*2.1))))} L${R(x+240)},${base}`}return d+' L1320,1920Z'};
+  s+=`<path d="${par(.08,1120,'',260)}" fill="#2b3f75"/><path d="${par(.18,1260,'',180)}" fill="#22356a"/>`;
+  for(let i=-1;i<9;i++){const o=(camX*.3)%160,x=i*160-o,k=i+Math.floor(camX*.3/160);if(k%3===0){s+=`<g transform="translate(${R(x)},1470)"><rect x="-50" y="-70" width="100" height="70" fill="#5a3b2e"/><path d="M-65,-70 L0,-120 L65,-70Z" fill="#fff"/><rect x="-18" y="-48" width="36" height="30" fill="#ffd76a"/></g>`}else{s+=`<g transform="translate(${R(x)},1470)"><path d="M0,-170 L-50,0 L50,0Z" fill="#1b4d4a"/><path d="M0,-170 L-25,-90 L25,-90Z" fill="#fff" opacity=".9"/></g>`}}
+  s+=`<rect y="1470" width="1080" height="450" fill="#e9f1ff"/><rect y="1470" width="1080" height="14" fill="#c9d8f2"/>`;
+  // 階梯（一個音一階）
+  N.forEach((n,k)=>{const x=stepX(n.b)-camX,w=n.d*PX-16,y=stepY(n.p);if(x+w<-40||x>1120)return;const hit=beat>=n.b,fl=hit?Math.max(0,1-(beat-n.b)*1.6):0;
+    if(fl>0)s+=`<ellipse cx="${R(x+w/2)}" cy="${R(y+10)}" rx="${R(w/2+40)}" ry="70" fill="${COL[n.p]}" opacity="${R(.45*fl)}"/>`;
+    s+=`<rect x="${R(x)}" y="${R(y+40)}" width="${R(w)}" height="${R(1470-y-40)}" fill="${COL[n.p]}" opacity=".18"/><rect x="${R(x)}" y="${R(y)}" width="${R(w)}" height="44" rx="14" fill="${COL[n.p]}" stroke="#fff" stroke-width="${hit?6:3}" opacity="${hit?1:.75}"/><rect x="${R(x+8)}" y="${R(y-8)}" width="${R(w-16)}" height="14" rx="7" fill="#fff" opacity=".9"/>`;
+    s+=tx(NAME[n.p],x+w/2,y+100,w>100?40:30,'#fff',900,'middle',hit?1:.55)});
+  // 雪花
+  for(let i=0;i<60;i++){const x=((i*83.7)-camX*.5+Math.sin(t+i)*30)%1080,xx=x<0?x+1080:x,y=(i*61.3+t*(60+i%5*15))%1920;s+=`<circle cx="${R(xx)}" cy="${R(y)}" r="${2+i%4}" fill="#fff" opacity=".85"/>`}
+  // Awaluz7
+  const sx=c.x-camX,sc=.3;let pose,state='happy',sq=1;
+  if(c.air){pose=window.aw7Tween('stretch','jump',ez(c.u*1.6));state='in'}else{const L=c.land*BT;pose=L<.13?window.aw7Tween('crouch','idle',L/.13):'idle';state=L<.25?'happy':'happy'}
+  if(beat<0||beat>=TOTB){pose='idle';state='happy'}
+  const yFeet=c.y,yHead=yFeet-330*sc-10;
+  s+=`<ellipse cx="${R(sx)}" cy="${R(yFeet+4)}" rx="${R(60-(c.air?25*Math.sin(Math.PI*(c.u||0)):0))}" ry="12" fill="#000" opacity=".25"/>`;
+  s+=window.awaluz7({state,pose,x:R(sx),y:R(yHead),s:sc,f:Math.round(t*FPS),fill:c.air?.8:.4,lively:1});
+  s+=hat(sx-8,yHead-sc*215,sc*.82,-12+(c.air?8*Math.sin(Math.PI*(c.u||0)):0));
+  return {s,c,beat};
+}
+window.EV=[];N.forEach((n,k)=>EV.push([+(SONG0+n.b*BT).toFixed(3),'note',n.p,+(n.d*BT).toFixed(3)]));
+for(let k=0;k<16;k++)EV.push([+(SONG0+k*4*BT).toFixed(3),'bar',k]);EV.push([.3,'pop',0]);EV.push([OUT,'end',0]);
+window.setFrame=i=>{const t=i/FPS,{s,c,beat}=scene(t);let h=s;
+  if(t<INTRO){const k=bk((t-.2)/.4);h+=`<g transform="translate(540,560) scale(${R(k*100)/100})"><rect x="-460" y="-150" width="920" height="300" rx="60" fill="rgba(11,22,48,.88)" stroke="#fff" stroke-width="6"/>${tx('每一階都是一個音',0,-30,84)}${tx('猜猜章魚在跳哪首歌？',0,70,56,'#ffd93d',800)}</g>`}
+  if(beat>=0&&t<SONG1+.6){const ln=Math.min(3,Math.floor(beat/16));h+=`<rect x="40" y="90" width="1000" height="110" rx="34" fill="rgba(11,22,48,.75)"/>`+tx(LYR[ln],540,160,LYR[ln].length>46?38:44,'#fff',800);
+    if(beat>=12)h+=st('🔔 Jingle Bells',540,290,64,'#ffd93d',ez((beat-12)/2))}
+  if(c.i!=null&&beat>=0&&beat<TOTB){const n=N[c.i];h+=st(NAME[n.p],540,1700,110,COL[n.p])}
+  if(t>=OUT){const w=t-OUT,o=ez(w/.5);h+=`<g opacity="${R(o)}"><rect width="1080" height="1920" fill="rgba(11,22,48,.9)"/><image href="../品牌/logo-simple-color-whitevisor.svg" x="430" y="140" width="220" height="220"/>`+st('你家小孩跟得上嗎？',540,560,84,'#ffd93d')+tx('唱完，吐一口長氣～',540,660,54,'#cfeeff',800)+tx('下一首想聽什麼？',540,1440,66)+tx('留言告訴我',540,1525,50,'#ffe3a8',700)+tx('訂閱 FeelFul',540,1690,58,'#ffd93d')+tx('深呼吸，用遊戲學習',540,1765,40,'#cfeeff',700)+'</g>'}
+  document.getElementById('sv').innerHTML=h};
+window.READY=1;const q=new URLSearchParams(location.search).get('t');if(q!=null)setFrame(Math.round(+q*FPS));
+</script>

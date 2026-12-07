@@ -1,0 +1,148 @@
+{
+ "game": "cards",
+ "fps": 30,
+ "total": 41.5,
+ "in": 4.0,
+ "res": 34.5,
+ "rounds": [
+  {
+   "id": "squid",
+   "n": 3,
+   "p0": 0,
+   "s": 5.0,
+   "ex": 9.0,
+   "end": 12.0,
+   "next": 13.5,
+   "acts": [
+    {
+     "v": 0,
+     "at": 10.0
+    },
+    {
+     "v": 3,
+     "at": 11.0
+    },
+    {
+     "v": 1,
+     "at": 12.0
+    }
+   ],
+   "done": null
+  },
+  {
+   "id": "octo",
+   "n": 5,
+   "p0": 0,
+   "s": 13.5,
+   "ex": 17.5,
+   "end": 22.5,
+   "next": 25.0,
+   "acts": [
+    {
+     "v": 0,
+     "at": 18.5
+    },
+    {
+     "v": 3,
+     "at": 19.5
+    },
+    {
+     "v": 1,
+     "at": 20.5
+    },
+    {
+     "v": 4,
+     "at": 21.5
+    },
+    {
+     "v": 2,
+     "at": 22.5
+    }
+   ],
+   "done": 22.5
+  },
+  {
+   "id": "squid",
+   "n": 3,
+   "p0": 3,
+   "s": 25.0,
+   "ex": 29.0,
+   "end": 32.0,
+   "next": 34.5,
+   "acts": [
+    {
+     "v": 4,
+     "at": 30.0
+    },
+    {
+     "v": 2,
+     "at": 31.0
+    }
+   ],
+   "done": 31.0
+  }
+ ],
+ "captions": [
+  {
+   "a": 0.3,
+   "b": 5,
+   "zh": "吸氣看牌，吐氣每 1 秒配一對",
+   "en": "Breathe in to look, breathe out: one pair a second",
+   "es": "Inhala para mirar, exhala: un par por segundo"
+  },
+  {
+   "a": 5.0,
+   "b": 9.0,
+   "zh": "Calmar4 · 吸氣 4 秒，記住牌",
+   "en": "Calmar4 · breathe in for 4, remember the cards",
+   "es": "Calmar4 · inhala 4, recuerda las cartas"
+  },
+  {
+   "a": 9.0,
+   "b": 13.5,
+   "zh": "吐 3 秒 → 配 3 對",
+   "en": "3 seconds out → 3 pairs",
+   "es": "3 segundos → 3 pares"
+  },
+  {
+   "a": 13.5,
+   "b": 17.5,
+   "zh": "換 Awaluz7 · 一起吸氣記牌",
+   "en": "Awaluz7's turn · breathe in and remember",
+   "es": "Turno de Awaluz7 · inhala y recuerda"
+  },
+  {
+   "a": 17.5,
+   "b": 25.0,
+   "zh": "吐 5 秒 → 5 對全配完！",
+   "en": "5 seconds out → all 5 pairs!",
+   "es": "5 segundos → ¡los 5 pares!"
+  },
+  {
+   "a": 25.0,
+   "b": 29.0,
+   "zh": "Calmar4 再吸一口，看剩下的牌",
+   "en": "Calmar4 breathes in again — look at what's left",
+   "es": "Calmar4 inhala otra vez"
+  },
+  {
+   "a": 29.0,
+   "b": 34.5,
+   "zh": "記得住，也要吐得慢",
+   "en": "Remember them — and breathe out slow",
+   "es": "Recuerda — y exhala despacio"
+  },
+  {
+   "a": 34.5,
+   "b": 41.5,
+   "zh": "你一口氣配幾對？留言告訴我們",
+   "en": "How many pairs in one breath? Comment below",
+   "es": "¿Cuántos pares en una respiración? Comenta"
+  }
+ ],
+ "titles": {
+  "zh": "放鬆呼吸｜一口氣 你能配幾對？🐙 章魚翻牌比賽 · FeelFul",
+  "en": "Relaxing Breath | How Many Pairs in One Breath? 🐙 Octopus Card Match · FeelFul",
+  "es": "Respiración relajante | ¿Cuántos pares en una respiración? 🐙 Pulpos · FeelFul"
+ }
+}

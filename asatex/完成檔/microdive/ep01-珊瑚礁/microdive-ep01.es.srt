@@ -1,0 +1,80 @@
+1
+00:00:00,000 --> 00:00:01,200
+Toca el costado del visor · Modo Micro
+
+2
+00:00:03,000 --> 00:00:05,000
+Modo Micro activado · Misión: encuentra 5 perlas en el arrecife
+
+3
+00:00:05,000 --> 00:00:09,000
+Inhala 4 · Llena el manto · más lento · mira alrededor
+
+4
+00:00:09,000 --> 00:00:11,000
+Sostén 2 · Fija el objetivo · la perla tras el arco
+
+5
+00:00:11,000 --> 00:00:17,000
+Exhala 6 · ¡Propulsión! Cruza el arco
+
+6
+00:00:17,000 --> 00:00:21,000
+Inhala 4 · Inhala otra vez · mira alrededor
+
+7
+00:00:21,000 --> 00:00:23,000
+Sostén 2 · Fija el objetivo · la perla de enfrente
+
+8
+00:00:23,000 --> 00:00:29,000
+Exhala 6 · ¡Propulsión por el pasillo de coral!
+
+9
+00:00:29,000 --> 00:00:33,000
+Inhala 4 · Gira mientras inhalas · rodea el coral cerebro
+
+10
+00:00:33,000 --> 00:00:35,000
+Sostén 2 · Fija el objetivo · detrás del coral cerebro
+
+11
+00:00:35,000 --> 00:00:41,000
+Exhala 6 · ¡Propulsión en la curva!
+
+12
+00:00:41,000 --> 00:00:45,000
+Inhala 4 · Viene el túnel de anémonas · llénate bien
+
+13
+00:00:45,000 --> 00:00:47,000
+Sostén 2 · Fija el objetivo · la perla del túnel
+
+14
+00:00:47,000 --> 00:00:53,000
+Exhala 6 · Exhala despacio · no toques los tentáculos
+
+15
+00:00:53,000 --> 00:00:57,000
+Inhala 4 · La almeja gigante está enfrente
+
+16
+00:00:57,000 --> 00:00:59,000
+Sostén 2 · Fija el objetivo · la perla más grande
+
+17
+00:00:59,000 --> 00:01:05,000
+Exhala 6 · Última respiración · suelta todo el aire
+
+18
+00:01:05,000 --> 00:01:07,500
+Nivel 1 completo · 5 respiraciones · 5 perlas
+
+19
+00:01:08,100 --> 00:01:11,500
+Misión cumplida · El micro robot vuelve a casa · Próximo: el naufragio
+
+20
+00:01:11,500 --> 00:01:14,000
+FeelFul · Respira, juega y aprende
+

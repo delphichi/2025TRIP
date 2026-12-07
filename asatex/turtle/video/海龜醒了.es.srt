@@ -1,0 +1,93 @@
+1
+00:00:00,100 --> 00:00:02,950
+¿Tu hijo llora por cualquier cosa?
+
+2
+00:00:03,000 --> 00:00:05,950
+El pueblo vive sobre una tortuga. Despertó y todo tiembla.
+
+3
+00:00:06,000 --> 00:00:08,950
+Respira como una tortuga marina. Inhala 4, sube los brazos despacio. Exhala 6, bájalos despacio, como remando. Sentado o de pie, sin aguantar el aire.
+
+4
+00:00:09,000 --> 00:00:12,950
+Respiración 1: con prisa por pararlo
+Inhala 4 · sube despacio
+
+5
+00:00:13,000 --> 00:00:13,250
+Exhala 6 · no pasa nada, termina de exhalar
+
+6
+00:00:13,300 --> 00:00:18,950
+ERROR: con prisa tiembla más. "¡No llores!"
+Exhala 6
+
+7
+00:00:19,000 --> 00:00:22,950
+Respiración 2: primero más lento
+Inhala 4 · sube despacio
+
+8
+00:00:23,000 --> 00:00:24,950
+Exhala 6 · baja despacio, como remando
+
+9
+00:00:25,000 --> 00:00:28,950
+La tortuga va más lento.
+Exhala 6
+
+10
+00:00:29,000 --> 00:00:30,950
+¿Por qué tiembla tanto?
+
+11
+00:00:31,000 --> 00:00:32,950
+No está enojada. Está asustada.
+
+12
+00:00:33,000 --> 00:00:36,950
+Respiración 3: siéntate cerca, sin hablar
+Inhala 4 · subimos juntos
+
+13
+00:00:37,000 --> 00:00:42,950
+Exhala 6 · bajamos juntos
+
+14
+00:00:43,000 --> 00:00:46,950
+Respiración 4: Conchita te sigue
+Inhala 4 · subimos juntos
+
+15
+00:00:47,000 --> 00:00:51,550
+Exhala 6 · bajamos juntos
+
+16
+00:00:51,600 --> 00:00:52,950
+Ya no tiembla.
+Exhala 6
+
+17
+00:00:53,000 --> 00:00:56,950
+Respiración 5: la tortuga avanza
+Inhala 4 · sube despacio
+
+18
+00:00:57,000 --> 00:01:00,350
+Exhala 6 · rememos juntos
+
+19
+00:01:00,400 --> 00:01:02,950
+Casi en el muelle.
+Exhala 6
+
+20
+00:01:03,000 --> 00:01:06,950
+La tortuga devuelve el farol. Si el adulto va más lento, el niño puede seguirlo.
+
+21
+00:01:07,000 --> 00:01:11,500
+Hoy, que el adulto respire primero. ¿Quién temblaba hoy? Cuéntame.
+

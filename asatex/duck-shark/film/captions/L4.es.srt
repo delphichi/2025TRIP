@@ -1,0 +1,44 @@
+1
+00:00:00,800 --> 00:00:02,430
+¡PUNTO DE CONTROL ALCANZADO!
+
+2
+00:00:03,200 --> 00:00:07,190
+¿Cuánta vida me queda? Creo que solo una pluma...
+
+3
+00:00:07,600 --> 00:00:11,650
+Misión cumplida. Entrando a zona segura.
+
+4
+00:00:11,400 --> 00:00:13,770
+¿Ya no nos persigue? ¿Puedo descansar?
+
+5
+00:00:13,500 --> 00:00:16,820
+Sí. Aquí no hay cuenta regresiva.
+
+6
+00:00:40,600 --> 00:00:43,440
+¿Así que los héroes también pueden pausar?
+
+7
+00:00:43,200 --> 00:00:47,120
+Claro. Descansa y luego empieza otra partida.
+
+8
+00:00:46,900 --> 00:00:48,300
+PARTIDA GUARDADA
+
+9
+00:00:47,400 --> 00:00:54,900
+Respira hondo, aprende jugando | Vuelve a guardar aquí cuando quieras.
+
+10
+00:00:55,300 --> 00:00:57,600
+🎁 FINAL SECRETO desbloqueado
+
+11
+00:00:57,600 --> 00:01:00,000
+...¿jugamos juntos?
+

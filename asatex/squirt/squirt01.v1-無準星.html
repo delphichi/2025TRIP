@@ -1,0 +1,70 @@
+<!doctype html><meta charset="utf-8">
+<!-- 章魚水槍 EP01（2026-12-03 用戶：Awaluz7 射水槍）：真章魚把水吸進外套膜、從漏斗噴出（游泳也呼吸）。
+     吸 3＝吸飽水身體鼓起、吐＝漏斗噴水柱打風車靶（吐越穩水柱越穩），5 個靶一個比一個遠。逐格 setFrame(i)；?t=秒 看單格 -->
+<style>body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#fff4df}svg{position:fixed;inset:0}</style>
+<script src="../品牌/角色標準/awaluz7.js"></script>
+<svg id="sv" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script>
+const FPS=30,F="'PingFang TC','Noto Sans TC',sans-serif",PINK='#ff86b6',PINKD='#d9789f',INK='#3b2466',WATER='#5cc8f2';
+const COL=['#ff5a5f','#ff9f43','#ffd93d','#4cd97b','#b07cf7'];
+const IN=3,OUTS=[3,4,4,5,6],INTRO=4.5;
+const TG=[[440,1180],[580,1020],[710,860],[830,700],[950,540]];   // 靶（風車中心）
+const RD=[];let t0=INTRO;OUTS.forEach((o,k)=>{RD.push({k,a:t0,p:t0+IN,b:t0+IN+o,o});t0+=IN+o+.3});
+const DONE=t0,END=DONE+2.5,TOTAL=END+3;
+window.TL={FPS,TOTAL,INTRO,DONE,END};
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ez=u=>{u=cl(u);return u*u*(3-2*u)},mix=(a,b,u)=>a+(b-a)*u,bk=u=>{u=cl(u);const c=1.9;return 1+(c+1)*Math.pow(u-1,3)+c*Math.pow(u-1,2)},R=v=>Math.round(v*10)/10;
+const tx=(s,x,y,z,c=INK,w=900,a='middle',o=1)=>`<text x="${x}" y="${y}" font-family="${F}" font-size="${z}" font-weight="${w}" fill="${c}" text-anchor="${a}" opacity="${R(o)}">${s}</text>`;
+const st=(s,x,y,z,c='#fff',o=1)=>`<text x="${x}" y="${y}" font-family="${F}" font-size="${z}" font-weight="900" text-anchor="middle" fill="${c}" stroke="${INK}" stroke-width="${R(z*.16)}" paint-order="stroke" stroke-linejoin="round" opacity="${R(o)}">${s}</text>`;
+const card=(x,y,w,h,a,b,ca=INK,cb=INK,k=1)=>`<g transform="translate(${x},${y}) scale(${R(k*100)/100})"><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="56" fill="#fffaf2" stroke="${INK}" stroke-width="8"/>${tx(a,0,-16,80,ca)}${b?tx(b,0,78,50,cb,800):''}</g>`;
+const COUNTER=1400;
+function S(t){let cur=null,inh=0,sq=0;const prog=[0,0,0,0,0],pop=[-1,-1,-1,-1,-1];
+  for(const r of RD){if(t<r.a)break;cur=r;if(t<r.p){inh=(t-r.a)/IN}else if(t<r.b){sq=(t-r.p)/r.o;prog[r.k]=ez(cl((sq-.12)/.88))}else{prog[r.k]=1}}
+  for(const r of RD)if(t>=r.b){prog[r.k]=1;pop[r.k]=t-r.b}
+  return{cur,inh,sq,prog,pop}}
+function windmill(k,x,y,spin,prog,pop,active){const c=COL[k];let s='';
+  s+=`<rect x="${x-7}" y="${y}" width="14" height="${COUNTER-y}" fill="#8a6a4a"/>`;
+  if(active&&pop<0)s+=`<circle cx="${x}" cy="${y}" r="88" fill="${c}" opacity=".18"/>`;
+  if(pop>=0&&pop<1.2){for(let q=0;q<14;q++){const a=q/14*Math.PI*2,r=40+pop*260;s+=`<circle cx="${R(x+Math.cos(a)*r)}" cy="${R(y+Math.sin(a)*r+pop*pop*120)}" r="${R(14*(1-pop/1.2)+3)}" fill="${q%2?c:WATER}" opacity="${R(1-pop/1.2)}"/>`}}
+  const done=pop>=0;
+  s+=`<g transform="translate(${x},${y}) rotate(${R(spin)})">`;for(let b=0;b<4;b++)s+=`<path d="M0,0 L0,-78 Q42,-62 37,-10Z" fill="${b%2?c:'#fff'}" stroke="${INK}" stroke-width="5" transform="rotate(${b*90})"/>`;s+=`</g><circle cx="${x}" cy="${y}" r="12" fill="${INK}"/>`;
+  // 進度條
+  s+=`<rect x="${x-46}" y="${COUNTER-70}" width="92" height="22" rx="11" fill="#fff" stroke="${INK}" stroke-width="4"/><rect x="${x-43}" y="${COUNTER-67}" width="${R(86*prog)}" height="16" rx="8" fill="${c}"/>`;
+  if(done)s+=tx('⭐',x,y-90,50,'#000',900,'middle',ez(pop/.4));
+  return s}
+function scene(t){const s0=S(t);let s='';
+  s+=`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd8f0"/><stop offset="1" stop-color="#fff4df"/></linearGradient></defs><rect width="1080" height="1920" fill="url(#sky)"/>`;
+  // 攤位遮雨棚＋燈串
+  s+=`<rect y="0" width="1080" height="210" fill="#fff"/>`;for(let i=0;i<9;i++){s+=`<rect x="${i*120}" y="0" width="60" height="210" fill="#ff6b6b"/><path d="M${i*120},210 q30,50 60,0" fill="#ff6b6b"/><path d="M${i*120+60},210 q30,50 60,0" fill="#fff"/>`}
+  for(let i=0;i<14;i++){const x=40+i*76,y=330+Math.sin(i*.7)*18;s+=`<circle cx="${x}" cy="${R(y)}" r="12" fill="${['#ffd93d','#ff8a80','#9ff0c8','#8fd0ff'][i%4]}" opacity="${R(.7+.3*Math.sin(t*4+i))}"/>`}
+  s+=`<path d="M0,318 ${Array.from({length:14},(_,i)=>`L${40+i*76},${R(330+Math.sin(i*.7)*18-10)}`).join(' ')} L1080,318" stroke="#6a5a7a" stroke-width="3" fill="none"/>`;
+  // 櫃台
+  s+=`<rect y="${COUNTER}" width="1080" height="520" fill="#f2c27b"/><rect y="${COUNTER}" width="1080" height="34" fill="#d9a35a"/>`;for(let i=0;i<6;i++)s+=`<rect x="${i*190+30}" y="${COUNTER+80}" width="130" height="300" rx="20" fill="#e8b66a"/>`;
+  // 靶
+  TG.forEach(([x,y],k)=>{const spin=t*40+(s0.prog[k]>0&&s0.pop[k]<0?s0.prog[k]*900+t*500:0)+(s0.pop[k]>=0?t*120:0);s+=windmill(k,x,y,spin,s0.prog[k],s0.pop[k],s0.cur&&s0.cur.k===k)});
+  // 章魚的水盆
+  const ox=175,lvDrop=s0.inh>0?ez(s0.inh)*40:0;s+=`<path d="M40,${COUNTER-150} L60,${COUNTER} L290,${COUNTER} L310,${COUNTER-150}Z" fill="rgba(255,255,255,.5)" stroke="${INK}" stroke-width="7"/><path d="M46,${R(COUNTER-120+lvDrop)} L60,${COUNTER-4} L290,${COUNTER-4} L304,${R(COUNTER-120+lvDrop)}Z" fill="${WATER}" opacity=".75"/>`;
+  // Awaluz7
+  const sc=.52,oy=COUNTER-330*sc-120;let pose='idle',stt='happy',fill=.4;
+  if(s0.inh>0){pose=window.aw7Tween('idle','stretch',ez(s0.inh));stt='in';fill=.3+.65*ez(s0.inh)}else if(s0.sq>0&&s0.sq<1){stt='out';fill=mix(.95,.25,s0.sq)}
+  // 吸水：水往身體流的小線條
+  if(s0.inh>0&&s0.inh<1)for(let q=0;q<5;q++){const u=((t*1.6+q/5)%1);s+=`<circle cx="${R(ox-60+q*30)}" cy="${R(COUNTER-120-u*110)}" r="7" fill="${WATER}" opacity="${R(1-u)}"/>`}
+  s+=window.awaluz7({state:stt,pose,x:ox,y:R(oy),s:sc,f:Math.round(t*FPS),fill,lively:1});
+  // 漏斗（身體側邊的小管子）
+  const sx=ox+118,sy=oy+190;s+=`<path d="M${ox+62},${sy+8} L${sx},${sy-10} L${sx+6},${sy+22} L${ox+64},${sy+34}Z" fill="${PINK}" stroke="${PINKD}" stroke-width="5"/>`;
+  // 水柱：拋物線，吐越久越穩
+  if(s0.cur&&s0.sq>0&&s0.sq<1){const[txx,ty]=TG[s0.cur.k],wob=Math.sin(t*11)*70*Math.pow(1-s0.sq,1.6)+Math.sin(t*23)*10*(1-s0.sq),ex=txx-10,ey=ty+wob,mx=(sx+ex)/2,my=Math.min(sy,ey)-160-(txx-sx)*.12,grow=ez(cl(s0.sq/.12));
+    const px=mix(sx,ex,grow),py=mix(sy,ey,grow),qx=mix(sx,mx,grow),qy=mix(sy,my,grow);
+    s+=`<path d="M${sx+4},${sy+6} Q${R(qx)},${R(qy)} ${R(px)},${R(py)}" stroke="${WATER}" stroke-width="20" stroke-linecap="round" fill="none" opacity=".9"/><path d="M${sx+4},${sy+2} Q${R(qx)},${R(qy-4)} ${R(px)},${R(py-3)}" stroke="#fff" stroke-width="4" fill="none" opacity=".7"/>`;
+    if(grow>=1)for(let q=0;q<6;q++){const u=((t*2.6+q/6)%1);s+=`<circle cx="${R(ex+(q-2.5)*16*u)}" cy="${R(ey+u*90+u*u*60)}" r="${R(6*(1-u)+2)}" fill="${WATER}" opacity="${R(1-u)}"/>`}}
+  return{s,s0}}
+window.EV=[[.3,'pop',0]];RD.forEach(r=>{EV.push([+r.a.toFixed(2),'in',IN,r.k]);EV.push([+r.p.toFixed(2),'squirt',r.o,r.k]);EV.push([+r.b.toFixed(2),'hit',r.k,0])});EV.push([+DONE.toFixed(2),'done',0]);
+window.setFrame=i=>{const t=i/FPS,{s,s0}=scene(t);let h=s;
+  if(t<2.5)h+=card(540,400,940,290,'章魚其實是一把水槍','吸水進身體，再從小管子噴出去',INK,'#2a9bd1',bk((t-.15)/.4));
+  else if(t<INTRO)h+=card(540,400,900,290,'吸 3　吸飽水','吐　噴出去，越穩越準',INK,'#e0607e',bk((t-2.6)/.4));
+  if(s0.cur&&t<DONE){const r=s0.cur;h+=`<rect x="60" y="280" width="420" height="90" rx="48" fill="#fffaf2" stroke="${INK}" stroke-width="6"/>`+tx(`第 ${r.k+1}／5 個靶`,270,342,48,COL[r.k]);
+    h+=t<r.p?st('吸 3　吸飽水',540,1790,76,'#9ff0c8'):st(`吐 ${r.o}　穩穩噴…`,540,1790,76,'#fff')}
+  if(t>=DONE&&t<END)h+=card(540,330,860,290,'5 個全中！','⭐⭐⭐⭐⭐',INK,INK,bk((t-DONE)/.4));
+  if(t>=END){const o=ez((t-END)/.5);h+=`<g opacity="${R(o)}"><rect width="1080" height="1920" fill="rgba(59,36,102,.92)"/><image href="../品牌/logo-simple-color-whitevisor.svg" x="430" y="140" width="220" height="220"/>`+tx('你噴中幾個？',540,580,90,'#ffd93d')+tx('留言告訴我',540,680,56,'#fff',800)+tx('給自己一分鐘，好好呼吸。',540,1400,52,'#cfeeff',800)+tx('訂閱 FeelFul',540,1690,58,'#ffd93d')+tx('深呼吸，用遊戲學習',540,1765,40,'#cfeeff',700)+'</g>'}
+  document.getElementById('sv').innerHTML=h};
+window.READY=1;const q=new URLSearchParams(location.search).get('t');if(q!=null)setFrame(Math.round(+q*FPS));
+</script>

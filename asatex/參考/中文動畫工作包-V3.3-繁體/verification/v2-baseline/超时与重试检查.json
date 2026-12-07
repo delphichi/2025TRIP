@@ -1,0 +1,19 @@
+{
+  "pass": true,
+  "simulation": "Blocked MP4 requests without server response",
+  "timedOut": [
+    {
+      "text": "加载超时，点播放重试，或打开下方原动画画廊",
+      "visible": true
+    },
+    {
+      "text": "加载超时，点播放重试，或打开下方原动画画廊",
+      "visible": true
+    },
+    {
+      "text": "加载超时，点播放重试，或打开下方原动画画廊",
+      "visible": true
+    }
+  ],
+  "retry": "正在加载上游视频…"
+}

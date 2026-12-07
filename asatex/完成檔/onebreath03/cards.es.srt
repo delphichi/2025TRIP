@@ -1,0 +1,32 @@
+1
+00:00:00,300 --> 00:00:05,000
+Inhala para mirar, exhala: un par por segundo
+
+2
+00:00:05,000 --> 00:00:09,000
+Calmar4 · inhala 4, recuerda las cartas
+
+3
+00:00:09,000 --> 00:00:13,500
+3 segundos → 3 pares
+
+4
+00:00:13,500 --> 00:00:17,500
+Turno de Awaluz7 · inhala y recuerda
+
+5
+00:00:17,500 --> 00:00:25,000
+5 segundos → ¡los 5 pares!
+
+6
+00:00:25,000 --> 00:00:29,000
+Calmar4 inhala otra vez
+
+7
+00:00:29,000 --> 00:00:34,500
+Recuerda — y exhala despacio
+
+8
+00:00:34,500 --> 00:00:41,500
+¿Cuántos pares en una respiración? Comenta
+

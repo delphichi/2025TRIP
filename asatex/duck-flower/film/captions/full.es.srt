@@ -1,0 +1,212 @@
+1
+00:00:06,300 --> 00:00:08,580
+¡Oh! ¡Un objeto oculto!
+
+2
+00:00:09,200 --> 00:00:11,730
+¡Un mordisco, a ver qué mejora me da!
+
+3
+00:00:15,300 --> 00:00:17,700
+¡ALERTA! ¡ESTADO ANORMAL!
+
+4
+00:00:19,300 --> 00:00:21,850
+¿Eh? ¡No apreté el botón de girar!
+
+5
+00:00:23,300 --> 00:00:26,780
+Control averiado... ¡pido refuerzos!
+
+6
+00:00:31,200 --> 00:00:35,300
+¡Recibido! ¡No te reinicies, yo me encargo!
+
+7
+00:00:35,000 --> 00:00:36,400
+NUEVA MISIÓN: RESTAURAR AL PATITO
+
+8
+00:00:36,000 --> 00:00:39,830
+Nodos de energía cerca... ¡cambio a habilidad de reparación!
+
+9
+00:00:39,500 --> 00:00:41,210
+MODO REPARACIÓN DESBLOQUEADO
+
+10
+00:00:45,400 --> 00:00:49,120
+¡La reparación necesita energía! ¡Mantén para cargar!
+
+11
+00:00:50,600 --> 00:00:54,710
+¡Mira el orbe, sigue el ritmo! ¿Listo?
+
+12
+00:00:55,000 --> 00:00:57,430
+¡Inhala, mantén para cargar!
+
+13
+00:00:59,000 --> 00:01:01,350
+Para, fija la energía
+
+14
+00:01:01,000 --> 00:01:04,070
+Exhala despacio, estabiliza la energía
+
+15
+00:01:07,300 --> 00:01:08,940
+CARGA EXITOSA
+
+16
+00:01:12,200 --> 00:01:15,180
+¿Solo 35%? ¡No alcanza!
+
+17
+00:01:15,200 --> 00:01:17,420
+¡Allá! ¡Hay otro grupo!
+
+18
+00:01:18,000 --> 00:01:20,450
+¡Carga otra vez, inhala!
+
+19
+00:01:22,000 --> 00:01:24,020
+Para, firme
+
+20
+00:01:24,000 --> 00:01:26,800
+Exhala, suelta la vibración
+
+21
+00:01:30,300 --> 00:01:32,690
+¡ENERGÍA 100%!
+
+22
+00:01:35,200 --> 00:01:38,740
+¡Lleno! ¡Orbe de curación listo!
+
+23
+00:01:40,200 --> 00:01:44,030
+¡Rápido! ¡Ya casi me sale el protector de pantalla!
+
+24
+00:01:45,600 --> 00:01:47,000
+ESCANEANDO OBJETIVO…
+
+25
+00:01:52,200 --> 00:01:57,040
+¡Muy cerca! El orbe está inestable... ¡ajusta el ángulo!
+
+26
+00:01:58,000 --> 00:02:00,990
+¡Tómate tu tiempo! ¡No me voy a ir a ningún lado!
+
+27
+00:02:00,800 --> 00:02:03,090
+¡Activar tiempo bala!
+
+28
+00:02:02,800 --> 00:02:04,200
+TIEMPO BALA
+
+29
+00:02:04,000 --> 00:02:06,410
+¡Mantén para cargar, inhala!
+
+30
+00:02:08,000 --> 00:02:09,930
+Fija al patito
+
+31
+00:02:10,000 --> 00:02:14,010
+¡HEALING BURST! Exhala despacio
+
+32
+00:02:24,500 --> 00:02:27,590
+¡Oh! ¡Ya no da vueltas! ¡Un poco más!
+
+33
+00:02:30,500 --> 00:02:33,540
+¡Falta el último tramo, una ronda más!
+
+34
+00:02:45,000 --> 00:02:47,630
+¡Última ronda, inhala!
+
+35
+00:02:49,000 --> 00:02:50,440
+Firme
+
+36
+00:02:51,000 --> 00:02:53,860
+Exhala, termina la reparación
+
+37
+00:02:57,300 --> 00:02:58,760
+¡REPARACIÓN COMPLETA! 100%
+
+38
+00:03:02,400 --> 00:03:04,670
+¡Espera! ¡Creo que puedo moverme!
+
+39
+00:03:09,000 --> 00:03:12,230
+¡Controles restaurados! ¡Puedo caminar otra vez!
+
+40
+00:03:16,200 --> 00:03:19,850
+¡Compañero en estado normal! ¡Misión cumplida!
+
+41
+00:03:19,500 --> 00:03:21,170
+LOGRO DESBLOQUEADO: RESCATE EN EQUIPO
+
+42
+00:03:21,000 --> 00:03:24,660
+Próximo objeto oculto... ¡primero leo el manual!
+
+43
+00:03:26,000 --> 00:03:28,510
+¿Y el siguiente nivel? ¿Salimos ya?
+
+44
+00:03:29,000 --> 00:03:33,580
+Las habilidades se están enfriando. Descansa, no hace falta apretar botones.
+
+45
+00:03:33,600 --> 00:03:35,450
+¿Entonces ahora puedo no hacer nada?
+
+46
+00:03:36,000 --> 00:03:39,580
+Correcto. Deja que el sistema se recupere solo.
+
+47
+00:03:46,000 --> 00:03:47,510
+¡PUNTO DE CONTROL GUARDADO!
+
+48
+00:03:47,800 --> 00:03:51,540
+¡Me doy cinco estrellas por esta misión!
+
+49
+00:03:51,200 --> 00:03:53,670
+¡Nos vemos en la próxima partida, jugador!
+
+50
+00:04:00,800 --> 00:04:03,280
+Espera... esta no es venenosa, ¿verdad?
+
+51
+00:04:03,400 --> 00:04:05,330
+¡MISIÓN SECRETA DETECTADA!
+
+52
+00:04:05,000 --> 00:04:08,630
+¡Jugador, esa acción no está en la lista de misiones!
+
+53
+00:04:08,300 --> 00:04:10,680
+¡Entonces mejor me como los suministros!
+

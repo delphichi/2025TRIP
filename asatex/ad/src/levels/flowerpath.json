@@ -1,0 +1,321 @@
+{
+ "total": 70,
+ "scenes": [
+  {
+   "id": "open",
+   "a": 0,
+   "b": 3
+  },
+  {
+   "id": "a1",
+   "a": 3,
+   "b": 15
+  },
+  {
+   "id": "a2",
+   "a": 15,
+   "b": 27
+  },
+  {
+   "id": "freeze",
+   "a": 27,
+   "b": 33.5
+  },
+  {
+   "id": "b",
+   "a": 33.5,
+   "b": 40.8
+  },
+  {
+   "id": "park",
+   "a": 40.8,
+   "b": 50
+  },
+  {
+   "id": "viewer",
+   "a": 50,
+   "b": 62
+  },
+  {
+   "id": "end",
+   "a": 62,
+   "b": 70
+  }
+ ],
+ "breaths": [
+  {
+   "who": "octo",
+   "a": 3,
+   "b": 7,
+   "kind": "in"
+  },
+  {
+   "who": "octo",
+   "a": 7,
+   "b": 9,
+   "kind": "hold"
+  },
+  {
+   "who": "octo",
+   "a": 9,
+   "b": 15,
+   "kind": "out"
+  },
+  {
+   "who": "octo",
+   "a": 15,
+   "b": 19,
+   "kind": "in"
+  },
+  {
+   "who": "octo",
+   "a": 19,
+   "b": 21,
+   "kind": "hold"
+  },
+  {
+   "who": "octo",
+   "a": 21,
+   "b": 27,
+   "kind": "out"
+  },
+  {
+   "who": "octo",
+   "a": 33.5,
+   "b": 37.5,
+   "kind": "in"
+  },
+  {
+   "who": "octo",
+   "a": 37.5,
+   "b": 39.5,
+   "kind": "hold"
+  },
+  {
+   "who": "octo",
+   "a": 39.5,
+   "b": 45.5,
+   "kind": "out"
+  },
+  {
+   "who": "viewer",
+   "a": 50,
+   "b": 54,
+   "kind": "in"
+  },
+  {
+   "who": "viewer",
+   "a": 54,
+   "b": 56,
+   "kind": "hold"
+  },
+  {
+   "who": "viewer",
+   "a": 56,
+   "b": 62,
+   "kind": "out"
+  }
+ ],
+ "ev": {
+  "dings": [
+   3.3,
+   5.2,
+   15.3,
+   16.6
+  ],
+  "news": [
+   [
+    3.4,
+    7.0
+   ],
+   [
+    15.4,
+    19.0
+   ]
+  ],
+  "drop": [
+   [
+    9.0,
+    15.0
+   ],
+   [
+    21.0,
+    27.0
+   ]
+  ],
+  "tap": 33.8,
+  "curtain": [
+   34.4,
+   36.6
+  ],
+  "coffee": [
+   36.0,
+   39.0
+  ],
+  "treadmill": [
+   36.4,
+   39.5
+  ],
+  "page": 38.2,
+  "shoes": 39.7,
+  "fade": [
+   40.3,
+   41.3
+  ],
+  "chirps": [
+   42.2,
+   43.5,
+   46.2,
+   48.6,
+   52.4,
+   57.2,
+   60.4
+  ],
+  "gusts": [
+   44.0,
+   51.0,
+   58.5
+  ],
+  "end": 62
+ },
+ "captions": [
+  {
+   "a": 0.2,
+   "b": 3,
+   "zh": "你正在吸收什麼，就正在走向什麼",
+   "en": "What you take in is where you're heading",
+   "es": "Lo que absorbes es hacia donde vas"
+  },
+  {
+   "a": 3,
+   "b": 7,
+   "zh": "吸氣……叮、叮，新聞一直跑",
+   "en": "Breathe in… ding, ding, the news keeps running",
+   "es": "Inhala… din, din, las noticias no paran"
+  },
+  {
+   "a": 7,
+   "b": 9,
+   "zh": "停住。聲音突然消失",
+   "en": "Hold. Suddenly, silence",
+   "es": "Pausa. De pronto, silencio"
+  },
+  {
+   "a": 9,
+   "b": 15,
+   "zh": "吐氣……線往下掉，眼睛還盯著螢幕",
+   "en": "Breathe out… the line drops, eyes on the screen",
+   "es": "Exhala… la línea cae, ojos en la pantalla"
+  },
+  {
+   "a": 15,
+   "b": 19,
+   "zh": "又叮了……",
+   "en": "Ding, again…",
+   "es": "Din, otra vez…"
+  },
+  {
+   "a": 19,
+   "b": 21,
+   "zh": "又停在「買進」上",
+   "en": "Hovering over BUY again",
+   "es": "Otra vez sobre COMPRAR"
+  },
+  {
+   "a": 21,
+   "b": 27,
+   "zh": "同一個循環，再一輪",
+   "en": "The same loop, one more round",
+   "es": "El mismo ciclo, otra vuelta"
+  },
+  {
+   "a": 27.4,
+   "b": 29,
+   "zh": "等等。",
+   "en": "Wait.",
+   "es": "Espera."
+  },
+  {
+   "a": 29,
+   "b": 31,
+   "zh": "我現在聽見的是什麼？我正在看什麼？",
+   "en": "What am I hearing? What am I looking at?",
+   "es": "¿Qué oigo? ¿Qué estoy mirando?"
+  },
+  {
+   "a": 31,
+   "b": 33.5,
+   "zh": "這些聲音與畫面，正在把我帶向哪裡？",
+   "en": "Where are these sounds and sights taking me?",
+   "es": "¿Adónde me llevan estos sonidos e imágenes?"
+  },
+  {
+   "a": 33.5,
+   "b": 37.5,
+   "zh": "吸氣。關掉通知，拉開窗簾",
+   "en": "Breathe in. Alerts off, curtains open",
+   "es": "Inhala. Avisos fuera, cortinas abiertas"
+  },
+  {
+   "a": 37.5,
+   "b": 39.5,
+   "zh": "停住。翻開書，聽見自己的想法",
+   "en": "Hold. Open a book, hear your own thoughts",
+   "es": "Pausa. Abre un libro, escucha tus ideas"
+  },
+  {
+   "a": 39.5,
+   "b": 45.5,
+   "zh": "吐氣。走出門，走向公園",
+   "en": "Breathe out. Out the door, to the park",
+   "es": "Exhala. Sal por la puerta, al parque"
+  },
+  {
+   "a": 45.5,
+   "b": 50,
+   "zh": "如果你的人生是一座花園，你今天正在讓什麼進入這座花園？",
+   "en": "If your life were a garden, what are you letting in today?",
+   "es": "Si tu vida fuera un jardín, ¿qué dejas entrar hoy?"
+  },
+  {
+   "a": 50,
+   "b": 54,
+   "zh": "換你：吸 4 秒",
+   "en": "Your turn: breathe in for 4",
+   "es": "Tu turno: inhala 4"
+  },
+  {
+   "a": 54,
+   "b": 56,
+   "zh": "停 2 秒，察覺",
+   "en": "Hold for 2 — notice",
+   "es": "Pausa 2: observa"
+  },
+  {
+   "a": 56,
+   "b": 62,
+   "zh": "吐 6 秒，選擇",
+   "en": "Breathe out for 6 — choose",
+   "es": "Exhala 6: elige"
+  },
+  {
+   "a": 62,
+   "b": 66,
+   "zh": "你每天看見什麼、聽見什麼，都可能成為下一個選擇的起點",
+   "en": "What you see and hear each day can start your next choice",
+   "es": "Lo que ves y oyes cada día puede iniciar tu próxima elección"
+  },
+  {
+   "a": 66,
+   "b": 70,
+   "zh": "察覺，然後選擇。讓好的聲音與畫面，帶你走上人生的花路",
+   "en": "Notice, then choose. Let good sounds and sights lead you down the flower path",
+   "es": "Observa y elige. Deja que buenos sonidos e imágenes te lleven al camino de flores"
+  }
+ ],
+ "titles": {
+  "zh": "靜心呼吸｜吸4停2吐6・你正在吸收什麼，就正在走向什麼 🐙 走上人生的花路 · FeelFul",
+  "en": "Calm Breathing | 4-2-6 — What You Take In Is Where You're Heading 🐙 Walk Your Flower Path · FeelFul",
+  "es": "Respiración calmante | 4-2-6: lo que absorbes es hacia donde vas 🐙 El camino de flores · FeelFul"
+ }
+}

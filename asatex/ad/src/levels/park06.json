@@ -1,0 +1,776 @@
+{
+ "id": "park06",
+ "series": {
+  "zh": "章魚樂園",
+  "en": "Octopus Park",
+  "es": "Parque Pulpo"
+ },
+ "ep": 6,
+ "name": {
+  "zh": "激流泛舟",
+  "en": "River Rapids",
+  "es": "Rápidos"
+ },
+ "tech": "bee",
+ "voices": {
+  "zh": {
+   "sys": "a71c7dc48a9f4dc3b69df54f63769d63",
+   "awa": "e855dc04a51f48549b484e41c4d4d4cc"
+  },
+  "en": {
+   "sys": "say:Daniel",
+   "awa": "a325095a7cc049cebf39b1de9464fc73"
+  }
+ },
+ "versions": {
+  "long": {
+   "w": 1920,
+   "h": 1080,
+   "intro": 56,
+   "end": 52,
+   "steps": [
+    [
+     "in",
+     4
+    ],
+    [
+     "out",
+     8
+    ]
+   ],
+   "rounds": 15,
+   "total": 352,
+   "breaths": [
+    62,
+    74,
+    86,
+    98,
+    110,
+    165,
+    177,
+    189,
+    201,
+    213,
+    252,
+    264,
+    276,
+    288
+   ],
+   "demo": 40,
+   "zones": {
+    "open": [
+     0,
+     58
+    ],
+    "cave1": [
+     58,
+     123
+    ],
+    "rapids1": [
+     123,
+     150
+    ],
+    "cave2": [
+     150,
+     226
+    ],
+    "rapids2": [
+     226,
+     248
+    ],
+    "edge": [
+     248,
+     292
+    ],
+    "drop": [
+     292,
+     300
+    ],
+    "lagoon": [
+     300,
+     352
+    ]
+   },
+   "noise": [
+    [
+     0,
+     100
+    ],
+    [
+     51.6,
+     92
+    ],
+    [
+     73.6,
+     84
+    ],
+    [
+     85.6,
+     76
+    ],
+    [
+     97.6,
+     68
+    ],
+    [
+     109.6,
+     60
+    ],
+    [
+     121.6,
+     52
+    ],
+    [
+     152.5,
+     78
+    ],
+    [
+     176.6,
+     69
+    ],
+    [
+     188.6,
+     60
+    ],
+    [
+     200.6,
+     51
+    ],
+    [
+     212.6,
+     42
+    ],
+    [
+     224.6,
+     33
+    ],
+    [
+     238.0,
+     40
+    ],
+    [
+     263.6,
+     30
+    ],
+    [
+     275.6,
+     20
+    ],
+    [
+     287.6,
+     10
+    ],
+    [
+     299.6,
+     0
+    ]
+   ],
+   "note": "蜂鳴呼吸 4 吸＋8 哼；breaths＝每口起點；zones＝河道段落；noise＝雜音計曲線；企劃 park/park06-大綱.md"
+  }
+ },
+ "banners": [],
+ "labels": {},
+ "meta": {},
+ "lines": [
+  {
+   "v": "long",
+   "id": "o1",
+   "who": "awa",
+   "at": 0.6,
+   "zh": "腦袋嗡嗡嗡，一直停不下來！",
+   "en": "My brain won't stop buzzing!",
+   "es": "¡Mi cabeza no para de zumbar!",
+   "tag": "[panicked] ",
+   "sec": "冷開場"
+  },
+  {
+   "v": "long",
+   "id": "o2",
+   "who": "awa",
+   "at": 4.4,
+   "zh": "好……那我就哼一個比它好聽的。",
+   "en": "Okay... then I'll hum something nicer.",
+   "es": "Vale... entonces tarareo algo más bonito.",
+   "tag": "[soft] ",
+   "sec": "冷開場",
+   "zh_say": "好……那我就亨一個比它好聽的。"
+  },
+  {
+   "v": "long",
+   "id": "f1",
+   "who": "sys",
+   "at": 14.5,
+   "zh": "冷知識：2002 年一項研究發現，哼的時候，鼻子裡的一氧化氮，是平常吐氣的 15 倍。",
+   "en": "Fun fact: a 2002 study found that humming raised nitric oxide in the nose about 15 times compared with a normal exhale.",
+   "es": "Dato curioso: un estudio de 2002 halló que al tararear el óxido nítrico en la nariz sube unas 15 veces frente a una exhalación normal.",
+   "tag": "[calm] ",
+   "sec": "冷知識",
+   "zh_say": "冷知識：二零零二 年一項研究發現，亨的時候，鼻子裡的一氧化氮，是平常吐氣的 十五 倍。"
+  },
+  {
+   "v": "long",
+   "id": "f2",
+   "who": "awa",
+   "at": 23.8,
+   "zh": "而且，你很難一邊哼，一邊在腦中碎碎念。",
+   "en": "And it's hard to hum and nag yourself at the same time.",
+   "es": "Y es muy difícil tararear y regañarte por dentro a la vez.",
+   "tag": "[excited] ",
+   "sec": "冷知識",
+   "zh_say": "而且，你很難一邊亨，一邊在腦中碎碎念。"
+  },
+  {
+   "v": "long",
+   "id": "l1",
+   "who": "sys",
+   "at": 29.4,
+   "zh": "蜂鳴呼吸：嘴巴閉上，鼻子吸 4 秒。吐氣時嘴巴不開，用鼻子哼 8 秒。",
+   "en": "Bee breath: mouth closed, in through your nose for 4. Then hum, mmm, for 8, lips shut.",
+   "es": "Respiración de abeja: boca cerrada, inhala por la nariz 4. Con los labios cerrados, tararea mmm durante 8.",
+   "tag": "[calm] ",
+   "sec": "教學",
+   "zh_say": "蜂鳴呼吸：嘴巴閉上，鼻子吸 四 秒。吐氣時嘴巴不開，用鼻子亨 八 秒。"
+  },
+  {
+   "v": "long",
+   "id": "l2",
+   "who": "awa",
+   "at": 37.6,
+   "zh": "跟我一起，現在哼一次。",
+   "en": "Hum with me. Right now.",
+   "es": "Tararea conmigo. Ahora.",
+   "tag": "[soft] ",
+   "sec": "教學",
+   "zh_say": "跟我一起，現在亨一次。"
+  },
+  {
+   "v": "long",
+   "id": "d0i",
+   "who": "sys",
+   "at": 40.15,
+   "zh": "用鼻子吸氣——",
+   "en": "In through your nose.",
+   "es": "Inhala por la nariz.",
+   "tag": "[calm] ",
+   "sec": "示範"
+  },
+  {
+   "v": "long",
+   "id": "d0h",
+   "who": "sys",
+   "at": 44.1,
+   "zh": "嘴巴閉著，哼——",
+   "en": "Close your lips and hum.",
+   "es": "Labios cerrados. Tararea.",
+   "tag": "[calm] ",
+   "sec": "示範",
+   "zh_say": "嘴巴閉著，亨——"
+  },
+  {
+   "v": "long",
+   "id": "d1",
+   "who": "awa",
+   "at": 52.4,
+   "zh": "感覺到了嗎？頭裡面在震動。",
+   "en": "Feel that? Your head is buzzing. The good kind.",
+   "es": "¿Lo sientes? Te vibra la cabeza. Pero del bueno.",
+   "tag": "[happy] ",
+   "sec": "示範"
+  },
+  {
+   "v": "long",
+   "id": "c0",
+   "who": "sys",
+   "at": 56.2,
+   "zh": "嗡嗡洞。任務：用哼聲點亮山洞。",
+   "en": "Cave one: Buzz Cave. Quest: light it up with your hum.",
+   "es": "Cueva uno: la Cueva Zumbido. Misión: ilumínala entera con tu tarareo.",
+   "tag": "[calm] ",
+   "sec": "嗡嗡洞",
+   "zh_say": "嗡嗡洞。任務：用亨聲點亮山洞。"
+  },
+  {
+   "v": "long",
+   "id": "a1i",
+   "who": "sys",
+   "at": 62.15,
+   "zh": "吸氣——",
+   "en": "Breathe in slowly.",
+   "es": "Inhala.",
+   "tag": "[calm] ",
+   "sec": "嗡嗡洞"
+  },
+  {
+   "v": "long",
+   "id": "a1h",
+   "who": "sys",
+   "at": 66.1,
+   "zh": "嘴巴閉著，哼——",
+   "en": "Close your lips and hum.",
+   "es": "Labios cerrados y tararea.",
+   "tag": "[calm] ",
+   "sec": "嗡嗡洞",
+   "zh_say": "嘴巴閉著，亨——"
+  },
+  {
+   "v": "long",
+   "id": "a2i",
+   "who": "sys",
+   "at": 74.15,
+   "zh": "吸氣——",
+   "en": "Breathe in slowly.",
+   "es": "Inhala.",
+   "tag": "[calm] ",
+   "sec": "嗡嗡洞"
+  },
+  {
+   "v": "long",
+   "id": "a2h",
+   "who": "sys",
+   "at": 78.1,
+   "zh": "嘴巴閉著，哼——",
+   "en": "Close your lips and hum.",
+   "es": "Labios cerrados y tararea.",
+   "tag": "[calm] ",
+   "sec": "嗡嗡洞",
+   "zh_say": "嘴巴閉著，亨——"
+  },
+  {
+   "v": "long",
+   "id": "a3i",
+   "who": "sys",
+   "at": 86.15,
+   "zh": "吸氣——",
+   "en": "Breathe in slowly.",
+   "es": "Inhala.",
+   "tag": "[calm] ",
+   "sec": "嗡嗡洞"
+  },
+  {
+   "v": "long",
+   "id": "a4c",
+   "who": "awa",
+   "at": 96.1,
+   "zh": "洞頂的小光點，醒了……",
+   "en": "The glowworms are waking up...",
+   "es": "Las luciérnagas despiertan...",
+   "tag": "[soft] ",
+   "sec": "嗡嗡洞"
+  },
+  {
+   "v": "long",
+   "id": "a5c",
+   "who": "awa",
+   "at": 110.3,
+   "zh": "最後一口。",
+   "en": "Last one.",
+   "es": "La última.",
+   "tag": "[soft] ",
+   "sec": "嗡嗡洞"
+  },
+  {
+   "v": "long",
+   "id": "a6",
+   "who": "sys",
+   "at": 122.3,
+   "zh": "嗡嗡洞，全部點亮！",
+   "en": "Buzz Cave: fully lit!",
+   "es": "¡Cueva Zumbido: iluminada!",
+   "tag": "[excited] ",
+   "sec": "嗡嗡洞"
+  },
+  {
+   "v": "long",
+   "id": "r1",
+   "who": "sys",
+   "at": 125.0,
+   "zh": "急流！正常呼吸就好。",
+   "en": "Rapids! Just breathe normally.",
+   "es": "¡Rápidos! Respira normal.",
+   "tag": "[calm] ",
+   "sec": "急流 1"
+  },
+  {
+   "v": "long",
+   "id": "r2",
+   "who": "awa",
+   "at": 128.5,
+   "zh": "呀呼——！",
+   "en": "Yahooo!",
+   "es": "¡Yujuuu!",
+   "tag": "[excited] ",
+   "sec": "急流 1"
+  },
+  {
+   "v": "long",
+   "id": "r3",
+   "who": "awa",
+   "at": 135.5,
+   "zh": "雜音只剩一半了！",
+   "en": "The noise is down to half!",
+   "es": "¡El ruido bajó a la mitad!",
+   "tag": "[excited] ",
+   "sec": "急流 1"
+  },
+  {
+   "v": "long",
+   "id": "r4",
+   "who": "sys",
+   "at": 144.0,
+   "zh": "前方：回音洞。",
+   "en": "Ahead: the Echo Cave.",
+   "es": "Adelante: la Cueva Eco.",
+   "tag": "[calm] ",
+   "sec": "急流 1"
+  },
+  {
+   "v": "long",
+   "id": "e1",
+   "who": "sys",
+   "at": 150.5,
+   "zh": "回音洞：聲音會彈回來。",
+   "en": "Echo Cave: sounds bounce back.",
+   "es": "Cueva Eco: los sonidos rebotan.",
+   "tag": "[calm] ",
+   "sec": "回音洞・反轉"
+  },
+  {
+   "v": "long",
+   "id": "e2",
+   "who": "awa",
+   "at": 153.6,
+   "zh": "雜音彈回來了！我哼大聲一點，蓋過它！",
+   "en": "The noise is bouncing back! I'll hum louder and drown it out!",
+   "es": "¡El ruido rebota! ¡Tarareo más fuerte para taparlo!",
+   "tag": "[panicked] ",
+   "sec": "回音洞・反轉",
+   "zh_say": "雜音彈回來了！我亨大聲一點，蓋過它！"
+  },
+  {
+   "v": "long",
+   "id": "e3",
+   "who": "awa",
+   "at": 158.8,
+   "zh": "咳咳……喉嚨好癢。",
+   "en": "Cough, cough... that tickles.",
+   "es": "Cof, cof... me pica la garganta.",
+   "tag": "[coughing] ",
+   "sec": "回音洞・反轉"
+  },
+  {
+   "v": "long",
+   "id": "e4",
+   "who": "sys",
+   "at": 161.1,
+   "zh": "不用大聲，要哼長一點。",
+   "en": "Not louder. Longer.",
+   "es": "No más fuerte. Más largo.",
+   "tag": "[calm] ",
+   "sec": "回音洞・反轉",
+   "zh_say": "不用大聲，要亨長一點。"
+  },
+  {
+   "v": "long",
+   "id": "e5",
+   "who": "awa",
+   "at": 163.1,
+   "zh": "輕輕的，長長的。",
+   "en": "Soft and long.",
+   "es": "Suave y largo.",
+   "tag": "[soft] ",
+   "sec": "回音洞・反轉"
+  },
+  {
+   "v": "long",
+   "id": "b1i",
+   "who": "sys",
+   "at": 165.15,
+   "zh": "吸氣——",
+   "en": "Breathe in slowly.",
+   "es": "Inhala.",
+   "tag": "[calm] ",
+   "sec": "回音洞"
+  },
+  {
+   "v": "long",
+   "id": "b1h",
+   "who": "sys",
+   "at": 169.1,
+   "zh": "嘴巴閉著，哼——",
+   "en": "Close your lips and hum.",
+   "es": "Labios cerrados y tararea.",
+   "tag": "[calm] ",
+   "sec": "回音洞",
+   "zh_say": "嘴巴閉著，亨——"
+  },
+  {
+   "v": "long",
+   "id": "b2i",
+   "who": "sys",
+   "at": 177.15,
+   "zh": "吸氣——",
+   "en": "Breathe in slowly.",
+   "es": "Inhala.",
+   "tag": "[calm] ",
+   "sec": "回音洞"
+  },
+  {
+   "v": "long",
+   "id": "b3c",
+   "who": "awa",
+   "at": 199.1,
+   "zh": "咦？山洞在回答我。",
+   "en": "Huh? The cave is answering me.",
+   "es": "¿Eh? La cueva me responde.",
+   "tag": "[surprised] ",
+   "sec": "回音洞"
+  },
+  {
+   "v": "long",
+   "id": "b4c",
+   "who": "awa",
+   "at": 211.1,
+   "zh": "它在跟我一起哼……",
+   "en": "It's humming along with me...",
+   "es": "Está tarareando conmigo...",
+   "tag": "[whisper] ",
+   "sec": "回音洞",
+   "zh_say": "它在跟我一起亨……"
+  },
+  {
+   "v": "long",
+   "id": "b6",
+   "who": "sys",
+   "at": 225.3,
+   "zh": "回音洞，點亮！",
+   "en": "Echo Cave: lit!",
+   "es": "¡Cueva Eco: iluminada!",
+   "tag": "[excited] ",
+   "sec": "回音洞"
+  },
+  {
+   "v": "long",
+   "id": "w1",
+   "who": "awa",
+   "at": 228.2,
+   "zh": "這段好快——！",
+   "en": "This part is fast!",
+   "es": "¡Esta parte va rapidísimo!",
+   "tag": "[excited] ",
+   "sec": "大急流"
+  },
+  {
+   "v": "long",
+   "id": "w2",
+   "who": "sys",
+   "at": 235.0,
+   "zh": "前方：瀑布。",
+   "en": "Ahead: a waterfall.",
+   "es": "Adelante: una cascada.",
+   "tag": "[calm] ",
+   "sec": "大急流"
+  },
+  {
+   "v": "long",
+   "id": "w3",
+   "who": "awa",
+   "at": 238.6,
+   "zh": "我們要……掉下去嗎？",
+   "en": "Are we... going over?",
+   "es": "¿Vamos a... caer?",
+   "tag": "[scared] ",
+   "sec": "大急流"
+  },
+  {
+   "v": "long",
+   "id": "w4",
+   "who": "sys",
+   "at": 244.0,
+   "zh": "在瀑布前停一下。剩下的雜音，一口一口哼掉。",
+   "en": "Stop at the edge. Hum the last of the noise away, one breath at a time.",
+   "es": "Para en el borde. Tararea el ruido que queda, una respiración a la vez.",
+   "tag": "[calm] ",
+   "sec": "瀑布邊",
+   "zh_say": "在瀑布前停一下。剩下的雜音，一口一口亨掉。"
+  },
+  {
+   "v": "long",
+   "id": "x1i",
+   "who": "sys",
+   "at": 252.15,
+   "zh": "吸氣——",
+   "en": "Breathe in slowly.",
+   "es": "Inhala.",
+   "tag": "[calm] ",
+   "sec": "瀑布邊"
+  },
+  {
+   "v": "long",
+   "id": "x1h",
+   "who": "sys",
+   "at": 256.1,
+   "zh": "嘴巴閉著，哼——",
+   "en": "Close your lips and hum.",
+   "es": "Labios cerrados y tararea.",
+   "tag": "[calm] ",
+   "sec": "瀑布邊",
+   "zh_say": "嘴巴閉著，亨——"
+  },
+  {
+   "v": "long",
+   "id": "x2i",
+   "who": "sys",
+   "at": 264.15,
+   "zh": "吸氣——",
+   "en": "Breathe in slowly.",
+   "es": "Inhala.",
+   "tag": "[calm] ",
+   "sec": "瀑布邊"
+  },
+  {
+   "v": "long",
+   "id": "x3c",
+   "who": "awa",
+   "at": 286.1,
+   "zh": "轟聲變遠了。",
+   "en": "The roar feels far away.",
+   "es": "La cascada suena... lejos ahora.",
+   "tag": "[soft] ",
+   "sec": "瀑布邊"
+  },
+  {
+   "v": "long",
+   "id": "x4i",
+   "who": "sys",
+   "at": 288.15,
+   "zh": "最後一口，吸——",
+   "en": "Last breath. In.",
+   "es": "Última. Inhala.",
+   "tag": "[calm] ",
+   "sec": "瀑布"
+  },
+  {
+   "v": "long",
+   "id": "x4h",
+   "who": "sys",
+   "at": 292.1,
+   "zh": "一直哼，別停——",
+   "en": "Keep humming all the way down.",
+   "es": "Tararea hasta abajo.",
+   "tag": "[calm] ",
+   "sec": "瀑布",
+   "zh_say": "一直亨，別停——"
+  },
+  {
+   "v": "long",
+   "id": "g1",
+   "who": "awa",
+   "at": 302.2,
+   "zh": "……好安靜。",
+   "en": "...So quiet.",
+   "es": "...Qué silencio.",
+   "tag": "[whisper] ",
+   "sec": "螢光湖"
+  },
+  {
+   "v": "long",
+   "id": "g2",
+   "who": "sys",
+   "at": 305.5,
+   "zh": "雜音歸零。任務完成。",
+   "en": "Noise: zero. Quest complete.",
+   "es": "Ruido: cero. Misión cumplida.",
+   "tag": "[calm] ",
+   "sec": "螢光湖"
+  },
+  {
+   "v": "long",
+   "id": "g3",
+   "who": "awa",
+   "at": 309.6,
+   "zh": "整面牆都在發光！是螢光章！",
+   "en": "The whole wall is glowing! A glow stamp!",
+   "es": "¡Toda la pared brilla! ¡Un sello de luz!",
+   "tag": "[surprised] ",
+   "sec": "螢光湖"
+  },
+  {
+   "v": "long",
+   "id": "g4",
+   "who": "awa",
+   "at": 315.5,
+   "zh": "雜音不用趕走。給它一個更好聽的聲音，它就安靜了。",
+   "en": "You don't have to chase the noise away. Give it a nicer sound, and it goes quiet.",
+   "es": "No hace falta echar el ruido. Dale un sonido más bonito y se calla.",
+   "tag": "[soft] ",
+   "sec": "螢光湖・宏大回報"
+  },
+  {
+   "v": "long",
+   "id": "g5",
+   "who": "awa",
+   "at": 324.5,
+   "zh": "今晚，你哼完了一整條河。",
+   "en": "Tonight, you hummed your way down a whole river.",
+   "es": "Esta noche tarareaste un río entero.",
+   "tag": "[soft] ",
+   "sec": "片尾",
+   "zh_say": "今晚，你亨完了一整條河。"
+  },
+  {
+   "v": "long",
+   "id": "g6",
+   "who": "awa",
+   "at": 329.6,
+   "zh": "下週三，我們去坐燈塔自由落體。",
+   "en": "Next Wednesday: the lighthouse drop tower.",
+   "es": "El próximo miércoles: la torre faro.",
+   "tag": "[excited] ",
+   "sec": "片尾"
+  },
+  {
+   "v": "long",
+   "id": "g7",
+   "who": "awa",
+   "at": 334.2,
+   "zh": "訂閱，我們一起把整座樂園玩完。",
+   "en": "Subscribe, and let's finish the whole park together.",
+   "es": "Suscríbete y terminemos juntos todo el parque.",
+   "tag": "[soft] ",
+   "sec": "片尾"
+  },
+  {
+   "v": "long",
+   "id": "g8",
+   "who": "sys",
+   "at": 339.8,
+   "zh": "存檔完成。",
+   "en": "Checkpoint saved.",
+   "es": "Progreso guardado.",
+   "tag": "[calm] ",
+   "sec": "片尾"
+  }
+ ],
+ "titles": {
+  "zh": "嗡嗡停不下來？哼一聲蓋過去 🐝 蜂鳴呼吸｜跟小章魚衝激流 · 呼吸練習電玩 FeelFul 章魚樂園 EP6",
+  "en": "Humming Bee Breath for Overthinking 🐝 River Rapids with a Tiny Octopus | Octopus Park EP6",
+  "es": "Respiración de abeja para dejar de sobrepensar 🐝 Rápidos con un pulpito | Parque Pulpo EP6"
+ },
+ "desc": {
+  "zh": "🫁 這是教「蜂鳴呼吸」的電玩影片。嘴巴閉上，鼻子吸 4 秒；吐氣時嘴巴不開，「嗯——」哼 8 秒。不用大聲，要長。\n\n腦袋嗡嗡嗡停不下來？小章魚 Awaluz7 坐著橡皮艇衝章魚樂園的激流泛舟，一群雜音飛蟲一路追著。進山洞就哼，每哼一口，山洞裡的螢火蟲亮一段、雜音小一點；出山洞就是急流，正常呼吸、大叫也可以。回音洞會把雜音彈回來，越大聲越糟——要長，不要大聲。最後一口，哼著慢動作衝下瀑布。\n\n0:00 冷開場：腦袋嗡嗡嗡\n0:14 冷知識：哼聲＝一氧化氮 15 倍\n0:30 蜂鳴呼吸怎麼做＋一起哼一次\n0:56 嗡嗡洞（5 口）\n2:03 急流\n2:30 回音洞：越大聲越糟\n2:45 回音洞（5 口）\n3:46 大急流\n4:08 瀑布邊（4 口）\n4:52 哼著衝下瀑布\n5:00 螢光湖\n5:29 下一集\n\n📚 冷知識出處：Weitzberg & Lundberg（2002，American Journal of Respiratory and Critical Care Medicine）測量發現，哼的時候鼻腔一氧化氮約是安靜吐氣的 15 倍。蜂鳴呼吸對心率、血壓、焦慮的研究目前都很小、沒有雙盲、結果不一致，所以這支影片不說它能治療什麼。\n\n※ 鼻塞或感冒時改成自然呼吸；哼小聲就好；這一版不憋氣；頭暈就停下來。本影片幫助放鬆，不是醫療。\n\n👉 每週三，章魚樂園開一個新設施。訂閱 FeelFul，深呼吸，用遊戲學習：https://www.youtube.com/@FeelFul?sub_confirmation=1\n\n#蜂鳴呼吸 #呼吸練習 #想太多 #放鬆 #激流泛舟 #章魚樂園 #FeelFul",
+  "en": "🫁 A humming bee breath exercise you play like a video game. Mouth closed, breathe in through your nose for 4 seconds. Keep your lips shut and hum — mmm — for 8. Not louder. Longer.\n\nBrain buzzing and it won't stop? Awaluz7 the tiny octopus rides the Octopus Park river rapids with a swarm of noisy thought-bugs chasing the raft. In the caves you hum: every breath lights up more glowworms and quiets the noise. Between caves, the rapids — breathe normally, scream if you want. The Echo Cave bounces the noise back, and humming harder only makes it worse. Then the last breath: humming all the way down a waterfall in slow motion.\n\n0:00 Cold open: brain buzzing\n0:14 Fun fact: humming & nitric oxide ×15\n0:30 How to do bee breath + hum with me\n0:56 Buzz Cave (5 breaths)\n2:03 Rapids\n2:30 Echo Cave: louder makes it worse\n2:45 Echo Cave (5 breaths)\n3:46 Big rapids\n4:08 Waterfall edge (4 breaths)\n4:52 Humming down the waterfall\n5:00 Glow lagoon\n5:29 Next episode\n\n📚 Fun-fact source: Weitzberg & Lundberg (2002, American Journal of Respiratory and Critical Care Medicine) measured about 15 times more nasal nitric oxide during humming than during a quiet exhale. Research on bee breath for heart rate, blood pressure or anxiety is still small, unblinded and mixed, so this video doesn't claim it treats anything.\n\n※ Stuffy nose or a cold? Just breathe normally. Hum softly. No breath-holding in this version. If you feel dizzy, stop. For relaxation only, not medical advice.\n\n👉 A new Octopus Park ride every Wednesday. Subscribe to FeelFul — breathe deep, learn through play: https://www.youtube.com/@FeelFul?sub_confirmation=1\n\n#beebreath #bhramari #hummingbreath #breathingexercise #overthinking #relax #FeelFul",
+  "es": "🫁 Un ejercicio de respiración de abeja que se juega como un videojuego. Boca cerrada, inhala por la nariz 4 segundos; con los labios cerrados, tararea \"mmm\" durante 8. No más fuerte: más largo.\n\n¿La cabeza te zumba sin parar? Awaluz7, el pulpito, baja los rápidos del Parque Pulpo con un enjambre de bichos-pensamiento persiguiendo la balsa. En las cuevas se tararea: cada respiración enciende más luciérnagas y baja el ruido. Entre cuevas, rápidos: respira normal o grita. La Cueva Eco devuelve el ruido, y tararear más fuerte lo empeora. Al final, la última respiración: tarareando cascada abajo en cámara lenta.\n\n0:00 Inicio: la cabeza zumba\n0:14 Dato: tararear y óxido nítrico ×15\n0:30 Cómo hacerlo + tararea conmigo\n0:56 Cueva Zumbido (5)\n2:03 Rápidos\n2:30 Cueva Eco: más fuerte es peor\n2:45 Cueva Eco (5)\n3:46 Grandes rápidos\n4:08 Borde de la cascada (4)\n4:52 Tarareando cascada abajo\n5:00 Laguna brillante\n5:29 Próximo episodio\n\n📚 Fuente del dato: Weitzberg y Lundberg (2002, American Journal of Respiratory and Critical Care Medicine) midieron unas 15 veces más óxido nítrico nasal al tararear que en una exhalación tranquila. Los estudios sobre la respiración de abeja y el pulso, la presión o la ansiedad aún son pequeños y mixtos; este video no promete tratar nada.\n\n※ Con la nariz tapada, respira normal. Tararea suave. Sin retener el aire. Si te mareas, para. Solo para relajarse, no es consejo médico.\n\n👉 Una atracción nueva del Parque Pulpo cada miércoles. Suscríbete a FeelFul: https://www.youtube.com/@FeelFul?sub_confirmation=1\n\n#respiraciondeabeja #bhramari #respiracion #ansiedad #relajacion #FeelFul"
+ },
+ "short_titles": {
+  "A": {
+   "zh": "腦袋嗡嗡嗡？跟小章魚哼一次 🐝 蜂鳴呼吸 #shorts",
+   "en": "Brain Buzzing? Hum It Quiet 🐝 Bee Breath with a Tiny Octopus #shorts",
+   "es": "¿La cabeza te zumba? Tararéalo 🐝 Respiración de abeja #shorts"
+  },
+  "B": {
+   "zh": "哼著衝下瀑布 🐝 小章魚的蜂鳴呼吸 #shorts",
+   "en": "Humming All the Way Down a Waterfall 🐝 Tiny Octopus Bee Breath #shorts",
+   "es": "Tarareando cascada abajo 🐝 Pulpito y respiración de abeja #shorts"
+  }
+ }
+}

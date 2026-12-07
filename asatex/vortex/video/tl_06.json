@@ -1,0 +1,202 @@
+{
+ "k": "06",
+ "name": "呼吸技能庫",
+ "NB": 6,
+ "ph": [
+  [
+   "in",
+   4
+  ],
+  [
+   "out",
+   6
+  ]
+ ],
+ "t0": 9.0,
+ "end0": 69.0,
+ "total": 79.0,
+ "caps": [
+  {
+   "t0": 0.4,
+   "t1": 8.8,
+   "zh": "總說沒時間練呼吸？",
+   "en": "No time to breathe?",
+   "es": "¿Sin tiempo para respirar?",
+   "kind": "q"
+  },
+  {
+   "t0": 3.3,
+   "t1": 8.8,
+   "zh": "每天存一口：吸 4 吐 6，計數器加一",
+   "en": "Save one a day: in 4, out 6, +1",
+   "es": "Guarda una al día: 4 y 6, +1",
+   "kind": "a"
+  },
+  {
+   "t0": 6.3,
+   "t1": 8.8,
+   "zh": "今天能存到第幾口？",
+   "en": "How many can you save today?",
+   "es": "¿Cuántas guardas hoy?",
+   "kind": "c"
+  },
+  {
+   "t0": 9.0,
+   "t1": 13.0,
+   "zh": "吸氣，替自己再存一口",
+   "en": "Breathe in, save one more for you",
+   "es": "Inhala, guarda una más para ti",
+   "kind": "",
+   "n": 1,
+   "p": "in"
+  },
+  {
+   "t0": 13.0,
+   "t1": 19.0,
+   "zh": "吐氣，存進去了",
+   "en": "Breathe out, saved",
+   "es": "Exhala, guardada",
+   "kind": "",
+   "n": 1,
+   "p": "out"
+  },
+  {
+   "t0": 19.0,
+   "t1": 23.0,
+   "zh": "吸氣，替自己再存一口",
+   "en": "Breathe in, save one more for you",
+   "es": "Inhala, guarda una más para ti",
+   "kind": "",
+   "n": 2,
+   "p": "in"
+  },
+  {
+   "t0": 23.0,
+   "t1": 29.0,
+   "zh": "吐氣，存進去了",
+   "en": "Breathe out, saved",
+   "es": "Exhala, guardada",
+   "kind": "",
+   "n": 2,
+   "p": "out"
+  },
+  {
+   "t0": 29.0,
+   "t1": 33.0,
+   "zh": "吸氣，替自己再存一口",
+   "en": "Breathe in, save one more for you",
+   "es": "Inhala, guarda una más para ti",
+   "kind": "",
+   "n": 3,
+   "p": "in"
+  },
+  {
+   "t0": 33.0,
+   "t1": 39.0,
+   "zh": "吐氣，存進去了",
+   "en": "Breathe out, saved",
+   "es": "Exhala, guardada",
+   "kind": "",
+   "n": 3,
+   "p": "out"
+  },
+  {
+   "t0": 39.0,
+   "t1": 43.0,
+   "zh": "吸氣，替自己再存一口",
+   "en": "Breathe in, save one more for you",
+   "es": "Inhala, guarda una más para ti",
+   "kind": "",
+   "n": 4,
+   "p": "in"
+  },
+  {
+   "t0": 43.0,
+   "t1": 49.0,
+   "zh": "吐氣，存進去了",
+   "en": "Breathe out, saved",
+   "es": "Exhala, guardada",
+   "kind": "",
+   "n": 4,
+   "p": "out"
+  },
+  {
+   "t0": 49.0,
+   "t1": 53.0,
+   "zh": "吸氣，替自己再存一口",
+   "en": "Breathe in, save one more for you",
+   "es": "Inhala, guarda una más para ti",
+   "kind": "",
+   "n": 5,
+   "p": "in"
+  },
+  {
+   "t0": 53.0,
+   "t1": 59.0,
+   "zh": "吐氣，存進去了",
+   "en": "Breathe out, saved",
+   "es": "Exhala, guardada",
+   "kind": "",
+   "n": 5,
+   "p": "out"
+  },
+  {
+   "t0": 59.0,
+   "t1": 63.0,
+   "zh": "吸氣，替自己再存一口",
+   "en": "Breathe in, save one more for you",
+   "es": "Inhala, guarda una más para ti",
+   "kind": "",
+   "n": 6,
+   "p": "in"
+  },
+  {
+   "t0": 63.0,
+   "t1": 69.0,
+   "zh": "吐氣，今天存滿 6 口",
+   "en": "Breathe out, 6 saved today",
+   "es": "Exhala, 6 guardadas hoy",
+   "kind": "",
+   "n": 6,
+   "p": "out"
+  },
+  {
+   "t0": 69.3,
+   "t1": 73.8,
+   "zh": "給自己一分鐘，好好呼吸。",
+   "en": "Give yourself a minute. Breathe well.",
+   "es": "Regálate un minuto. Respira bien.",
+   "kind": "end"
+  },
+  {
+   "t0": 73.9,
+   "t1": 78.6,
+   "zh": "留言：你今天存了幾口？",
+   "en": "How many did you save today?",
+   "es": "¿Cuántas guardaste hoy?",
+   "kind": "end2"
+  }
+ ],
+ "tags": [
+  "待辦 12",
+  "帳單",
+  "沒回的訊息",
+  "那句話",
+  "睡不著",
+  "明天的會"
+ ],
+ "names": [
+  "媽媽",
+  "老朋友",
+  "第一個老師",
+  "幫你開門的人",
+  "以前的同事",
+  "今天的自己"
+ ],
+ "who": [
+  "Calmar",
+  "Sereno",
+  "Aire",
+  "小扇貝"
+ ]
+}

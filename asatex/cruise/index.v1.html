@@ -1,0 +1,118 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Awaluz7 搭郵輪 · 北極航線</title>
+<style>html,body{margin:0;background:#cfe6f2}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"../park/vendor/three.module.js"}}</script>
+<script src="../品牌/角色標準/awaluz7.js"></script>
+</head><body><canvas id="c"></canvas>
+<script type="module">
+// FeelFul：Awaluz7 搭郵輪（北極航線）試畫 2026-12-04。three.js 全程式：郵輪、冰山、雪山、浮冰、鯨魚、企鵝、海鷗；Awaluz7＝2D 立牌站在船頭
+import * as T from 'three';
+const W = 1920, H = 1080, view = new URLSearchParams(location.search).get('v') || 'deck';
+let sd = 7; const R = () => (sd = (sd * 16807) % 2147483647) / 2147483647, rr = (a, b) => a + (b - a) * R();
+const rd = new T.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true, preserveDrawingBuffer: true });
+rd.setSize(W, H, false); rd.shadowMap.enabled = true; rd.shadowMap.type = T.PCFSoftShadowMap; rd.toneMapping = T.ACESFilmicToneMapping; rd.toneMappingExposure = 1.05; rd.outputColorSpace = T.SRGBColorSpace;
+const S = new T.Scene(); S.fog = new T.Fog(0xd6e9f3, 180, 1500);
+{ const c = document.createElement('canvas'); c.width = 4; c.height = 256; const g = c.getContext('2d'), gr = g.createLinearGradient(0, 0, 0, 256);
+  gr.addColorStop(0, '#7fb6dc'); gr.addColorStop(0.55, '#bcdcef'); gr.addColorStop(1, '#e8f3f8'); g.fillStyle = gr; g.fillRect(0, 0, 4, 256); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; S.background = t; }
+S.add(new T.HemisphereLight(0xeaf4ff, 0x4d7f95, 1.35));
+const sun = new T.DirectionalLight(0xfff3e0, 2.4); sun.position.set(-80, 70, 60); sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096);
+Object.assign(sun.shadow.camera, { left: -60, right: 60, top: 60, bottom: -60, near: 1, far: 300 }); sun.shadow.bias = -0.0004; S.add(sun);
+const M = (c, o = {}) => new T.MeshStandardMaterial({ color: c, roughness: 0.75, flatShading: true, ...o });
+const add = (geo, m, x = 0, y = 0, z = 0, p = S) => { const e = new T.Mesh(geo, m); e.position.set(x, y, z); e.castShadow = e.receiveShadow = true; p.add(e); return e; };
+const cvTex = (w, h, draw, rx = 1, ry = 1) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(rx, ry); t.anisotropy = 8; return t; };
+
+// ── 海面：低多邊形波浪 ──
+{ const geo = new T.PlaneGeometry(3000, 3000, 220, 220); geo.rotateX(-Math.PI / 2); const p = geo.attributes.position;
+  for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i), near = Math.min(1, Math.hypot(x / 40, z / 14));
+    p.setY(i, (Math.sin(x * 0.08 + z * 0.05) * 0.35 + Math.sin(x * 0.021 - z * 0.13) * 0.45 + Math.sin(z * 0.2 + x * 0.17) * 0.12) * (0.25 + 0.75 * near)); }
+  geo.computeVertexNormals(); const w = add(geo, M(0x2c7f9e, { roughness: 0.25, metalness: 0.15 })); w.castShadow = false; }
+
+// ── 郵輪（船頭朝 +x）──
+const hullPts = (s = 1, cut = 99) => { const P = [[-30, -6.2], [16, -6.2], [24, -4.6], [30, -2], [33, 0], [30, 2], [24, 4.6], [16, 6.2], [-30, 6.2], [-32, 3.5], [-32.6, 0], [-32, -3.5]];
+  return P.map(([x, z]) => [Math.min(x, cut) * s, z * s]); };
+const ext = (pts, y0, h, mats) => { const sh = new T.Shape(pts.map(([x, z]) => new T.Vector2(x, -z))); const geo = new T.ExtrudeGeometry(sh, { depth: h, bevelEnabled: false }); geo.rotateX(-Math.PI / 2); geo.translate(0, y0, 0); return add(geo, mats); };
+// 船身：上白、下紅（貼圖上下顛倒畫，因為擠出的 v 從底往上）＋一排圓舷窗
+const hullTex = cvTex(256, 192, (g, w, h) => { g.fillStyle = '#f7f7f4'; g.fillRect(0, 0, w, h); g.fillStyle = '#b23a2e'; g.fillRect(0, 0, w, h * 0.33); g.fillStyle = '#20343f'; g.fillRect(0, h * 0.33, w, h * 0.03);
+  g.fillStyle = '#2c4655'; for (let i = 0; i < 4; i++) { g.beginPath(); g.arc(w * (i + 0.5) / 4, h * 0.62, 7, 0, 7); g.fill(); } }, 1 / 4, 1 / 6);
+hullTex.offset.y = 5 / 6;
+const deckWood = M(0xc79a6a, { flatShading: false, roughness: 0.8 });
+ext(hullPts(), -2, 6, [deckWood, new T.MeshStandardMaterial({ map: hullTex, roughness: 0.5 })]);
+// 上層甲板：一層層陽台窗
+const balcTex = cvTex(256, 256, (g, w, h) => { g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h); g.fillStyle = '#3e6377'; g.fillRect(w * 0.08, h * 0.18, w * 0.84, h * 0.58);
+  g.fillStyle = '#9cc7dc'; g.fillRect(w * 0.12, h * 0.2, w * 0.36, h * 0.3); g.fillStyle = '#e8eef0'; g.fillRect(0, h * 0.72, w, h * 0.05); g.fillStyle = '#c9d3d8'; for (let i = 0; i < 8; i++) g.fillRect(w * i / 8, h * 0.62, 3, h * 0.12); }, 1 / 3.2, 1 / 2.4);
+balcTex.offset.y = 1;
+const topWhite = M(0xeef1f2, { flatShading: false });
+for (let i = 0; i < 5; i++) { const s = 0.97 - i * 0.025; const pts = hullPts(s, 13 - i * 1.6).map(([x, z]) => [x + 1.2 + i * 0.4, z]); ext(pts, 4 + i * 2.4, 2.4, [topWhite, new T.MeshStandardMaterial({ map: balcTex, roughness: 0.5 })]); }
+// 艦橋窗（最上層前緣）
+add(new T.BoxGeometry(0.4, 1.1, 10.6), M(0x1d3442, { roughness: 0.2, metalness: 0.4 }), 10.1, 14.6, 0);
+// 救生艇
+for (const s of [-1, 1]) for (let x = -24; x <= 9; x += 3.6) { const b = add(new T.CapsuleGeometry(0.55, 2.2, 4, 8).rotateZ(Math.PI / 2), M(0xf28c28), x, 5.4, s * 6.25); b.scale.set(1, 0.8, 1); }
+// 頂層設施：泳池、滑水道、摩天輪、玻璃屋、煙囪
+const TOP = 16;
+add(new T.BoxGeometry(7, 0.35, 5), M(0x3fb7d9, { roughness: 0.1, metalness: 0.2, flatShading: false }), -3, TOP + 0.2, 0);
+add(new T.BoxGeometry(7.6, 0.3, 5.6), M(0xffffff), -3, TOP + 0.05, 0);
+{ const g = new T.Group(); g.position.set(-12, TOP + 4.8, 0); S.add(g);                 // 摩天輪
+  add(new T.TorusGeometry(4, 0.14, 6, 40), M(0xe85a4f), 0, 0, 0, g);
+  for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; const sp = add(new T.CylinderGeometry(0.05, 0.05, 4, 4), M(0xffffff), Math.cos(a) * 2, Math.sin(a) * 2, 0, g); sp.rotation.z = a - Math.PI / 2;
+    add(new T.BoxGeometry(0.7, 0.7, 0.7), M([0xf2c94c, 0x5ab0e0, 0xe85a4f, 0x7ac36a][i % 4]), Math.cos(a) * 4, Math.sin(a) * 4 - 0.5, 0, g); }
+  for (const z of [-0.8, 0.8]) for (const s of [-1, 1]) { const l = add(new T.CylinderGeometry(0.12, 0.12, 5.6, 5), M(0xdddddd), s * 1.5, -2.4, z, g); l.rotation.z = s * 0.3; } }
+{ const sl = add(new T.TorusGeometry(3, 0.35, 6, 24, Math.PI * 1.4), M(0xf2c94c), 4, TOP + 3, -3.6); sl.rotation.set(Math.PI / 2, 0, 0.4); }
+add(new T.BoxGeometry(5, 3, 7), M(0xbfe3f2, { transparent: true, opacity: 0.55, roughness: 0.05, metalness: 0.3 }), 6.5, TOP + 1.5, 0);
+add(new T.BoxGeometry(5.6, 0.25, 7.6), M(0xffffff), 6.5, TOP + 3.1, 0);
+for (const z of [-1.6, 1.6]) { add(new T.CylinderGeometry(1.1, 1.3, 5, 10), M(0xc0392b), -21, TOP + 2.5, z); add(new T.CylinderGeometry(1.12, 1.12, 0.8, 10), M(0x222222), -21, TOP + 5.2, z); }
+// 船頭欄杆
+{ const pts = hullPts(0.985).filter(([x]) => x > 11).sort((a, b) => (a[1] < 0 ? -1 : 1) * (a[1] < 0 ? a[0] : -a[0]) - (b[1] < 0 ? -1 : 1) * (b[1] < 0 ? b[0] : -b[0]));
+  const seq = [[11.5, -6.1], [16, -6.1], [24, -4.5], [30, -1.95], [32.8, 0], [30, 1.95], [24, 4.5], [16, 6.1], [11.5, 6.1]];
+  const curve = new T.CatmullRomCurve3(seq.map(([x, z]) => new T.Vector3(x, 5.1, z)), false, 'catmullrom', 0.1);
+  add(new T.TubeGeometry(curve, 80, 0.06, 5), M(0xffffff)); add(new T.TubeGeometry(new T.CatmullRomCurve3(seq.map(([x, z]) => new T.Vector3(x, 4.6, z)), false, 'catmullrom', 0.1), 80, 0.035, 5), M(0xffffff));
+  for (let i = 0; i <= 60; i++) { const p = curve.getPoint(i / 60); add(new T.CylinderGeometry(0.04, 0.04, 1.1, 4), M(0xffffff), p.x, 4.55, p.z); } }
+// 船頭小旗＋旗桿
+add(new T.CylinderGeometry(0.06, 0.06, 4, 5), M(0xdddddd), 31.5, 6, 0); add(new T.BoxGeometry(0.05, 0.9, 1.4), M(0xe85a4f), 31.5, 7.5, 0.72);
+// 船尾白浪＋船身邊泡沫
+{ const foam = M(0xf4fbff, { transparent: true, opacity: 0.85, roughness: 1 }); for (let i = 0; i < 60; i++) { const x = -33 - i * rr(0.8, 1.6), sp = 2 + i * 0.25; add(new T.CircleGeometry(rr(0.8, 2), 6).rotateX(-Math.PI / 2), foam, x, 0.5, rr(-sp, sp)).castShadow = false; }
+  for (let i = 0; i < 40; i++) { const s = i % 2 ? 1 : -1, x = rr(-30, 30); add(new T.CircleGeometry(rr(0.4, 1.1), 5).rotateX(-Math.PI / 2), foam, x, 0.55, s * (6.6 + rr(0, 1.2) * (x > 20 ? 0.5 : 1))).castShadow = false; } }
+
+// ── 冰山、雪山、浮冰 ──
+const ice = [M(0xf6fbff, { roughness: 0.5 }), M(0xdff0fa, { roughness: 0.5 }), M(0xbfe1f2, { roughness: 0.4 })];
+const berg = (x, z, s, k = 1) => { const geo = new T.IcosahedronGeometry(1, 2), p = geo.attributes.position, ph = x * 0.37 + z * 0.11;   // 只看頂點位置算位移（共用邊才不會裂開）
+  for (let i = 0; i < p.count; i++) { const v = new T.Vector3().fromBufferAttribute(p, i), n = 0.82 + 0.22 * Math.sin(v.x * 3.1 + ph) * Math.cos(v.z * 2.7 - ph) + 0.1 * Math.sin(v.y * 5 + v.x * 4 + ph);
+    let y = v.y > 0 ? Math.min(v.y * k * 1.3, 0.55 * k + 0.12 * Math.sin(v.x * 4 + ph)) : v.y * 0.35;   // 平頂冰山
+    p.setXYZ(i, v.x * n, y * n, v.z * n); }
+  geo.computeVertexNormals(); const b = add(geo, ice[Math.abs(Math.round(x + z)) % 3], x, 0, z); b.scale.set(s * 1.2, s, s); b.rotation.y = ph; return b; };
+for (const [x, z, s, k] of [[210, -70, 22, 1.2], [300, 70, 30, 1.5], [150, 95, 12, 1], [380, -150, 38, 1.6], [110, -110, 8, 1], [460, 170, 45, 1.3], [80, 130, 5, 0.9], [330, -5, 16, 1.1], [-140, -220, 36, 1.4], [-90, 200, 28, 1.2], [560, -50, 55, 1.6]]) berg(x, z, s, k);
+for (let i = 0; i < 34; i++) { const a = i < 16 ? rr(-1.2, 1.2) : rr(1.6, 4.7), d = rr(650, 1000); const m = add(new T.ConeGeometry(rr(80, 170), rr(110, 260), (4 + R() * 4) | 0), ice[(R() * 2) | 0], Math.cos(a) * d, 0, Math.sin(a) * d); m.position.y = m.geometry.parameters.height / 2 - 10; m.rotation.y = R() * 3; }
+const floe = (x, z, s) => { const f = add(new T.CylinderGeometry(s, s * 1.05, 0.6, (5 + R() * 3) | 0), ice[0], x, 0.15, z); f.rotation.y = R() * 3; f.scale.z = rr(0.6, 1); return f; };
+for (let i = 0; i < 70; i++) { const x = rr(-80, 300), z = rr(-160, 160); if (Math.abs(z) < 16 && x > -40 && x < 120) continue; floe(x, z, rr(0.8, 4)); }
+// 企鵝（在一塊大浮冰上）
+{ const fx = 70, fz = 24; floe(fx, fz, 7); for (let i = 0; i < 6; i++) { const x = fx + rr(-4, 4), z = fz + rr(-3, 3), g = new T.Group(); g.position.set(x, 0.45, z); g.rotation.y = rr(-0.5, 0.5) - Math.PI / 2; S.add(g);
+  add(new T.CapsuleGeometry(0.28, 0.5, 3, 8), M(0x1e2328), 0, 0.5, 0, g); add(new T.SphereGeometry(0.24, 8, 6), M(0xffffff), 0, 0.42, 0.1, g); add(new T.ConeGeometry(0.06, 0.18, 4).rotateX(Math.PI / 2), M(0xf2a03d), 0, 0.85, 0.3, g); } }
+// 鯨魚（船頭右前方換氣）
+{ const g = new T.Group(); g.position.set(78, 0, -13); g.rotation.y = 0.35; S.add(g);
+  const body = add(new T.SphereGeometry(1, 10, 7), M(0x4a6378), 0, 0.2, 0, g); body.scale.set(8, 1.6, 2.6);
+  add(new T.ConeGeometry(0.5, 1.2, 4), M(0x4a6378), -2, 1.8, 0, g);
+  const tail = new T.Group(); tail.position.set(-12, 0.8, 0); g.add(tail); add(new T.CylinderGeometry(0.4, 0.9, 3, 6).rotateZ(-1.0), M(0x4a6378), 0.6, 0.6, 0, tail);
+  for (const s of [-1, 1]) { const f = add(new T.BoxGeometry(1.6, 0.25, 2.6), M(0x3c5266), -0.8, 2.0, s * 1.2, tail); f.rotation.set(s * 0.25, 0, -0.5); }
+  const sp = M(0xffffff, { transparent: true, opacity: 0.8 }); for (let i = 0; i < 26; i++) { const t = R(); add(new T.SphereGeometry(rr(0.15, 0.4), 5, 4), sp, 4 + rr(-0.4, 0.4) * t * 3, 2 + t * 6, rr(-0.4, 0.4) * t * 3, g).castShadow = false; } }
+// 海鷗
+for (let i = 0; i < 14; i++) { const g = new T.Group(); g.position.set(rr(-20, 120), rr(18, 45), rr(-50, 50)); g.rotation.y = rr(0, 6); S.add(g);
+  for (const s of [-1, 1]) { const w = add(new T.PlaneGeometry(1.4, 0.35), M(0xf2f2f2, { side: T.DoubleSide }), 0, 0, s * 0.65, g); w.rotation.set(Math.PI / 2 + s * 0.35, 0, 0); } }
+// 雪花
+{ const n = 1600, p = new Float32Array(n * 3); for (let i = 0; i < n; i++) { p[i * 3] = rr(-20, 80); p[i * 3 + 1] = rr(0, 30); p[i * 3 + 2] = rr(-30, 30); }
+  const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(p, 3)); S.add(new T.Points(g, new T.PointsMaterial({ color: 0xffffff, size: 0.12, transparent: true, opacity: 0.85 }))); }
+
+// ── Awaluz7 立牌（船頭甲板）──
+const AW = { x: 22, z: 0.6, h: 1.6 };
+{ const svg = window.awaluz7({ state: 'happy', view: 'front', pose: 'wave', x: 0, y: 0, s: 1, f: 6, fill: 0.6, lively: 1 });
+  const t0 = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); t0.style.position = 'absolute'; t0.innerHTML = svg; document.body.appendChild(t0); const bb = t0.getBBox(); t0.remove();
+  const p = 10, im = new Image(); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${bb.x - p} ${bb.y - p} ${bb.width + 2 * p} ${bb.height + 2 * p}" width="${(bb.width + 2 * p) * 3}" height="${(bb.height + 2 * p) * 3}">${svg}</svg>`);
+  await im.decode(); const t = new T.Texture(im); t.colorSpace = T.SRGBColorSpace; t.needsUpdate = true; const ar = (bb.width + 2 * p) / (bb.height + 2 * p);
+  window.aw = add(new T.Mesh().geometry = new T.PlaneGeometry(AW.h * ar, AW.h), new T.MeshBasicMaterial({ map: t, transparent: true, alphaTest: 0.05, toneMapped: false }), AW.x, 4 + AW.h / 2, AW.z); window.aw.castShadow = false;
+  const c = document.createElement('canvas'); c.width = c.height = 64; const g2 = c.getContext('2d'), gr = g2.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(0,0,0,.4)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g2.fillStyle = gr; g2.fillRect(0, 0, 64, 64);
+  const sh = new T.Mesh(new T.PlaneGeometry(1.4, 0.6).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({ map: new T.CanvasTexture(c), transparent: true, depthWrite: false })); sh.position.set(AW.x, 4.02, AW.z); S.add(sh); }
+
+// ── 鏡頭 ──
+const cam = new T.PerspectiveCamera(view === 'wide' ? 32 : 46, W / H, 0.1, 4000);
+if (view === 'wide') { cam.position.set(86, 21, 72); cam.lookAt(-4, 9, 0); }
+else { cam.position.set(15.2, 5.35, -2.4); cam.lookAt(40, 7.2, 3); }
+window.aw.lookAt(cam.position.x, window.aw.position.y, cam.position.z);
+rd.render(S, cam); window.done = true;
+</script></body></html>

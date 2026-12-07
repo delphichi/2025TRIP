@@ -1,0 +1,202 @@
+{
+ "k": "04",
+ "name": "感謝星圖",
+ "NB": 6,
+ "ph": [
+  [
+   "in",
+   4
+  ],
+  [
+   "out",
+   6
+  ]
+ ],
+ "t0": 9.0,
+ "end0": 69.0,
+ "total": 79.0,
+ "caps": [
+  {
+   "t0": 0.4,
+   "t1": 8.8,
+   "zh": "今天過得很糟？",
+   "en": "Rough day?",
+   "es": "¿Un mal día?",
+   "kind": "q"
+  },
+  {
+   "t0": 3.3,
+   "t1": 8.8,
+   "zh": "感恩呼吸：吸氣想一個人、吐氣在心裡說謝謝",
+   "en": "Gratitude breathing: think of someone, thank them",
+   "es": "Gratitud: piensa en alguien y agradécele",
+   "kind": "a"
+  },
+  {
+   "t0": 6.3,
+   "t1": 8.8,
+   "zh": "能點亮幾顆星？",
+   "en": "How many stars can you light?",
+   "es": "¿Cuántas estrellas puedes encender?",
+   "kind": "c"
+  },
+  {
+   "t0": 9.0,
+   "t1": 13.0,
+   "zh": "吸氣，想一個想謝謝的人",
+   "en": "Breathe in, think of someone to thank",
+   "es": "Inhala, piensa en alguien a quien agradecer",
+   "kind": "",
+   "n": 1,
+   "p": "in"
+  },
+  {
+   "t0": 13.0,
+   "t1": 19.0,
+   "zh": "吐氣，在心裡謝謝媽媽",
+   "en": "Breathe out, silently thank Mom",
+   "es": "Exhala, agradece en silencio a mamá",
+   "kind": "",
+   "n": 1,
+   "p": "out"
+  },
+  {
+   "t0": 19.0,
+   "t1": 23.0,
+   "zh": "吸氣，想一個想謝謝的人",
+   "en": "Breathe in, think of someone to thank",
+   "es": "Inhala, piensa en alguien a quien agradecer",
+   "kind": "",
+   "n": 2,
+   "p": "in"
+  },
+  {
+   "t0": 23.0,
+   "t1": 29.0,
+   "zh": "吐氣，在心裡謝謝老朋友",
+   "en": "Breathe out, silently thank an old friend",
+   "es": "Exhala, agradece en silencio a un viejo amigo",
+   "kind": "",
+   "n": 2,
+   "p": "out"
+  },
+  {
+   "t0": 29.0,
+   "t1": 33.0,
+   "zh": "吸氣，想一個想謝謝的人",
+   "en": "Breathe in, think of someone to thank",
+   "es": "Inhala, piensa en alguien a quien agradecer",
+   "kind": "",
+   "n": 3,
+   "p": "in"
+  },
+  {
+   "t0": 33.0,
+   "t1": 39.0,
+   "zh": "吐氣，在心裡謝謝第一個老師",
+   "en": "Breathe out, silently thank your first teacher",
+   "es": "Exhala, agradece en silencio a tu primer maestro",
+   "kind": "",
+   "n": 3,
+   "p": "out"
+  },
+  {
+   "t0": 39.0,
+   "t1": 43.0,
+   "zh": "吸氣，想一個想謝謝的人",
+   "en": "Breathe in, think of someone to thank",
+   "es": "Inhala, piensa en alguien a quien agradecer",
+   "kind": "",
+   "n": 4,
+   "p": "in"
+  },
+  {
+   "t0": 43.0,
+   "t1": 49.0,
+   "zh": "吐氣，在心裡謝謝幫你開門的人",
+   "en": "Breathe out, silently thank the one who held the door",
+   "es": "Exhala, agradece en silencio a quien te abrió la puerta",
+   "kind": "",
+   "n": 4,
+   "p": "out"
+  },
+  {
+   "t0": 49.0,
+   "t1": 53.0,
+   "zh": "吸氣，想一個想謝謝的人",
+   "en": "Breathe in, think of someone to thank",
+   "es": "Inhala, piensa en alguien a quien agradecer",
+   "kind": "",
+   "n": 5,
+   "p": "in"
+  },
+  {
+   "t0": 53.0,
+   "t1": 59.0,
+   "zh": "吐氣，在心裡謝謝以前的同事",
+   "en": "Breathe out, silently thank a former coworker",
+   "es": "Exhala, agradece en silencio a un excompañero",
+   "kind": "",
+   "n": 5,
+   "p": "out"
+  },
+  {
+   "t0": 59.0,
+   "t1": 63.0,
+   "zh": "吸氣，想一個想謝謝的人",
+   "en": "Breathe in, think of someone to thank",
+   "es": "Inhala, piensa en alguien a quien agradecer",
+   "kind": "",
+   "n": 6,
+   "p": "in"
+  },
+  {
+   "t0": 63.0,
+   "t1": 69.0,
+   "zh": "吐氣，在心裡謝謝今天的自己",
+   "en": "Breathe out, silently thank yourself today",
+   "es": "Exhala, agradece en silencio a a ti mismo hoy",
+   "kind": "",
+   "n": 6,
+   "p": "out"
+  },
+  {
+   "t0": 69.3,
+   "t1": 73.8,
+   "zh": "給自己一分鐘，好好呼吸。",
+   "en": "Give yourself a minute. Breathe well.",
+   "es": "Regálate un minuto. Respira bien.",
+   "kind": "end"
+  },
+  {
+   "t0": 73.9,
+   "t1": 78.6,
+   "zh": "留言：你今天想謝謝誰？",
+   "en": "Who do you want to thank today?",
+   "es": "¿A quién quieres agradecer hoy?",
+   "kind": "end2"
+  }
+ ],
+ "tags": [
+  "待辦 12",
+  "帳單",
+  "沒回的訊息",
+  "那句話",
+  "睡不著",
+  "明天的會"
+ ],
+ "names": [
+  "媽媽",
+  "老朋友",
+  "第一個老師",
+  "幫你開門的人",
+  "以前的同事",
+  "今天的自己"
+ ],
+ "who": [
+  "Calmar",
+  "Sereno",
+  "Aire",
+  "小扇貝"
+ ]
+}

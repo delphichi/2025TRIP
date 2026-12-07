@@ -1,0 +1,189 @@
+<title>Este año, todos 分鏡表</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Courier+Prime:wght@400;700&display=swap">
+<style>
+/* 版面：拍攝用分鏡單。上方 60 秒時間軸（依色調分段、可點），下面依幕排卡片；每幕的色帶就是劇本規定的色調 */
+:root{
+  --bg:#f1f0ec;--card:#ffffff;--ink:#1e2124;--mute:#5f6469;--line:#d9d7d0;
+  --cold:#3f6f9f;--dream:#9a8550;--warm:#c4782a;--night:#8c3f57;--dawn:#b0894e;
+  --sans:"Noto Sans TC",-apple-system,"PingFang TC",sans-serif;--mono:"Courier Prime","Courier New",monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16181b;--card:#1f2226;--ink:#e6e7e8;--mute:#9da3a9;--line:#33373c;--cold:#79a7d6;--dream:#c9b27a;--warm:#e39b55;--night:#d27a96;--dawn:#d5b07a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#16181b;--card:#1f2226;--ink:#e6e7e8;--mute:#9da3a9;--line:#33373c;--cold:#79a7d6;--dream:#c9b27a;--warm:#e39b55;--night:#d27a96;--dawn:#d5b07a;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.65;padding-inline:16px;padding-block:24px 48px}
+.wrap{max-width:1180px;margin:0 auto;display:grid;gap:22px}
+.t-cold{--tone:var(--cold)}.t-dream{--tone:var(--dream)}.t-warm{--tone:var(--warm)}.t-night{--tone:var(--night)}.t-dawn{--tone:var(--dawn)}
+header.top{display:grid;gap:6px}
+.slate{font:700 13px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+h1{margin:0;font-size:clamp(26px,4.5vw,40px);font-weight:900;line-height:1.2;text-wrap:balance}
+.meta{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mute);font-size:13.5px}
+.timeline{position:relative;height:46px;margin-top:6px}
+.bar{position:absolute;inset:0 0 16px 0;border-radius:6px;overflow:hidden;background:var(--line)}
+.seg{position:absolute;top:0;bottom:0;background:var(--tone);border-right:1px solid var(--bg);display:grid;place-items:center;text-decoration:none;color:#fff;font:700 11px var(--mono)}
+.seg span{overflow:hidden}
+.seg:hover,.seg:focus-visible{filter:brightness(1.15);outline:none}
+.tick{position:absolute;bottom:0;transform:translateX(-50%);font:12px var(--mono);color:var(--mute)}
+.tick:first-child{transform:none}.tick:last-child{transform:translateX(-100%)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:grid;gap:10px;min-width:0}
+.box h2{margin:0;font-size:17px}
+.box p{margin:0;color:var(--mute);font-size:14px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:600;font-size:12.5px;white-space:nowrap}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.act{display:grid;gap:12px}
+.act h2{margin:0;font-size:19px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;padding-left:12px;border-left:6px solid var(--tone)}
+.act h2 span{font:700 14px var(--mono);color:var(--tone)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}
+.shot{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--tone);border-radius:10px;padding:12px 14px;display:grid;gap:8px;align-content:start;min-width:0;scroll-margin-top:16px}
+.shot.key{box-shadow:0 0 0 2px var(--tone)}
+.shot header{display:flex;align-items:baseline;gap:10px}
+.no{font:700 22px var(--mono);color:var(--tone);min-width:30px}
+.tc{font:700 13px var(--mono)}
+.tc em{font-style:normal;color:var(--mute);margin-left:6px;font-weight:400}
+.how{margin-left:auto;font-size:12px;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:1px 8px;white-space:nowrap}
+.chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.chips > span{background:var(--bg);border-radius:6px;padding:5px 8px;font-size:13px;line-height:1.4;min-width:0}
+.chips i{display:block;font-style:normal;font-size:11px;color:var(--mute);letter-spacing:.06em}
+.pic{margin:0}
+.say,.cap{margin:0;font-size:14px;padding:8px 10px;border-radius:6px;background:var(--bg);border-left:3px solid var(--tone)}
+.say b,.cap b{display:block;font-size:11.5px;color:var(--mute);font-weight:600}
+.say q{font-family:var(--mono);font-style:italic}
+.cap{font-family:var(--mono)}
+.snd{margin:0;font-size:13px;color:var(--mute)}
+.where{margin:0;font-size:13.5px;color:var(--mute)}.where b{color:var(--ink)}
+.how{white-space:normal!important;text-align:right}
+.pilot h2 small{display:block;font-weight:400;font-size:12.5px;color:var(--mute)}
+.pv{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:18px;align-items:start}
+.pv video{width:100%;max-width:100%;aspect-ratio:9/16;border-radius:10px;background:#000}
+@media (max-width:720px){.pv{grid-template-columns:1fr}.pv video{max-width:360px;margin:0 auto}}
+ul.notes{margin:0;padding-left:18px;display:grid;gap:4px;font-size:14px;color:var(--mute)}
+.snd i{font-style:normal;margin-right:6px;font-weight:600}
+.mk{display:inline-block;font:700 11px var(--sans);padding:0 6px;border-radius:999px;margin-left:3px;color:var(--card);background:var(--ink);vertical-align:1px}
+.mk-電{background:var(--warm)}.mk-門{background:var(--dream)}.mk-抱{background:var(--night)}.mk-睡{background:var(--cold)}.mk-衣{background:var(--warm)}.mk-桌{background:var(--dream)}
+ol.todo{margin:0;padding-left:20px;display:grid;gap:4px;font-size:14.5px}
+a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media (max-width:720px){.two{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.seg span{display:none}}
+</style>
+<div class="wrap">
+  <header class="top">
+    <span class="slate">ASATEX · Nochebuena · 60 s · 9:16 · 分鏡表 v5 · 17 格</span>
+    <h1>Este año, todos</h1>
+    <ul class="meta"><li>規格：60 秒、9:16 直式（1080×1920）、30 fps</li><li>風格：程式 3D「模型屋」公仔（Remotion＋Three.js），免費方案</li><li>商品：Pijama Asatex #8025（長袖長褲、白色滾邊、花朵刺繡；四色 Fuxia／Rosado claro／Celeste／Plomo）</li><li>v5：依使用者修改為 17 格；媽媽與父母穿睡衣、合照、回家玩 UNO、換睡衣摸布料</li><li>呼應：<span class="mk mk-睡">睡</span> 兩次睡著　<span class="mk mk-抱">抱</span> 兩次擁抱　<span class="mk mk-衣">衣</span> 睡衣伏筆　<span class="mk mk-門">門</span> 兩次推開家門（夢裡冷清／回家熱鬧）</li></ul>
+    <nav class="timeline" aria-label="60 秒時間軸，點一格跳到該分鏡"><div class="bar"><a class="seg t-cold" href="#s1" style="left:0.000%;width:3.333%" title="#1 0–2 秒"><span>1</span></a><a class="seg t-cold" href="#s2" style="left:3.333%;width:3.333%" title="#2 2–4 秒"><span>2</span></a><a class="seg t-cold" href="#s3" style="left:6.667%;width:3.333%" title="#3 4–6 秒"><span>3</span></a><a class="seg t-dream" href="#s4" style="left:10.000%;width:5.000%" title="#4 6–9 秒"><span>4</span></a><a class="seg t-dream" href="#s5" style="left:15.000%;width:5.000%" title="#5 9–12 秒"><span>5</span></a><a class="seg t-dream" href="#s6" style="left:20.000%;width:5.000%" title="#6 12–15 秒"><span>6</span></a><a class="seg t-dream" href="#s7" style="left:25.000%;width:5.000%" title="#7 15–18 秒"><span>7</span></a><a class="seg t-cold" href="#s8" style="left:30.000%;width:3.333%" title="#8 18–20 秒"><span>8</span></a><a class="seg t-warm" href="#s9" style="left:33.333%;width:5.000%" title="#9 20–23 秒"><span>9</span></a><a class="seg t-warm" href="#s10" style="left:38.333%;width:6.667%" title="#10 23–27 秒"><span>10</span></a><a class="seg t-warm" href="#s11" style="left:45.000%;width:6.667%" title="#11 27–31 秒"><span>11</span></a><a class="seg t-warm" href="#s12" style="left:51.667%;width:8.333%" title="#12 31–36 秒"><span>12</span></a><a class="seg t-warm" href="#s13" style="left:60.000%;width:5.000%" title="#13 36–39 秒"><span>13</span></a><a class="seg t-night" href="#s14" style="left:65.000%;width:6.667%" title="#14 39–43 秒"><span>14</span></a><a class="seg t-night" href="#s15" style="left:71.667%;width:8.333%" title="#15 43–48 秒"><span>15</span></a><a class="seg t-dawn" href="#s16" style="left:80.000%;width:10.000%" title="#16 48–54 秒"><span>16</span></a><a class="seg t-dawn" href="#s17" style="left:90.000%;width:10.000%" title="#17 54–60 秒"><span>17</span></a></div><span class="tick" style="left:0.000%">0</span><span class="tick" style="left:16.667%">10</span><span class="tick" style="left:33.333%">20</span><span class="tick" style="left:50.000%">30</span><span class="tick" style="left:66.667%">40</span><span class="tick" style="left:83.333%">50</span><span class="tick" style="left:100.000%">60</span></nav>
+  </header>
+  <section class="box pilot"><h2>完整 60 秒・公仔預覽版<small>17 格・程式 3D 模型屋＋真實商品照插入・全程免費製作・用來決定要不要花錢做寫實 3D</small></h2><div class="pv"><video src="noche60.mp4" controls playsinline preload="metadata"></video><ul class="notes"><li>配音：Fish Audio 免費模型（西文），爸爸兩句、兒子三句、三人一起喊「¡Estamos todos!」、旁白兩句。</li><li>配樂與音效全部程式合成：前 30 秒只有環境音，第 30 秒換上睡衣時配樂才第一次完整進來；午夜鐘聲、露台蟲鳴。</li><li>真實商品照：口袋刺繡拉遠開場、夢裡沒拆的淺藍睡衣、兒子的布料特寫、領口／袖口／花朵細節圓圖、結尾花朵大特寫。</li><li>片尾：Asatex 字樣＋「Asatex te acompaña en todos tus momentos.」＋四色，不放聖誕字眼，平常也能用。</li></ul></div></section>
+  <section class="box pilot"><h2>開場 10 秒試片<small>第 1–4 格・程式 3D 模型屋風格・免費製作</small></h2><div class="pv"><video src="noche10.mp4" controls playsinline preload="metadata"></video><ul class="notes"><li>v4：第 1 格改成一顆連續拉遠：從睡衣口袋花朵刺繡大特寫（真實照片）往後拉出胸口與 Asatex 品牌字卡，交疊淡入 3D 媽媽，繼續拉到她講電話；3D 睡衣使用商品照取樣的真實布紋。</li><li>內容：媽媽穿 #8025 打電話 → 兒子夾著電話打字回覆 → 高角度推近趴桌睡著、失焦 → 字卡 40 años después → 夢裡推開老家的門（滑動變焦）。</li><li>配音：Fish Audio 免費模型（西文），Whisper 聽寫逐字正確。音效、環境音用程式合成。</li><li>台詞比分鏡表預留的長（媽媽 3.1 秒、兒子 4.0 秒），試片把第 1、2 格各延長，聲音跨過剪接點；正式版第一幕約 9 秒。</li></ul></div></section>
+  <div class="two">
+    <section class="box"><h2>直式構圖原則</h2><div class="scroll"><table><thead><tr><th>原則</th><th>做法</th><th>用在</th></tr></thead><tbody><tr><td>一格只講一件事</td><td>每格只放一個主體、一個動作</td><td>全片</td></tr><tr><td>多用近景、中景</td><td>直式畫面窄，遠景人物會太小；遠景只留給「空間感」本身就是重點的鏡頭</td><td>全片</td></tr><tr><td>利用上下高度</td><td>上下分層：上半是人、下半是物（例：媽媽在上、睡衣在下）</td><td>#1、#5、#8</td></tr><tr><td>長的東西直著放</td><td>餐桌、沙發在畫面中由上往下延伸，頂拍時剛好填滿直式畫面</td><td>#12</td></tr><tr><td>文字放下三分之一</td><td>字卡、字幕放畫面下方，避開社群平台的按鈕區</td><td>全片</td></tr></tbody></table></div></section>
+    <section class="box"><h2>拍攝備註</h2><ul class="notes"><li>色調三段：辦公室冷藍硬光；夢境灰黃低飽和；回家後暖黃燈串與夏夜光。</li><li>聲音：開場只有電話聲、鍵盤聲、冷氣聲；夢裡幾乎無聲；第 11 格換上睡衣時，配樂才第一次完整進來。</li><li>同機位呼應：<span class="mk mk-門">門</span> 兩次推開家門（#4 夢裡冷清、#10 回家熱鬧）；<span class="mk mk-睡">睡</span> 兩次睡著（#3、#16）；<span class="mk mk-抱">抱</span> 兩次擁抱（#7 推近後黑場、#15 環繞）。</li><li>睡衣伏筆：#1 媽媽穿著（胸口特寫）→ #5 那件寫著他名字、從沒拆過 → #11 他終於換上那件。</li><li>品牌：#8025 胸口沒有品牌標誌，品牌以畫面字卡呈現，不畫在衣服上；公司 logo（ASAHI LTDA ZOFRI）留給片尾。</li><li>v4 → v5（使用者修改）：媽媽與父母改穿睡衣；#6 改成媽媽看全家睡衣合照；刪除衝出辦公室、媽媽接第二通電話、三分割、門口抵達、發睡衣；新增推門看到全家玩 UNO；換睡衣加摸布料與台詞；消夜加布料與坐姿特寫；爸爸台詞移到第 13 格。</li></ul></section>
+  </div>
+  <section class="act t-cold"><h2><span>第一幕　0–6 秒</span>又是一次，明年再說</h2><div class="grid"><article class="shot t-cold" id="s1">
+  <header><span class="no">1</span><span class="tc">0–2 秒<em>2.0s</em></span><span class="how">高興・暖黃室內燈</span></header>
+  <p class="where"><b>老家客廳</b>　媽媽</p>
+  <div class="chips"><span><i>景別</i>大特寫→近景</span><span><i>角度</i>正面</span><span><i>運鏡</i>拉遠</span></div>
+  <p class="pic">從媽媽睡衣口袋的花朵刺繡大特寫開始（真實商品照），鏡頭一路往後拉，帶出胸口、白色滾邊與 Asatex 品牌字卡，再拉到媽媽穿著 #8025 拿手機講電話 <span class="mk mk-衣">衣</span></p>
+  <p class="say"><b>Mamá</b><q>¿Vienes hoy? Tu papá y yo te estamos esperando.（今天有要回來嗎？爸爸和我在等你。）</q></p>
+</article><article class="shot t-cold" id="s2">
+  <header><span class="no">2</span><span class="tc">2–4 秒<em>2.0s</em></span><span class="how">疲憊・冷藍螢幕光</span></header>
+  <p class="where"><b>辦公室</b>　兒子</p>
+  <div class="chips"><span><i>景別</i>中景</span><span><i>角度</i>正面</span><span><i>運鏡</i>右橫移拉近</span></div>
+  <p class="pic">肩膀夾著電話，手還在打字</p>
+  <p class="say"><b>Hijo</b><q>Mamá, todavía no termino… El próximo año sí, te lo prometo.（工作還沒做完，明年一定回去。）</q></p>
+</article><article class="shot t-cold" id="s3">
+  <header><span class="no">3</span><span class="tc">4–6 秒<em>2.0s</em></span><span class="how">累・冷藍漸暗</span></header>
+  <p class="where"><b>辦公桌</b>　兒子</p>
+  <div class="chips"><span><i>景別</i>特寫</span><span><i>角度</i>高往下</span><span><i>運鏡</i>推近＋失焦 <span class="mk mk-睡">睡1</span></span></div>
+  <p class="pic">掛掉電話，西裝趴在桌上睡著；畫面失焦變黑，再浮現灰黃色</p>
+  <p class="cap"><b>字卡</b>40 años después（40 年後）</p>
+</article></div></section><section class="act t-dream"><h2><span>第二幕　6–18 秒</span>40 年後的夢（灰黃、低飽和，幾乎無聲）</h2><div class="grid"><article class="shot t-dream" id="s4">
+  <header><span class="no">4</span><span class="tc">6–9 秒<em>3.0s</em></span><span class="how">孤單・灰黃</span></header>
+  <p class="where"><b>老家門口</b>　老年兒子</p>
+  <div class="chips"><span><i>景別</i>全景</span><span><i>角度</i>背後</span><span><i>運鏡</i>滑動變焦 <span class="mk mk-門">門1</span></span></div>
+  <p class="pic">白髮仍穿西裝，推開老家的門；門框直立撐滿直式畫面，走廊被拉長，屋裡很安靜</p>
+  
+</article><article class="shot t-dream" id="s5">
+  <header><span class="no">5</span><span class="tc">9–12 秒<em>3.0s</em></span><span class="how">遺憾・灰黃</span></header>
+  <p class="where"><b>老家客廳</b>　年邁父母、睡衣</p>
+  <div class="chips"><span><i>景別</i>近景→大特寫</span><span><i>角度</i>微俯</span><span><i>運鏡</i>往下慢推 <span class="mk mk-衣">衣</span></span></div>
+  <p class="pic">上半：滿頭白髮的父母穿著睡衣坐在沙發；鏡頭往下推到那疊睡衣：有一件名字卡泛黃、從沒拆過</p>
+  
+</article><article class="shot t-dream" id="s6">
+  <header><span class="no">6</span><span class="tc">12–15 秒<em>3.0s</em></span><span class="how">思念・灰黃</span></header>
+  <p class="where"><b>老家客廳</b>　媽媽</p>
+  <div class="chips"><span><i>景別</i>近景→特寫</span><span><i>角度</i>過肩（媽媽肩後）</span><span><i>運鏡</i>推近到照片</span></div>
+  <p class="pic">媽媽看著全家聖誕節穿睡衣的合照</p>
+  <p class="say"><b>Papá</b><q>Antes siempre estábamos todos juntos en Navidad…（以前每年聖誕節，我們都會聚在一起……）</q></p>
+</article><article class="shot t-dream" id="s7">
+  <header><span class="no">7</span><span class="tc">15–18 秒<em>3.0s</em></span><span class="how">渴望・灰黃</span></header>
+  <p class="where"><b>老家客廳</b>　老年兒子、父母</p>
+  <div class="chips"><span><i>景別</i>中景</span><span><i>角度</i>平視</span><span><i>運鏡</i>慢動作推近 <span class="mk mk-抱">抱1</span></span></div>
+  <p class="pic">他張開雙手走向父母，碰到之前畫面猛然一黑</p>
+  
+</article></div></section><section class="act t-cold"><h2><span>第三幕　18–20 秒</span>驚醒</h2><div class="grid"><article class="shot t-cold" id="s8">
+  <header><span class="no">8</span><span class="tc">18–20 秒<em>2.0s</em></span><span class="how">驚醒・冷藍硬光</span></header>
+  <p class="where"><b>辦公桌</b>　兒子</p>
+  <div class="chips"><span><i>景別</i>大特寫</span><span><i>角度</i>平視微傾斜</span><span><i>運鏡</i>手持晃動</span></div>
+  <p class="pic">上半：猛然坐起，臉上壓著文件紅印；下半：桌上手機亮著 24 dic · 20:47</p>
+  <p class="cap"><b>字卡</b>24 dic · 20:47</p>
+</article></div></section><section class="act t-warm"><h2><span>第四幕　20–39 秒</span>還來得及（暖黃燈串、夏夜）</h2><div class="grid"><article class="shot t-warm" id="s9">
+  <header><span class="no">9</span><span class="tc">20–23 秒<em>3.0s</em></span><span class="how">急切・冷藍轉暖</span></header>
+  <p class="where"><b>街上</b>　兒子</p>
+  <div class="chips"><span><i>景別</i>中景</span><span><i>角度</i>側面</span><span><i>運鏡</i>跟拍</span></div>
+  <p class="pic">邊跑邊打電話，順手扯下領帶</p>
+  <p class="say"><b>Hijo</b><q>¡Mamá! ¡Voy pa' la casa! ¡Este año nos juntamos todos!（媽！我現在回家！今年我們全部聚在一起！）</q></p>
+</article><article class="shot t-warm" id="s10">
+  <header><span class="no">10</span><span class="tc">23–27 秒<em>4.0s</em></span><span class="how">熱鬧・暖黃燈串</span></header>
+  <p class="where"><b>老家客廳</b>　全家</p>
+  <div class="chips"><span><i>景別</i>全景</span><span><i>角度</i>背後→平視</span><span><i>運鏡</i>推近 <span class="mk mk-門">門2</span></span></div>
+  <p class="pic">他推開家門，全家人都已經穿著睡衣在客廳玩 UNO，一起抬頭看他</p>
+  
+</article><article class="shot t-warm key" id="s11">
+  <header><span class="no">11</span><span class="tc">27–31 秒<em>4.0s</em></span><span class="how">放鬆・暖黃</span></header>
+  <p class="where"><b>老家客廳</b>　兒子</p>
+  <div class="chips"><span><i>景別</i>大特寫→近景</span><span><i>角度</i>平視</span><span><i>運鏡</i>慢動作拉開</span></div>
+  <p class="pic">關鍵鏡頭：換上名字卡寫著他名字的那件睡衣 <span class="mk mk-衣">衣</span>，摸著布料，肩膀垂下，長長吐一口氣（配樂第一次完整進來）</p>
+  <p class="say"><b>Hijo</b><q>Ahh… ¡qué cómodo!（啊……真舒服！）</q></p>
+</article><article class="shot t-warm" id="s12">
+  <header><span class="no">12</span><span class="tc">31–36 秒<em>5.0s</em></span><span class="how">滿足・暖黃</span></header>
+  <p class="where"><b>老家餐廳、客廳</b>　全家</p>
+  <div class="chips"><span><i>景別</i>中景＋特寫</span><span><i>角度</i>平視、微俯</span><span><i>運鏡</i>推近</span></div>
+  <p class="pic">全家吃消夜、聊天、大笑；穿插特寫：睡衣布料、盤腿窩在沙發上的自在坐姿</p>
+  
+</article><article class="shot t-warm" id="s13">
+  <header><span class="no">13</span><span class="tc">36–39 秒<em>3.0s</em></span><span class="how">圓滿・暖黃</span></header>
+  <p class="where"><b>老家客廳</b>　爸爸、全家</p>
+  <div class="chips"><span><i>景別</i>近景</span><span><i>角度</i>平視，略低</span><span><i>運鏡</i>推近</span></div>
+  <p class="pic">爸爸環顧滿屋子的家人，舉起杯子</p>
+  <p class="say"><b>Papá</b><q>¡Ahora sí estamos todos!（這下終於全員到齊了！）</q></p>
+</article></div></section><section class="act t-night"><h2><span>第五幕　39–48 秒</span>午夜</h2><div class="grid"><article class="shot t-night" id="s14">
+  <header><span class="no">14</span><span class="tc">39–43 秒<em>4.0s</em></span><span class="how">歡騰・燈串全亮</span></header>
+  <p class="where"><b>院子</b>　全家</p>
+  <div class="chips"><span><i>景別</i>全景</span><span><i>角度</i>高俯角</span><span><i>運鏡</i>拉遠＋升臂</span></div>
+  <p class="pic">倒數到午夜，鐘聲響起，全家歡呼</p>
+  <p class="say"><b>Mamá、Hijo、Hermana（一起）</b><q>¡Estamos todos!（我們都在！）　畫面時鐘 23:59 → 00:00</q></p>
+</article><article class="shot t-night" id="s15">
+  <header><span class="no">15</span><span class="tc">43–48 秒<em>5.0s</em></span><span class="how">圓滿・暖</span></header>
+  <p class="where"><b>院子</b>　兒子、父母、全家</p>
+  <div class="chips"><span><i>景別</i>中景</span><span><i>角度</i>平視</span><span><i>運鏡</i>慢動作 360° 環繞 <span class="mk mk-抱">抱2</span></span></div>
+  <p class="pic">這次抱到了父母，兄弟姊妹和孩子圍上來抱成一團</p>
+  
+</article></div></section><section class="act t-dawn"><h2><span>第六幕　48–60 秒</span>最好的禮物，是我們都在</h2><div class="grid"><article class="shot t-dawn" id="s16">
+  <header><span class="no">16</span><span class="tc">48–54 秒<em>6.0s</em></span><span class="how">安詳・凌晨昏黃</span></header>
+  <p class="where"><b>老家客廳</b>　全家</p>
+  <div class="chips"><span><i>景別</i>中景→近景</span><span><i>角度</i>高往下（同第 3 格）</span><span><i>運鏡</i>推近 <span class="mk mk-睡">睡2</span></span></div>
+  <p class="pic">全家穿睡衣東倒西歪睡在沙發上，兒子靠在爸爸肩上，嘴角帶笑</p>
+  <p class="say"><b>旁白</b><q>A veces, solo necesitamos despertar para recordar lo que de verdad importa.（有時候，我們只需要醒來，就能想起什麼才是真正重要的。）</q></p>
+</article><article class="shot t-dawn" id="s17">
+  <header><span class="no">17</span><span class="tc">54–60 秒<em>6.0s</em></span><span class="how">柔軟・昏黃</span></header>
+  <p class="where"><b>沙發→品牌畫面</b>　睡衣</p>
+  <div class="chips"><span><i>景別</i>大特寫（微距）</span><span><i>角度</i>微俯</span><span><i>運鏡</i>慢推後淡出</span></div>
+  <p class="pic">睡衣布料、花朵刺繡、白色滾邊，淡出接 ASATEX logo 與四色 #8025</p>
+  <p class="say"><b>字卡＋旁白</b><q>Asatex te acompaña en todos tus momentos.（Asatex 陪伴你的每一個時刻。）片尾不放聖誕字眼，平常也能用</q></p>
+</article></div></section>
+  <div class="two">
+    <section class="box"><h2>待決定</h2><ol class="todo"><li>字卡要不要改成 30 años después（主角 30 歲時，40 年後父母已近百歲）。</li><li>劇本備註寫夏季短袖，商品 #8025 是長袖長褲：正式版要不要換夏季款。</li><li>名字卡上的名字：主角、兄弟姊妹、孩子各叫什麼。</li></ol></section>
+  </div>
+</div>

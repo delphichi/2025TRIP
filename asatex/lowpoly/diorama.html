@@ -1,0 +1,176 @@
+<!doctype html><html><head><meta charset="utf-8"><title>MAPA URBANO – IQUIQUE · diorama</title>
+<style>html,body{margin:0;background:#3a2a1e}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"../park/vendor/three.module.js"}}</script>
+<script src="../品牌/角色標準/awaluz7.js"></script>
+</head><body><canvas id="c"></canvas>
+<script type="module">
+// FeelFul：Iquique 地圖上長出來的城市模型（OpenStreetMap © contributors, ODbL）2026-12-04
+//   紙地圖（復古粉彩、細線、街名、外框標題）攤在窗邊木桌上；中心區建築從紙上長出 3D、往外漸漸壓平回紙面；
+//   港灣是透明藍綠樹脂水；Awaluz7 像小公仔站在地圖邊；最後一道 tilt-shift 微縮景深
+import * as T from 'three';
+const Q = new URLSearchParams(location.search), W = +(Q.get('w') || 1080), H = +(Q.get('h') || 1620);
+let sd = 5; const R = () => (sd = (sd * 16807) % 2147483647) / 2147483647, rr = (a, b) => a + (b - a) * R();
+const D = await (await fetch('osm/iquique.json')).json();
+const LAT0 = -20.2142, LON0 = -70.1522, KX = Math.cos(LAT0 * Math.PI / 180) * 111320, KZ = 110540;
+const P = ([la, lo]) => [(lo - LON0) * KX, -(la - LAT0) * KZ];
+const EXT = 1650, MAPR = 1400;                                 // 紙張 ±1650、地圖內容 ±1400，外面是白邊與標題
+const MC = [-120, 60], R0 = +(Q.get('r0') || 520), R1 = +(Q.get('r1') || 820);   // 模型區中心與「長出來」的範圍
+const RISE = +(Q.get('rise') ?? 1);   // 0＝平的紙地圖、1＝城市完全長出來（影片裡隨呼吸從 0 到 1）
+const grow = (x, z) => { const d = Math.hypot(x - MC[0], (z - MC[1]) * 1.15); return Math.max(0, Math.min(1, (R1 - d) / (R1 - R0))) * RISE; };
+const rd = new T.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true, preserveDrawingBuffer: true });
+rd.setSize(W, H, false); rd.shadowMap.enabled = true; rd.shadowMap.type = T.PCFSoftShadowMap; rd.toneMapping = T.ACESFilmicToneMapping; rd.toneMappingExposure = 1.0; rd.outputColorSpace = T.SRGBColorSpace;
+const S = new T.Scene(); S.background = new T.Color(0x2a1d14);
+S.add(new T.HemisphereLight(0xfff4e6, 0x6a4a30, 0.9));
+const sun = new T.DirectionalLight(0xffe2b8, 3.2); sun.position.set(-1500, 1500, -500); sun.castShadow = true; sun.shadow.mapSize.set(8192, 8192);
+Object.assign(sun.shadow.camera, { left: -2000, right: 2000, top: 2000, bottom: -2000, near: 100, far: 5000 }); sun.shadow.bias = -0.0002; sun.shadow.normalBias = 0.5; S.add(sun);
+const fill = new T.DirectionalLight(0xcfe0ff, 0.5); fill.position.set(1500, 800, 1500); S.add(fill);
+// 窗框影子：桌面上方一個看不到的窗格（只投影）
+{ const fr = new T.Group(); const m = new T.MeshBasicMaterial({ colorWrite: false, depthWrite: false });
+  for (const [w, h, x, y] of [[120, 4000, 0, 0], [4000, 120, 0, 0], [4000, 160, 0, 1900], [160, 4000, -1900, 0]]) { const b = new T.Mesh(new T.BoxGeometry(w, h, 40), m); b.position.set(x, y, 0); b.castShadow = true; fr.add(b); }
+  fr.position.set(-2400, 2200, -700); fr.lookAt(sun.position.clone().multiplyScalar(-1)); fr.rotation.y += 0; S.add(fr); fr.lookAt(0, 0, 0); }
+
+// ── 木桌 ──
+{ const c = document.createElement('canvas'); c.width = 2048; c.height = 2048; const g = c.getContext('2d');
+  for (let y = 0; y < 2048; y++) { const k = 0.5 + 0.5 * Math.sin(y * 0.021 + Math.sin(y * 0.0037) * 6) * Math.sin(y * 0.0011 + 1); g.fillStyle = `rgb(${150 + k * 40 | 0},${100 + k * 28 | 0},${62 + k * 18 | 0})`; g.fillRect(0, y, 2048, 1); }
+  for (let i = 0; i < 2600; i++) { g.strokeStyle = `rgba(70,40,20,${rr(0.03, 0.12)})`; g.lineWidth = rr(0.5, 2); const y = rr(0, 2048); g.beginPath(); g.moveTo(0, y); for (let x = 0; x <= 2048; x += 64) g.lineTo(x, y + Math.sin(x * 0.004 + y) * 6); g.stroke(); }
+  for (const y of [512, 1024, 1536]) { g.fillStyle = 'rgba(40,22,10,.55)'; g.fillRect(0, y - 2, 2048, 4); }        // 木板接縫
+  const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(3, 3); t.anisotropy = 16; t.rotation = Math.PI / 2;
+  const m = new T.Mesh(new T.PlaneGeometry(14000, 14000).rotateX(-Math.PI / 2), new T.MeshStandardMaterial({ map: t, roughness: 0.6 })); m.position.y = -3; m.receiveShadow = true; S.add(m); }
+
+// ── 紙地圖貼圖 ──
+const TS = 8192, cv = document.createElement('canvas'); cv.width = cv.height = TS; const g = cv.getContext('2d');
+const tx = (x) => (x + EXT) / (2 * EXT) * TS, ty = (z) => (z + EXT) / (2 * EXT) * TS, sc = TS / (2 * EXT);
+const path = (pts, close, cx = g) => { cx.beginPath(); pts.forEach((p, i) => { const [x, z] = P(p); i ? cx.lineTo(tx(x), ty(z)) : cx.moveTo(tx(x), ty(z)); }); if (close) cx.closePath(); };
+const PAPER = '#f1e7d0', SEA = '#a9d3d1', LAND = '#efe4cb', PARK = '#c9d9a8';
+g.fillStyle = PAPER; g.fillRect(0, 0, TS, TS);
+g.save(); g.beginPath(); g.rect(tx(-MAPR), ty(-MAPR), (2 * MAPR) * sc, (2 * MAPR) * sc); g.clip();
+// 海陸（同 iquique.html：海岸線當牆 flood fill）
+const coast = D.filter((o) => o.k === 'coast').map((o) => o.p.slice()), key = (p) => p[0].toFixed(6) + ',' + p[1].toFixed(6), chains = [], used = new Set();
+for (let i = 0; i < coast.length; i++) { if (used.has(i)) continue; used.add(i); let ch = coast[i].slice(), grow2 = true;
+  while (grow2) { grow2 = false; for (let j = 0; j < coast.length; j++) { if (used.has(j)) continue;
+    if (key(coast[j][0]) === key(ch[ch.length - 1])) { ch = ch.concat(coast[j].slice(1)); used.add(j); grow2 = true; } else if (key(coast[j][coast[j].length - 1]) === key(ch[0])) { ch = coast[j].concat(ch.slice(1)); used.add(j); grow2 = true; } } }
+  chains.push(ch); }
+const MS = 2048, mc = document.createElement('canvas'); mc.width = mc.height = MS; const mx = mc.getContext('2d'), f = MS / TS; const sea = new Uint8Array(MS * MS);
+{ mx.strokeStyle = '#000'; mx.lineWidth = 2.5; mx.lineJoin = mx.lineCap = 'round';
+  for (const ch of chains) { mx.beginPath(); ch.forEach((p, i) => { const [x, z] = P(p); i ? mx.lineTo(tx(x) * f, ty(z) * f) : mx.moveTo(tx(x) * f, ty(z) * f); });
+    if (key(ch[0]) !== key(ch[ch.length - 1])) { const a = P(ch[0]), b = P(ch[ch.length - 1]); mx.lineTo(tx(b[0]) * f, b[1] > 0 ? MS + 5 : -5); mx.moveTo(tx(a[0]) * f, ty(a[1]) * f); mx.lineTo(tx(a[0]) * f, a[1] > 0 ? MS + 5 : -5); }
+    mx.stroke(); }
+  const px = mx.getImageData(0, 0, MS, MS).data, st = [(MS >> 1) * MS]; for (let x = (MS * 0.38) | 0; x < MS * 0.72; x += 8) st.push(x + 4 * MS);
+  while (st.length) { const q = st.pop(); if (sea[q] || px[q * 4 + 3] > 60) continue; sea[q] = 1; const x = q % MS, y = (q / MS) | 0; if (x > 0) st.push(q - 1); if (x < MS - 1) st.push(q + 1); if (y > 0) st.push(q - MS); if (y < MS - 1) st.push(q + MS); }
+  const im = mx.createImageData(MS, MS); for (let q = 0; q < MS * MS; q++) { im.data[q * 4] = 0xa9; im.data[q * 4 + 1] = 0xd3; im.data[q * 4 + 2] = 0xd1; im.data[q * 4 + 3] = sea[q] ? 255 : 0; }
+  mx.clearRect(0, 0, MS, MS); mx.putImageData(im, 0, 0); g.fillStyle = LAND; g.fillRect(0, 0, TS, TS); g.drawImage(mc, 0, 0, TS, TS); }
+// 海的等深細線（地圖感）
+{ g.strokeStyle = 'rgba(80,140,150,.35)'; g.lineWidth = 3; for (let k = 1; k <= 4; k++) for (const ch of chains.slice(0, 1)) { path(ch, false); g.save(); g.translate(-k * 26, 0); g.stroke(); g.restore(); } }
+const poly = (k, col) => { g.fillStyle = col; for (const o of D.filter((o) => o.k === k)) { path(o.p, true); g.fill(); } };
+poly('beach', '#f4e3b8'); poly('park', PARK);
+const RW = { primary: 14, secondary: 12, tertiary: 10, unclassified: 8, residential: 8, living_street: 6, service: 4.5, pedestrian: 6, footway: 2.2, steps: 2, primary_link: 8, secondary_link: 7, tertiary_link: 6, trunk: 16 };
+const roads = D.filter((o) => o.k === 'highway' && RW[o.t.highway]);
+for (const pass of [0, 1]) for (const o of roads.slice().sort((a, b) => RW[a.t.highway] - RW[b.t.highway])) { const w = RW[o.t.highway]; if (w < 3) continue; path(o.p, false); g.lineJoin = g.lineCap = 'round';
+  if (pass === 0) { g.strokeStyle = '#a3978a'; g.lineWidth = (w + 2.4) * sc; g.stroke(); } else { g.strokeStyle = w >= 10 ? '#fbf3dc' : '#fffaf0'; g.lineWidth = w * sc; g.stroke(); } }
+for (const o of D.filter((o) => o.k === 'rail')) { path(o.p, false); g.strokeStyle = '#6b5f55'; g.lineWidth = 2 * sc; g.stroke(); g.setLineDash([3 * sc, 3 * sc]); g.strokeStyle = '#fffaf0'; g.lineWidth = 1 * sc; g.stroke(); g.setLineDash([]); }
+// 建築輪廓也印在紙上（壓平區看得到）
+g.fillStyle = '#ddc9b0'; g.strokeStyle = '#b5a08a'; g.lineWidth = 1.2; for (const o of D.filter((o) => o.k === 'building')) { path(o.p, true); g.fill(); g.stroke(); }
+// 街名
+{ const named = new Map(); for (const o of roads) if (o.t.name && RW[o.t.highway] >= 8) { const L = o.p.length; if (!named.has(o.t.name) || named.get(o.t.name).p.length < L) named.set(o.t.name, o); }
+  g.fillStyle = '#5d5046'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  for (const [nm, o] of named) { const ps = o.p.map(P); if (ps.length < 2) continue; const m = (ps.length / 2) | 0, a = ps[Math.max(0, m - 1)], b = ps[Math.min(ps.length - 1, m + 1)]; let ang = Math.atan2(b[1] - a[1], b[0] - a[0]); if (ang > Math.PI / 2) ang -= Math.PI; if (ang < -Math.PI / 2) ang += Math.PI;
+    const [x, z] = ps[m]; if (Math.abs(x) > MAPR - 80 || Math.abs(z) > MAPR - 80) continue; g.save(); g.translate(tx(x), ty(z)); g.rotate(ang); g.font = `italic ${RW[o.t.highway] >= 10 ? 30 : 24}px Georgia, serif`; g.fillText(nm, 0, -1); g.restore(); } }
+g.font = 'italic 120px Georgia, serif'; g.fillStyle = 'rgba(60,110,120,.75)'; g.textAlign = 'center'; g.fillText('Océano Pacífico', tx(-1050), ty(250)); g.font = 'italic 64px Georgia, serif'; g.fillText('Bahía de Iquique', tx(-300), ty(-1180));
+g.restore();
+// 外框、標題、指北針、比例尺
+{ const a = tx(-MAPR), b = tx(MAPR); g.strokeStyle = '#4c4038'; g.lineWidth = 10; g.strokeRect(a, a, b - a, b - a); g.lineWidth = 3; g.strokeRect(a - 30, a - 30, b - a + 60, b - a + 60);
+  for (let i = 0; i <= 28; i++) { g.fillStyle = i % 2 ? '#4c4038' : '#f1e7d0'; const s = (b - a) / 28; g.fillRect(a + i * s, a - 30, s, 20); g.fillRect(a + i * s, b + 10, s, 20); g.fillRect(a - 30, a + i * s, 20, s); g.fillRect(b + 10, a + i * s, 20, s); }
+  g.fillStyle = '#3d332c'; g.textAlign = 'center'; g.font = '700 150px Georgia, serif'; g.fillText('MAPA URBANO – IQUIQUE', TS / 2, b + 190); g.font = 'italic 70px Georgia, serif'; g.fillText('Región de Tarapacá · Chile · 20°13′S 70°09′O', TS / 2, b + 280);
+  const cxp = tx(1150), cyp = ty(-1120); g.save(); g.translate(cxp, cyp); g.fillStyle = '#4c4038'; for (let i = 0; i < 4; i++) { g.rotate(Math.PI / 2); g.beginPath(); g.moveTo(0, -150); g.lineTo(28, 0); g.lineTo(-28, 0); g.closePath(); g.fill(); }
+  g.beginPath(); g.arc(0, 0, 95, 0, 7); g.lineWidth = 4; g.stroke(); g.font = '700 70px Georgia, serif'; g.fillText('N', 0, -190); g.restore();
+  const sx = tx(700), sy = ty(1300); for (let i = 0; i < 5; i++) { g.fillStyle = i % 2 ? '#f1e7d0' : '#4c4038'; g.fillRect(sx + i * 100 * sc, sy, 100 * sc, 18); } g.strokeRect(sx, sy, 500 * sc, 18); g.font = '44px Georgia, serif'; g.fillStyle = '#3d332c'; g.fillText('0', sx, sy + 70); g.fillText('500 m', sx + 500 * sc, sy + 70); }
+// 舊紙感：斑點＋邊緣泛黃＋摺痕
+{ const img = g.getImageData(0, 0, 1, 1); for (let i = 0; i < 90000; i++) { g.fillStyle = `rgba(${R() < 0.5 ? '120,90,50' : '255,255,245'},${rr(0.02, 0.07)})`; g.fillRect(R() * TS, R() * TS, rr(2, 9), rr(2, 9)); }
+  const gr = g.createRadialGradient(TS / 2, TS / 2, TS * 0.3, TS / 2, TS / 2, TS * 0.75); gr.addColorStop(0, 'rgba(160,120,60,0)'); gr.addColorStop(1, 'rgba(160,120,60,.35)'); g.fillStyle = gr; g.fillRect(0, 0, TS, TS);
+  for (const p of [TS / 2]) { g.fillStyle = 'rgba(90,70,40,.10)'; g.fillRect(p - 4, 0, 8, TS); g.fillRect(0, p - 4, TS, 8); g.fillStyle = 'rgba(255,255,255,.18)'; g.fillRect(p + 4, 0, 6, TS); g.fillRect(0, p + 4, TS, 6); } }
+const gt = new T.CanvasTexture(cv); gt.colorSpace = T.SRGBColorSpace; gt.anisotropy = 16;
+{ const m = new T.Mesh(new T.BoxGeometry(2 * EXT, 2, 2 * EXT), [M0(), M0(), new T.MeshStandardMaterial({ map: gt, roughness: 0.92 }), M0(), M0(), M0()]); m.position.y = -1; m.receiveShadow = true; m.castShadow = true; S.add(m); }
+function M0() { return new T.MeshStandardMaterial({ color: 0xece2c8, roughness: 0.95 }); }
+const isSea = (x, z) => { const i = (tx(x) * f) | 0, j = (ty(z) * f) | 0; return i >= 0 && j >= 0 && i < MS && j < MS && sea[i + j * MS] === 1; };
+
+// ── 3D 模型區（從紙上長出來）──
+const PAL = [0xf1e6d2, 0xe9d2b4, 0xdcc4a2, 0xc8775a, 0xd99a6c, 0xbfc8cb, 0xe6e2da, 0xa8bcc6, 0xe8c978, 0xb4cda4, 0xdcaea6, 0xf6f1e8, 0x9fb3a6];
+const geoms = new Map(), addTo = (col, geo) => { if (!geoms.has(col)) geoms.set(col, []); geoms.get(col).push(geo); };
+const inPoly = (x, z, pl) => { let c = false; for (let i = 0, j = pl.length - 1; i < pl.length; j = i++) { const [xi, zi] = pl[i], [xj, zj] = pl[j]; if ((zi > z) !== (zj > z) && x < (xj - xi) * (z - zi) / (zj - zi) + xi) c = !c; } return c; };
+const VX = 1.35, foot = [];
+for (const o of D.filter((o) => o.k === 'building')) { const pts = o.p.map(P); if (pts.length < 4) continue; const cx = pts.reduce((s, p) => s + p[0], 0) / pts.length, cz = pts.reduce((s, p) => s + p[1], 0) / pts.length, k = grow(cx, cz); foot.push(pts); if (k < 0.04) continue;
+  const lv = parseFloat(o.t['building:levels']) || 0, hh = parseFloat(o.t.height) || 0, h = (hh || (lv ? lv * 3.1 : rr(5, 10))) * VX * k;
+  const sh = new T.Shape(pts.map(([x, z]) => new T.Vector2(x, -z))); const geo = new T.ExtrudeGeometry(sh, { depth: h, bevelEnabled: false }); geo.rotateX(-Math.PI / 2); addTo(PAL[(R() * PAL.length) | 0], geo.toNonIndexed()); }
+const segs = []; for (const o of roads) { const w = RW[o.t.highway]; if (w < 3) continue; const ps = o.p.map(P); for (let i = 1; i < ps.length; i++) segs.push([...ps[i - 1], ...ps[i], w]); }
+const CELL = 30, hash = new Map(), hk = (x, z) => Math.floor(x / CELL) + ',' + Math.floor(z / CELL);
+segs.forEach((s, i) => { for (let x = Math.floor(Math.min(s[0], s[2]) / CELL) - 1; x <= Math.floor(Math.max(s[0], s[2]) / CELL) + 1; x++) for (let z = Math.floor(Math.min(s[1], s[3]) / CELL) - 1; z <= Math.floor(Math.max(s[1], s[3]) / CELL) + 1; z++) { const k = x + ',' + z; if (!hash.has(k)) hash.set(k, []); hash.get(k).push(i); } });
+const near = (x, z) => { let best = 1e9, dir = 0; for (const i of hash.get(hk(x, z)) || []) { const [ax, az, bx, bz, w] = segs[i], dx = bx - ax, dz = bz - az, L = dx * dx + dz * dz || 1; const t = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / L)), d = Math.hypot(x - ax - dx * t, z - az - dz * t) - w / 2; if (d < best) { best = d; dir = Math.atan2(dz, dx); } } return [best, dir]; };
+const parks = D.filter((o) => o.k === 'park').map((o) => o.p.map(P));
+const roofs = [];
+for (let x = MC[0] - R1; x < MC[0] + R1; x += 11) for (let z = MC[1] - R1; z < MC[1] + R1; z += 11) {
+  const jx = x + rr(-2, 2), jz = z + rr(-2, 2), k = grow(jx, jz); if (k < 0.04) continue; const [d, dir] = near(jx, jz);
+  if (d < 2.5 || d > 40 || isSea(jx, jz) || parks.some((pl) => inPoly(jx, jz, pl)) || foot.some((pl) => Math.abs(pl[0][0] - jx) < 80 && Math.abs(pl[0][1] - jz) < 80 && inPoly(jx, jz, pl))) continue;
+  const w = rr(7, 10), dd = rr(7, 10), h = (R() < 0.08 ? rr(12, 20) : rr(4.5, 9)) * VX * k;
+  const geo = new T.BoxGeometry(w, h, dd); geo.rotateY(-dir); geo.translate(jx, h / 2, jz); addTo(PAL[(R() * PAL.length) | 0], geo.toNonIndexed());
+  if (R() < 0.35 && k > 0.5) { const r = new T.ConeGeometry(Math.hypot(w, dd) / 2 * 0.95, 3.2 * k, 4); r.rotateY(Math.PI / 4 - dir); r.translate(jx, h + 1.6 * k, jz); roofs.push(r.toNonIndexed()); }   // 部分小屋斜屋頂（磚紅）
+}
+const merge = (list, mat) => { for (let i = 0; i < list.length; i += 500) { const part = list.slice(i, i + 500); let n = 0; for (const p of part) n += p.attributes.position.count; const pos = new Float32Array(n * 3); let o = 0; for (const p of part) { pos.set(p.attributes.position.array, o); o += p.attributes.position.array.length; }
+  const mg = new T.BufferGeometry(); mg.setAttribute('position', new T.BufferAttribute(pos, 3)); mg.computeVertexNormals(); const m = new T.Mesh(mg, mat); m.castShadow = m.receiveShadow = true; S.add(m); } };
+for (const [col, list] of geoms) merge(list, new T.MeshStandardMaterial({ color: col, roughness: 0.85, flatShading: true }));
+merge(roofs, new T.MeshStandardMaterial({ color: 0xb85a3c, roughness: 0.8, flatShading: true }));
+// 樹（模型區）
+const trees = []; for (const pl of parks) { const xs = pl.map((p) => p[0]), zs = pl.map((p) => p[1]); const x0 = Math.min(...xs), x1 = Math.max(...xs), z0 = Math.min(...zs), z1 = Math.max(...zs); const n = Math.min(60, ((x1 - x0) * (z1 - z0) / 70) | 0);
+  for (let i = 0; i < n * 3; i++) { const x = rr(x0, x1), z = rr(z0, z1), k = grow(x, z); if (k > 0.15 && inPoly(x, z, pl)) trees.push([x, z, rr(0.9, 1.4) * k]); } }
+for (let i = 0; i < 4000; i++) { const s = segs[(R() * segs.length) | 0]; if (s[4] < 8) continue; const t = R(), x = s[0] + (s[2] - s[0]) * t, z = s[1] + (s[3] - s[1]) * t, k = grow(x, z); if (k < 0.15) continue; const a = Math.atan2(s[3] - s[1], s[2] - s[0]) + Math.PI / 2, off = (s[4] / 2 + 1.8) * (R() < 0.5 ? 1 : -1); trees.push([x + Math.cos(a) * off, z + Math.sin(a) * off, 0.75 * k]); }
+{ const crown = new T.InstancedMesh(new T.IcosahedronGeometry(2.6, 0), new T.MeshStandardMaterial({ color: 0xffffff, flatShading: true, roughness: 0.9 }), trees.length), trunk = new T.InstancedMesh(new T.CylinderGeometry(0.35, 0.45, 3, 5), new T.MeshStandardMaterial({ color: 0x7a5a3c }), trees.length), M4 = new T.Matrix4();
+  trees.forEach(([x, z, s], i) => { M4.compose(new T.Vector3(x, 4.6 * s, z), new T.Quaternion().setFromEuler(new T.Euler(0, R() * 3, 0)), new T.Vector3(s, s * 1.15, s)); crown.setMatrixAt(i, M4); M4.compose(new T.Vector3(x, 1.5 * s, z), new T.Quaternion(), new T.Vector3(s, s, s)); trunk.setMatrixAt(i, M4); crown.setColorAt(i, new T.Color([0x6a9e4c, 0x7fb257, 0x54893f, 0x93bf63, 0x2f7a4a][(R() * 5) | 0])); });
+  crown.castShadow = trunk.castShadow = true; S.add(crown, trunk); }
+// 車（彩色小方塊）＋公車
+{ const cars = []; for (let i = 0; i < 2500; i++) { const s = segs[(R() * segs.length) | 0]; if (s[4] < 8) continue; const t = R(), x = s[0] + (s[2] - s[0]) * t, z = s[1] + (s[3] - s[1]) * t; if (grow(x, z) < 0.5) continue; cars.push([x, z, Math.atan2(s[3] - s[1], s[2] - s[0]), s[4], R() < 0.06]); }
+  const body = new T.InstancedMesh(new T.BoxGeometry(4.4, 1.6, 2), new T.MeshStandardMaterial({ color: 0xffffff, roughness: 0.4 }), cars.length), M4 = new T.Matrix4();
+  cars.forEach(([x, z, a, w, bus], i) => { const side = R() < 0.5 ? 1 : -1, off = w * 0.22 * side; M4.compose(new T.Vector3(x + Math.cos(a + Math.PI / 2) * off, bus ? 1.6 : 0.9, z + Math.sin(a + Math.PI / 2) * off), new T.Quaternion().setFromEuler(new T.Euler(0, -a, 0)), bus ? new T.Vector3(2.6, 1.8, 1.2) : new T.Vector3(1, 1, 1)); body.setMatrixAt(i, M4);
+    body.setColorAt(i, new T.Color(bus ? 0xf2c230 : [0xe74c3c, 0x3498db, 0xf5f5f5, 0x2c2c2c, 0xf2c94c, 0x95a5a6, 0x27ae60][(R() * 7) | 0])); });
+  body.castShadow = true; S.add(body); }
+// Plaza Prat 鐘塔
+{ const [x, z] = P([-20.21418, -70.15218]); const w = new T.MeshStandardMaterial({ color: 0xffffff, flatShading: true }); for (const [gw, gh, gy] of [[6, 22, 11], [4.4, 7, 25.5]]) { const b = new T.Mesh(new T.BoxGeometry(gw, gh, gw), w); b.position.set(x, gy, z); b.castShadow = true; S.add(b); }
+  const r = new T.Mesh(new T.ConeGeometry(3.6, 6, 4), new T.MeshStandardMaterial({ color: 0x4a7a9c, flatShading: true })); r.position.set(x, 32, z); r.rotation.y = Math.PI / 4; r.castShadow = true; S.add(r); }
+// 樹脂水（只在模型區的海上）＋小船
+{ const c = document.createElement('canvas'); c.width = c.height = 1024; const g2 = c.getContext('2d'), im = g2.createImageData(1024, 1024);
+  for (let j = 0; j < 1024; j++) for (let i = 0; i < 1024; i++) { const x = -EXT + (i + 0.5) / 1024 * 2 * EXT, z = -EXT + (j + 0.5) / 1024 * 2 * EXT; const a = isSea(x, z) ? Math.min(1, grow(x, z) * 1.6) : 0; const q = (i + j * 1024) * 4; im.data[q] = im.data[q + 1] = im.data[q + 2] = a * 255; im.data[q + 3] = 255; }
+  g2.putImageData(im, 0, 0); g2.filter = 'blur(2px)'; g2.drawImage(c, 0, 0); const am = new T.CanvasTexture(c);
+  const geo = new T.PlaneGeometry(2 * EXT, 2 * EXT, 300, 300); geo.rotateX(-Math.PI / 2); const p = geo.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i); p.setY(i, 2.2 + 0.5 * Math.sin(x * 0.09 + z * 0.05) + 0.35 * Math.sin(z * 0.13 - x * 0.04)); } geo.computeVertexNormals();
+  const wm = new T.Mesh(geo, new T.MeshPhysicalMaterial({ color: 0x2fb5b8, roughness: 0.08, metalness: 0, transmission: 0, transparent: true, opacity: 0.88, alphaMap: am, clearcoat: 1, clearcoatRoughness: 0.05 })); wm.receiveShadow = true; S.add(wm);
+  let nb = 0; for (let i = 0; i < 4000 && nb < 22; i++) { const x = rr(MC[0] - R1, MC[0] + R1), z = rr(MC[1] - R1, MC[1] + R1); if (!isSea(x, z) || grow(x, z) < 0.6 || isSea(x + 40, z) + isSea(x - 40, z) + isSea(x, z + 40) + isSea(x, z - 40) < 4) continue; nb++;
+    const bg = new T.Group(); bg.position.set(x, 3, z); bg.rotation.y = R() * 6; S.add(bg); const big = R() < 0.3, L = big ? 26 : rr(8, 12);
+    const hull = new T.Mesh(new T.BoxGeometry(L, 2.4, L * 0.32), new T.MeshStandardMaterial({ color: big ? 0x2d4f6c : 0xffffff, roughness: 0.5 })); hull.castShadow = true; bg.add(hull);
+    const cab = new T.Mesh(new T.BoxGeometry(L * 0.35, 2.4, L * 0.24), new T.MeshStandardMaterial({ color: big ? 0xffffff : 0xe2533c })); cab.position.set(-L * 0.1, 2.4, 0); cab.castShadow = true; bg.add(cab);
+    if (!big && R() < 0.5) { const mast = new T.Mesh(new T.CylinderGeometry(0.2, 0.2, 14, 4), new T.MeshStandardMaterial({ color: 0xdddddd })); mast.position.set(L * 0.1, 8, 0); bg.add(mast); const sail = new T.Mesh(new T.BufferGeometry().setFromPoints([new T.Vector3(0, 0, 0), new T.Vector3(0, 12, 0), new T.Vector3(-L * 0.5, 0, 0)]), new T.MeshStandardMaterial({ color: 0xfaf6ee, side: T.DoubleSide })); sail.position.set(L * 0.1, 2, 0); sail.castShadow = true; bg.add(sail); }
+    for (let k = 0; k < 10; k++) { const w = new T.Mesh(new T.CircleGeometry(rr(0.8, 1.6), 6).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.7 })); w.position.set(-L / 2 - k * 2.2, -0.2, rr(-1, 1) * k * 0.4); bg.add(w); } } }
+// ── Awaluz7 小公仔（站在地圖右下的白邊上）──
+{ const svg = window.awaluz7({ state: Q.get('aws') || 'happy', pose: Q.get('awp') || 'wave', flip: Q.get('awf') === '1', x: 0, y: 0, s: 1, f: 6, fill: +(Q.get('awfill') || 0.6), lively: 1 });
+  const t0 = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); t0.style.position = 'absolute'; t0.innerHTML = svg; document.body.appendChild(t0); const bb = t0.getBBox(); t0.remove();
+  const p = 10, im = new Image(); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${bb.x - p} ${bb.y - p} ${bb.width + 2 * p} ${bb.height + 2 * p}" width="${(bb.width + 2 * p) * 4}" height="${(bb.height + 2 * p) * 4}">${svg}</svg>`);
+  await im.decode(); const t = new T.Texture(im); t.colorSpace = T.SRGBColorSpace; t.needsUpdate = true; const ar = (bb.width + 2 * p) / (bb.height + 2 * p), hh = +(Q.get('awh') || 210);
+  window.aw = new T.Mesh(new T.PlaneGeometry(hh * ar, hh), new T.MeshBasicMaterial({ map: t, transparent: true, alphaTest: 0.05, toneMapped: false })); window.aw.position.set(+(Q.get('awx') || 620), hh / 2, +(Q.get('awz') || 1180)); S.add(window.aw);
+  const c = document.createElement('canvas'); c.width = c.height = 64; const g2 = c.getContext('2d'), gr = g2.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(40,25,10,.5)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g2.fillStyle = gr; g2.fillRect(0, 0, 64, 64);
+  const sh = new T.Mesh(new T.PlaneGeometry(hh * 0.85, hh * 0.35).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({ map: new T.CanvasTexture(c), transparent: true, depthWrite: false })); sh.position.set(window.aw.position.x - 15, 0.6, window.aw.position.z + 10); S.add(sh); }
+
+// ── 鏡頭（45° 斜上方、直式 2:3）＋ tilt-shift ──
+const cam = new T.PerspectiveCamera(+(Q.get('fov') || 30), W / H, 10, 20000);
+const cp = (Q.get('cam') || '900,2350,2900').split(',').map(Number), lk = (Q.get('look') || '-80,0,180').split(',').map(Number);
+cam.position.set(...cp); cam.lookAt(...lk); window.aw.lookAt(cam.position.x, window.aw.position.y, cam.position.z);
+const rt = new T.WebGLRenderTarget(W, H, { samples: 4, type: T.HalfFloatType });
+rd.setRenderTarget(rt); rd.render(S, cam); rd.setRenderTarget(null);
+const post = new T.ShaderMaterial({ uniforms: { tDiffuse: { value: rt.texture }, focus: { value: +(Q.get('focus') || 0.47) }, band: { value: +(Q.get('band') || 0.13) }, amt: { value: +(Q.get('blur') || 9) }, res: { value: new T.Vector2(W, H) } },
+  vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }',
+  fragmentShader: `uniform sampler2D tDiffuse; uniform float focus, band, amt; uniform vec2 res; varying vec2 vUv;
+    void main(){ float d = max(0., abs(vUv.y - focus) - band); float r = clamp(d * amt * 9., 0., amt); vec4 acc = vec4(0.); float wsum = 0.;
+      for (int i = 0; i < 48; i++) { float a = float(i) * 2.39996; float rr = sqrt((float(i) + .5) / 48.) * r; vec2 o = vec2(cos(a), sin(a)) * rr / res; acc += texture2D(tDiffuse, vUv + o); wsum += 1.; }
+      vec4 c = acc / wsum; vec2 q = vUv - .5; c.rgb *= 1. - dot(q, q) * .55; c.rgb = mix(vec3(dot(c.rgb, vec3(.299,.587,.114))), c.rgb, 1.08);
+      gl_FragColor = c;
+      #include <tonemapping_fragment>
+      #include <colorspace_fragment>
+    }`, toneMapped: true });
+const quad = new T.Mesh(new T.PlaneGeometry(2, 2), post), qs = new T.Scene(); qs.add(quad); rd.render(qs, new T.OrthographicCamera(-1, 1, 1, -1, 0, 1));
+window.done = true;
+</script></body></html>

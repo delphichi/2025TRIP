@@ -1,0 +1,31 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- 畫風〈珠與鐵〉：整張畫用一顆顆玻璃珠排出來（一排一排像串珠），每顆有亮點和暗邊；鐵器是生鏽的深褐塊。
+     內容換成我們的：海玻璃珠串、浪、夕陽，和一段生鏽的錨鏈。 -->
+<style>html,body{margin:0;background:#111}canvas{display:block}</style>
+<script src="../品牌/角色標準/awaluz7.js"></script><script src="matlib.js"></script>
+</head><body><canvas id="c" width="1080" height="1080"></canvas>
+<script>
+const c = document.getElementById('c').getContext('2d'), R = rng(61), N = noise(8);
+c.fillStyle = '#efe4cc'; c.fillRect(0, 0, W, H);
+for (let i = 0; i < 9000; i++) { c.fillStyle = `rgba(120,90,50,${R.rr(0, .06)})`; c.fillRect(R.rr(0, W), R.rr(0, H), 2, 2); }
+function bead(x, y, r, col) { const g = c.createRadialGradient(x + r * .35, y - r * .35, r * .1, x, y, r); g.addColorStop(0, '#ffffff'); g.addColorStop(.22, col); g.addColorStop(1, shadeCol(col, -.45)); c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, 6.283); c.fill(); c.fillStyle = 'rgba(40,25,10,.25)'; c.beginPath(); c.ellipse(x - r * .25, y + r * .9, r * .8, r * .25, 0, 0, 6.283); c.fill(); }
+function shadeCol(hex, k) { const n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255, f = v => Math.max(0, Math.min(255, Math.round(v * (1 + k)))); return `rgb(${f(r)},${f(g)},${f(b)})`; }
+// 上方：三條海玻璃珠串（弧線）
+const SEAG = ['#7fd0c8', '#a9e3d0', '#4fa3b8', '#d7f0e6', '#2f6f8f', '#c6a46a'];
+for (let s = 0; s < 3; s++) { for (let i = 0; i < 46; i++) { const t = i / 45, x = 120 + t * 840, y = 150 + s * 40 + Math.sin(t * Math.PI) * (90 - s * 10); bead(x, y, 9, SEAG[(i + s * 2) % SEAG.length]); } }
+// 中段：浪（藍色珠一排一排）
+for (let row = 0; row < 9; row++) for (let i = 0; i < 70; i++) { const x = 30 + i * 15 + (row % 2) * 7, y = 420 + row * 16 + 10 * Math.sin(i * .25 + row * .7); const col = ['#2b5fa8', '#3c7cc4', '#5a9bd8', '#8cc0e8', '#ffffff'][Math.min(4, Math.floor((Math.sin(i * .25 + row * .7) * .5 + .5) * 3 + (row < 2 ? 1 : 0) + R() * .8))]; bead(x, y, 7, col); }
+// 夕陽：同心圓點（扇形）
+for (let ring = 0; ring < 7; ring++) { const rr_ = 40 + ring * 26, n = 10 + ring * 5; for (let i = 0; i <= n; i++) { const t = Math.PI + i / n * Math.PI; bead(780 + Math.cos(t) * rr_, 800 + Math.sin(t) * rr_ * .9, 8 - ring * .5, ['#ffd23f', '#ffb13b', '#ff8c3a', '#f2683c', '#d9504a', '#b8435a', '#8a3d6a'][ring]); } }
+// 地面：一排排沙色珠
+for (let row = 0; row < 8; row++) for (let i = 0; i < 74; i++) bead(20 + i * 14.5 + (row % 2) * 7, 820 + row * 15, 6.5, ['#c9a46a', '#b58a52', '#d8b880', '#9c7444'][(i * 7 + row * 3) % 4]);
+// 生鏽的錨鏈（鐵）：一節節橢圓環，鏽斑
+function link(x, y, a) { c.save(); c.translate(x, y); c.rotate(a); c.lineWidth = 12; const g = c.createLinearGradient(-30, -20, 30, 20); g.addColorStop(0, '#8a4a22'); g.addColorStop(.5, '#4a2614'); g.addColorStop(1, '#2a160c'); c.strokeStyle = g; c.beginPath(); c.ellipse(0, 0, 30, 16, 0, 0, 6.283); c.stroke(); for (let k = 0; k < 10; k++) { c.fillStyle = `rgba(${R() < .5 ? '190,100,40' : '70,40,20'},.6)`; const t = R.rr(0, 6.283); c.beginPath(); c.arc(Math.cos(t) * 30, Math.sin(t) * 16, R.rr(2, 5), 0, 6.283); c.fill(); } c.restore(); }
+for (let k = 0; k < 9; k++) link(90 + k * 48, 760 - k * 8 + 6 * Math.sin(k), (k % 2 ? Math.PI / 2 : 0) - .15);
+// 標題卡
+c.fillStyle = 'rgba(250,244,230,.85)'; c.fillRect(60, 300, 330, 100); c.fillStyle = '#2a2018'; c.font = '700 64px "Songti TC",serif'; c.fillText('珠與錨鏈', 80, 372);
+c.font = '400 24px "Songti TC",serif'; c.fillText('海玻璃：被浪磨圓的玻璃碎片', 410, 340); c.fillText('錨鏈：泡在海裡的鐵會生鏽', 410, 378);
+c.textAlign = 'right'; c.font = '400 24px "Songti TC",serif'; c.fillStyle = '#2a2018';
+c.fillText('畫法：整張用一顆顆玻璃珠排出來', W - 50, 1046); c.textAlign = 'left'; c.font = '600 24px "PingFang TC",sans-serif'; c.fillText('海底往下挖', 50, 1046);
+awaluz(c, { state: 'happy', x: 560, y: 840, sc: .26, tint: 'rgba(255,190,90,.35)', side: 'right', shadowCol: 'rgba(60,40,10,.4)' }).then(() => document.title = 'done');
+</script></body></html>

@@ -1,0 +1,4 @@
+const { chromium } = require('/Volumes/Crucial X6/claudecode/2025TRIP/asatex/octo-drama/node_modules/playwright');
+(async () => { const b = await chromium.launch({ headless: true, args: ['--use-angle=metal', '--ignore-gpu-blocklist', '--allow-file-access-from-files'] });
+  const p = await b.newPage({ viewport: { width: +(process.argv[4] || 1080), height: +(process.argv[5] || 1620) } }); p.on('pageerror', (e) => console.log('ERR', e.message)); p.on('console', (m) => m.type() === 'error' && console.log('LOG', m.text().slice(0, 300)));
+  const q = process.argv[2] || '', out = process.argv[3] || 'dio'; await p.goto('file://' + __dirname + '/diorama.html?' + q); await p.waitForFunction(() => window.done, null, { timeout: 300000 }); await p.screenshot({ path: `${__dirname}/${out}.png` }); await b.close(); })();

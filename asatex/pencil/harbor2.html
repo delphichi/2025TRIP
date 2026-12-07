@@ -1,0 +1,162 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- v2 轉彎版（2026-11-30）：三桅帆船（ship3d.js 3D 骨架）沿彎曲航線進港、經過處變色鉛筆、轉彎出港、進入世界帆船賽場。原 v1（戰場）在 harbor.html
+     ：帆船由左往右，經過的地方從鉛筆稿變色鉛筆；出港進入戰場（暴風雲＋古帆戰艦＋砲煙，不畫傷亡）。
+     ?shot=0 入港｜1 港中（上色中）｜2 出港（全彩）｜3 戰場；之後影片＝shot 換成時間 -->
+<style>html,body{margin:0;background:#222}canvas{display:block}</style>
+<script src="../品牌/角色標準/awaluz7.js"></script>
+<script src="ship3d.js"></script>
+</head><body><canvas id="c" width="1600" height="900"></canvas>
+<script>
+const W = 1600, H = 900, c = document.getElementById('c').getContext('2d');
+const SHOT = +(new URLSearchParams(location.search).get('shot') || 0);
+let seed = 9; const R = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const mk = () => { const o = document.createElement('canvas'); o.width = W; o.height = H; return o.getContext('2d') };
+function line(g, pts, col, w = 1.6, passes = 2, jit = 1.2, a = .85) {
+  for (let k = 0; k < passes; k++) { g.strokeStyle = col; g.globalAlpha = a * (k ? .55 : 1); g.lineWidth = w * (k ? .7 : 1); g.lineCap = 'round'; g.lineJoin = 'round';
+    g.beginPath(); pts.forEach(([x, y], i) => { const X = x + (R() - .5) * jit, Y = y + (R() - .5) * jit; i ? g.lineTo(X, Y) : g.moveTo(X, Y) }); g.stroke(); }
+  g.globalAlpha = 1;
+}
+function hatch(g, clip, ang, gap, col, w = 1, a = .5, len = 1, dens = () => 1) {
+  g.save(); clip(g); g.clip(); const ca = Math.cos(ang), sa = Math.sin(ang), D = Math.hypot(W, H);
+  for (let s = -D; s < D; s += gap) { const ox = W / 2 - sa * s, oy = H / 2 + ca * s;
+    for (let t = -D; t < D; t += 40 + R() * 60) { const x = ox + ca * t, y = oy + sa * t; if (R() > dens(x, y)) continue; const L = (20 + R() * 60) * len;
+      g.strokeStyle = col; g.globalAlpha = a * (.5 + R() * .5); g.lineWidth = w * (.6 + R() * .7); g.beginPath(); g.moveTo(x, y); g.lineTo(x + ca * L, y + sa * L + (R() - .5) * 2); g.stroke(); } }
+  g.restore(); g.globalAlpha = 1;
+}
+const poly = (pts) => (g) => { g.beginPath(); pts.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.closePath(); };
+const rect = (x, y, w, h) => [[x, y], [x + w, y], [x + w, y + h], [x, y + h]];
+const SEA = 600;
+
+// ---------------- 港口（同一份畫兩次：鉛筆／色鉛筆）
+function harbor(g, color) {
+  const pen = color ? '#3a3530' : '#2e2e2e', C = (a, b) => color ? a : b;
+  g.fillStyle = '#f4eee0'; g.fillRect(0, 0, W, H);
+  if (color) hatch(g, (g) => g.rect(0, 0, W, SEA), -.3, 6, '#9cc6e4', 2.4, .38, 1.4);
+  // 雲（下緣藍灰陰影＝立體）
+  for (const [cx, cy, s] of [[260, 110, 1], [760, 70, .8], [1220, 130, 1.1]]) {
+    const pts = []; for (let i = 0; i <= 40; i++) { const t = i / 40 * Math.PI; pts.push([cx - 170 * s * Math.cos(t), cy - (24 + 28 * Math.abs(Math.sin(t * 3))) * s * Math.sin(t)]) } pts.push([cx - 170 * s, cy]);
+    g.fillStyle = '#f7f2e6'; poly(pts)(g); g.fill();
+    hatch(g, (g) => { g.beginPath(); g.ellipse(cx, cy - 6 * s, 160 * s, 20 * s, 0, 0, 6.283) }, .15, 4, C('#7ea5cc', '#777'), 1.4, .5);
+    line(g, pts, pen, 1.4, 2, 1);
+  }
+  // 山丘＋山上小房子
+  const hill = []; for (let x = -20; x <= W + 20; x += 8) hill.push([x, 330 + 60 * Math.sin(x * .004 + 1) + 25 * Math.sin(x * .013)]);
+  const hillP = [...hill, [W + 20, SEA], [-20, SEA]];
+  g.fillStyle = '#f4eee0'; poly(hillP)(g); g.fill();
+  hatch(g, poly(hillP), 1.1, 6, C('#6f9a5a', '#666'), 1.1, .45); if (color) hatch(g, poly(hillP), -.4, 6, '#a7c47e', 2.2, .4, 1.2);
+  line(g, hill, pen, 2, 2, 1.2);
+  for (let i = 0; i < 22; i++) { const x = 60 + i * 70 + (R() - .5) * 30, y = 360 + 70 * Math.sin(x * .004 + 1) + 70 + R() * 70, w = 34 + R() * 20, h = 22 + R() * 14;
+    const roofC = [C('#d0634a', '#666'), C('#e0a24a', '#777'), C('#5f8fbf', '#666')][i % 3];
+    g.fillStyle = C(['#f6efe0', '#f0e2c8', '#e8eef2'][i % 3], '#f4eee0'); poly(rect(x, y, w, h))(g); g.fill(); line(g, [...rect(x, y, w, h), [x, y]], pen, 1.2, 1, .8);
+    const roof = [[x - 4, y], [x + w / 2, y - h * .7], [x + w + 4, y]]; g.fillStyle = roofC; poly(roof)(g); g.fill(); hatch(g, poly(roof), .8, 3, roofC, 1, .6); line(g, [...roof, roof[0]], pen, 1.2, 1, .8);
+    line(g, [[x + w * .3, y + h * .35], [x + w * .45, y + h * .35]], pen, 1, 1, .5); }
+  // 燈塔（右邊防波堤尾）
+  const LX = 1340, LY = 560; const tw = [[LX - 26, LY], [LX - 16, LY - 190], [LX + 16, LY - 190], [LX + 26, LY]];
+  g.fillStyle = '#f7f3ea'; poly(tw)(g); g.fill();
+  for (let k = 0; k < 3; k++) { const y0 = LY - 40 - k * 55, b = [[LX - 24 + k * 3, y0], [LX - 21 + k * 3, y0 - 22], [LX + 21 - k * 3, y0 - 22], [LX + 24 - k * 3, y0]]; g.fillStyle = C('#c8473a', '#777'); poly(b)(g); g.fill(); hatch(g, poly(b), .7, 3, C('#a83228', '#555'), 1, .6) }
+  line(g, [...tw, tw[0]], pen, 2, 2, .8); line(g, [...rect(LX - 20, LY - 222, 40, 32), [LX - 20, LY - 222]], pen, 1.6, 2, .6);
+  line(g, [[LX - 26, LY - 222], [LX, LY - 250], [LX + 26, LY - 222]], pen, 1.8, 2, .6); g.fillStyle = C('#ffd76a', '#ddd'); g.fillRect(LX - 14, LY - 216, 28, 20);
+  // 碼頭倉庫＋木棧橋＋防波堤
+  for (let i = 0; i < 4; i++) { const x = 120 + i * 190, y = 470, w = 160, h = 110; const col = C(['#d9b48a', '#c98f6a', '#b9a57a', '#d0a06e'][i], '#f4eee0');
+    g.fillStyle = col; poly(rect(x, y, w, h))(g); g.fill(); hatch(g, poly(rect(x, y, w, h)), 1.57, 9, C('#8a6a48', '#888'), 1, .4);
+    line(g, [...rect(x, y, w, h), [x, y]], pen, 1.6, 2, .8); line(g, [[x - 8, y], [x + w / 2, y - 40], [x + w + 8, y]], pen, 1.8, 2, .8);
+    line(g, [...rect(x + w / 2 - 25, y + 40, 50, 70)], pen, 1.2, 1, .6); }
+  const pier = [[0, 580], [1360, 570], [1360, 588], [0, 598]]; g.fillStyle = C('#b08a5e', '#e8e0cc'); poly(pier)(g); g.fill(); hatch(g, poly(pier), 0, 4, C('#7d5a38', '#888'), 1, .5, 2);
+  line(g, pier, pen, 1.6, 2, .6); for (let x = 20; x < 1360; x += 48) line(g, [[x, 592], [x, 640]], pen, 2, 1, .6);
+  // 海
+  if (color) hatch(g, (g) => g.rect(0, SEA, W, H - SEA), 0, 4, '#4d8fbc', 2.4, .5, 2.2);
+  for (let i = 0; i < 80; i++) { const y = SEA + 20 + Math.pow(R(), 1.4) * 280, x = R() * W, L = 20 + (y - SEA) * .25; line(g, [[x, y], [x + L * .5, y - 3], [x + L, y]], C('#2f6e96', '#666'), 1 + (y - SEA) * .004, 1, .6, .6) }
+  // 碼頭邊停的小船
+  for (const [x, s] of [[300, .5], [560, .45], [900, .55]]) smallBoat(g, x, 650, s, color);
+  // 海鷗
+  for (const [x, y] of [[520, 220], [560, 250], [980, 190]]) line(g, [[x - 14, y], [x - 6, y - 8], [x, y], [x + 6, y - 8], [x + 14, y]], pen, 1.4, 1, .5);
+}
+function smallBoat(g, x, y, s, color) {
+  const pen = color ? '#3a3530' : '#2e2e2e', hull = [[x - 80 * s, y - 20 * s], [x + 80 * s, y - 20 * s], [x + 60 * s, y + 10 * s], [x - 64 * s, y + 10 * s]];
+  g.fillStyle = color ? '#e9e2d2' : '#f4eee0'; poly(hull)(g); g.fill(); hatch(g, poly(hull), .2, 3, color ? '#6d8fb0' : '#888', 1, .5); line(g, [...hull, hull[0]], pen, 1.4, 1, .6);
+  line(g, [[x, y - 20 * s], [x, y - 140 * s]], pen, 1.6, 1, .5); const sail = [[x + 4 * s, y - 135 * s], [x + 4 * s, y - 28 * s], [x + 64 * s, y - 28 * s]];
+  g.fillStyle = '#fbf8f0'; poly(sail)(g); g.fill(); line(g, [...sail, sail[0]], pen, 1.2, 1, .5);
+}
+
+// ---------------- 海面透視：世界座標 (X 左右, Z 離鏡頭距離) → 畫面
+const HZ = 520, CAMH = 12, FOC = 900;
+const scr = (X, Z) => [W / 2 + X * FOC / Z, HZ + CAMH * FOC / Z];
+// 航線（世界座標）：左前方駛入 → 轉向碼頭 → 沿碼頭往右 → 轉向鏡頭出港（燈塔旁）
+const SX = (x, Z) => [(x - W / 2) * Z / FOC, Z];   // 用「畫面 x＋距離」定航點比較直覺
+const ROUTE = [SX(-200, 40), SX(150, 42), SX(500, 50), SX(760, 72), SX(950, 105), SX(1150, 128), SX(1300, 122), SX(1420, 96), SX(1510, 62), SX(1700, 42), SX(1950, 38)];
+const cat = (p0, p1, p2, p3, t) => p1.map((_, k) => 0.5 * ((2 * p1[k]) + (-p0[k] + p2[k]) * t + (2 * p0[k] - 5 * p1[k] + 4 * p2[k] - p3[k]) * t * t + (-p0[k] + 3 * p1[k] - 3 * p2[k] + p3[k]) * t * t * t));
+const route = (u) => { const n = ROUTE.length - 1, f = Math.min(n - 1e-6, Math.max(0, u * n)), i = Math.floor(f), t = f - i; const P = (k) => ROUTE[Math.max(0, Math.min(n, k))]; return cat(P(i - 1), P(i), P(i + 1), P(i + 2), t); };
+function shipAt(g, u) {
+  const [X, Z] = route(u), [X2, Z2] = route(Math.min(1, u + 0.01)), [sx, sy] = scr(X, Z);
+  const yaw = Math.atan2(Z2 - Z, X2 - X), s = 0.3 * FOC / Z;
+  // 航跡：身後幾段白浪
+  for (let k = 1; k < 8; k++) { const [a, b] = route(Math.max(0, u - k * 0.012)), [x, y] = scr(a, b); g.strokeStyle = `rgba(255,255,255,${0.7 - k * 0.08})`; g.lineWidth = 2; g.beginPath(); g.ellipse(x, y, 30 * FOC / b * 0.2, 4 * FOC / b * 0.2, 0, 0, 6.283); g.stroke(); }
+  return Object.assign(drawShip(g, { x: sx, y: sy, s, yaw, pitch: 0.16, color: true, seed: 3 }), { s, sx, sy });
+}
+
+// ---------------- 世界帆船賽場（全彩，歡樂）
+function race(g) {
+  const pen = '#3a3530';
+  g.fillStyle = '#f4eee0'; g.fillRect(0, 0, W, H);
+  hatch(g, (g) => g.rect(0, 0, W, HZ), -.3, 5, '#8fc0e6', 2.4, .45, 1.4);
+  for (const [cx, cy, s] of [[300, 120, 1.1], [900, 80, .9], [1350, 150, 1]]) { const pts = []; for (let i = 0; i <= 40; i++) { const t = i / 40 * Math.PI; pts.push([cx - 170 * s * Math.cos(t), cy - (26 + 30 * Math.abs(Math.sin(t * 3))) * s * Math.sin(t)]) } pts.push([cx - 170 * s, cy]); g.fillStyle = '#fbf7ee'; poly(pts)(g); g.fill(); hatch(g, (g) => { g.beginPath(); g.ellipse(cx, cy - 6 * s, 160 * s, 20 * s, 0, 0, 6.283) }, .15, 4, '#7ea5cc', 1.4, .5); line(g, pts, pen, 1.4, 2, 1); }
+  // 遠方海岸線＋看台旗
+  line(g, [[0, HZ], [W, HZ]], pen, 1.4, 2, .8);
+  hatch(g, (g) => g.rect(0, HZ, W, H - HZ), 0, 4, '#3f86c0', 2.6, .55, 2.4);
+  for (let i = 0; i < 90; i++) { const y = HZ + 8 + Math.pow(R(), 1.5) * 380, x = R() * W, L = 14 + (y - HZ) * .25; line(g, [[x, y], [x + L * .5, y - 3], [x + L, y]], '#2a6a9a', 1 + (y - HZ) * .004, 1, .6, .6) }
+  // 比賽帆船（三角帆＋彩色球帆，帆上有號碼）
+  const COLS = ['#e8554e', '#f2b134', '#3f9e6e', '#6a6fd0', '#e27bb4', '#35a7c9'];
+  const yachts = []; for (let i = 0; i < 18; i++) { const Z = 38 + R() * 200, X = (R() - .62) * Z * 1.5; yachts.push([X, Z, i]); }
+  yachts.sort((a, b) => b[1] - a[1]).forEach(([X, Z, i]) => {
+    const [x, y] = scr(X, Z), s = FOC / Z * 0.26, col = COLS[i % COLS.length], dir = i % 2 ? 1 : -1;
+    const hull = [[x - 22 * s * dir, y - 4 * s], [x + 26 * s * dir, y - 4 * s], [x + 18 * s * dir, y + 2 * s], [x - 18 * s * dir, y + 2 * s]];
+    g.fillStyle = '#f7f5ef'; poly(hull)(g); g.fill(); line(g, [...hull, hull[0]], pen, Math.max(.8, s * .5), 1, .5);
+    line(g, [[x, y - 4 * s], [x, y - 70 * s]], pen, Math.max(.8, s * .6), 1, .4);
+    const main = [[x + 1 * s * dir, y - 68 * s], [x + 1 * s * dir, y - 7 * s], [x - 24 * s * dir, y - 7 * s]]; g.fillStyle = '#fbf8f0'; poly(main)(g); g.fill(); hatch(g, poly(main), 1.2, 4, '#c8c0b0', 1, .4); line(g, [...main, main[0]], pen, Math.max(.8, s * .5), 1, .4);
+    if (i % 3 !== 2) { const sp = [[x + 3 * s * dir, y - 60 * s], [x + 34 * s * dir, y - 30 * s], [x + 22 * s * dir, y - 8 * s], [x + 3 * s * dir, y - 12 * s]]; g.fillStyle = col; poly(sp)(g); g.fill(); hatch(g, poly(sp), .9, 3, col, 1.2, .7); line(g, [...sp, sp[0]], pen, Math.max(.8, s * .5), 1, .4); }
+    g.fillStyle = pen; g.font = `700 ${Math.max(8, 9 * s)}px sans-serif`; g.textAlign = 'center'; g.fillText(String(10 + i * 7), x - 9 * s * dir, y - 24 * s);
+  });
+  // 浮標＋終點線旗
+  for (const [X, Z] of [[-60, 90], [40, 120], [110, 200], [-130, 220]]) { const [x, y] = scr(X, Z), s = FOC / Z * 0.25; g.fillStyle = '#f07a2a'; g.fillRect(x - 3 * s, y - 9 * s, 6 * s, 9 * s); line(g, [...rect(x - 3 * s, y - 9 * s, 6 * s, 9 * s), [x - 3 * s, y - 9 * s]], pen, 1, 1, .4); }
+  const [fx, fy] = scr(-30, 75), fs = FOC / 75 * 0.25; line(g, [[fx, fy], [fx, fy - 40 * fs]], pen, 2, 2, .6);
+  for (let r = 0; r < 3; r++) for (let k = 0; k < 4; k++) { g.fillStyle = (r + k) % 2 ? '#222' : '#fff'; g.fillRect(fx + k * 5 * fs, fy - 40 * fs + r * 5 * fs, 5 * fs, 5 * fs); }
+  line(g, [[fx, fy - 40 * fs], [fx + 20 * fs, fy - 40 * fs], [fx + 20 * fs, fy - 25 * fs], [fx, fy - 25 * fs]], pen, 1.2, 1, .4);
+  // 橫幅
+  g.save(); g.translate(W / 2, 70); line(g, [[-330, 0], [330, 0]], pen, 1.4, 1, .6); g.fillStyle = 'rgba(255,255,255,.85)'; g.fillRect(-300, 6, 600, 64); hatch(g, (g) => g.rect(-300, 6, 600, 64), .2, 4, '#e8554e', 1, .3); g.restore();
+  g.font = '700 40px "PingFang TC",sans-serif'; g.fillStyle = '#c0392b'; g.textAlign = 'center'; g.fillText('WORLD SAILING RACE', W / 2, 120); g.textAlign = 'left';
+}
+
+// ---------------- 分鏡
+const SH = [
+  { u: 0.14, cx: 170, cap: '① 帆船慢慢駛入鉛筆港口' },
+  { u: 0.33, cx: 700, cap: '② 轉彎，船頭對準碼頭；經過的地方變色鉛筆' },
+  { u: 0.52, cx: 1080, cap: '③ 沿著碼頭航行，港口一段段上色' },
+  { u: 0.79, cx: 1900, cap: '④ 再轉彎，從燈塔旁駛出港口' },
+  { race: true, cap: '⑤ 進入世界帆船賽場' },
+][SHOT];
+let ship;
+if (!SH.race) {
+  const P = mk(), Cc = mk();
+  seed = 9; harbor(P, false); seed = 9; harbor(Cc, true);
+  c.drawImage(P.canvas, 0, 0);
+  const M = mk(); M.fillStyle = '#000'; M.beginPath(); M.moveTo(0, 0); for (let y = 0; y <= H; y += 10) M.lineTo(SH.cx + 50 * Math.sin(y * .02) + 30 * (R() - .5) + (y - H / 2) * -.2, y); M.lineTo(0, H); M.fill(); M.globalCompositeOperation = 'source-in'; M.drawImage(Cc.canvas, 0, 0); c.drawImage(M.canvas, 0, 0);
+  // 航線預覽（淡虛線）
+  c.setLineDash([6, 8]); c.strokeStyle = 'rgba(60,50,40,.35)'; c.lineWidth = 1.5; c.beginPath(); for (let i = 0; i <= 80; i++) { const [x, y] = scr(...route(i / 80)); i ? c.lineTo(x, y) : c.moveTo(x, y); } c.stroke(); c.setLineDash([]);
+  ship = shipAt(c, SH.u);
+} else {
+  seed = 9; race(c);
+  const Z = 44, [sx, sy] = scr(...SX(1180, 44)), s = 0.3 * FOC / Z;
+  ship = Object.assign(drawShip(c, { x: sx, y: sy, s, yaw: 3.93, pitch: 0.16, color: true, seed: 3 }), { s });
+}
+const id = c.getImageData(0, 0, W, H), d = id.data; for (let i = 0; i < d.length; i += 4) { const n = (R() - .5) * 16; d[i] += n; d[i + 1] += n; d[i + 2] += n } c.putImageData(id, 0, 0);
+// Awaluz7 在船頭
+const gsv = awaluz7({ state: 'happy', pose: 'wave', x: 0, y: 0, s: 1, f: 0, fill: .3, lively: .6 });
+const tmp = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); tmp.style.position = 'absolute'; tmp.innerHTML = gsv; document.body.appendChild(tmp); const bb = tmp.getBBox(); tmp.remove();
+const pad = 30, vw = bb.width + pad * 2, vh = bb.height + pad * 2, img = new Image();
+img.onload = () => {
+  const [bx, by] = ship.bow, hh = ship.s * 4.2, ww = hh * vw / vh; c.drawImage(img, bx - ww / 2, by - hh * .95, ww, hh);
+  c.font = '600 34px "PingFang TC","Noto Sans TC",sans-serif'; const tw = c.measureText(SH.cap).width; c.fillStyle = 'rgba(244,238,224,.88)'; c.fillRect(36, 822, tw + 26, 52); c.fillStyle = '#3a3530'; c.fillText(SH.cap, 48, 860);
+  document.title = 'done';
+};
+img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${bb.x - pad} ${bb.y - pad} ${vw} ${vh}" width="${vw}" height="${vh}">${gsv}</svg>`);
+</script></body></html>

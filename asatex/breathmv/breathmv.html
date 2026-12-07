@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><title>呼吸風光 MV 分鏡</title>
+<!-- 〈呼吸風光 MV〉分鏡（2026-11-27）?shot=1..11 —— 企劃 asatex/FeelFul-呼吸風光MV-企劃.md
+     剪接節奏＝呼吸節奏（吸 4 停 2 吐 6）：吸＝每拍一刀（4 鏡）、停＝一個慢動作、吐＝每 3 拍一刀（2 鏡）。
+     參考 14 張 FPV／海豚／衝浪截圖只借鏡頭語言；島是虛構的：恐龍形斷崖海岬＋海柱、海蝕拱門＋天然泳池、內陸梯田＋椰子樹、海灣沙灘。
+     主觀＝Awaluz7 戴 VR 面罩開穿越機（FPV 眼鏡＝我們的面罩），HUD＝飛行儀表＋呼吸提示；角色 2D（awaluz7.js、family.js）。
+     伺服器：asatex 根目錄 http://127.0.0.1:8765/breathmv/breathmv.html?shot=N -->
+<style>html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#000}canvas,svg{display:block;position:absolute;left:0;top:0}</style>
+<script src="../品牌/角色標準/awaluz7.js"></script>
+<script src="../品牌/角色標準/family.js"></script>
+</head><body>
+<svg id="ov" xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" style="z-index:2"></svg>
+<script type="module">
+import * as THREE from '../park/vendor/three.module.js';
+const W = 1920, H = 1080, SHOT = +(new URLSearchParams(location.search).get('shot') || 1);
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); renderer.setPixelRatio(1); renderer.setSize(W, H);
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; document.body.prepend(renderer.domElement);
+const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(70, W / H, .1, 2000);
+const V = (x, y, z) => new THREE.Vector3(x, y, z), add = m => (scene.add(m), m);
+const mat = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: .85, flatShading: true, ...o });
+const sh = m => { m.castShadow = true; m.receiveShadow = true; return m; };
+const tex = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; };
+const SUNSET = SHOT === 10, UNDER = SHOT === 6, OPEN = [7, 8, 9].includes(SHOT);
+const ISL = new THREE.Group(); scene.add(ISL); if (OPEN) { ISL.position.set(-120, -4, -700); }
+// ── 天空＋光 ──
+scene.background = tex(4, 512, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); (SUNSET ? [[0, '#3a4a8a'], [.45, '#e98a6a'], [.7, '#ffc070'], [1, '#ffe0a0']] : UNDER ? [[0, '#5ab0e0'], [.3, '#1a5a9a'], [1, '#06183a']] : [[0, '#3f86d6'], [.55, '#9cc9ec'], [1, '#e6f1f6']]).forEach(([o, c]) => gr.addColorStop(o, c)); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+scene.fog = UNDER ? new THREE.FogExp2(0x0d3a70, .018) : new THREE.Fog(SUNSET ? 0xf0b080 : 0xd6e6f0, 250, 1400);
+add(new THREE.HemisphereLight(SUNSET ? 0xffd0a0 : 0xffffff, UNDER ? 0x0a2a50 : 0x5a6a5a, UNDER ? 1.4 : 1.1));
+const sun = new THREE.DirectionalLight(SUNSET ? 0xffa060 : 0xfff2dc, SUNSET ? 2.4 : 2.8); sun.position.set(SUNSET ? -200 : -120, SUNSET ? 40 : 220, SUNSET ? -260 : 80); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -250, right: 250, top: 250, bottom: -250, far: 1200 }); add(sun);
+// ── 島的高度函數：恐龍形海岬（稜線＋岬頭）、本島台地、海灣沙灘 ──
+const sst = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+function height(x, z) {
+  let h = -6;
+  const x0 = 8 * Math.sin(z * .03), head = sst(-25, -48, z) * (1 - sst(-70, -82, z)), w = 9 + 14 * head + 3 * Math.sin(z * .2), Hr = (42 + 8 * Math.sin(z * .05)) + 10 * head;
+  if (z < 75 && z > -82) { const d = Math.abs(x - x0) / w; h = Math.max(h, Hr * (1 - Math.min(1, d ** 6)) - 6 * Math.min(1, d ** 6)); }
+  if (z >= 60) h = Math.max(h, 40 + 6 * Math.sin(x * .02) - Math.max(0, Math.abs(x) - 160) * .6);
+  if (x > 46 && z > -12) h = Math.max(h, 40 * sst(46, 54, x) + 3 * Math.sin(z * .1));   // 海灣右側的懸崖
+  if (x > 22 && x < 48 && z > -12 && z < 62) { const sand = .5 + (x - 22) * .09; h = Math.max(h, Math.min(sand, h > 20 ? h : sand)); }
+  return h;
+}
+{ const geo = new THREE.PlaneGeometry(420, 420, 260, 260); geo.rotateX(-Math.PI / 2); const pa = geo.attributes.position, col = [];
+  for (let i = 0; i < pa.count; i++) { const x = pa.getX(i), z = pa.getZ(i) + 30; pa.setZ(i, z); pa.setY(i, height(x, z)); }
+  geo.computeVertexNormals(); const nm = geo.attributes.normal;
+  for (let i = 0; i < pa.count; i++) { const y = pa.getY(i), ny = nm.getY(i), c = new THREE.Color();
+    if (y < 2.2) c.set(0xefe0b8); else if (ny > .72) c.set(0x5f8a3e).offsetHSL(0, 0, (Math.sin(i) * .04)); else c.set(0xd8c9a0).offsetHSL(0, 0, -.1 + .08 * Math.sin(y * .8)); col.push(c.r, c.g, c.b); }
+  geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+  if (!UNDER) ISL.add(sh(new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .9, flatShading: true })))); }
+// 海柱（海岬左前方）
+if (!UNDER) { const add = m => (ISL.add(m), m); const st = add(sh(new THREE.Mesh(new THREE.CylinderGeometry(8, 10, 42, 9), mat(0xd8c9a0)))); st.position.set(-38, 15, -32); const cap = add(sh(new THREE.Mesh(new THREE.SphereGeometry(8.6, 9, 6, 0, 6.3, 0, 1.4), mat(0x5f8a3e)))); cap.position.set(-38, 34, -32); }
+// 海：深藍＋近岸淺綠
+if (!UNDER) { const sea = add(new THREE.Mesh(new THREE.PlaneGeometry(3000, 3000), new THREE.MeshStandardMaterial({ color: SUNSET ? 0x2a4a7a : 0x1c4f86, roughness: .25, metalness: .3 }))); sea.rotation.x = -Math.PI / 2; sea.receiveShadow = true;
+  const add2 = m => ((OPEN ? ISL : scene).add(m), m); const sh2 = add2(new THREE.Mesh(new THREE.CircleGeometry(1, 48), new THREE.MeshStandardMaterial({ color: 0x2fb8b0, roughness: .2, transparent: true, opacity: .85 }))); sh2.rotation.x = -Math.PI / 2; sh2.scale.set(30, 46, 1); sh2.position.set(30, .05, 22);
+  for (let k = 0; k < 5; k++) { const pts = []; for (let q = 0; q <= 20; q++) { const u = q / 20; pts.push(V(12 + 4 * k * .3 + 6 * Math.sin(u * 3 + k), .2, -10 + 70 * u)); } const f = add2(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 40, .5 + k * .1, 5), mat(0xffffff, { roughness: .4 }))); f.position.x = k * 1.6; } }
+// 海蝕拱門＋天然泳池（島的左邊 x=-140）
+const ARCH = V(-150, 0, -10);
+if (!UNDER && !OPEN) { for (let k = 0; k < 26; k++) { const a = k / 26 * Math.PI * 2; if (Math.abs(a - Math.PI * 1.5) < .34) continue; const r = 31 + 3 * Math.sin(k * 2.3), rs = 6 + (k * 7 % 4);
+    const b = add(sh(new THREE.Mesh(new THREE.IcosahedronGeometry(rs, 1), mat(0xc8b48a)))); b.scale.set(1.1, 2.6 + (k % 3) * .3, 1.1); b.position.set(ARCH.x + Math.cos(a) * r, rs * 1.3, ARCH.z + Math.sin(a) * r); b.rotation.set(k, k * 2, 0);
+    const g = add(sh(new THREE.Mesh(new THREE.IcosahedronGeometry(rs * .85, 1), mat(0x5f8a3e)))); g.scale.set(1.15, .3, 1.15); g.position.set(b.position.x, rs * 1.3 + rs * 2.6, b.position.z); }
+  const arc = add(sh(new THREE.Mesh(new THREE.TorusGeometry(10, 5.5, 8, 18, Math.PI), mat(0xb8a47a)))); arc.position.set(ARCH.x, 9, ARCH.z - 30); const top = add(sh(new THREE.Mesh(new THREE.BoxGeometry(30, 10, 11), mat(0xb8a47a)))); top.position.set(ARCH.x, 23, ARCH.z - 30);
+  const tg = add(sh(new THREE.Mesh(new THREE.BoxGeometry(31, 2.5, 12), mat(0x5f8a3e)))); tg.position.set(ARCH.x, 29, ARCH.z - 30);
+  [-1, 1].forEach(s2 => { const pl = add(sh(new THREE.Mesh(new THREE.BoxGeometry(9, 22, 11), mat(0xc0ac80)))); pl.position.set(ARCH.x + s2 * 15, 9, ARCH.z - 30); });
+  const pool = add(new THREE.Mesh(new THREE.CircleGeometry(26, 40), new THREE.MeshStandardMaterial({ color: 0x1f9a9a, roughness: .2 }))); pool.rotation.x = -Math.PI / 2; pool.position.set(ARCH.x, .08, ARCH.z); }
+// 內陸梯田＋椰子樹（z≈150 之後的緩坡）
+const palm = (x, y, z, lean = .2, hh = 14) => { const pts = []; for (let q = 0; q <= 6; q++) pts.push(V(x + Math.sin(q / 6 * 1.5) * lean * hh, y + q / 6 * hh, z)); add(sh(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 12, .45, 6), mat(0x9a8566))));
+  const tp = pts[6]; for (let k = 0; k < 8; k++) { const a = k / 8 * Math.PI * 2, l = add(sh(new THREE.Mesh(new THREE.ConeGeometry(.9, 8, 4), mat(0x4f8a3e)))); l.position.set(tp.x + Math.cos(a) * 3, tp.y - 1, tp.z + Math.sin(a) * 3); l.rotation.set(Math.sin(a) * 1.9, 0, -Math.cos(a) * 1.9); } };
+if (!UNDER && !OPEN) { for (let r = 0; r < 14; r++) for (let c = -6; c < 6; c++) { const t = add(sh(new THREE.Mesh(new THREE.BoxGeometry(24, 2 + r * 1.5, 11), mat(r % 2 ? 0x7aa83a : 0x8fbc48)))); t.position.set(c * 24 + 300, 40 + (2 + r * 1.5) / 2, 140 + r * 11); }
+  for (let k = 0; k < 40; k++) palm(180 + (k * 37 % 240), 40 + Math.floor(((k * 53) % 150) / 11) * 1.5 + 1.5, 135 + (k * 53) % 150, .15 + (k % 4) * .08); }
+// ── 海豚（低多邊形）──
+function dolphin(L = 7) { const g = new THREE.Group(), body = sh(new THREE.Mesh(new THREE.LatheGeometry([...Array(12)].map((_, i) => { const u = i / 11; return new THREE.Vector2(Math.sin(u * Math.PI) ** .8 * L * .13 * (1 - u * .35), u * L - L / 2); }), 10), mat(0x8a96a6, { flatShading: false, roughness: .4 })));
+  body.rotation.x = Math.PI / 2; g.add(body); const fin = sh(new THREE.Mesh(new THREE.ConeGeometry(L * .07, L * .18, 4), mat(0x6a7686))); fin.position.set(0, L * .14, -L * .05); fin.rotation.x = -.5; g.add(fin);
+  const tail = sh(new THREE.Mesh(new THREE.BoxGeometry(L * .32, L * .02, L * .1), mat(0x6a7686))); tail.position.set(0, 0, -L * .52); g.add(tail);
+  [-1, 1].forEach(s => { const p = sh(new THREE.Mesh(new THREE.BoxGeometry(L * .16, L * .015, L * .07), mat(0x6a7686))); p.position.set(s * L * .1, -L * .05, L * .12); p.rotation.y = s * .5; g.add(p); });
+  const beak = sh(new THREE.Mesh(new THREE.ConeGeometry(L * .03, L * .12, 6), mat(0x8a96a6))); beak.rotation.x = Math.PI / 2; beak.position.z = L * .54; g.add(beak); return g; }
+// ── 2D 角色貼片 ──
+const svgImg = (inner, vb) => new Promise(r => { const [, , vw, vh] = vb.split(' ').map(Number); const im = new Image(); im.onload = () => r(im); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" width="${vw * 2}" height="${vh * 2}">${inner}</svg>`); });
+async function sprite(svg, h, p, vb = '-350 -330 700 760') { const [, , vw, vh] = vb.split(' ').map(Number), im = await svgImg(svg, vb), c = document.createElement('canvas'); c.width = vw * 2; c.height = vh * 2; c.getContext('2d').drawImage(im, 0, 0);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; const m = add(new THREE.Mesh(new THREE.PlaneGeometry(h * vw / vh, h), new THREE.MeshBasicMaterial({ map: t, transparent: true, alphaTest: .05, toneMapped: false, side: THREE.DoubleSide }))); m.position.set(p[0], p[1] + h / 2, p[2]); m.quaternion.copy(camera.quaternion); return m; }
+const FAM = (who, o = {}) => window.aw7family ? window.aw7family({ who, s: 1, state: 'in', fill: .7, f: 3, ...o }) : '';
+// ── 每張分鏡 ──
+const SHOTS = {
+  1: { cam: [6, 52, 95], look: [-2, 44, -40], roll: -.14, visor: true, ph: 'in', beat: 1, lbl: ['B1 吸 · 拍 1（每拍一刀）', '貼著恐龍岬稜線往上爬，兩邊都是海'], cap: '腦袋好吵？跟著畫面呼吸' },
+  2: { cam: [-60, 150, 120], look: [0, 20, -50], roll: 0, visor: true, ph: 'hold', lbl: ['B1 停 · 慢動作 2 拍', '懸停在最高點：岬頭＋海柱，海平線靜止'] },
+  3: { cam: [-150, 120, 70], look: [-150, 0, -15], roll: .1, visor: true, ph: 'in', beat: 3, lbl: ['B3 吸 · 拍 3', '飛向海蝕拱門，天然泳池在下面發亮'] },
+  4: { cam: [-150, 5, -4], look: [-150, 7, -100], roll: -.06, visor: true, ph: 'out', lbl: ['B3 吐 · 第 1 刀（3 拍）', '從拱門底下貼著水面穿出去，外面一片亮'] },
+  5: { cam: [230, 70, 120], look: [330, 48, 250], roll: -.5, visor: true, ph: 'in', beat: 2, lbl: ['B4 轉場 · 側傾', '低空側傾掃過梯田，椰子樹往後倒'] },
+  6: { cam: [0, -22, 10], look: [0, 2, -30], roll: 0, visor: false, ph: 'in', beat: 4, lbl: ['B5 吸 · 拍 4', '水下仰拍：海豚群往亮處游上去，Awaluz7 跟著游'] },
+  7: { cam: [0, 3, 24], look: [-1, 11, 0], roll: 0, visor: false, ph: 'hold', lbl: ['B5 停 · 慢動作', '飛旋海豚躍出水面、在空中轉身，水珠停在空中'] },
+  8: { cam: [0, 2.6, 16], look: [0, .8, -6], roll: 0, visor: false, ph: 'out', lbl: ['B6 吐', '一群海豚同步浮出、噴氣孔一起噴氣＝一起吐'] },
+  9: { cam: [-6, 1.4, 14], look: [4, 3, 0], roll: .08, visor: false, ph: 'out', lbl: ['B8 吐 · 第 2 刀', 'Awaluz7 順著浪壁長長滑下，水面高度跟拍'] },
+  10: { cam: [40, 4, 62], look: [30, 2.6, -40], roll: -.14, visor: true, ph: 'out', lbl: ['B10 吐 · 最後一口', '夕陽貼著沙灘低飛，家族在岸上揮手，影子拉長'] },
+  11: { cam: [0, 0, 0], look: [0, 0, -1], roll: 0, visor: false, ph: 'in', beat: 4, closeup: true, lbl: ['插入鏡頭 · 每口吸氣第 4 拍', '家族輪流特寫：Calmar4／Sereno6／Aire8／小扇貝／Awaluz7'] },
+}[SHOT];
+camera.position.set(...SHOTS.cam); camera.lookAt(...SHOTS.look); camera.rotateZ(SHOTS.roll); camera.updateMatrixWorld();
+const extra2D = [];
+if (SHOT === 6) {   // 水下：水面從下方看、海豚往上游、章魚
+  const surf = add(new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.MeshBasicMaterial({ color: 0x8fd8f0, side: THREE.DoubleSide, transparent: true, opacity: .85 }))); surf.rotation.x = Math.PI / 2; surf.position.y = 4;
+  [[-6, -14, -20, 8], [4, -10, -26, 9], [10, -18, -40, 7], [-14, -8, -44, 7], [16, -6, -60, 6], [-2, -4, -70, 6]].forEach(([x, y, z, L]) => { const d = add(dolphin(L)); d.position.set(x, y, z); d.rotation.x = -1.0; });
+  await sprite(window.awaluz7({ state: 'in', fill: .8, f: 3 }), 3.2, [-9, -16, -8]);
+}
+if (SHOT === 7) { const d = add(dolphin(8)); d.position.set(-2, 13, 0); d.rotation.set(-.9, .3, 2.2); }
+if (SHOT === 8) [[-10, 0, 0], [-4, 0, -8], [2, 0, 4], [8, 0, -4], [14, 0, -14], [-16, 0, -18], [4, 0, -22]].forEach(([x, y, z], i) => { const d = add(dolphin(9)); d.position.set(x, -.35, z); d.rotation.set(-.12, .2 * Math.sin(i), 0); extra2D.push(V(x, .8, z + 2.6)); });
+if (SHOT === 9) {   // 浪壁＋章魚衝浪
+  const geo = new THREE.PlaneGeometry(80, 30, 80, 30); const pa = geo.attributes.position; for (let i = 0; i < pa.count; i++) { const x = pa.getX(i), y = pa.getY(i); const u = (y + 15) / 30; pa.setZ(i, 0); pa.setY(i, 0); const curl = Math.max(0, u - .55) / .45;
+    pa.setXYZ(i, x, 7 * Math.sin(u * Math.PI * .55) + curl * 2, -u * 14 + curl * curl * 6); } geo.computeVertexNormals();
+  const wv = add(new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: 0x2a6aa8, roughness: .15, metalness: .3, side: THREE.DoubleSide }))); wv.position.set(10, 0, -4);
+  
+  const board = add(sh(new THREE.Mesh(new THREE.CapsuleGeometry(.5, 3.6, 4, 10), mat(0xf6f4ee)))); board.rotation.set(Math.PI / 2, 0, .9); board.scale.set(1, 1, .22); board.position.set(2, 3.2, -3.4);
+  await sprite(window.awaluz7({ state: 'out', fill: .3, f: 3, pose: 'crouch' }), 3.6, [2, 3.0, -3.4]);
+}
+if (SHOT === 10) {   // 夕陽沙灘＋家族揮手
+  const fam = [['aw', 30, 1.4, 44], ['calmar', 33, 1.6, 40], ['sereno', 36, 1.8, 46], ['aire', 39, 2.0, 41], ['scallop', 34, 1.4, 50]];
+  for (const [who, x, y, z] of fam) await sprite(who === 'aw' ? window.awaluz7({ state: 'happy', pose: 'wave', f: 3 }) : FAM(who, { state: 'ready' }), who === 'scallop' ? 1.6 : 3.2, [x, y, z]);
+}
+renderer.render(scene, camera);
+// ── 2D 疊層 ──
+const prj = v => { const p = v.clone().project(camera); return [(p.x + 1) / 2 * W, (1 - p.y) / 2 * H, p.z]; };
+const SANS = 'PingFang TC, sans-serif', HUDC = '#8cf0ff', HUDB = 'rgba(8,30,70,.55)';
+const t2 = (x, y, s, size, col = '#fff', a = 'middle', wt = 800, ex = '') => `<text x="${x}" y="${y}" font-family="${SANS}" font-size="${size}" font-weight="${wt}" fill="${col}" text-anchor="${a}" ${ex}>${s}</text>`;
+let o = '';
+if (SHOT === 6) { for (let k = 0; k < 26; k++) { const x = (k * 151) % 1920, y = 60 + (k * 37) % 300; o += `<path d="M${x},${y} q40,-18 80,0 t80,0" stroke="#bff0ff" stroke-width="3" fill="none" opacity=".35"/>`; }
+  for (let k = 0; k < 7; k++) o += `<path d="M${300 + k * 220},0 L${200 + k * 240},1080" stroke="#bff0ff" stroke-width="${40 + k * 6}" opacity=".06"/>`; }
+if (SHOT === 7) { const [x, y] = prj(V(-2, 13, 0)); for (let k = 0; k < 60; k++) { const a = k * 2.4, r = 80 + (k * 37) % 260; o += `<circle cx="${x + Math.cos(a) * r}" cy="${y + Math.sin(a) * r * .6 + 60}" r="${2 + k % 4}" fill="#fff" opacity=".7"/>`; } const [sx, sy] = prj(V(0, 0, 2)); o += `<ellipse cx="${sx}" cy="${sy}" rx="160" ry="30" fill="#fff" opacity=".7"/>`; }
+if (SHOT === 8) extra2D.forEach(v => { const [x, y, z] = prj(v); if (z > 1) return; const s = 900 / camera.position.distanceTo(v); o += `<g opacity=".85">${[...Array(9)].map((_, k) => `<circle cx="${x + (k % 3 - 1) * s * .18}" cy="${y - s * (.3 + Math.floor(k / 3) * .32)}" r="${s * (.16 - Math.floor(k / 3) * .03)}" fill="#fff"/>`).join('')}</g>`; });
+if (SHOT === 9) { o += [...Array(80)].map((_, k) => `<circle cx="${600 + (k * 97) % 700}" cy="${560 + (k * 53) % 260 - ((k * 97) % 700) * .2}" r="${2 + k % 5}" fill="#fff" opacity="${.4 + (k % 3) * .2}"/>`).join(''); }
+if (SHOT === 10) { o += `<defs><radialGradient id="sun"><stop offset="0" stop-color="#fff2c0"/><stop offset=".4" stop-color="#ffb060" stop-opacity=".6"/><stop offset="1" stop-color="#ffb060" stop-opacity="0"/></radialGradient></defs><circle cx="260" cy="420" r="260" fill="url(#sun)"/>`; }
+if (SHOT === 11) { o += `<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fc8ee"/><stop offset=".55" stop-color="#2a7ab8"/><stop offset="1" stop-color="#0d3a70"/></linearGradient></defs><rect width="1920" height="1080" fill="url(#bg)"/>`;
+  for (let k = 0; k < 24; k++) o += `<circle cx="${(k * 211) % 1920}" cy="${(k * 113) % 1080}" r="${40 + (k * 17) % 90}" fill="#fff" opacity="${.05 + (k % 4) * .03}"/>`;
+  o += `<g transform="translate(980,600) scale(1.15)">${FAM('calmar', { state: 'in', fill: 1, f: 4 })}</g>`; }
+// FPV 面罩＋飛行儀表＋呼吸提示
+const VO = 'M70,210 C70,74 220,40 960,40 C1700,40 1850,74 1850,210 L1850,860 C1850,1000 1770,1044 1560,1044 C1320,1044 1200,1010 1110,968 C1040,936 880,936 810,968 C720,1010 600,1044 360,1044 C150,1044 70,1000 70,860 Z';
+if (SHOTS.visor) { o += `<defs><pattern id="knit" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#b9b2d6"/><path d="M0,7 L7,0 M7,14 L14,7" stroke="#d6d1ea" stroke-width="3"/></pattern></defs>
+  <path d="M-200,-200 H2120 V1280 H-200 Z ${VO}" fill="url(#knit)" fill-rule="evenodd"/><path d="${VO}" fill="none" stroke="#fff" stroke-width="26"/><path d="${VO}" fill="none" stroke="#3b2466" stroke-width="4"/>
+  <g transform="rotate(${-SHOTS.roll * 57.3},960,540)" opacity=".7"><path d="M700,540 h180 M1040,540 h180" stroke="${HUDC}" stroke-width="3"/><path d="M940,540 l20,14 l20,-14" stroke="${HUDC}" stroke-width="3" fill="none"/></g>
+  <g>${t2(250, 480, 'ALT', 18, HUDC, 'start')}${t2(250, 512, `${Math.round(SHOTS.cam[1])} m`, 28, '#fff', 'start', 900)}${t2(1670, 480, 'SPD', 18, HUDC, 'end')}${t2(1670, 512, `${SHOTS.ph === 'hold' ? 0 : SHOTS.ph === 'in' ? 62 : 28} km/h`, 28, '#fff', 'end', 900)}
+  <rect x="200" y="86" width="400" height="50" rx="25" fill="${HUDB}" stroke="${HUDC}" stroke-opacity=".6" stroke-width="2"/>${t2(226, 120, 'AWALUZ7 · FPV', 20, 'rgba(255,255,255,.85)', 'start', 800, 'letter-spacing="2"')}</g>`; }
+// 呼吸提示（所有分鏡都有）：吸 4 停 2 吐 6，點＝拍
+{ const y0 = SHOTS.visor ? 830 : 940, P = SHOTS.ph; o += `<g><rect x="560" y="${y0}" width="800" height="90" rx="45" fill="${HUDB}" stroke="${HUDC}" stroke-opacity=".6" stroke-width="2"/>`;
+  [['in', 650, '吸 4', '#7dd3ff', 4], ['hold', 900, '停 2', '#c9a0ff', 2], ['out', 1150, '吐 6', '#ffb86b', 6]].forEach(([k, x, l, col, n]) => { const on = P === k; o += t2(x - 30, y0 + 56, l, 28, on ? col : 'rgba(255,255,255,.4)', 'middle', 900);
+    for (let i = 0; i < n; i++) o += `<circle cx="${x + 30 + i * 24}" cy="${y0 + 46}" r="${on && (k !== 'in' || i < (SHOTS.beat || n)) ? 9 : 7}" fill="${on && (k !== 'in' || i < (SHOTS.beat || n)) ? col : 'rgba(255,255,255,.12)'}"/>`; }); o += '</g>'; }
+if (SHOTS.cap) o += `<g><rect x="560" y="${SHOTS.visor ? 160 : 60}" width="800" height="76" rx="30" fill="rgba(255,250,240,.9)"/>${t2(960, (SHOTS.visor ? 160 : 60) + 52, SHOTS.cap, 40, '#2b2150', 'middle', 900)}</g>`;
+// 分鏡標籤
+o += `<g><rect x="24" y="${H - 120}" width="${Math.max(560, SHOTS.lbl[1].length * 30 + 60)}" height="96" rx="14" fill="rgba(20,18,40,.8)"/>${t2(44, H - 80, SHOTS.lbl[0], 28, '#ffd77a', 'start', 900)}${t2(44, H - 42, SHOTS.lbl[1], 24, '#fff', 'start', 600)}</g>`;
+document.getElementById('ov').innerHTML = o;
+window.ready = true;
+</script></body></html>

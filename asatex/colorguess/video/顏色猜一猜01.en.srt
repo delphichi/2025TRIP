@@ -1,0 +1,89 @@
+1
+00:00:00,100 --> 00:00:02,950
+Kid won't do homework? Guess one color together first. How many can you get?
+
+2
+00:00:03,000 --> 00:00:04,950
+Breathe in: pour a color. Breathe out: rest.
+
+3
+00:00:05,000 --> 00:00:07,950
+Question 1: breathe in 3, pour red
+
+4
+00:00:08,000 --> 00:00:10,950
+Breathe out 3, rest…
+
+5
+00:00:11,000 --> 00:00:13,950
+Breathe in 3, pour yellow
+
+6
+00:00:14,000 --> 00:00:17,450
+red plus yellow makes what color? A orange, B green, C purple. Pause and guess!
+
+7
+00:00:17,500 --> 00:00:19,850
+Shake it!
+
+8
+00:00:19,900 --> 00:00:20,300
+Answer: orange!
+
+9
+00:00:20,300 --> 00:00:23,250
+Question 2: breathe in 3, pour yellow
+
+10
+00:00:23,300 --> 00:00:26,250
+Breathe out 3, rest…
+
+11
+00:00:26,300 --> 00:00:29,250
+Breathe in 3, pour blue
+
+12
+00:00:29,300 --> 00:00:32,750
+yellow plus blue makes what color? A orange, B green, C purple. Pause and guess!
+
+13
+00:00:32,800 --> 00:00:35,150
+Shake it!
+
+14
+00:00:35,200 --> 00:00:35,600
+Answer: green!
+
+15
+00:00:35,600 --> 00:00:38,550
+Question 3: breathe in 3, pour red
+
+16
+00:00:38,600 --> 00:00:41,550
+Breathe out 3, rest…
+
+17
+00:00:41,600 --> 00:00:44,550
+Breathe in 3, pour blue
+
+18
+00:00:44,600 --> 00:00:48,050
+red plus blue makes what color? A orange, B green, C purple. Pause and guess!
+
+19
+00:00:48,100 --> 00:00:50,450
+Shake it!
+
+20
+00:00:50,500 --> 00:00:50,900
+Answer: purple!
+
+21
+00:00:50,900 --> 00:00:54,350
+Orange, green, purple. Did you get all three? One long breath out together.
+
+22
+00:00:54,400 --> 00:00:57,900
+How many did your kid get right? Tell me in the comments.
+Give yourself one minute to breathe.
+

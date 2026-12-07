@@ -1,0 +1,387 @@
+{
+ "T_END": 245.0,
+ "sections": [
+  [
+   "L1",
+   0,
+   55
+  ],
+  [
+   "L2",
+   55,
+   120
+  ],
+  [
+   "L3",
+   120,
+   185
+  ],
+  [
+   "L4",
+   185,
+   245
+  ]
+ ],
+ "lines": [
+  {
+   "id": "d01",
+   "spk": "duck",
+   "t": 0.6,
+   "zh": "完美漂移！",
+   "en": "Perfect drift!",
+   "es": "¡Derrape perfecto!",
+   "dur": 1.46
+  },
+  {
+   "id": "d02",
+   "spk": "duck",
+   "t": 2.7,
+   "zh": "等等……那是什麼？",
+   "en": "Wait... what was that?",
+   "es": "Espera... ¿qué fue eso?",
+   "dur": 1.5
+  },
+  {
+   "id": "d03",
+   "spk": "duck",
+   "t": 5.3,
+   "zh": "哇啊啊啊！",
+   "en": "Whoaaa!",
+   "es": "¡Aaaah!",
+   "dur": 2.96
+  },
+  {
+   "id": "s01",
+   "spk": "sys",
+   "t": 19.5,
+   "zh": "WARNING！大型敵對單位接近！",
+   "en": "WARNING! Large hostile unit approaching!",
+   "es": "¡ALERTA! ¡Gran unidad hostil acercándose!",
+   "dur": 2.18
+  },
+  {
+   "id": "d04",
+   "spk": "duck",
+   "t": 23.3,
+   "zh": "我沒帶游泳裝備啊！！",
+   "en": "I didn't bring any swim gear!!",
+   "es": "¡¡No traje equipo para nadar!!",
+   "dur": 1.72
+  },
+  {
+   "id": "a01",
+   "spk": "awa",
+   "t": 34.2,
+   "zh": "收到求救訊號！新任務：救出小鴨！",
+   "en": "Distress signal received! New mission: rescue the duck!",
+   "es": "¡Señal de auxilio recibida! Nueva misión: ¡rescatar al patito!",
+   "dur": 3.72
+  },
+  {
+   "id": "s02",
+   "spk": "sys",
+   "t": 40.5,
+   "zh": "RESCUE MISSION START！",
+   "en": "RESCUE MISSION START!",
+   "es": "¡COMIENZA LA MISIÓN DE RESCATE!",
+   "dur": 1.64
+  },
+  {
+   "id": "a02",
+   "spk": "awa",
+   "t": 47.4,
+   "zh": "玩家一號，出擊！",
+   "en": "Player One, go!",
+   "es": "¡Jugador uno, adelante!",
+   "dur": 2.46
+  },
+  {
+   "id": "a03",
+   "spk": "awa",
+   "t": 56.0,
+   "zh": "防禦技能！泡泡護盾！",
+   "en": "Defense skill! Bubble Shield!",
+   "es": "¡Habilidad defensiva! ¡Escudo burbuja!",
+   "dur": 3.17
+  },
+  {
+   "id": "s03",
+   "spk": "sys",
+   "t": 59.7,
+   "zh": "SHIELD ACTIVATED！",
+   "en": "SHIELD ACTIVATED!",
+   "es": "¡ESCUDO ACTIVADO!",
+   "dur": 1.08
+  },
+  {
+   "id": "s04",
+   "spk": "sys",
+   "t": 66.0,
+   "zh": "ERROR！護盾失去控制！",
+   "en": "ERROR! Shield out of control!",
+   "es": "¡ERROR! ¡Escudo fuera de control!",
+   "dur": 0.34
+  },
+  {
+   "id": "d05",
+   "spk": "duck",
+   "t": 68.0,
+   "zh": "這是防禦技能，還是彈射器啊？！",
+   "en": "Is this a defense skill or a catapult?!",
+   "es": "¿¡Esto es defensa o una catapulta!?",
+   "dur": 3.02
+  },
+  {
+   "id": "t01",
+   "spk": "txt",
+   "t": 71.5,
+   "zh": "NEW OBJECTIVE：穿越珊瑚迷宮",
+   "en": "NEW OBJECTIVE: Cross the coral maze",
+   "es": "NUEVO OBJETIVO: Cruza el laberinto de coral",
+   "dur": null
+  },
+  {
+   "id": "a04",
+   "spk": "awa",
+   "t": 75.5,
+   "zh": "新目標！啟動三個水流機關！",
+   "en": "New objective! Activate the three current switches!",
+   "es": "¡Nuevo objetivo! ¡Activa los tres mecanismos de corriente!",
+   "dur": 2.96
+  },
+  {
+   "id": "a05",
+   "spk": "awa",
+   "t": 81.0,
+   "zh": "不對！方向錯了！重設！",
+   "en": "No! Wrong direction! Reset!",
+   "es": "¡No! ¡Dirección equivocada! ¡Reinicia!",
+   "dur": 2.98
+  },
+  {
+   "id": "s05",
+   "spk": "sys",
+   "t": 103.0,
+   "zh": "ENERGY 100%！",
+   "en": "ENERGY 100%!",
+   "es": "¡ENERGÍA 100%!",
+   "dur": 0.78
+  },
+  {
+   "id": "a06",
+   "spk": "awa",
+   "t": 104.3,
+   "zh": "八觸手同步！",
+   "en": "Eight-arm sync!",
+   "es": "¡Sincronía de ocho brazos!",
+   "dur": 1.59
+  },
+  {
+   "id": "s06",
+   "spk": "sys",
+   "t": 106.2,
+   "zh": "SPECIAL MOVE — TIDAL BURST！",
+   "en": "SPECIAL MOVE — TIDAL BURST!",
+   "es": "¡MOVIMIENTO ESPECIAL: ESTALLIDO DE MAREA!",
+   "dur": 1.96
+  },
+  {
+   "id": "s07",
+   "spk": "sys",
+   "t": 115.0,
+   "zh": "COMBO！成功脫離！",
+   "en": "COMBO! Escape successful!",
+   "es": "¡COMBO! ¡Escapaste!",
+   "dur": 1.98
+  },
+  {
+   "id": "s08",
+   "spk": "sys",
+   "t": 120.3,
+   "zh": "WARNING！BOSS 再度接近！",
+   "en": "WARNING! The boss is back!",
+   "es": "¡ALERTA! ¡El jefe se acerca otra vez!",
+   "dur": 1.63
+  },
+  {
+   "id": "d06",
+   "spk": "duck",
+   "t": 123.4,
+   "zh": "前面是死路！怎麼辦？！",
+   "en": "Dead end ahead! What now?!",
+   "es": "¡Callejón sin salida! ¿¡Y ahora!?",
+   "dur": 1.98
+  },
+  {
+   "id": "a07",
+   "spk": "awa",
+   "t": 127.3,
+   "zh": "等等！掃描機關……找到隱藏路線！",
+   "en": "Wait! Scanning... hidden route found!",
+   "es": "¡Espera! Escaneando... ¡ruta oculta encontrada!",
+   "dur": 4.34
+  },
+  {
+   "id": "s09",
+   "spk": "sys",
+   "t": 132.0,
+   "zh": "PUZZLE ACTIVATED！",
+   "en": "PUZZLE ACTIVATED!",
+   "es": "¡ACERTIJO ACTIVADO!",
+   "dur": 1.02
+  },
+  {
+   "id": "s10",
+   "spk": "sys",
+   "t": 138.2,
+   "zh": "SLOW MOTION ACTIVATED",
+   "en": "SLOW MOTION ACTIVATED",
+   "es": "CÁMARA LENTA ACTIVADA",
+   "dur": 0.7
+  },
+  {
+   "id": "a08",
+   "spk": "awa",
+   "t": 146.6,
+   "zh": "第一格解鎖！能量槽，繼續充！",
+   "en": "First tile unlocked! Keep charging!",
+   "es": "¡Primera casilla desbloqueada! ¡Sigue cargando!",
+   "dur": 3.6
+  },
+  {
+   "id": "d07",
+   "spk": "duck",
+   "t": 152.3,
+   "zh": "牠怎麼卡住了？這是遊戲 Bug 嗎？",
+   "en": "Why is it frozen? Is this a game bug?",
+   "es": "¿Por qué se congeló? ¿Es un bug del juego?",
+   "dur": 2.47
+  },
+  {
+   "id": "a09",
+   "spk": "awa",
+   "t": 156.3,
+   "zh": "別管 Bug！第二段路線，開啟！",
+   "en": "Forget the bug! Route two, open!",
+   "es": "¡Olvida el bug! ¡Ruta dos, abierta!",
+   "dur": 3.28
+  },
+  {
+   "id": "s11",
+   "spk": "sys",
+   "t": 175.6,
+   "zh": "SYNC 100%！PATH UNLOCKED！",
+   "en": "SYNC 100%! PATH UNLOCKED!",
+   "es": "¡SINCRONÍA 100%! ¡CAMINO DESBLOQUEADO!",
+   "dur": 0.85
+  },
+  {
+   "id": "a10",
+   "spk": "awa",
+   "t": 177.6,
+   "zh": "衝刺！下一個 Checkpoint！",
+   "en": "Dash! To the next checkpoint!",
+   "es": "¡Corre! ¡Al siguiente punto de control!",
+   "dur": 2.81
+  },
+  {
+   "id": "s12",
+   "spk": "sys",
+   "t": 185.8,
+   "zh": "CHECKPOINT REACHED！",
+   "en": "CHECKPOINT REACHED!",
+   "es": "¡PUNTO DE CONTROL ALCANZADO!",
+   "dur": 1.13
+  },
+  {
+   "id": "d08",
+   "spk": "duck",
+   "t": 188.2,
+   "zh": "HP 還剩多少？我覺得我只剩一根羽毛了……",
+   "en": "How much HP is left? I think I'm down to one feather...",
+   "es": "¿Cuánta vida me queda? Creo que solo una pluma...",
+   "dur": 3.49
+  },
+  {
+   "id": "a11",
+   "spk": "awa",
+   "t": 192.6,
+   "zh": "任務完成。進入安全區。",
+   "en": "Mission complete. Entering safe zone.",
+   "es": "Misión cumplida. Entrando a zona segura.",
+   "dur": 3.55
+  },
+  {
+   "id": "d09",
+   "spk": "duck",
+   "t": 196.4,
+   "zh": "不追了？那我可以休息了？",
+   "en": "It stopped chasing? So I can rest now?",
+   "es": "¿Ya no nos persigue? ¿Puedo descansar?",
+   "dur": 1.87
+  },
+  {
+   "id": "a12",
+   "spk": "awa",
+   "t": 198.5,
+   "zh": "可以。這裡沒有倒數計時。",
+   "en": "Yes. There's no countdown here.",
+   "es": "Sí. Aquí no hay cuenta regresiva.",
+   "dur": 2.82
+  },
+  {
+   "id": "d10",
+   "spk": "duck",
+   "t": 225.6,
+   "zh": "原來英雄也可以按暫停？",
+   "en": "So heroes can hit pause too?",
+   "es": "¿Así que los héroes también pueden pausar?",
+   "dur": 2.34
+  },
+  {
+   "id": "a13",
+   "spk": "awa",
+   "t": 228.2,
+   "zh": "當然。休息好，再開下一局。",
+   "en": "Of course. Rest up, then start the next round.",
+   "es": "Claro. Descansa y luego empieza otra partida.",
+   "dur": 3.42
+  },
+  {
+   "id": "s13",
+   "spk": "sys",
+   "t": 231.9,
+   "zh": "GAME SAVED",
+   "en": "GAME SAVED",
+   "es": "PARTIDA GUARDADA",
+   "dur": 0.77
+  },
+  {
+   "id": "t02",
+   "spk": "txt",
+   "t": 232.4,
+   "zh": "深呼吸，用遊戲學習｜隨時歡迎回到這裡存檔。",
+   "en": "Breathe deep, learn through play | Come back and save here anytime.",
+   "es": "Respira hondo, aprende jugando | Vuelve a guardar aquí cuando quieras.",
+   "dur": null
+  },
+  {
+   "id": "t03",
+   "spk": "txt",
+   "t": 240.3,
+   "zh": "🎁 SECRET ENDING 隱藏結局解鎖",
+   "en": "🎁 SECRET ENDING unlocked",
+   "es": "🎁 FINAL SECRETO desbloqueado",
+   "dur": null
+  },
+  {
+   "id": "t04",
+   "spk": "txt",
+   "t": 242.6,
+   "zh": "……要一起玩嗎？",
+   "en": "...wanna play together?",
+   "es": "...¿jugamos juntos?",
+   "dur": null
+  }
+ ]
+}

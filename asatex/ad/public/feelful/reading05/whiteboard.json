@@ -1,0 +1,616 @@
+{
+ "_說明": "EP03 白板資料。語法見 asatex/FeelFul-書情對談-白板動畫語法.md；at＝台詞 id（lines.json），可加 +秒數。",
+ "canvas": {
+  "w": 3840,
+  "h": 2160
+ },
+ "map": {
+  "title": "第二章　繁榮法則",
+  "nodes": [
+   {
+    "id": "m1",
+    "text": "預演災難的迴圈",
+    "verdict": "yellow",
+    "lit_at": "a12"
+   },
+   {
+    "id": "m2",
+    "text": "昂貴午餐＋表哥",
+    "verdict": "dark",
+    "lit_at": "a17"
+   },
+   {
+    "id": "m3",
+    "text": "沒下雨，先挖溝",
+    "verdict": "green",
+    "lit_at": "a27"
+   },
+   {
+    "id": "m4",
+    "text": "預備金＝一條溝",
+    "verdict": "green",
+    "lit_at": "a33"
+   }
+  ],
+  "links": [
+   [
+    "m1",
+    "m3",
+    "出口"
+   ],
+   [
+    "m2",
+    "m4",
+    "反過來"
+   ]
+  ],
+  "reveal_at": "@map",
+  "caption": "原則 #03｜挖溝，不預演",
+  "hide_at": "@mapOff"
+ },
+ "scenes": [
+  {
+   "id": "loop",
+   "seg": "段 2",
+   "title": "預演災難的迴圈",
+   "items": [
+    {
+     "id": "q1",
+     "type": "quote",
+     "text": "He should have seen himself paying the debt.",
+     "src": "The Game of Life · Shinn, 1925",
+     "x": 2500,
+     "y": 260
+    },
+    {
+     "id": "l1",
+     "type": "box",
+     "text": "想像被裁員",
+     "x": 1500,
+     "y": 520
+    },
+    {
+     "id": "l2",
+     "type": "box",
+     "text": "心跳加快",
+     "x": 2000,
+     "y": 1020
+    },
+    {
+     "id": "l3",
+     "type": "box",
+     "text": "再滑一次存款",
+     "x": 1500,
+     "y": 1520
+    },
+    {
+     "id": "l4",
+     "type": "box",
+     "text": "更睡不著",
+     "x": 1000,
+     "y": 1020
+    },
+    {
+     "id": "cnt",
+     "type": "text",
+     "text": "×37",
+     "sub": "今晚重播次數",
+     "x": 1500,
+     "y": 1020
+    },
+    {
+     "id": "exit",
+     "type": "box",
+     "text": "出口：挖一條溝",
+     "sub": "今天能做的一件事",
+     "x": 3150,
+     "y": 1120
+    }
+   ],
+   "beats": [
+    {
+     "at": "a07",
+     "do": "appear",
+     "target": "l1",
+     "how": "fade"
+    },
+    {
+     "at": "a08",
+     "do": "appear",
+     "target": [
+      "l2",
+      "l3",
+      "l4"
+     ],
+     "how": "fade"
+    },
+    {
+     "at": "a08+2",
+     "do": "connect",
+     "from": "l1",
+     "to": "l2",
+     "style": "arrow"
+    },
+    {
+     "at": "a08+2.6",
+     "do": "connect",
+     "from": "l2",
+     "to": "l3",
+     "style": "arrow"
+    },
+    {
+     "at": "a08+3.2",
+     "do": "connect",
+     "from": "l3",
+     "to": "l4",
+     "style": "arrow"
+    },
+    {
+     "at": "a08+3.8",
+     "do": "connect",
+     "from": "l4",
+     "to": "l1",
+     "style": "arrow"
+    },
+    {
+     "at": "b06",
+     "do": "appear",
+     "target": "cnt",
+     "how": "fade"
+    },
+    {
+     "at": "b06",
+     "do": "focus",
+     "target": "cnt"
+    },
+    {
+     "at": "a09",
+     "do": "appear",
+     "target": "q1",
+     "how": "fade"
+    },
+    {
+     "at": "a10",
+     "do": "appear",
+     "target": "exit",
+     "how": "draw"
+    },
+    {
+     "at": "a10+1",
+     "do": "connect",
+     "from": "l2",
+     "to": "exit",
+     "style": "dash"
+    },
+    {
+     "at": "a10+2",
+     "do": "judge",
+     "target": "l1",
+     "verdict": "yellow"
+    },
+    {
+     "at": "a10+3.5",
+     "do": "clear"
+    }
+   ]
+  },
+  {
+   "id": "ditch",
+   "seg": "段 4",
+   "title": "沒下雨，先挖溝",
+   "items": [
+    {
+     "id": "q2",
+     "type": "quote",
+     "text": "Ye shall not see wind, neither shall ye see rain, yet make this valley full of ditches.",
+     "src": "The Game of Life · Shinn, 1925",
+     "x": 1920,
+     "y": 420
+    },
+    {
+     "id": "d1",
+     "type": "box",
+     "text": "溝①",
+     "x": 1100,
+     "y": 1050
+    },
+    {
+     "id": "d2",
+     "type": "box",
+     "text": "溝②",
+     "x": 1920,
+     "y": 1050
+    },
+    {
+     "id": "d3",
+     "type": "box",
+     "text": "溝③",
+     "x": 2740,
+     "y": 1050
+    },
+    {
+     "id": "v",
+     "type": "text",
+     "text": "乾掉的山谷，還沒有一滴雨",
+     "x": 1920,
+     "y": 1450
+    }
+   ],
+   "beats": [
+    {
+     "at": "a18",
+     "do": "appear",
+     "target": "v",
+     "how": "fade"
+    },
+    {
+     "at": "a18+4",
+     "do": "appear",
+     "target": "q2",
+     "how": "fade"
+    },
+    {
+     "at": "a18+8",
+     "do": "appear",
+     "target": [
+      "d1",
+      "d2",
+      "d3"
+     ],
+     "how": "draw"
+    },
+    {
+     "at": "a19",
+     "do": "connect",
+     "from": "d1",
+     "to": "d3",
+     "style": "line",
+     "color": "water"
+    },
+    {
+     "at": "a19+2",
+     "do": "focus",
+     "target": "d2"
+    },
+    {
+     "at": "a20",
+     "do": "clear"
+    }
+   ]
+  },
+  {
+   "id": "vote",
+   "seg": "段 4",
+   "title": "希望 → 準備 → 行動",
+   "items": [
+    {
+     "id": "h",
+     "type": "box",
+     "text": "希望",
+     "x": 1100,
+     "y": 1080
+    },
+    {
+     "id": "p",
+     "type": "box",
+     "text": "準備",
+     "x": 1920,
+     "y": 1080
+    },
+    {
+     "id": "a",
+     "type": "box",
+     "text": "行動",
+     "x": 2740,
+     "y": 1080
+    },
+    {
+     "id": "s",
+     "type": "text",
+     "text": "不用先相信，做了就變成那種人",
+     "x": 1920,
+     "y": 1600
+    }
+   ],
+   "beats": [
+    {
+     "at": "a23",
+     "do": "appear",
+     "target": [
+      "h",
+      "p",
+      "a"
+     ],
+     "how": "fade"
+    },
+    {
+     "at": "a23+1",
+     "do": "connect",
+     "from": "h",
+     "to": "p",
+     "style": "arrow"
+    },
+    {
+     "at": "a23+1.6",
+     "do": "connect",
+     "from": "p",
+     "to": "a",
+     "style": "arrow"
+    },
+    {
+     "at": "a24+3",
+     "do": "focus",
+     "target": "a"
+    },
+    {
+     "at": "a25",
+     "do": "appear",
+     "target": "s",
+     "how": "fade"
+    },
+    {
+     "at": "b17",
+     "do": "clear"
+    }
+   ]
+  },
+  {
+   "id": "nowaste",
+   "seg": "段 4",
+   "title": "好的溝，沒下雨也不白挖",
+   "items": [
+    {
+     "id": "g",
+     "type": "box",
+     "text": "好的溝：就算沒下雨，也不會白挖",
+     "x": 1920,
+     "y": 640
+    },
+    {
+     "id": "w1",
+     "type": "box",
+     "text": "毯子：還是能蓋",
+     "x": 1050,
+     "y": 1350
+    },
+    {
+     "id": "w2",
+     "type": "box",
+     "text": "履歷：還是我的",
+     "x": 1920,
+     "y": 1350
+    },
+    {
+     "id": "w3",
+     "type": "box",
+     "text": "舊客戶：多一個人記得你",
+     "x": 2850,
+     "y": 1350
+    }
+   ],
+   "beats": [
+    {
+     "at": "a26+1",
+     "do": "appear",
+     "target": "g",
+     "how": "draw"
+    },
+    {
+     "at": "a26+3",
+     "do": "appear",
+     "target": "w1",
+     "how": "fade"
+    },
+    {
+     "at": "a26+3",
+     "do": "connect",
+     "from": "g",
+     "to": "w1",
+     "style": "arrow"
+    },
+    {
+     "at": "b18",
+     "do": "appear",
+     "target": "w2",
+     "how": "fade"
+    },
+    {
+     "at": "b18",
+     "do": "connect",
+     "from": "g",
+     "to": "w2",
+     "style": "arrow"
+    },
+    {
+     "at": "a27",
+     "do": "appear",
+     "target": "w3",
+     "how": "fade"
+    },
+    {
+     "at": "a27",
+     "do": "connect",
+     "from": "g",
+     "to": "w3",
+     "style": "arrow"
+    },
+    {
+     "at": "a27+2",
+     "do": "judge",
+     "target": "g",
+     "verdict": "green"
+    },
+    {
+     "at": "a27+4.5",
+     "do": "clear"
+    }
+   ]
+  },
+  {
+   "id": "reserve",
+   "seg": "段 5",
+   "title": "排練台詞 vs 預備金",
+   "items": [
+    {
+     "id": "r1",
+     "type": "box",
+     "text": "整晚排練被裁員的台詞",
+     "x": 1200,
+     "y": 1080
+    },
+    {
+     "id": "r2",
+     "type": "box",
+     "text": "預備金＝先挖好一條溝",
+     "x": 2640,
+     "y": 1080
+    }
+   ],
+   "beats": [
+    {
+     "at": "a32",
+     "do": "appear",
+     "target": "r1",
+     "how": "fade"
+    },
+    {
+     "at": "a32+2",
+     "do": "mark",
+     "target": "r1",
+     "mark": "x"
+    },
+    {
+     "at": "a32+3",
+     "do": "appear",
+     "target": "r2",
+     "how": "fade"
+    },
+    {
+     "at": "a32+4.5",
+     "do": "mark",
+     "target": "r2",
+     "mark": "check"
+    },
+    {
+     "at": "a32+4.5",
+     "do": "focus",
+     "target": "r2"
+    },
+    {
+     "at": "b21",
+     "do": "clear"
+    }
+   ]
+  },
+  {
+   "id": "twocol",
+   "seg": "段 7",
+   "title": "能控制的／不能完全控制的",
+   "items": [
+    {
+     "id": "hl",
+     "type": "text",
+     "text": "能控制的",
+     "x": 1200,
+     "y": 520
+    },
+    {
+     "id": "hr",
+     "type": "text",
+     "text": "不能完全控制的",
+     "x": 2640,
+     "y": 520
+    },
+    {
+     "id": "c1",
+     "type": "box",
+     "text": "更新履歷",
+     "x": 1200,
+     "y": 820
+    },
+    {
+     "id": "c2",
+     "type": "box",
+     "text": "算預備金撐幾個月",
+     "x": 1200,
+     "y": 1130
+    },
+    {
+     "id": "c3",
+     "type": "box",
+     "text": "聯絡兩個舊客戶",
+     "x": 1200,
+     "y": 1440
+    },
+    {
+     "id": "u1",
+     "type": "box",
+     "text": "公司裁不裁員",
+     "x": 2640,
+     "y": 820
+    },
+    {
+     "id": "u2",
+     "type": "box",
+     "text": "景氣",
+     "x": 2640,
+     "y": 1130
+    },
+    {
+     "id": "u3",
+     "type": "box",
+     "text": "客戶下不下單",
+     "x": 2640,
+     "y": 1440
+    }
+   ],
+   "beats": [
+    {
+     "at": "a38",
+     "do": "appear",
+     "target": [
+      "hl",
+      "hr"
+     ],
+     "how": "draw"
+    },
+    {
+     "at": "b24",
+     "do": "appear",
+     "target": [
+      "u1",
+      "c1"
+     ],
+     "how": "fade"
+    },
+    {
+     "at": "a39",
+     "do": "appear",
+     "target": [
+      "u3",
+      "c3"
+     ],
+     "how": "fade"
+    },
+    {
+     "at": "b25",
+     "do": "focus",
+     "target": "c3"
+    },
+    {
+     "at": "a41",
+     "do": "appear",
+     "target": [
+      "c2",
+      "u2"
+     ],
+     "how": "fade"
+    },
+    {
+     "at": "a42+2",
+     "do": "clear"
+    }
+   ]
+  }
+ ]
+}

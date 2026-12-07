@@ -1,0 +1,93 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>呼吸面板三款 試畫</title>
+<style>html,body{margin:0}canvas{display:block}</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="../品牌/角色標準/awaluz7.js"></script><script src="../品牌/角色標準/family.js"></script>
+<script>
+/* 三款原創呼吸面板（只借版面，配色自訂）?v=star|family|skill
+   star  感謝星圖：中心 Awaluz7，一口氣連一顆星（一個想感謝的人）
+   family 一口氣傳給家人：左邊家人頭像，虛線把「一口氣」送過去
+   skill 呼吸技能庫：大數字＝本週呼吸口數，資料夾＝各種呼吸法 */
+const V = new URLSearchParams(location.search).get('v') || 'star';
+const c = document.getElementById('c'), g = c.getContext('2d'), W = 1080, H = 1920;
+let seed = 3; const R = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const MONO = '"SF Mono",Menlo,monospace', CJK = '"PingFang TC","Noto Sans TC",sans-serif';
+const chars = [];  // 最後疊上去的角色 SVG
+const cap = (t, y, col = '#fff', bg = null) => { g.font = `700 52px ${CJK}`; g.textAlign = 'center'; if (bg) { g.fillStyle = bg; g.fillRect(0, y - 70, W, 100); } g.fillStyle = col; g.fillText(t, W / 2, y); g.textAlign = 'left'; };
+const pill = (x, y, t, fg, bd, bgc, fs = 28) => { g.font = `600 ${fs}px ${CJK}`; const w = g.measureText(t).width + 44; g.fillStyle = bgc; g.strokeStyle = bd; g.lineWidth = 2; g.beginPath(); g.roundRect(x - w / 2, y - fs * 0.95, w, fs * 1.75, 12); g.fill(); g.stroke(); g.fillStyle = fg; g.fillText(t, x - w / 2 + 22, y + fs * 0.3); return w; };
+
+if (V === 'star') {  // 午夜藍＋暖金
+  const BG = '#080a1c', GOLD = '#ffcf7a', BLUE = '#8fb4ff', TX = '#e9edff', DIM = '#4a5585';
+  g.fillStyle = BG; g.fillRect(0, 0, W, H);
+  for (let i = 0; i < 500; i++) { g.fillStyle = `rgba(200,215,255,${R() * 0.5})`; g.fillRect(R() * W, R() * H, 1.6, 1.6); }
+  const CX = 540, CY = 960;
+  const nodes = [['媽媽', -0.5, 330], ['老朋友', 0.35, 360], ['第一個老師', 1.05, 340], ['幫你開門的人', 1.75, 370], ['今天的自己', 2.5, 330], ['以前的同事', 3.2, 360], ['小時候的狗', 3.9, 340], ['醫生', 4.6, 360]];
+  const DONE = 4;
+  nodes.forEach(([t, a, r], i) => { const x = CX + Math.cos(a) * r, y = CY + Math.sin(a) * r * 1.35, on = i < DONE, cur = i === DONE;
+    // 星團
+    for (let k = 0; k < 40; k++) { const aa = R() * 6.28, rr = 20 + R() * 70; g.fillStyle = on ? `rgba(255,207,122,${0.2 + R() * 0.6})` : cur ? `rgba(143,180,255,${0.2 + R() * 0.5})` : `rgba(74,85,133,${0.3 + R() * 0.4})`; g.beginPath(); g.arc(x + Math.cos(aa) * rr, y + Math.sin(aa) * rr, 1.5 + R() * 2.5, 0, 7); g.fill(); }
+    // 連線
+    g.strokeStyle = on ? 'rgba(255,207,122,.75)' : cur ? BLUE : 'rgba(74,85,133,.5)'; g.lineWidth = on ? 3 : cur ? 4 : 1.5; g.setLineDash(on || cur ? [] : [6, 8]);
+    g.beginPath(); g.moveTo(CX, CY); g.lineTo(x, y); g.stroke(); g.setLineDash([]);
+    if (cur) { const u = 0.62; g.fillStyle = '#fff'; g.shadowColor = BLUE; g.shadowBlur = 30; g.beginPath(); g.arc(CX + (x - CX) * u, CY + (y - CY) * u, 11, 0, 7); g.fill(); g.shadowBlur = 0; }
+    g.fillStyle = on ? GOLD : cur ? BLUE : DIM; g.shadowColor = g.fillStyle; g.shadowBlur = on || cur ? 24 : 0; g.beginPath(); g.arc(x, y, on || cur ? 13 : 8, 0, 7); g.fill(); g.shadowBlur = 0;
+    pill(x, y - 52, t + '/', on ? GOLD : cur ? '#fff' : DIM, on ? 'rgba(255,207,122,.6)' : cur ? BLUE : 'rgba(74,85,133,.6)', 'rgba(11,16,38,.9)', 26); });
+  // 中心標籤
+  g.fillStyle = 'rgba(11,16,38,.6)'; g.beginPath(); g.arc(CX, CY, 150, 0, 7); g.fill(); g.strokeStyle = GOLD; g.lineWidth = 3; g.beginPath(); g.arc(CX, CY, 150, 0, 7); g.stroke();
+  chars.push(awaluz7({ x: CX, y: CY - 20, s: 0.42, f: 6, state: 'in', fill: 0.8, lively: 1, pose: 'idle' }));
+  g.fillStyle = TX; g.font = `800 42px ${MONO}`; g.fillText('THANKS MAP', 40, 80); g.fillStyle = GOLD; g.font = `800 42px ${CJK}`; g.fillText('感謝星圖', 330, 80);
+  g.fillStyle = DIM; g.font = `500 24px ${MONO}`; g.fillText(`stars ${DONE}/8 · links ${DONE} · breath 4-6`, 40, 124);
+  pill(CX, 1500, '吸 4 秒 · 想起第 5 個人', '#fff', BLUE, 'rgba(11,16,38,.95)', 30);
+  cap('吸氣，想一個想謝謝的人', 1650);
+  g.fillStyle = DIM; g.font = `500 26px ${CJK}`; g.textAlign = 'center'; g.fillText('吐氣時，在心裡對他說聲謝謝', W / 2, 1720); g.textAlign = 'left';
+}
+if (V === 'family') {  // 奶油米白＋陶土橘＋鼠尾草綠（淺色版）
+  const BG = '#080a1c', TC = '#c8643b', SAGE = '#7d9b76', INK = '#ece8ff', DIM = '#6f6a9a';
+  g.fillStyle = BG; g.fillRect(0, 0, W, H);
+  g.fillStyle = INK; g.font = `800 44px ${CJK}`; g.fillText('一口氣，傳給家人', 60, 110); g.fillStyle = DIM; g.font = `500 26px ${MONO}`; g.fillText('family_link/ · 4 members · breath 4-6', 60, 156);
+  const HX = 760, HY = 900, mem = [['calmar', 'Calmar', '已收到 3 口'], ['sereno', 'Sereno', '已收到 2 口'], ['aire', 'Aire', '傳送中…'], ['scallop', '小扇貝', '等一下']];
+  mem.forEach(([who, name, st], i) => { const x = 220, y = 380 + i * 370;
+    // 虛線
+    g.strokeStyle = i === 2 ? TC : i < 2 ? SAGE : DIM; g.lineWidth = i === 2 ? 4 : 3; g.setLineDash([10, 12]); g.beginPath(); g.moveTo(x + 110, y); g.bezierCurveTo(500, y, 560, HY, HX - 130, HY); g.stroke(); g.setLineDash([]);
+    if (i === 2) for (let k = 0; k < 3; k++) { const u = 0.3 + k * 0.18, bx = (1 - u) ** 3 * (x + 110) + 3 * (1 - u) ** 2 * u * 500 + 3 * (1 - u) * u * u * 560 + u ** 3 * (HX - 130), by = (1 - u) ** 3 * y + 3 * (1 - u) ** 2 * u * y + 3 * (1 - u) * u * u * HY + u ** 3 * HY;
+      g.fillStyle = TC; g.globalAlpha = 1 - k * 0.25; g.beginPath(); g.arc(bx, by, 14 - k * 3, 0, 7); g.fill(); g.globalAlpha = 1; }
+    // 頭像框
+    g.fillStyle = '#14163a'; g.strokeStyle = i === 2 ? TC : '#2c2f5c'; g.lineWidth = 3; g.beginPath(); g.roundRect(x - 110, y - 110, 220, 220, 36); g.fill(); g.stroke();
+    chars.push(aw7family({ who, x, y: y - (who === 'scallop' ? 10 : 35), s: who === 'scallop' ? 0.26 : 0.19, f: 6, fill: 0.5, state: 'ready', lively: 1 }));
+    g.fillStyle = INK; g.font = `700 28px ${CJK}`; g.textAlign = 'center'; g.fillText(name, x, y + 150); g.fillStyle = i === 2 ? TC : i < 2 ? SAGE : DIM; g.font = `600 24px ${CJK}`; g.fillText(st, x, y + 186); g.textAlign = 'left'; });
+  // Awaluz7 中心
+  g.fillStyle = '#14163a'; g.strokeStyle = TC; g.lineWidth = 4; g.beginPath(); g.arc(HX, HY, 170, 0, 7); g.fill(); g.stroke();
+  g.strokeStyle = 'rgba(200,100,59,.25)'; g.lineWidth = 2; for (const r of [210, 250]) { g.beginPath(); g.arc(HX, HY, r, 0, 7); g.stroke(); }
+  chars.push(awaluz7({ x: HX, y: HY - 25, s: 0.44, f: 6, state: 'out', fill: 0.3, lively: 1, pose: 'idle' }));
+  pill(HX, HY + 230, '吐 6 秒 → Aire', '#fff', TC, TC, 30);
+  cap('吐氣，把這口氣送給家人', 1850, INK);
+}
+if (V === 'skill') {  // 深莓紫＋蜜桃
+  const BG = '#080a1c', PE = '#ffb38a', RO = '#f07fa0', TX = '#f6e6ec', DIM = '#6f6a9a';
+  g.fillStyle = BG; g.fillRect(0, 0, W, H);
+  g.fillStyle = PE; g.fillRect(50, 60, 56, 56); g.fillStyle = BG; g.font = `800 28px ${MONO}`; g.fillText('FF', 60, 98);
+  g.fillStyle = TX; g.font = `800 42px ${MONO}`; g.fillText('BREATH-SKILLS', 126, 102); g.fillStyle = '#9fe3b0'; g.font = `700 26px ${MONO}`; g.fillText('READY', 920, 100);
+  g.fillStyle = DIM; g.font = `500 26px ${CJK}`; g.fillText('★ 這週  ·  放鬆、睡眠、專注、親子、運動', 60, 160);
+  // 大圓計數
+  const CX = 330, CY = 520, RR = 210, total = 128, goal = 168;
+  g.strokeStyle = 'rgba(90,86,140,.5)'; g.lineWidth = 22; g.beginPath(); g.arc(CX, CY, RR, 0, 7); g.stroke();
+  const segs = [[RO, 0.32], [PE, 0.22], ['#c9a3ff', 0.12], ['#9fe3b0', 0.1]]; let a = -Math.PI / 2;
+  segs.forEach(([col, f]) => { g.strokeStyle = col; g.beginPath(); g.arc(CX, CY, RR, a, a + f * Math.PI * 2 - 0.03); g.stroke(); a += f * Math.PI * 2; });
+  g.fillStyle = TX; g.font = `800 150px ${MONO}`; g.textAlign = 'center'; g.fillText(String(total), CX, CY + 50); g.fillStyle = DIM; g.font = `600 32px ${CJK}`; g.fillText('口 / 目標 ' + goal, CX, CY + 110); g.textAlign = 'left';
+  // 右側資料夾
+  const fol = [['放鬆 4-6', 41, RO], ['睡眠 4-7-8', 28, PE], ['專注 方塊 4-4-4-4', 16, '#c9a3ff'], ['親子 吸2吐2', 13, '#9fe3b0'], ['共振 5-5', 18, RO], ['運動 吸4停2吐6', 12, PE]];
+  fol.forEach(([t, n, col], i) => { const y = 340 + i * 66; g.fillStyle = col; g.fillRect(600, y - 22, 26, 20); g.fillRect(600, y - 26, 12, 6); g.fillStyle = TX; g.font = `600 28px ${CJK}`; g.fillText(t + '/', 642, y); g.fillStyle = DIM; g.font = `600 26px ${MONO}`; g.fillText(String(n), 990, y); });
+  // 指令列
+  g.fillStyle = 'rgba(255,179,138,.08)'; g.strokeStyle = 'rgba(255,179,138,.3)'; g.lineWidth = 2; g.beginPath(); g.roundRect(50, 800, 980, 220, 14); g.fill(); g.stroke();
+  g.fillStyle = DIM; g.font = `600 24px ${MONO}`; g.fillText('loading next breath', 80, 850);
+  g.fillStyle = PE; g.font = `700 32px ${MONO}`; g.fillText('$ breathe --method 4-6 --count 1', 80, 910);
+  g.fillStyle = 'rgba(90,86,140,.5)'; g.fillRect(80, 950, 860, 22); g.fillStyle = RO; g.fillRect(80, 950, 860 * 0.55, 22);
+  g.fillStyle = TX; g.font = `600 24px ${MONO}`; g.fillText('吸 2.2 / 4 秒', 800, 850);
+  // Awaluz7
+  chars.push(awaluz7({ x: 540, y: 1260, s: 0.5, f: 6, state: 'in', fill: 0.6, lively: 1, pose: 'stretch' }));
+  pill(540, 1540, '第 129 口 · 放鬆 4-6', BG, PE, PE, 30);
+  cap('吸氣，替自己再存一口', 1700, TX);
+  g.fillStyle = DIM; g.font = `500 26px ${CJK}`; g.textAlign = 'center'; g.fillText('留言：你這週存了幾口？', W / 2, 1770); g.textAlign = 'left';
+}
+const im = new Image(); im.onload = () => { g.drawImage(im, 0, 0, W, H); window.done = true; };
+im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${chars.join('')}</svg>`);
+</script></body></html>

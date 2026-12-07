@@ -1,0 +1,895 @@
+{
+ "total": 1200,
+ "intro": 25,
+ "gap": 8,
+ "outro": 23,
+ "segs": [
+  {
+   "type": "intro",
+   "t0": 0,
+   "t1": 25
+  },
+  {
+   "type": "gap",
+   "stage": 1,
+   "t0": 315,
+   "t1": 323
+  },
+  {
+   "type": "gap",
+   "stage": 2,
+   "t0": 963,
+   "t1": 971
+  },
+  {
+   "type": "gap",
+   "stage": 3,
+   "t0": 1139,
+   "t1": 1147
+  },
+  {
+   "type": "outro",
+   "t0": 1177,
+   "t1": 1200
+  }
+ ],
+ "breaths": [
+  {
+   "stage": 0,
+   "k": 0,
+   "g": 0,
+   "t0": 25,
+   "in": 4,
+   "hold": 0,
+   "out": 6
+  },
+  {
+   "stage": 0,
+   "k": 1,
+   "g": 1,
+   "t0": 35,
+   "in": 4,
+   "hold": 0,
+   "out": 6
+  },
+  {
+   "stage": 0,
+   "k": 2,
+   "g": 2,
+   "t0": 45,
+   "in": 4,
+   "hold": 0,
+   "out": 6
+  },
+  {
+   "stage": 0,
+   "k": 3,
+   "g": 3,
+   "t0": 55,
+   "in": 4,
+   "hold": 0,
+   "out": 6
+  },
+  {
+   "stage": 0,
+   "k": 4,
+   "g": 4,
+   "t0": 65,
+   "in": 4,
+   "hold": 0,
+   "out": 6
+  },
+  {
+   "stage": 0,
+   "k": 5,
+   "g": 5,
+   "t0": 75,
+   "in": 4,
+   "hold": 0,
+   "out": 6
+  },
+  {
+   "stage": 0,
+   "k": 6,
+   "g": 6,
+   "t0": 85,
+   "in": 4,
+   "hold": 0,
+   "out": 6
+  },
+  {
+   "stage": 0,
+   "k": 7,
+   "g": 7,
+   "t0": 95,
+   "in": 4,
+   "hold": 0,
+   "out": 6
+  },
+  {
+   "stage": 0,
+   "k": 8,
+   "g": 8,
+   "t0": 105,
+   "in": 4,
+   "hold": 0,
+   "out": 6
+  },
+  {
+   "stage": 0,
+   "k": 9,
+   "g": 9,
+   "t0": 115,
+   "in": 4,
+   "hold": 0,
+   "out": 6
+  },
+  {
+   "stage": 0,
+   "k": 10,
+   "g": 10,
+   "t0": 125,
+   "in": 4,
+   "hold": 0,
+   "out": 6
+  },
+  {
+   "stage": 0,
+   "k": 11,
+   "g": 11,
+   "t0": 135,
+   "in": 4,
+   "hold": 0,
+   "out": 6
+  },
+  {
+   "stage": 0,
+   "k": 12,
+   "g": 12,
+   "t0": 145,
+   "in": 4,
+   "hold": 0,
+   "out": 6
+  },
+  {
+   "stage": 0,
+   "k": 13,
+   "g": 13,
+   "t0": 155,
+   "in": 4,
+   "hold": 0,
+   "out": 6
+  },
+  {
+   "stage": 0,
+   "k": 14,
+   "g": 14,
+   "t0": 165,
+   "in": 4,
+   "hold": 0,
+   "out": 6
+  },
+  {
+   "stage": 0,
+   "k": 15,
+   "g": 15,
+   "t0": 175,
+   "in": 4,
+   "hold": 0,
+   "out": 6
+  },
+  {
+   "stage": 0,
+   "k": 16,
+   "g": 16,
+   "t0": 185,
+   "in": 4,
+   "hold": 0,
+   "out": 6
+  },
+  {
+   "stage": 0,
+   "k": 17,
+   "g": 17,
+   "t0": 195,
+   "in": 4,
+   "hold": 0,
+   "out": 6
+  },
+  {
+   "stage": 0,
+   "k": 18,
+   "g": 18,
+   "t0": 205,
+   "in": 4,
+   "hold": 0,
+   "out": 6
+  },
+  {
+   "stage": 0,
+   "k": 19,
+   "g": 19,
+   "t0": 215,
+   "in": 4,
+   "hold": 0,
+   "out": 6
+  },
+  {
+   "stage": 0,
+   "k": 20,
+   "g": 20,
+   "t0": 225,
+   "in": 4,
+   "hold": 0,
+   "out": 6
+  },
+  {
+   "stage": 0,
+   "k": 21,
+   "g": 21,
+   "t0": 235,
+   "in": 4,
+   "hold": 0,
+   "out": 6
+  },
+  {
+   "stage": 0,
+   "k": 22,
+   "g": 22,
+   "t0": 245,
+   "in": 4,
+   "hold": 0,
+   "out": 6
+  },
+  {
+   "stage": 0,
+   "k": 23,
+   "g": 23,
+   "t0": 255,
+   "in": 4,
+   "hold": 0,
+   "out": 6
+  },
+  {
+   "stage": 0,
+   "k": 24,
+   "g": 24,
+   "t0": 265,
+   "in": 4,
+   "hold": 0,
+   "out": 6
+  },
+  {
+   "stage": 0,
+   "k": 25,
+   "g": 25,
+   "t0": 275,
+   "in": 4,
+   "hold": 0,
+   "out": 6
+  },
+  {
+   "stage": 0,
+   "k": 26,
+   "g": 26,
+   "t0": 285,
+   "in": 4,
+   "hold": 0,
+   "out": 6
+  },
+  {
+   "stage": 0,
+   "k": 27,
+   "g": 27,
+   "t0": 295,
+   "in": 4,
+   "hold": 0,
+   "out": 6
+  },
+  {
+   "stage": 0,
+   "k": 28,
+   "g": 28,
+   "t0": 305,
+   "in": 4,
+   "hold": 0,
+   "out": 6
+  },
+  {
+   "stage": 1,
+   "k": 0,
+   "g": 29,
+   "t0": 323,
+   "in": 6,
+   "hold": 2,
+   "out": 8
+  },
+  {
+   "stage": 1,
+   "k": 1,
+   "g": 30,
+   "t0": 339,
+   "in": 6,
+   "hold": 2,
+   "out": 8
+  },
+  {
+   "stage": 1,
+   "k": 2,
+   "g": 31,
+   "t0": 355,
+   "in": 6,
+   "hold": 2,
+   "out": 8
+  },
+  {
+   "stage": 1,
+   "k": 3,
+   "g": 32,
+   "t0": 371,
+   "in": 6,
+   "hold": 2,
+   "out": 8
+  },
+  {
+   "stage": 1,
+   "k": 4,
+   "g": 33,
+   "t0": 387,
+   "in": 6,
+   "hold": 2,
+   "out": 8
+  },
+  {
+   "stage": 1,
+   "k": 5,
+   "g": 34,
+   "t0": 403,
+   "in": 6,
+   "hold": 2,
+   "out": 8
+  },
+  {
+   "stage": 1,
+   "k": 6,
+   "g": 35,
+   "t0": 419,
+   "in": 6,
+   "hold": 2,
+   "out": 8
+  },
+  {
+   "stage": 1,
+   "k": 7,
+   "g": 36,
+   "t0": 435,
+   "in": 6,
+   "hold": 2,
+   "out": 8
+  },
+  {
+   "stage": 1,
+   "k": 8,
+   "g": 37,
+   "t0": 451,
+   "in": 6,
+   "hold": 2,
+   "out": 8
+  },
+  {
+   "stage": 1,
+   "k": 9,
+   "g": 38,
+   "t0": 467,
+   "in": 6,
+   "hold": 2,
+   "out": 8
+  },
+  {
+   "stage": 1,
+   "k": 10,
+   "g": 39,
+   "t0": 483,
+   "in": 6,
+   "hold": 2,
+   "out": 8
+  },
+  {
+   "stage": 1,
+   "k": 11,
+   "g": 40,
+   "t0": 499,
+   "in": 6,
+   "hold": 2,
+   "out": 8
+  },
+  {
+   "stage": 1,
+   "k": 12,
+   "g": 41,
+   "t0": 515,
+   "in": 6,
+   "hold": 2,
+   "out": 8
+  },
+  {
+   "stage": 1,
+   "k": 13,
+   "g": 42,
+   "t0": 531,
+   "in": 6,
+   "hold": 2,
+   "out": 8
+  },
+  {
+   "stage": 1,
+   "k": 14,
+   "g": 43,
+   "t0": 547,
+   "in": 6,
+   "hold": 2,
+   "out": 8
+  },
+  {
+   "stage": 1,
+   "k": 15,
+   "g": 44,
+   "t0": 563,
+   "in": 6,
+   "hold": 2,
+   "out": 8
+  },
+  {
+   "stage": 1,
+   "k": 16,
+   "g": 45,
+   "t0": 579,
+   "in": 6,
+   "hold": 2,
+   "out": 8
+  },
+  {
+   "stage": 1,
+   "k": 17,
+   "g": 46,
+   "t0": 595,
+   "in": 6,
+   "hold": 2,
+   "out": 8
+  },
+  {
+   "stage": 1,
+   "k": 18,
+   "g": 47,
+   "t0": 611,
+   "in": 6,
+   "hold": 2,
+   "out": 8
+  },
+  {
+   "stage": 1,
+   "k": 19,
+   "g": 48,
+   "t0": 627,
+   "in": 6,
+   "hold": 2,
+   "out": 8
+  },
+  {
+   "stage": 1,
+   "k": 20,
+   "g": 49,
+   "t0": 643,
+   "in": 6,
+   "hold": 2,
+   "out": 8
+  },
+  {
+   "stage": 1,
+   "k": 21,
+   "g": 50,
+   "t0": 659,
+   "in": 6,
+   "hold": 2,
+   "out": 8
+  },
+  {
+   "stage": 1,
+   "k": 22,
+   "g": 51,
+   "t0": 675,
+   "in": 6,
+   "hold": 2,
+   "out": 8
+  },
+  {
+   "stage": 1,
+   "k": 23,
+   "g": 52,
+   "t0": 691,
+   "in": 6,
+   "hold": 2,
+   "out": 8
+  },
+  {
+   "stage": 1,
+   "k": 24,
+   "g": 53,
+   "t0": 707,
+   "in": 6,
+   "hold": 2,
+   "out": 8
+  },
+  {
+   "stage": 1,
+   "k": 25,
+   "g": 54,
+   "t0": 723,
+   "in": 6,
+   "hold": 2,
+   "out": 8
+  },
+  {
+   "stage": 1,
+   "k": 26,
+   "g": 55,
+   "t0": 739,
+   "in": 6,
+   "hold": 2,
+   "out": 8
+  },
+  {
+   "stage": 1,
+   "k": 27,
+   "g": 56,
+   "t0": 755,
+   "in": 6,
+   "hold": 2,
+   "out": 8
+  },
+  {
+   "stage": 1,
+   "k": 28,
+   "g": 57,
+   "t0": 771,
+   "in": 6,
+   "hold": 2,
+   "out": 8
+  },
+  {
+   "stage": 1,
+   "k": 29,
+   "g": 58,
+   "t0": 787,
+   "in": 6,
+   "hold": 2,
+   "out": 8
+  },
+  {
+   "stage": 1,
+   "k": 30,
+   "g": 59,
+   "t0": 803,
+   "in": 6,
+   "hold": 2,
+   "out": 8
+  },
+  {
+   "stage": 1,
+   "k": 31,
+   "g": 60,
+   "t0": 819,
+   "in": 6,
+   "hold": 2,
+   "out": 8
+  },
+  {
+   "stage": 1,
+   "k": 32,
+   "g": 61,
+   "t0": 835,
+   "in": 6,
+   "hold": 2,
+   "out": 8
+  },
+  {
+   "stage": 1,
+   "k": 33,
+   "g": 62,
+   "t0": 851,
+   "in": 6,
+   "hold": 2,
+   "out": 8
+  },
+  {
+   "stage": 1,
+   "k": 34,
+   "g": 63,
+   "t0": 867,
+   "in": 6,
+   "hold": 2,
+   "out": 8
+  },
+  {
+   "stage": 1,
+   "k": 35,
+   "g": 64,
+   "t0": 883,
+   "in": 6,
+   "hold": 2,
+   "out": 8
+  },
+  {
+   "stage": 1,
+   "k": 36,
+   "g": 65,
+   "t0": 899,
+   "in": 6,
+   "hold": 2,
+   "out": 8
+  },
+  {
+   "stage": 1,
+   "k": 37,
+   "g": 66,
+   "t0": 915,
+   "in": 6,
+   "hold": 2,
+   "out": 8
+  },
+  {
+   "stage": 1,
+   "k": 38,
+   "g": 67,
+   "t0": 931,
+   "in": 6,
+   "hold": 2,
+   "out": 8
+  },
+  {
+   "stage": 1,
+   "k": 39,
+   "g": 68,
+   "t0": 947,
+   "in": 6,
+   "hold": 2,
+   "out": 8
+  },
+  {
+   "stage": 2,
+   "k": 0,
+   "g": 69,
+   "t0": 971,
+   "in": 6,
+   "hold": 7,
+   "out": 8
+  },
+  {
+   "stage": 2,
+   "k": 1,
+   "g": 70,
+   "t0": 992,
+   "in": 6,
+   "hold": 7,
+   "out": 8
+  },
+  {
+   "stage": 2,
+   "k": 2,
+   "g": 71,
+   "t0": 1013,
+   "in": 6,
+   "hold": 7,
+   "out": 8
+  },
+  {
+   "stage": 2,
+   "k": 3,
+   "g": 72,
+   "t0": 1034,
+   "in": 6,
+   "hold": 7,
+   "out": 8
+  },
+  {
+   "stage": 2,
+   "k": 4,
+   "g": 73,
+   "t0": 1055,
+   "in": 6,
+   "hold": 7,
+   "out": 8
+  },
+  {
+   "stage": 2,
+   "k": 5,
+   "g": 74,
+   "t0": 1076,
+   "in": 6,
+   "hold": 7,
+   "out": 8
+  },
+  {
+   "stage": 2,
+   "k": 6,
+   "g": 75,
+   "t0": 1097,
+   "in": 6,
+   "hold": 7,
+   "out": 8
+  },
+  {
+   "stage": 2,
+   "k": 7,
+   "g": 76,
+   "t0": 1118,
+   "in": 6,
+   "hold": 7,
+   "out": 8
+  },
+  {
+   "stage": 3,
+   "k": 0,
+   "g": 77,
+   "t0": 1147,
+   "in": 4,
+   "hold": 0,
+   "out": 6
+  },
+  {
+   "stage": 3,
+   "k": 1,
+   "g": 78,
+   "t0": 1157,
+   "in": 4,
+   "hold": 0,
+   "out": 6
+  },
+  {
+   "stage": 3,
+   "k": 2,
+   "g": 79,
+   "t0": 1167,
+   "in": 4,
+   "hold": 0,
+   "out": 6
+  }
+ ],
+ "stages": [
+  {
+   "key": "warm",
+   "name": "WARM-UP",
+   "rule": "4 · 6",
+   "in": 4,
+   "hold": 0,
+   "out": 6,
+   "n": 29,
+   "tod": 0,
+   "t0": 25,
+   "t1": 315
+  },
+  {
+   "key": "mid",
+   "name": "LEVEL 2",
+   "rule": "6 · 2 · 8",
+   "in": 6,
+   "hold": 2,
+   "out": 8,
+   "n": 40,
+   "tod": 1,
+   "t0": 323,
+   "t1": 963
+  },
+  {
+   "key": "boss",
+   "name": "FINAL BOSS",
+   "rule": "6 · 7 · 8",
+   "in": 6,
+   "hold": 7,
+   "out": 8,
+   "n": 8,
+   "tod": 3,
+   "t0": 971,
+   "t1": 1139
+  },
+  {
+   "key": "cool",
+   "name": "COOL DOWN",
+   "rule": "4 · 6",
+   "in": 4,
+   "hold": 0,
+   "out": 6,
+   "n": 3,
+   "tod": 3,
+   "t0": 1147,
+   "t1": 1177
+  }
+ ],
+ "vo": [
+  {
+   "id": "v01",
+   "t": 0.4,
+   "text": "Do you really want to calm down? Most people leave in thirty seconds."
+  },
+  {
+   "id": "v02",
+   "t": 7.5,
+   "text": "Put your phone face down. Notice your shoulders. Are they up near your ears?"
+  },
+  {
+   "id": "v03",
+   "t": 15.5,
+   "text": "Three levels. Twenty minutes. Just follow the petals."
+  },
+  {
+   "id": "v04",
+   "t": 25.2,
+   "text": "Close your eyes. Breathe in."
+  },
+  {
+   "id": "v05",
+   "t": 29.2,
+   "text": "Open your eyes. Blow gently."
+  },
+  {
+   "id": "v06",
+   "t": 69.2,
+   "text": "See the biggest bud on that tree? It opens on your very last breath."
+  },
+  {
+   "id": "v07",
+   "t": 315.5,
+   "text": "Level two. In for six. A soft pause for two. Out for eight."
+  },
+  {
+   "id": "v08",
+   "t": 635.2,
+   "text": "Halfway. If your mind wandered, that's okay. Come back to the petals."
+  },
+  {
+   "id": "v09",
+   "t": 907.2,
+   "text": "About one more minute. Then the final level."
+  },
+  {
+   "id": "v10",
+   "t": 963.5,
+   "text": "Final level. In for six. Hold softly for seven. Out for eight."
+  },
+  {
+   "id": "v11",
+   "t": 977.2,
+   "text": "Feeling dizzy? Skip the hold. Just breathe out."
+  },
+  {
+   "id": "v12",
+   "t": 1139.5,
+   "text": "You made it. Now just easy breaths. In four, out six."
+  },
+  {
+   "id": "v13",
+   "t": 1167.2,
+   "text": "Last breath. Watch the bud."
+  },
+  {
+   "id": "v14",
+   "t": 1178.0,
+   "text": "Now check your shoulders again. Did anything change?"
+  },
+  {
+   "id": "v15",
+   "t": 1184.5,
+   "text": "You stayed. That was your answer."
+  },
+  {
+   "id": "v16",
+   "t": 1188.5,
+   "text": "Give yourself a minute. Breathe well."
+  },
+  {
+   "id": "v17",
+   "t": 1193.0,
+   "text": "Tell me in the comments. What minute did you reach?"
+  }
+ ]
+}

@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><title>章魚漫遊・台北 01 龍山寺 Short（2.5D 分鏡）</title>
+<!-- 〈章魚漫遊・台北〉第 1 枚郵票 龍山寺・早晨 —— 直式 Short 分鏡（2026-11-27）?shot=1..6
+     2.5D：環境 3D（Three.js：三川殿、燕尾脊、雙龍、銅龍柱、燈籠、天公爐、鐘樓），角色 2D（awaluz7.js、廟貓 SVG 貼片），HUD／光暈／香煙／字幕 2D 疊在上面。
+     故事 3-5-20-60：規則「每吐一口氣亮一盞燈籠」→目標「晨鐘響前亮滿 8 盞」→伏筆「廟貓也在呼吸：一起吐氣，燈亮兩倍」→卡關「還差 2 盞只剩 1 口」→救局「一起吐」→郵戳＋郵票裡多一隻貓。
+     伺服器：asatex 根目錄 http://127.0.0.1:8765/stampbook/longshan25d.html?shot=N（module 要 http，file:// 不行） -->
+<style>html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000}canvas,svg{display:block;position:absolute;left:0;top:0}</style>
+<script src="../品牌/角色標準/awaluz7.js"></script>
+<script src="taipei_stamps.js"></script>
+</head><body>
+<svg id="ov" xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920" style="z-index:2"></svg>
+<script type="module">
+import * as THREE from '../park/vendor/three.module.js';
+const VW = 1080, VH = 1920, Q = new URLSearchParams(location.search), SHOT = +(Q.get('shot') || 1);
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(VW, VH); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; document.body.prepend(renderer.domElement);
+const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(52, VW / VH, 0.05, 400);
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+const tex = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
+const mat = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.75, flatShading: true, ...o });
+const sh = m => { m.castShadow = true; m.receiveShadow = true; return m; };
+const add = (m, p) => { (p || scene).add(m); return m; };
+const box = (w, h, d, c, x, y, z) => { const m = sh(new THREE.Mesh(new THREE.BoxGeometry(w, h, d), typeof c === 'object' ? c : mat(c))); m.position.set(x, y, z); return add(m); };
+const cyl = (rt, rb, h, c, x, y, z, seg = 16) => { const m = sh(new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, seg), typeof c === 'object' ? c : mat(c))); m.position.set(x, y, z); return add(m); };
+const tube = (pts, r, c, seg = 64) => add(sh(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p => V(...p))), seg, r, 8, false), typeof c === 'object' ? c : mat(c, { flatShading: false }))));
+// 每格狀態（分鏡）
+const S = {
+  1: { lit: 0, left: 7, cap: ['在龍山寺，', '每吐一口氣，就亮一盞燈籠'], panel: ['in', 2] },
+  2: { lit: 1, left: 6, cap: ['晨鐘響之前亮滿 8 盞，', '郵戳才會蓋下來'], panel: ['out', 6] },
+  3: { lit: 3, left: 4, cap: ['廟貓也在呼吸……', '一起吐氣，燈會亮兩倍'], panel: ['in', 3] },
+  4: { lit: 6, left: 1, cap: ['還差 2 盞，', '只剩最後一口氣'], panel: ['in', 4] },
+  5: { lit: 8, left: 0, cap: ['一起吐——', ''], panel: ['out', 6] },
+  6: { lit: 8, left: 0, cap: ['謝謝你，陪我一起呼吸', '下一站：西門紅樓'], panel: null },
+}[SHOT];
+// ── 天空＋光 ──
+scene.background = tex(4, 512, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); [[0, '#8fb8e6'], [.45, '#cfe0ef'], [.72, '#ffd9b0'], [1, '#ffc48f']].forEach(([o, c]) => gr.addColorStop(o, c)); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+scene.fog = new THREE.Fog(0xffd9b8, 40, 120);
+add(new THREE.HemisphereLight(0xfff4e6, 0x8a7a66, SHOT === 6 ? 1.35 : 1.15));
+const sun = new THREE.DirectionalLight(0xffd2a0, 2.4); sun.position.set(-18, 14, 22); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -20, right: 20, top: 20, bottom: -20, far: 80 }); add(sun);
+// ── 地面：石板中庭 ──
+const STONE = tex(512, 512, (g, w, h) => { g.fillStyle = '#cbbfa8'; g.fillRect(0, 0, w, h); for (let y = 0; y < h; y += 64) for (let x = 0; x < w; x += 128) { const o = (y / 64) % 2 ? 64 : 0; g.fillStyle = `hsl(35,${12 + Math.random() * 6}%,${70 + Math.random() * 8}%)`; g.fillRect(x + o + 2, y + 2, 124, 60); } });
+STONE.wrapS = STONE.wrapT = THREE.RepeatWrapping; STONE.repeat.set(10, 10);
+const ground = add(new THREE.Mesh(new THREE.PlaneGeometry(80, 80), new THREE.MeshStandardMaterial({ map: STONE, roughness: .95 }))); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true;
+// ── 三川殿 ──
+const RED = mat(0xb8382a), RED2 = mat(0x8c2a20), GOLD = mat(0xe8b13a, { metalness: .4, roughness: .4 }), BRONZE = mat(0x6e4a2a, { metalness: .6, roughness: .45 }), TILE = 0x3f6b5e;
+box(17, .6, 5.6, 0xd8cdb6, 0, .3, 0);                       // 台基
+for (let k = 0; k < 3; k++) box(4.2, .2, .45, 0xe2d8c3, 0, .1 + k * .2, 3.05 - k * .45);  // 台階
+box(15, 4.2, .5, RED, 0, 2.7, -1.6);                        // 後牆
+box(3.2, 3.4, .2, RED2, 0, 2.3, -1.3); [-1, 1].forEach(s => box(2.2, 2.8, .2, RED2, s * 3.6, 2, -1.3));   // 三道門
+for (let r = 0; r < 4; r++) for (let c = 0; c < 6; c++) [-1.1, 1.1].forEach(s => { const m = cyl(.06, .06, .05, GOLD, s * .7 + (c - 2.5) * .22, 1.2 + r * .6, -1.18, 8); m.rotation.x = Math.PI / 2; });
+// 柱：外側紅柱、中間兩根銅龍柱（盤龍螺旋）
+[-6.6, -4.2, 4.2, 6.6].forEach(x => cyl(.28, .3, 4.2, RED, x, 2.7, 1.9));
+[-1.9, 1.9].forEach(x => { cyl(.3, .32, 4.2, BRONZE, x, 2.7, 1.9); const pts = []; for (let k = 0; k <= 60; k++) { const a = k / 60 * Math.PI * 6 * (x < 0 ? 1 : -1); pts.push([x + Math.cos(a) * .38, .8 + k / 60 * 3.6, 1.9 + Math.sin(a) * .38]); } tube(pts, .11, mat(0x8a6a3a, { metalness: .6, roughness: .4, flatShading: false }), 240); });
+box(15.6, .35, .5, mat(0x2f5a4e), 0, 4.95, 1.9);              // 額枋
+box(15.6, .2, .55, GOLD, 0, 4.7, 1.9);
+// 屋頂：曲面（前後兩坡，四角起翹）
+function roof(x0, x1, zF, zB, yE, yR, curl, color) {
+  const nu = 40, nv = 14, pos = [], idx = [];
+  for (let side = 0; side < 2; side++) { const base = pos.length / 3;
+    for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) {
+      const u = i / nu, v = j / nv, x = x0 + (x1 - x0) * u, ux = Math.abs(2 * u - 1);
+      const zz = side ? zB : zF, z = zz + ((zF + zB) / 2 - zz) * v;
+      const y = yE + (yR - yE) * (1 - (1 - v) ** 1.6) + curl * ux ** 5 * (1 - v) ** 1.5;
+      pos.push(x * (1 + .04 * (1 - v)), y, z);
+    }
+    for (let j = 0; j < nv; j++) for (let i = 0; i < nu; i++) { const a = base + j * (nu + 1) + i, b = a + 1, c = a + nu + 1, d = c + 1; side ? idx.push(a, b, c, b, d, c) : idx.push(a, c, b, b, c, d); } }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
+  const T = tex(64, 512, (gc, w, h) => { gc.fillStyle = '#' + new THREE.Color(color).getHexString(); gc.fillRect(0, 0, w, h); gc.fillStyle = 'rgba(0,0,0,.25)'; for (let y = 0; y < h; y += 16) gc.fillRect(0, y, w, 3); gc.fillStyle = 'rgba(255,255,255,.08)'; gc.fillRect(0, 0, 10, h); });
+  T.wrapS = T.wrapT = THREE.RepeatWrapping; T.repeat.set(30, 1);
+  const uv = []; for (let side = 0; side < 2; side++) for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) uv.push(i / nu, j / nv); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  return add(sh(new THREE.Mesh(g, new THREE.MeshStandardMaterial({ map: T, roughness: .7, side: THREE.DoubleSide }))));
+}
+roof(-8.6, 8.6, 3.4, -3.4, 5.1, 7.3, 1.6, TILE);            // 主屋頂
+// 燕尾脊：中段平直、兩端高高翹起分叉
+const RIDGE = mat(0x2c4a42, { flatShading: false });
+tube([[-9.4, 9.6, 0], [-8.6, 8.2, 0], [-7.2, 7.55, 0], [-3, 7.45, 0], [0, 7.45, 0], [3, 7.45, 0], [7.2, 7.55, 0], [8.6, 8.2, 0], [9.4, 9.6, 0]], .26, RIDGE, 160);
+[-1, 1].forEach(s => tube([[s * 8.6, 8.2, 0], [s * 9.3, 9.0, .3], [s * 9.7, 9.9, .45]], .14, RIDGE));
+// 屋脊中央寶塔＋雙龍搶珠（剪黏：綠、藍、金、紅）
+cyl(.32, .42, .5, GOLD, 0, 7.9, 0); cyl(.2, .3, .5, GOLD, 0, 8.35, 0); const pearl = cyl(.18, .18, .36, mat(0xff6b3a, { emissive: 0xff5a20, emissiveIntensity: .5 }), 0, 8.8, 0);
+[-1, 1].forEach(s => { const pts = []; for (let k = 0; k <= 40; k++) { const u = k / 40; pts.push([s * (5.6 - 4.6 * u), 7.75 + .5 * Math.sin(u * Math.PI * 3) * (1 - u * .4) + u * .4, .1 * Math.cos(u * 9)]); }
+  tube(pts, .16, mat(0x3fa596, { flatShading: false }), 120); tube(pts.map(([x, y, z]) => [x, y + .17, z + .05]), .06, mat(0xe8b13a, { flatShading: false }), 120);
+  const hd = sh(new THREE.Mesh(new THREE.SphereGeometry(.3, 16, 12), mat(0x3fa596, { flatShading: false }))); hd.scale.set(1.3, 1, 1); hd.position.set(s * 1.0, 8.45, 0); add(hd); [-.12, .12].forEach(dz => { const hn = cyl(.03, .05, .45, GOLD, s * 1.05, 8.8, dz, 6); hn.rotation.z = -s * .5; }); cyl(.05, .05, .12, mat(0xffffff), s * 1.2, 8.55, .22, 8).rotation.x = Math.PI / 2; });
+// 下層屋簷（迴廊簷）
+roof(-8.2, 8.2, 3.2, 1.6, 4.55, 5.0, .7, TILE);
+// 燈籠：8 盞掛在簷下
+const LANT = []; for (let k = 0; k < 8; k++) { const x = -6.3 + k * 1.8, on = k < S.lit;
+  const m = sh(new THREE.Mesh(new THREE.SphereGeometry(.32, 20, 14), new THREE.MeshStandardMaterial({ color: on ? 0xff4a2a : 0x7a2a22, emissive: on ? 0xff6a2a : 0x000000, emissiveIntensity: on ? 1.6 : 0, roughness: .6, toneMapped: !on })));
+  m.scale.set(1, 1.25, 1); m.position.set(x, 3.9, 2.9); add(m); cyl(.2, .2, .08, GOLD, x, 4.33, 2.9); cyl(.2, .2, .08, GOLD, x, 3.47, 2.9); cyl(.015, .015, .5, 0x222222, x, 4.6, 2.9, 4); LANT.push(V(x, 3.9, 2.9)); }
+// 天公爐（中庭正中）
+const BZ = mat(0x7a5a2e, { metalness: .55, roughness: .45 }), BUR = add(new THREE.Group()); BUR.position.set(-3.6, 0, 8.6); BUR.scale.setScalar(.72);
+{ const c2 = (rt, rb, h, m, x, y, z, seg = 16) => { const o = sh(new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, seg), typeof m === 'object' ? m : mat(m))); o.position.set(x, y, z); BUR.add(o); return o; };
+  c2(1.0, .8, 1.1, BZ, 0, 1.25, 0); c2(1.15, 1.15, .14, GOLD, 0, 1.85, 0, 24); [0, 1, 2].forEach(k => { const a = k / 3 * Math.PI * 2 + .5; c2(.12, .08, .8, BZ, Math.cos(a) * .7, .4, Math.sin(a) * .7, 8); });
+  [-1, 1].forEach(s => { c2(.12, .12, .5, BZ, s * 1.05, 1.5, 0, 8).rotation.z = Math.PI / 2; });
+  c2(.2, .95, .55, mat(0x4f6a5e), 0, 2.25, 0, 6); c2(.1, .18, .5, GOLD, 0, 2.75, 0, 8); }
+box(2.2, .45, .8, 0xbfb39b, -1.5, .225, 8.0);   // 爐旁石凳（廟貓睡這裡）
+// 鐘樓（左後）：六角亭＋鐘
+const BT = V(-6.2, 0, 6.2); for (let k = 0; k < 6; k++) { const a = k / 6 * Math.PI * 2; cyl(.13, .13, 3.6, RED, BT.x + Math.cos(a) * 1.5, 2.4, BT.z + Math.sin(a) * 1.5, 8); }
+box(3.6, .5, 3.6, 0xd8cdb6, BT.x, .25, BT.z); const btRoof = cyl(.1, 2.4, 1.3, mat(TILE), BT.x, 4.75, BT.z, 6); cyl(.08, .18, .6, GOLD, BT.x, 5.6, BT.z, 6);
+cyl(.45, .62, 1.0, BRONZE, BT.x, 3.3, BT.z, 16);
+// 背景：兩側廂房＋遠方城市
+[-1, 1].forEach(s => { box(5, 3.6, 12, RED, s * 13.5, 1.8, 6); roof(s * 11, s * 16, 12, 0, 3.6, 5, .5, TILE).rotation.y = 0; });
+for (let k = 0; k < 14; k++) { const x = -40 + k * 6.2, h = 6 + (k * 37 % 11); box(5, h, 4, k % 2 ? 0xc9c3bd : 0xb7b2b8, x, h / 2, -26 - (k % 3) * 4); }
+[-12.5, 12.5, -15, 15].forEach((x, k) => { cyl(.25, .3, 2.2, 0x6b4a2a, x, 1.1, 11 + k * 1.5); const tr = sh(new THREE.Mesh(new THREE.IcosahedronGeometry(1.8, 1), mat(0x5f8a3e))); tr.position.set(x, 3.4, 11 + k * 1.5); add(tr); });
+// ── 2D 貼片（章魚、廟貓）──
+const sprite = (svgInner, h, vb = '-350 -330 700 760') => new Promise(res => { const [vx, vy, vw, vh] = vb.split(' ').map(Number); const doc = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" width="${vw * 2}" height="${vh * 2}">${svgInner}</svg>`;
+  const img = new Image(); img.onload = () => { const c = document.createElement('canvas'); c.width = vw * 2; c.height = vh * 2; c.getContext('2d').drawImage(img, 0, 0); const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace;
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(h * vw / vh, h), new THREE.MeshBasicMaterial({ map: tx, transparent: true, alphaTest: .05, toneMapped: false })); res(m); }; img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(doc); });
+const INK = '#3b2a2a';
+function cat(pose, back = false) {   // 橘色廟貓：loaf＝趴睡、sit＝坐著（背影 back）
+  const fur = '#f2a65a', dark = '#c97a34', belly = '#fbe3c4';
+  if (pose === 'loaf') return `<g><ellipse cx="0" cy="250" rx="300" ry="40" fill="rgba(0,0,0,.18)"/><path d="M-260,240 Q-280,90 -120,70 Q40,40 180,90 Q290,130 280,240 Z" fill="${fur}" stroke="${INK}" stroke-width="12"/>
+    ${[-160, -80, 0, 80].map(x => `<path d="M${x},80 q20,40 0,90" stroke="${dark}" stroke-width="16" fill="none" stroke-linecap="round"/>`).join('')}
+    <path d="M180,90 Q300,60 300,170 Q300,250 200,245 Q120,240 130,160 Q140,100 180,90 Z" fill="${fur}" stroke="${INK}" stroke-width="12"/><path d="M190,98 l10,-60 l40,50 Z M270,105 l25,-55 l15,70 Z" fill="${fur}" stroke="${INK}" stroke-width="10" stroke-linejoin="round"/>
+    <path d="M190,170 q18,12 36,0 M250,170 q18,12 36,0" stroke="${INK}" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M232,195 l8,8 l8,-8" stroke="${INK}" stroke-width="7" fill="none"/>
+    <path d="M-250,230 Q-330,240 -320,180 Q-310,150 -280,170" stroke="${INK}" stroke-width="12" fill="${fur}"/><text x="300" y="40" font-size="70" font-weight="900" fill="#fff" stroke="${INK}" stroke-width="5" font-family="sans-serif">z</text></g>`;
+  if (back) return `<g><ellipse cx="0" cy="410" rx="220" ry="36" fill="rgba(0,0,0,.18)"/><path d="M-170,400 Q-200,180 -110,90 Q0,40 110,90 Q200,180 170,400 Z" fill="${fur}" stroke="${INK}" stroke-width="12"/>
+    ${[-80, 0, 80].map(x => `<path d="M${x - 40},${150 + Math.abs(x) * .3} q40,20 80,0" stroke="${dark}" stroke-width="16" fill="none" stroke-linecap="round"/>`).join('')}
+    <circle cx="0" cy="-10" r="130" fill="${fur}" stroke="${INK}" stroke-width="12"/><path d="M-110,-70 l-10,-120 l90,70 Z M110,-70 l10,-120 l-90,70 Z" fill="${fur}" stroke="${INK}" stroke-width="12" stroke-linejoin="round"/>
+    <path d="M-60,-100 q60,-30 120,0" stroke="${dark}" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M150,380 Q300,360 280,220 Q270,160 230,180" stroke="${INK}" stroke-width="12" fill="none"/><path d="M150,380 Q300,360 280,220 Q270,160 230,180" stroke="${fur}" stroke-width="30" fill="none" stroke-linecap="round" opacity=".9"/></g>`;
+  return `<g><ellipse cx="0" cy="410" rx="220" ry="36" fill="rgba(0,0,0,.18)"/><path d="M-170,400 Q-200,180 -110,90 Q0,40 110,90 Q200,180 170,400 Z" fill="${fur}" stroke="${INK}" stroke-width="12"/><path d="M-80,400 Q-90,200 0,160 Q90,200 80,400 Z" fill="${belly}"/>
+    <circle cx="0" cy="-10" r="130" fill="${fur}" stroke="${INK}" stroke-width="12"/><path d="M-110,-70 l-10,-120 l90,70 Z M110,-70 l10,-120 l-90,70 Z" fill="${fur}" stroke="${INK}" stroke-width="12" stroke-linejoin="round"/>
+    <path d="M-70,0 q25,-20 50,0 M20,0 q25,-20 50,0" stroke="${INK}" stroke-width="10" fill="none" stroke-linecap="round"/><ellipse cx="0" cy="40" rx="16" ry="10" fill="#e9737a"/><path d="M-30,62 q30,26 60,0" stroke="${INK}" stroke-width="8" fill="none"/></g>`;
+}
+const SHOTS = {
+  1: { cam: [6.5, 1.6, 21], look: [3.4, 4.6, 0], aw: { p: [2.2, .6, 3.75], h: 1.8, view: 'back', state: 'in', fill: .6 } },
+  2: { cam: [2.2, 1.6, 19.5], look: [-2.6, 3.9, 3], aw: { p: [-.6, .6, 3.75], h: 1.8, view: 'back', state: 'out', fill: .4 } },
+  3: { cam: [.6, 3.0, 15.6], look: [-2.4, 1.3, 8.2], aw: { p: [-.75, 0, 9.8], h: 1.15, view: 'front', state: 'in', fill: .8, flip: true }, cat: { p: [-1.5, .45, 8.0], h: .55, pose: 'loaf' } },
+  4: { cam: [0, 1.4, 9.5], look: [0, 6.6, 0], aw: null, cat: null },
+  5: { cam: [0, 1.2, 11], look: [0, 2.2, 0], aw: { p: [-.6, .6, 3.75], h: 1.3, view: 'back', state: 'out', fill: .25 }, cat: { p: [.55, .6, 3.75], h: .85, pose: 'sit', back: true } },
+  6: { cam: [0, 1.2, 11], look: [0, 2.2, 0], aw: { p: [-.6, .6, 3.75], h: 1.3, view: 'front', state: 'happy', fill: .3 }, cat: { p: [.6, .6, 3.75], h: .85, pose: 'sit' } },
+}[SHOT];
+camera.position.set(...SHOTS.cam); camera.lookAt(...SHOTS.look); camera.updateMatrixWorld();
+const billboard = (m, p) => { m.position.set(p[0], p[1] + m.geometry.parameters.height / 2, p[2]); m.quaternion.copy(camera.quaternion); add(m); };
+if (SHOTS.aw) { const a = SHOTS.aw; const m = await sprite(window.awaluz7({ view: a.view, state: a.state, fill: a.fill, pose: 'idle', f: 3, flip: !!a.flip, lively: .8 }), a.h); billboard(m, a.p); }
+if (SHOTS.cat) { const c = SHOTS.cat; const vb = c.pose === 'loaf' ? '-350 -40 700 330' : '-260 -230 520 680'; const m = await sprite(cat(c.pose, c.back), c.h, vb); billboard(m, c.p); }
+renderer.render(scene, camera);
+// ── 2D 疊層：燈籠光暈、香煙、HUD、字幕 ──
+const prj = v => { const p = v.clone().project(camera); return [(p.x + 1) / 2 * VW, (1 - p.y) / 2 * VH, p.z]; };
+const SANS = 'PingFang TC, sans-serif', HUDC = '#8cf0ff', HUDB = 'rgba(8,30,70,.62)';
+const t2 = (x, y, s, size, c = '#fff', a = 'middle', wt = 800, extra = '') => `<text x="${x}" y="${y}" font-family="${SANS}" font-size="${size}" font-weight="${wt}" fill="${c}" text-anchor="${a}" ${extra}>${s}</text>`;
+let o = `<defs><radialGradient id="lg"><stop offset="0" stop-color="#ffe04a" stop-opacity=".85"/><stop offset=".4" stop-color="#ffb04a" stop-opacity=".35"/><stop offset="1" stop-color="#ff8a3a" stop-opacity="0"/></radialGradient>
+  <radialGradient id="sunr" cx=".5" cy="0"><stop offset="0" stop-color="#fff2c8" stop-opacity=".55"/><stop offset="1" stop-color="#fff2c8" stop-opacity="0"/></radialGradient></defs>`;
+LANT.forEach((v, k) => { if (k >= S.lit) return; const [x, y] = prj(v), d = camera.position.distanceTo(v), r = 1400 / d * (SHOT === 5 ? 1.5 : 1); o += `<circle cx="${x}" cy="${y}" r="${r}" fill="url(#lg)"/>`; });
+if (SHOT === 6) o += `<rect width="1080" height="900" fill="url(#sunr)"/>`;
+// 香煙：從爐頂往上，吸氣時往章魚那邊彎、吐氣時直直往上捲
+{ const [x, y, z] = prj(V(-3.6, 2.2, 8.6)); if (z < 1 && SHOT !== 4 && x > -100 && x < 1180) { const inn = S.panel && S.panel[0] === 'in', k = SHOT === 3 ? 1 : .5;
+  for (let j = 0; j < 3; j++) { const dx = inn ? -120 * k : 0, w = 30 + j * 14; o += `<path d="M${x - 20 + j * 20},${y} c${-w},-80 ${w + dx * .5},-160 ${dx * .4},-240 s${-w + dx * .3},-150 ${dx},-260" stroke="#fff" stroke-width="${10 - j * 2}" fill="none" stroke-linecap="round" opacity="${.55 - j * .12}"/>`; } } }
+// 鐘樓上的晨鐘提示（還剩幾口）
+// HUD：上方地點＋右上郵票與燈籠數＋晨鐘倒數；下方呼吸面板（避開 Shorts 底部 20%）
+o += `<g><rect x="36" y="118" width="380" height="54" rx="27" fill="${HUDB}" stroke="${HUDC}" stroke-opacity=".6" stroke-width="2"/><circle cx="66" cy="145" r="8" fill="#7dff9a"/>${t2(84, 156, '01 龍山寺・早晨', 28, '#fff', 'start')}</g>`;
+const done = SHOT === 6;
+o += `<g><rect x="560" y="118" width="484" height="54" rx="27" fill="${HUDB}" stroke="${HUDC}" stroke-opacity=".6" stroke-width="2"/>${t2(586, 156, '燈籠', 24, 'rgba(255,255,255,.8)', 'start')}`;
+for (let k = 0; k < 8; k++) o += `<ellipse cx="${668 + k * 33}" cy="145" rx="11" ry="14" fill="${k < S.lit ? '#ff6a3a' : 'rgba(255,255,255,.1)'}" stroke="${k < S.lit ? '#ffd77a' : 'rgba(140,240,255,.5)'}" stroke-width="2"/>`;
+o += t2(1022, 157, `${S.lit}/8`, 28, '#ffd77a', 'end', 900) + '</g>';
+o += `<g><rect x="560" y="182" width="484" height="46" rx="23" fill="${HUDB}" stroke="${HUDC}" stroke-opacity=".6" stroke-width="2"/>${t2(586, 214, '晨鐘', 22, 'rgba(255,255,255,.8)', 'start')}`;
+for (let k = 0; k < 7; k++) o += `<circle cx="${664 + k * 26}" cy="205" r="9" fill="${k < S.left ? HUDC : 'rgba(255,255,255,.12)'}"/>`;
+o += t2(1022, 214, done ? '鐘響了 · 郵戳 ✓' : `還剩 ${S.left} 口`, 22, done ? '#7dff9a' : HUDC, 'end', 800) + '</g>';
+if (S.panel) { const [ph, st] = S.panel, y0 = 1370;
+  o += `<g><rect x="140" y="${y0}" width="800" height="160" rx="44" fill="${HUDB}" stroke="${HUDC}" stroke-opacity=".7" stroke-width="3"/>`;
+  [['in', 236, '吸', '#7dd3ff'], ['out', 844, '吐', '#ffb86b']].forEach(([k, x, l, c]) => { const on = ph === k; o += `<circle cx="${x}" cy="${y0 + 85}" r="${on ? 56 : 48}" fill="${on ? c : 'rgba(255,255,255,.08)'}" stroke="${c}" stroke-width="4"/>${t2(x, y0 + 98, l, 36, on ? '#1c2540' : c, 'middle', 900)}`; });
+  for (let k = 0; k < 10; k++) { const x = 340 + k * 40 + (k >= 4 ? 20 : 0), lit = ph === 'in' ? k < st : k < 4 + st, col = k < 4 ? '#7dd3ff' : '#ffb86b'; o += `<circle cx="${x}" cy="${y0 + 62}" r="12" fill="${lit ? col : 'rgba(255,255,255,.12)'}" stroke="${col}" stroke-width="2"/>`; }
+  o += `<rect x="330" y="${y0 + 98}" width="420" height="14" rx="7" fill="rgba(255,255,255,.12)"/><rect x="330" y="${y0 + 98}" width="${420 * (ph === 'in' ? st / 4 : 1 - st / 6)}" height="14" rx="7" fill="${ph === 'in' ? '#7dd3ff' : '#ffb86b'}"/>`;
+  o += t2(540, y0 + 150, ph === 'in' ? `吸氣・第 ${st} 步` : `吐氣・第 ${st} 步`, 26, '#fff') + '</g>'; }
+// 字幕（上方）
+const [c1, c2] = S.cap, cy0 = 250; o += `<g><rect x="90" y="${cy0}" width="900" height="${c2 ? 160 : 110}" rx="30" fill="rgba(255,255,255,.93)"/>${t2(540, cy0 + (c2 ? 66 : 76), c1, SHOT === 5 ? 60 : 48, '#2b2150', 'middle', 900)}${c2 ? t2(540, cy0 + 130, c2, 38, '#b8312a', 'middle', 900) : ''}</g>`;
+// 結尾：郵票（灰→彩，裡面多一隻貓）＋郵戳
+if (SHOT === 6) {
+  o += `<defs>${DEFS}</defs><g transform="translate(324,440) scale(.8) rotate(-3,270,230)" style="filter:drop-shadow(6px 12px 10px rgba(0,0,0,.35))"><rect width="540" height="460" fill="${CREAM}"/>`;
+  for (let k = 0; k <= 27; k++) o += `<circle cx="${k * 20}" cy="0" r="9" fill="#e7dcc4"/><circle cx="${k * 20}" cy="460" r="9" fill="#e7dcc4"/>`;
+  for (let k = 0; k <= 23; k++) o += `<circle cx="0" cy="${k * 20}" r="9" fill="#e7dcc4"/><circle cx="540" cy="${k * 20}" r="9" fill="#e7dcc4"/>`;
+  o += `<g transform="translate(30,30) scale(1.6)"><clipPath id="sc"><rect width="300" height="240"/></clipPath><g clip-path="url(#sc)">${ART[0]()}<g transform="translate(232,196) scale(.11)">${cat('sit')}</g></g><rect width="300" height="240" fill="none" stroke="${K}" stroke-width="3"/></g>`;
+  o += t2(40, 446, '01', 28, '#b8312a', 'start', 900) + t2(500, 446, '龍山寺', 28, K, 'end', 800);
+  o += `<g transform="rotate(-14,440,90)" opacity=".9"><circle cx="440" cy="90" r="80" fill="none" stroke="#6b3a6a" stroke-width="6"/>${t2(440, 82, 'TAIPEI', 26, '#6b3a6a', 'middle', 900)}${t2(440, 116, '2026.12', 22, '#6b3a6a', 'middle', 800)}</g></g>`;
+}
+o += `<rect x="24" y="1840" width="300" height="50" rx="10" fill="rgba(20,18,40,.75)"/>${t2(174, 1874, `分鏡 ${SHOT}/6`, 24, '#f6dfa8', 'middle', 700)}`;
+document.getElementById('ov').innerHTML = o;
+window.ready = true;
+</script></body></html>

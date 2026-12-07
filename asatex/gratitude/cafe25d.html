@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>感恩呼吸EP02分鏡</title>
+<style>
+  html, body { margin: 0; background: #1b1714; }
+  #wrap { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+  #wrap canvas, #wrap svg { position: absolute; left: 0; top: 0; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="bg" width="1080" height="1920"></canvas>
+  <svg id="oc" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <canvas id="fg" width="1080" height="1920"></canvas>
+  <svg id="top" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+</div>
+<!-- 感恩呼吸 EP02 商業篇〈章魚開一家小咖啡店〉—— 靜態分鏡（剪紙風，同 EP01 管線）
+     環境＝vendor/core.js＋cutpaper.js（animate skill，MIT）；章魚＝品牌/角色標準/awaluz7.js（不改）。?shot=0..11 -->
+<script>
+const FPS = 24, W = 1080, H = 1920;
+const SAFE = { top: 240, bottom: 420, right: 140 };
+const HAND = '"Hiragino Maru Gothic ProN", "Chalkboard SE", "PingFang TC", sans-serif';
+const CX = 470;
+</script>
+<script src="vendor/core.js"></script>
+<script src="vendor/cutpaper.js"></script>
+<script src="../品牌/角色標準/awaluz7.js"></script>
+<script src="../品牌/角色標準/family.js"></script>
+<script>
+"use strict";
+const V_Q = new URLSearchParams(location.search), SHOT = +(V_Q.get('shot') ?? 0);
+const V_BG = document.getElementById('bg').getContext('2d'), V_FG = document.getElementById('fg').getContext('2d'), V_OC = document.getElementById('oc');
+const LAWS = [
+  { n: '①', name: '波動共振', wall: '#f3e2c4', wall2: '#ead3ad', sky: '#f8cfb0' },
+  { n: '②', name: '因果循環', wall: '#d9ebe0', wall2: '#c5dfcf', sky: '#cfe2ee' },
+  { n: '③', name: '陰陽平衡', wall: '#e6dcef', wall2: '#d6c8e6', sky: '#bfe0f0' },
+  { n: '④', name: '萬物一體', wall: '#f4e0c6', wall2: '#e9cda8', sky: '#bfe6d2' },
+  { n: '⑤', name: '順應自然', wall: '#f8d6b0', wall2: '#f0c08e', sky: '#f4a878' },
+];
+const SHOTS = [
+  { k: 'title' },
+  { law: 0, io: 'in',  cap: '吸 4 · 聽店裡的聲音' },
+  { law: 0, io: 'out', cap: '吐 6 · 謝謝客人', thanks: ['謝謝客人'] },
+  { law: 1, io: 'in',  cap: '吸 4 · 用心做一杯咖啡' },
+  { law: 1, io: 'out', cap: '吐 6 · 說謝謝，遞出去', thanks: ['謝謝這杯咖啡'] },
+  { law: 2, io: 'in',  cap: '吸 4 · 看見忙碌，也看見空檔' },
+  { law: 2, io: 'out', cap: '吐 6 · 謝謝忙碌，也謝謝空檔', thanks: ['謝謝忙碌', '謝謝空檔'] },
+  { law: 3, io: 'in',  cap: '吸 4 · 擦桌子、準備原料' },
+  { law: 3, io: 'out', cap: '吐 6 · 謝謝每一位夥伴', thanks: ['謝謝夥伴'] },
+  { law: 4, io: 'in',  cap: '吸 4 · 喝一口水，翻牌休息' },
+  { law: 4, io: 'out', cap: '吐 6 · 謝謝自己、一切、因緣聚合', thanks: ['謝謝自己', '謝謝一切', '謝謝因緣聚合'] },
+  { k: 'card' },
+];
+const S = SHOTS[SHOT] || SHOTS[0];
+TT = 1.3 + SHOT * 0.37; B = SHOT * 3; F = B * 2;
+const NCARD = [0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 10][SHOT];
+const CARDS = [['好喝！', '#fff6c8'], ['謝謝你記得我', '#ffd9e4'], ['拉花好可愛', '#d9f0ff'], ['下雨天來剛好', '#e4f5d6'], ['店裡好溫暖', '#fff6c8'], ['帶朋友來了！', '#ffd9e4'], ['下次見 :)', '#d9f0ff'], ['謝謝你的笑容', '#e4f5d6'], ['今天也辛苦了', '#fff6c8'], ['謝謝自己 —章魚', '#ffe2b8']];
+let V_oc = [], V_top = [];
+const CT = 1150;                         // 吧台檯面
+
+/* ── 共用 ── */
+function g_sun(x, y, r, c = '#f6cf55') { for (let i = 0; i < 12; i++) { const a = i / 12 * TAU; cut(capsulePts(x + Math.cos(a) * r * 1.15, y + Math.sin(a) * r * 1.15, x + Math.cos(a) * r * 1.55, y + Math.sin(a) * r * 1.55, r * 0.22), '#f3b84a', { key: 'ray' + i, sb: 5, sy: 3, tear: 0.6, grain: 0.4 }); } cut(ellipsePts(x, y, r, r, 0, 40), c, { key: 'sun', crayon: '#e9a93a', crAl: 0.35 }); }
+function g_moon(x, y, r, bg) { cut(ellipsePts(x, y, r, r, 0, 36), '#f6efc9', { key: 'moon' }); cut(ellipsePts(x + r * 0.45, y - r * 0.2, r * 0.85, r * 0.85, 0, 30), bg, { key: 'moonc', shadow: false, grain: 0.4, shade: false }); }
+function g_cloud(x, y, s, key) { cut(ellipsePts(x, y, 110 * s, 46 * s, 0, 24), '#fbf6ea', { key: key + 'a', sb: 8, grain: 0.4 }); cut(ellipsePts(x - 40 * s, y - 30 * s, 60 * s, 46 * s, 0, 20), '#fbf6ea', { key: key + 'b', shadow: false, grain: 0.4 }); cut(ellipsePts(x + 34 * s, y - 36 * s, 54 * s, 44 * s, 0, 20), '#fbf6ea', { key: key + 'c', shadow: false, grain: 0.4 }); }
+function g_glowDots(x0, y0, x1, y1, n, key) { const R = RNG('gd', key); ctx.save(); ctx.shadowColor = 'rgba(255,230,120,0.95)'; ctx.shadowBlur = 18; for (let i = 0; i < n; i++) { const u = (i + 0.5) / n, x = lerp(x0, x1, u) + Math.sin(u * 9 + R.f()) * 26, y = lerp(y0, y1, u) - Math.sin(u * Math.PI) * 110 + R.n(12); sparkle(x, y, 9 + 10 * Math.sin(u * Math.PI), '#fff3b0'); } ctx.restore(); }
+function g_thanks(str, x, y, size = 56, r = -0.04) { const w = handW(str, size); x = clamp(x, w / 2 + 70, W - SAFE.right - w / 2 - 20); tag(str, x, y, size, { rot: r, fill: '#fff8e6' }); ctx.save(); ctx.shadowColor = 'rgba(255,200,90,0.9)'; ctx.shadowBlur = 20; sparkle(x + w / 2 + 30, y - size * 0.7, 16, '#ffe27a'); ctx.restore(); }
+function octo(st, x, headY, s, extra = {}) { V_oc.push(`<g style="filter:drop-shadow(4px 10px 8px rgba(35,20,10,.35))">` + awaluz7({ state: st, x, y: headY, s, f: TT * 30, fill: st === 'in' ? 0.85 : st === 'out' ? 0.3 : 0.5, lively: 0.6, ...extra }) + '</g>'); }
+
+/* ── 咖啡店 ── */
+function g_window(L, split) {           // 牆上的大窗：看得到天空
+  const x0 = 330, y0 = 330, w = 420, h = 360;
+  cut(rect(x0 - 22, y0 - 22, w + 44, h + 44, 10), '#c08048', { key: 'winframe', pat: pat.grainWood('rgba(90,50,20,0.25)') });
+  ctx.save(); ctx.beginPath(); ctx.rect(x0, y0, w, h); ctx.clip();
+  ctx.fillStyle = L.sky; ctx.fillRect(x0, y0, w, h);
+  if (split) { cut([[x0 + w * 0.55, y0 - 10], [x0 + w + 10, y0 - 10], [x0 + w + 10, y0 + h + 10], [x0 + w * 0.38, y0 + h + 10]], '#26315f', { key: 'wnight', shadow: false, tear: 2, grain: 0.4, shade: false }); const R = RNG('ws'); for (let i = 0; i < 14; i++) sparkle(R.r(x0 + w * 0.6, x0 + w - 10), R.r(y0 + 10, y0 + h * 0.6), R.r(4, 8), '#fff6c8'); g_sun(x0 + 100, y0 + 110, 50); g_moon(x0 + w - 90, y0 + 90, 40, '#26315f'); }
+  else { g_sun(x0 + w - 110, y0 + (L === LAWS[4] ? 250 : 110), 52, L === LAWS[4] ? '#f7a04a' : '#f6cf55'); g_cloud(x0 + 120, y0 + 120, 0.7, 'wc1'); }
+  cut([[x0 - 10, y0 + h - 70], [x0 + 120, y0 + h - 130], [x0 + 260, y0 + h - 90], [x0 + w + 10, y0 + h - 140], [x0 + w + 10, y0 + h + 10], [x0 - 10, y0 + h + 10]], split ? '#4f7f74' : '#8cc084', { key: 'whill' });
+  ctx.restore();
+  cut(rect(x0 + w / 2 - 6, y0, 12, h, 2), '#dba26a', { key: 'wbar1', sb: 3 }); cut(rect(x0, y0 + h / 2 - 6, w, 12, 2), '#dba26a', { key: 'wbar2', sb: 3 });
+  cut(rect(x0 - 40, y0 + h + 18, w + 80, 26, 6), '#dba26a', { key: 'sill', sb: 6 });
+  plant(x0 + 40, y0 + h - 20, 0.45, '#f3a3bf', 'wp1'); plant(x0 + w - 40, y0 + h - 20, 0.45, '#4c6fb5', 'wp2');
+}
+function g_menu(en) {
+  cut(rect(50, 340, 240, 380, 10), '#3d5a4a', { key: 'menu', crayon: '#2f4a3c', crAl: 0.3 });
+  cut(rect(40, 330, 260, 18, 4), '#c08048', { key: 'menuT', sb: 3 });
+  const items = en ? ['MENU', 'Latte', 'Americano', 'Cocoa', 'Toast'] : ['菜單', '拿鐵', '美式', '熱可可', '吐司'];
+  items.forEach((s, i) => handText(s, 76, 400 + i * 66, i ? 34 : 40, i ? '#f3ead6' : '#f6cf55', { key: 'mi' + i }));
+  for (let i = 1; i < 5; i++) handText(['60', '50', '55', '40'][i - 1], 230, 400 + i * 66, 30, '#f3ead6', { key: 'mp' + i });
+}
+function g_door(open, closedSign) {
+  cut(rect(830, 480, 210, 680, 8), '#a8773f', { key: 'door', pat: pat.grainWood('rgba(90,50,20,0.25)') });
+  cut(rect(860, 520, 150, 220, 6), '#cfe2ee', { key: 'doorwin', shadow: false });
+  dot(1000, 860, 10, '#f6cf55');
+  ink([[935, 470], [935, 440]], { w: 3, color: PAL.ink, key: 'bellstr', amt: 0.2 });
+  cut([[915, 440], [955, 440], [962, 480], [908, 480]], '#f6cf55', { key: 'bell', sb: 4 }); dot(935, 486, 7, '#d9a441');
+  const sg = closedSign ? '休息中' : '營業中';
+  cut(rect(870, 760, 130, 60, 6), closedSign ? '#f3a3bf' : '#a9d9c6', { key: 'sign' + sg, sb: 5 });
+  handText(sg, 935 - handW(sg, 30) / 2, 802, 30, PAL.ink, { key: 'sgt' });
+}
+function g_lights(on) {
+  const P = []; for (let x = 20; x <= 1060; x += 20) P.push([x, 270 + Math.sin(x / 1040 * Math.PI) * 50]);
+  ink(P, { w: 3, color: '#4a4550', key: 'wire', amt: 0.5 });
+  for (let i = 0; i < 12; i++) { const x = 60 + i * 88, y = 270 + Math.sin(x / 1040 * Math.PI) * 50 + 16; if (on) { ctx.save(); ctx.shadowColor = 'rgba(255,220,120,1)'; ctx.shadowBlur = 30; } cut(ellipsePts(x, y, 11, 15, 0, 12), on ? '#fff1a8' : ['#f6cf55', '#f3a3bf', '#a9d9c6'][i % 3], { key: 'bulb' + i, shadow: !on, grain: false }); if (on) ctx.restore(); }
+}
+function g_shelf() {
+  cut(rect(330, 760, 420, 20, 4), '#c08048', { key: 'shelf', sb: 6 });
+  [['#f3a3bf', 380], ['#a9d9c6', 450], ['#f6cf55', 520], ['#8c7ad8', 590], ['#4c6fb5', 660]].forEach(([c, x], i) => mug(x, 700, 0.5, c, 'sm' + i, false));
+}
+function g_machine(x, y, steam) {
+  cut(rect(x - 90, y - 170, 180, 170, 18), '#c8564a', { key: 'mach', pat: pat.stripes('rgba(255,255,255,0.12)', 8, 26) });
+  cut(rect(x - 100, y - 190, 200, 30, 8), '#8a8590', { key: 'machT', sb: 4 });
+  cut(rect(x - 30, y - 110, 60, 30, 6), '#4a4550', { key: 'group', sb: 4 });
+  dot(x - 50, y - 140, 12, '#f3ead6'); dot(x + 50, y - 140, 12, '#f3ead6');
+  if (steam) for (let i = 0; i < 2; i++) { const P = []; for (let k = 0; k <= 8; k++) P.push([x + 60 + i * 20 + Math.sin(k * 0.9 + i) * 8, y - 200 - k * 12]); ink(P, { w: 5, color: 'rgba(255,255,255,0.8)', key: 'ms' + i, amt: 0.8 }); }
+}
+function g_cork(n, en) {
+  cut(rect(30, 1500, 1020, 400, 10), '#a8773f', { key: 'corkF', sb: 10 });
+  cut(rect(48, 1518, 984, 364, 6), '#d4a06a', { key: 'cork', shadow: false, pat: pat.dots('rgba(120,70,30,0.25)', 2.5, 12) });
+  const title = en ? 'Thank-you wall' : '感謝牆';
+  tag(title, 540, 1520, 34, { rot: 0.01 });
+  for (let i = 0; i < n; i++) {
+    const r = Math.floor(i / 5), c = i % 5, x = 140 + c * 200, y = 1640 + r * 160, R = RNG('card', i), a = R.n(0.08);
+    const [txt, col] = CARDS[i];
+    ctx.save(); ctx.translate(x, y); ctx.rotate(a);
+    cut(rect(-94, -64, 188, 128, 4), col, { key: 'cd' + i, sb: 6, tear: 1.2 });
+    let sz = 32; while (handW(txt, sz) > 168) sz -= 2; handText(txt, -handW(txt, sz) / 2, 10, sz, i === 9 ? '#c4542e' : PAL.ink, { key: 'ct' + i });
+    if (i === 9) { ctx.save(); ctx.shadowColor = 'rgba(255,200,90,0.9)'; ctx.shadowBlur = 16; sparkle(70, -40, 12, '#ffe27a'); ctx.restore(); }
+    dot(0, -50, 9, ['#e0503c', '#4c6fb5', '#5aa05a', '#f6cf55'][i % 4]); dot(-2, -52, 3, 'rgba(255,255,255,0.7)');
+    ctx.restore();
+  }
+}
+function g_cupCoffee(x, y, s, key, art) {
+  cut([[x - 46 * s, y - 40 * s], [x + 46 * s, y - 40 * s], [x + 36 * s, y + 40 * s], [x - 36 * s, y + 40 * s]], '#fbf6ea', { key, sb: 6 });
+  cut(ellipsePts(x + 52 * s, y - 4 * s, 16 * s, 20 * s, 0, 14), '#fbf6ea', { key: key + 'h', sb: 3 });
+  cut(ellipsePts(x, y - 38 * s, 42 * s, 10 * s, 0, 18), '#8a5a3a', { key: key + 'c', shadow: false, grain: false });
+  if (art) { ctx.fillStyle = '#f3ead6'; ctx.beginPath(); ctx.ellipse(x - 7 * s, y - 40 * s, 9 * s, 5 * s, 0.5, 0, TAU); ctx.ellipse(x + 7 * s, y - 40 * s, 9 * s, 5 * s, -0.5, 0, TAU); ctx.fill(); }
+  for (let i = 0; i < 2; i++) { const P = []; for (let k = 0; k <= 6; k++) P.push([x - 12 * s + i * 24 * s + Math.sin(k + i) * 6 * s, y - 56 * s - k * 12 * s]); ink(P, { w: 4 * s, color: 'rgba(255,255,255,0.85)', key: key + 'st' + i, amt: 0.6 }); }
+}
+function g_glass(x, y, s, key) { cut([[x - 30 * s, y - 46 * s], [x + 30 * s, y - 46 * s], [x + 24 * s, y + 40 * s], [x - 24 * s, y + 40 * s]], '#cfe2ee', { key, sb: 6 }); cut(rect(x - 26 * s, y - 10 * s, 52 * s, 46 * s, 4), '#a9d9f0', { key: key + 'w', shadow: false, grain: false }); }
+
+/* ── HUD ── */
+function g_hud(s) {
+  const L = LAWS[s.law];
+  tag(`${L.n} ${L.name}`, 80 + handW(`${L.n} ${L.name}`, 54) / 2 + 26, SAFE.top + 70, 54, { rot: -0.035 });
+  const x = 840, y = SAFE.top + 90, r = 86, inh = s.io === 'in', u = inh ? 0.62 : 0.55;
+  cut(ellipsePts(x, y, r, r, 0, 36), '#fbf6ea', { key: 'ring', sb: 10 });
+  ctx.lineCap = 'round'; ctx.lineWidth = 14; ctx.strokeStyle = 'rgba(42,29,24,0.12)'; ctx.beginPath(); ctx.arc(x, y, r - 20, 0, TAU); ctx.stroke();
+  ctx.strokeStyle = inh ? '#3f9f9a' : '#e9a93a'; ctx.beginPath(); ctx.arc(x, y, r - 20, -Math.PI / 2, -Math.PI / 2 + TAU * u); ctx.stroke();
+  const big = inh ? '吸' : '吐', num = inh ? '4' : '6';
+  handText(big, x - handW(big, 50) / 2, y + 4, 50, PAL.ink, { key: 'rb' }); handText(num, x - handW(num, 30) / 2, y + 44, 30, 'rgba(42,29,24,0.7)', { key: 'rn' });
+  tag(s.cap, CX, H - SAFE.bottom - 40, 48, { rot: 0.012, tape: false, fill: inh ? '#e3f3ee' : '#fff1d6' });
+}
+
+/* ── 斜吧台（照參考照：吧台斜放，店員在後面面向客人，客人坐高腳椅背對鏡頭）── */
+const CB = [[40, 930], [1100, 1070]], CF = [[40, 1010], [1100, 1170]];      // 檯面後緣／前緣
+const cbY = x => lerp(CB[0][1], CB[1][1], (x - 40) / 1060), cfY = x => lerp(CF[0][1], CF[1][1], (x - 40) / 1060);
+function g_counter() {
+  cut([[40, CF[0][1]], [1100, CF[1][1]], [1100, 1400], [40, 1240]], '#6f8fa6', { key: 'cface', sb: 14, sy: 8, pat: pat.dots('rgba(255,255,255,0.10)', 2.5, 16), crayon: '#5a7890', crAl: 0.3 });
+  ink([[40, 1236], [1100, 1396]], { w: 10, color: '#3f5a70', key: 'kick', amt: 0.6 });
+  cut([CB[0], CB[1], CF[1], CF[0]], '#7a4a2e', { key: 'ctop', sb: 8, sy: 5, pat: pat.grainWood('rgba(255,220,170,0.16)') });
+  cut([[40, CF[0][1] - 4], [1100, CF[1][1] - 4], [1100, CF[1][1] + 14], [40, CF[0][1] + 14]], '#f3ead6', { key: 'cedge', sb: 4, sy: 3, grain: 0.3 });
+  ctx.save(); ctx.translate(880, cfY(880) + 120); ctx.transform(1, 0.151, 0, 1, 0, 0);
+  cut(rect(-170, -46, 340, 92, 12), '#26315f', { key: 'csign', sb: 6 });
+  const nm = V_EN ? 'Octo Café' : '章魚咖啡 · Octo Café'; handText(nm, -handW(nm, 40) / 2, 14, 40, '#f6cf55', { key: 'csn' });
+  ctx.restore();
+}
+function g_floor() { cut(rect(-20, 870, W + 40, 680, 0), '#c99a64', { key: 'floor', shadow: false, tear: 0, pat: pat.stripes('rgba(120,70,30,0.18)', 4, 70, 0.5), grain: 0.6 }); cut(rect(-20, 862, W + 40, 22, 0), '#8a5a3a', { key: 'skirting', sb: 4 }); }
+function g_stool(x, y) { for (const d of [-26, 26]) cut(rect(x + d - 6, y, 12, 1470 - y, 3), '#4a4550', { key: 'sl' + x + d, sb: 3, grain: false }); cut(rect(x - 34, y + 120, 68, 10, 3), '#4a4550', { key: 'sr' + x, shadow: false, grain: false }); cut(ellipsePts(x, y, 62, 18, 0, 20), '#e0503c', { key: 'ss' + x, sb: 6 }); }
+function g_table(x, y) { cut(rect(x - 8, y, 16, 1470 - y, 3), '#4a4550', { key: 'tl' + x, sb: 3, grain: false }); cut(ellipsePts(x, y, 110, 26, 0, 24), '#f3ead6', { key: 'tt' + x, sb: 8 }); }
+/* 家族：Calmar4 淺藍小烏賊、Sereno6 淺紫軟絲、Aire8 淡綠小卷、小扇貝（品牌/角色標準/family.js） */
+function fam(who, x, y, s, o = {}) { (o.top ? V_top : V_oc).push(`<g style="filter:drop-shadow(3px 8px 6px rgba(35,20,10,.3))">` + aw7family({ who, x, y, s, f: TT * 30, fill: o.fill ?? 0.5, state: o.state ?? 'ready', back: !!o.back, lively: 1 }) + '</g>'); }
+function heart(x, y, s, key) { cut([[x, y + 22 * s], [x - 26 * s, y - 2 * s], [x - 22 * s, y - 20 * s], [x - 8 * s, y - 22 * s], [x, y - 12 * s], [x + 8 * s, y - 22 * s], [x + 22 * s, y - 20 * s], [x + 26 * s, y - 2 * s]], '#f37a9a', { key, sb: 4, grain: false }); }
+
+/* ── 店內 ── */
+function shop(L, o = {}) {
+  ctx.fillStyle = L.wall; ctx.fillRect(0, 0, W, H);
+  cut(rect(-20, 0, W + 40, 880, 0), L.wall, { key: 'wall', shadow: false, tear: 0, pat: pat.stripes(L.wall2, 14, 60), grain: 0.6, shade: false });
+  g_lights(o.lightsOn); g_menu(V_EN); g_window(L, o.split); g_shelf(); g_door(false, o.closed); clock(780, 470, 46, o.closed ? 6 : 10, 10, 'ck0');
+  g_floor();
+}
+const V_EN = false;
+function draw() {
+  const L = LAWS[S.law ?? 0];
+  ctx = V_BG;
+  if (S.k === 'card') {
+    shop(LAWS[4], { lightsOn: true, closed: true });
+    ctx = V_FG; g_counter(); g_cork(10);
+    cut(rect(150, 330, 780, 1020, 30), 'rgba(38,49,95,0.94)', { key: 'cardbg', tear: 2 });
+    ctx = V_BG;
+    V_oc.push(`<image href="../品牌/logo-simple-color-whitevisor.svg" x="300" y="380" width="480" height="480"/>`);
+    // 片尾卡在 FG 上面要蓋住吧台，所以卡底改畫在 FG、logo 用第二層 SVG
+    ctx = V_FG;
+    handText('FeelFul', 540 - handW('FeelFul', 96, 700) / 2, 960, 96, '#fff', { weight: 700, key: 'ff' });
+    handText('深呼吸，用遊戲學習', 540 - handW('深呼吸，用遊戲學習', 46) / 2, 1040, 46, '#d8f6ff', { key: 'c1' });
+    const cb = '感恩呼吸 EP02 · 章魚開一家小咖啡店'; handText(cb, 540 - handW(cb, 34) / 2, 1110, 34, '#aee6ff', { key: 'c2' });
+    tag('你今天想謝謝誰？留言告訴我', 540, 1250, 46, { rot: -0.02, fill: '#fff8e6' });
+    V_top.push(`<image href="../品牌/logo-simple-color-whitevisor.svg" x="300" y="380" width="480" height="480"/>`); V_oc.pop();
+    return;
+  }
+  if (S.law === 3 && S.io === 'out') return drawNet();
+  const law = S.law ?? 0, inh = S.io === 'in', title = S.k === 'title';
+  shop(L, { split: law === 2, lightsOn: law === 0 && !inh || law === 4 && !inh, closed: law === 4 });
+  const hx = 720, headY = 870, s7 = 0.45;
+  const open = law <= 2 || title;
+  // 後面小圓桌：Sereno6（看得到臉）
+  // 店長 Awaluz7：吧台後面、面向客人
+  const st = title ? 'happy' : inh ? 'in' : 'out';
+  octo(st, hx, headY, s7, { pose: title ? 'wave' : law === 1 ? (inh ? 'wave' : 'push') : law === 3 ? 'push' : inh ? 'stretch' : 'idle', flip: law === 1 && !inh });
+  ctx = V_FG;
+  g_counter(); g_machine(990, cfY(990) - 40, law === 1 && inh || title); g_cork(NCARD);
+  fam('scallop', 980, cbY(980) + 40, 0.15, { state: law === 4 ? 'out' : 'ready', top: true });
+  // 高腳椅＋客人背影（吧台前面）
+  const seats = [130, 360, 590];
+  seats.forEach(x => g_stool(x, 1265));
+  if (open) {
+    // 客人一個一個變多：片頭／①／② 只有 Sereno6；② 吐 Calmar4 帶著來到門口；③ 尖峰三位坐滿
+    fam('sereno', 130, 1175, 0.28, { top: true, state: law === 0 && !inh || law === 1 && !inh ? 'out' : inh ? 'in' : 'ready' });   // 吧台尾端、看得到臉
+    if (law === 1 && !inh) fam('calmar', 950, 700, 0.2, { state: 'in' });
+    if (law === 2) { fam('calmar', 360, 1180, 0.3, { back: true, top: true }); fam('aire', 590, 1185, 0.3, { back: true, top: true }); }
+  }
+  if (title) {
+    tag('感恩呼吸', 540, 470, 120, { rot: -0.03, fill: '#fff8e6' }); tag('EP02 商業篇', 300, 610, 50, { rot: 0.03, fill: '#ffe2b8' });
+    tag('章魚開一家小咖啡店', 600, 700, 66, { rot: 0.02 });
+    tag('吸 4 · 吐 6　每吐一口，謝一個人', CX, H - SAFE.bottom - 40, 44, { rot: 0.01, tape: false, fill: '#fff1d6' });
+    return;
+  }
+  if (law === 0) {
+    if (inh) {
+      for (let i = 0; i < 3; i++) ink(arcPts(950, 390, 30 + i * 22, 0.2, 1.6, 12), { w: 4, color: 'rgba(42,29,24,0.55)', key: 'bs' + i, amt: 0.5 });
+      tag('叮鈴', 880, 330, 38, { rot: 0.05 }); tag('嗡嗡', 990, 900, 36, { rot: -0.04 }); tag('哈哈', 240, 1000, 36, { rot: 0.03 });
+    } else {
+      ctx.save(); ctx.shadowColor = 'rgba(255,214,120,0.9)'; ctx.shadowBlur = 60; cut(ellipsePts(170, 1120, 220, 130, 0, 30), 'rgba(255,214,120,0.22)', { key: 'warm', shadow: false, grain: false, shade: false }); ctx.restore();
+      heart(80, 1000, 0.9, 'h1'); heart(190, 980, 0.7, 'h2');
+      g_glowDots(hx - 60, headY + 40, 190, 1050, 8, 'l0'); g_thanks(S.thanks[0], 380, 780);
+    }
+  }
+  if (law === 1) {
+    if (inh) g_cupCoffee(hx + 190, headY - 60, 1.1, 'cupUp', true);
+    else { g_cupCoffee(240, cbY(240) + 40, 0.9, 'cupGive', true); heart(110, 990, 0.9, 'h1'); g_glowDots(hx - 40, headY + 40, 250, cbY(240), 7, 'l1'); g_thanks(S.thanks[0], 420, 760, 54, -0.04); tag('她的朋友也來了', 950, 560, 32, { rot: 0.04 }); }
+  }
+  if (law === 2) {
+    for (let i = 0; i < 5; i++) g_cupCoffee(260 + i * 95, cbY(260 + i * 95) + 30, 0.6, 'rush' + i, i % 2 === 0);   // 尖峰：吧台排滿杯子
+    for (let i = 0; i < 4; i++) { cut(rect(860 + i * 44, 980 - i * 6, 40, 70, 2), '#fbf6ea', { key: 'tk' + i, sb: 3 }); }   // 點單
+    tag('尖峰', 450, 960, 40, { rot: -0.05, fill: '#ffe2b8' }); tag('空檔', 640, 420, 40, { rot: 0.04, fill: '#d9e2f6' });
+    if (!inh) { g_glowDots(hx - 60, headY + 40, 450, 980, 6, 'l2a'); g_glowDots(hx, headY - 40, 620, 470, 6, 'l2b'); g_thanks(S.thanks[0], 300, 780, 50, -0.05); g_thanks(S.thanks[1], 700, 300 + 380, 50, 0.04); }
+  }
+  if (law === 3) {
+    cut(rect(hx - 250, cbY(hx - 250) + 10, 120, 40, 8), '#a9d9c6', { key: 'cloth', sb: 4, pat: pat.gingham('rgba(255,255,255,0.4)', 8) });
+    ctx.save(); ctx.shadowColor = 'rgba(255,255,255,1)'; ctx.shadowBlur = 12; for (let i = 0; i < 6; i++) sparkle(260 + i * 70, cbY(260 + i * 70) + 30 - (i % 2) * 14, 12, '#ffffff'); ctx.restore();
+    cut(rect(180, cbY(180) - 70, 150, 100, 6), '#c08048', { key: 'beanbox', pat: pat.grainWood('rgba(90,50,20,0.25)') }); handText('BEANS', 200, cbY(180) - 10, 30, '#3a2a22', { key: 'bb' });
+    cut(rect(350, cbY(350) - 110, 56, 140, 14), '#fbf6ea', { key: 'milk', sb: 5 }); cut(rect(350, cbY(350) - 70, 56, 36, 0), '#4c6fb5', { key: 'milkL', shadow: false, grain: false });
+  }
+  if (law === 4) {
+    if (inh) g_glass(hx + 150, headY + 100, 1.2, 'glass');
+    else {
+      ctx.save(); ctx.globalAlpha = 0.18; ctx.fillStyle = '#ff9a5c'; ctx.beginPath(); ctx.moveTo(300, 640); ctx.lineTo(700, 640); ctx.lineTo(1000, 1450); ctx.lineTo(100, 1450); ctx.fill(); ctx.restore();
+      g_glass(hx + 200, cbY(hx + 200) + 10, 1.0, 'glass');
+      g_glowDots(hx, headY - 60, 560, 460, 7, 'l4a');
+      g_thanks(S.thanks[0], 300, 760, 50, -0.04); g_thanks(S.thanks[1], 860, 300 + 330, 50, 0.04); g_thanks(S.thanks[2], 360, 1000, 50, 0.02);
+    }
+  }
+  g_hud(S);
+}
+
+/* ── ④ 吐：鏡頭拉遠，金色的線把夥伴連起來 ── */
+function drawNet() {
+  const L = LAWS[3];
+  ctx.fillStyle = L.sky; ctx.fillRect(0, 0, W, H);
+  cut(rect(-20, 1080, W + 40, 900, 0), '#a9d9a0', { key: 'ground', shadow: false, tear: 2, pat: pat.dots('rgba(255,255,255,0.18)', 3, 26) });
+  cut([[-40, 760], [220, 560], [420, 720], [600, 600], [W + 40, 740], [W + 40, 1100], [-40, 1100]], '#8cc084', { key: 'nh', pat: pat.stripes('rgba(255,255,255,0.10)', 10, 34, -0.5) });
+  g_sun(880, 420, 56); g_cloud(260, 420, 0.8, 'nc1');
+  const N = {
+    farm: [210, 640], roast: [850, 690], cafe: [540, 960], truck: [210, 1180], bakery: [870, 1180], staff: [400, 1290], home1: [160, 1620], home2: [540, 1720], home3: [900, 1620],
+  };
+  const LINKS = [['farm', 'roast'], ['roast', 'truck'], ['farm', 'cafe'], ['roast', 'cafe'], ['truck', 'cafe'], ['bakery', 'cafe'], ['staff', 'cafe'], ['cafe', 'home1'], ['cafe', 'home2'], ['cafe', 'home3'], ['bakery', 'home3'], ['truck', 'bakery'], ['staff', 'home1'], ['home1', 'home2'], ['home2', 'home3']];
+  ctx.save(); ctx.shadowColor = 'rgba(255,240,170,0.95)'; ctx.shadowBlur = 18;
+  LINKS.forEach(([a, b], i) => { const A = N[a], Bp = N[b], m = [(A[0] + Bp[0]) / 2 + (i % 2 ? 30 : -30), (A[1] + Bp[1]) / 2 - 30]; ink([A, m, Bp], { w: 4, color: 'rgba(255,236,160,0.95)', key: 'ln' + i, amt: 1.5 }); for (let k = 1; k < 4; k++) { const u = k / 4; sparkle(lerp(lerp(A[0], m[0], u), lerp(m[0], Bp[0], u), u), lerp(lerp(A[1], m[1], u), lerp(m[1], Bp[1], u), u), 8, '#fff4c0'); } });
+  ctx.restore();
+  // 咖啡農：小山坡＋咖啡樹（紅果）
+  cut([[90, 700], [210, 560], [330, 700]], '#6aae62', { key: 'farmhill' });
+  for (let i = 0; i < 3; i++) { const x = 150 + i * 60, y = 680; cut(ellipsePts(x, y - 30, 26, 34, 0, 16), '#3d7c46', { key: 'ct' + i, sb: 3 }); for (let k = 0; k < 4; k++) dot(x - 10 + (k % 2) * 18, y - 40 + Math.floor(k / 2) * 20, 5, '#e0503c'); }
+  // 烘豆廠：房子＋煙囪
+  cut(rect(770, 620, 160, 120, 6), '#c8564a', { key: 'roastH', pat: pat.lines('rgba(0,0,0,0.12)', 18) }); cut([[760, 625], [850, 560], [940, 625]], '#8a5a3a', { key: 'roastR' }); cut(rect(895, 540, 26, 70, 3), '#8a8590', { key: 'chim' });
+  for (let i = 0; i < 3; i++) cut(ellipsePts(915 + i * 16, 515 - i * 26, 16 + i * 4, 12 + i * 3, 0, 12), '#efe5cf', { key: 'smk' + i, shadow: false, grain: 0.4 });
+  // 咖啡店（小）
+  cut(rect(450, 880, 180, 140, 8), '#f3e2c4', { key: 'cafeS', pat: pat.stripes('#ead3ad', 8, 30) }); cut([[430, 885], [540, 820], [650, 885]], '#e0503c', { key: 'cafeR', pat: pat.stripes('rgba(255,255,255,0.5)', 14, 36) });
+  cut(rect(470, 930, 60, 60, 4), '#cfe2ee', { key: 'cafeW', shadow: false }); cut(rect(560, 930, 50, 90, 4), '#a8773f', { key: 'cafeD', shadow: false });
+  // 送貨（腳踏車）
+  for (const dx of [-40, 40]) { ink(arcPts(N.truck[0] + dx, N.truck[1] + 20, 28, 0, TAU, 20), { w: 5, color: PAL.ink, key: 'wh' + dx, amt: 0.3 }); }
+  cut(rect(N.truck[0] - 50, N.truck[1] - 50, 70, 50, 4), '#d9a441', { key: 'crate', sb: 4 }); ink([[N.truck[0] - 40, N.truck[1] + 20], [N.truck[0], N.truck[1] - 10], [N.truck[0] + 40, N.truck[1] + 20]], { w: 5, color: '#4c6fb5', key: 'frame', amt: 0.3 });
+  // 麵包店
+  cut(rect(800, 1110, 150, 110, 6), '#f6cf55', { key: 'bak', pat: pat.dots('rgba(255,255,255,0.4)', 4, 18) }); cut(ellipsePts(875, 1100, 90, 26, 0, 20), '#f3a3bf', { key: 'bakA', pat: pat.stripes('rgba(255,255,255,0.5)', 12, 30) });
+  // 店員＋客人家
+  fam('scallop', N.staff[0], N.staff[1] - 40, 0.2, { state: 'ready' });
+  [N.home1, N.home2, N.home3].forEach(([x, y], i) => { cut(rect(x - 60, y - 60, 120, 100, 6), ['#f3a3bf', '#a9d9c6', '#d9e2f6'][i], { key: 'hm' + i }); cut([[x - 75, y - 55], [x, y - 115], [x + 75, y - 55]], '#8a5a3a', { key: 'hr' + i }); cut(rect(x - 14, y - 5, 28, 45, 3), '#a8773f', { key: 'hd' + i, shadow: false }); });
+  [['calmar', N.home1], ['aire', N.home2], ['sereno', N.home3]].forEach(([w, [x, y]]) => fam(w, x + 70, y - 10, 0.13, { state: 'out' }));
+  octo('out', 540, 1060 - 360 * 0.22, 0.22, { pose: 'idle' });
+  ctx = V_FG;
+  tag('咖啡農', 210, 520, 40, { rot: -0.04 }); tag('烘豆師', 820, 480, 40, { rot: 0.03 }); tag('送貨員', 210, 1270, 40, { rot: 0.02 }); tag('麵包師', 880, 1290, 40, { rot: -0.03 }); tag('小幫手', 420, 1180, 38, { rot: 0.03 }); tag('章魚家族', 540, 1580, 40, { rot: -0.02 });
+  g_thanks('謝謝夥伴', 560, 760, 60, 0.03);
+  g_hud(S);
+}
+(async () => {
+  await document.fonts.ready;
+  await new Promise(r => { const im = new Image(); im.onload = im.onerror = r; im.src = '../品牌/logo-simple-color-whitevisor.svg'; });
+  draw(); V_OC.innerHTML = V_oc.join(''); document.getElementById('top').innerHTML = V_top.join(''); window.ready = true;
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,220 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- CalmQuest LV02 2.0〈剪紙深海・吸4吐8〉影片頁（2026-11-28）：?ver=main|short&lang=zh|en；window.setFrame(t)、TOTAL、CAPS、CUES、FPS
+     main 16:9（約 3 分 10 秒）：觀眾的問題 → 聳肩動作示範 → 鉤子 → 剖面 → 8 口氣 8 層（每口 12 秒：吸 4 聳肩／吐 8 放下＝放掉一顆石頭；第 3 口黑影、第 5 口鯨魚）→ 破水日出 → 照自己的速度再 3 次 → 片尾實作 → logo
+     short 9:16（40 秒）：問題 → 動作 → 第 1 口 → 第 2 口＋黑影 → 鯨魚快轉破水 → 片尾實作
+     剪紙定格：12fps（每格輕微抖動），元件＝lv02_lib.js（分鏡同一套） -->
+<style>html,body{margin:0;background:#000}svg{display:block}</style>
+<script src="../品牌/角色標準/awaluz7.js"></script>
+</head><body>
+<svg id="S" xmlns="http://www.w3.org/2000/svg"></svg>
+<script>
+const Q = new URLSearchParams(location.search), VER = Q.get('ver') || 'main', LANG = Q.get('lang') || 'zh', ZH = LANG === 'zh', VERT = VER === 'short';
+const W = 1920, H = 1080, SW = VERT ? 1080 : 1920, SH = VERT ? 1920 : 1080, FPS = 12;
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647; const rr = (a, b) => a + (b - a) * rnd();
+const FONT = ZH ? 'Hiragino Maru Gothic ProN, PingFang TC, sans-serif' : 'Avenir Next Rounded, Avenir Next, Helvetica Neue, sans-serif';
+</script>
+<script src="lv02_lib.js"></script>
+<script>
+const TX = ZH ? {
+  q0: '你是不是也這樣？', q1: '業績壓得喘不過氣，', q2: '肩膀緊到快聳到耳朵……', act: '先做一個動作（坐著站著都行）', up: '吸 4 · 肩膀聳到耳朵', down: '吐 8 · 慢慢放下來',
+  safe: '不用吐到底，吐不到 8 就吐短一點', link: '每放下一次，就放掉一顆石頭', hook: '業績壓得喘不過氣？', wide: '8 口氣 · 浮回海面', inCap: '吸 4 · 聳肩', outCap: '吐 8 · 放下肩膀 · 放掉「%」',
+  shadow: '……那是什麼？', whale: '原來是鯨魚，陪我一起浮上去', surf: '浮上來了 · 0m', free: '照自己的速度，再做 3 次（閉上眼睛也可以）', freeIn: '吸…聳肩', freeOut: '吐…慢慢放下',
+  end1: '下次業績又壓上來：站起來', end1s: '聳肩吸 4 · 放下吐 8 · 做 3 次', end2: '留言：你放掉了幾顆石頭？', end2s: '從幾分緊，降到幾分？（1–10）', next: '下一集：LV03 雲上賽車',
+  bUp: '聳肩吸 4', bDown: '放下吐 8', more: '完整 8 口氣在長片', label: ['截止時間', '信箱', '通知', '待辦', '擔心', '錢', '吵架的話', '好累'], depth: '深度', stones: '石頭', safe2: 'You are safe. Play at your own pace.' }
+: { q0: 'Sound familiar?', q1: 'Sales targets crushing you,', q2: 'shoulders creeping up to your ears…', act: 'Do one move first (sitting or standing)', up: 'In 4 · shrug up to your ears', down: 'Out 8 · slowly let them drop',
+  safe: 'No need to empty out — shorter than 8 is fine', link: 'Every drop releases one stone', hook: 'Sales targets crushing you?', wide: '8 breaths · back to the surface', inCap: 'In 4 · shrug', outCap: 'Out 8 · drop the shoulders · let go of "%"',
+  shadow: '…what is that?', whale: 'A whale — rising with me', surf: 'Made it up · 0 m', free: 'At your own pace, 3 more (eyes closed is fine)', freeIn: 'In… shrug', freeOut: 'Out… slowly drop',
+  end1: 'Next time the targets pile up: stand up', end1s: 'Shrug in 4 · drop out 8 · 3 times', end2: 'Comment: how many stones did you drop?', end2s: 'Tension from __ to __ (1–10)', next: 'Next: LV03 Cloud Rally',
+  bUp: 'Shrug in 4', bDown: 'Drop out 8', more: 'All 8 breaths in the full video', label: ['Deadline', 'Inbox', 'Alerts', 'To-dos', 'Worry', 'Money', 'Harsh words', 'Exhausted'], depth: 'DEPTH', stones: 'STONES', safe2: 'You are safe. Play at your own pace.' };
+const cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), sm = u => { u = cl(u); return u * u * (3 - 2 * u); }, lerp = (a, b, u) => a + (b - a) * u;
+const hx = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)), mixc = (a, b, u) => { const A = hx(a), B = hx(b); return '#' + A.map((v, i) => Math.round(lerp(v, B[i], u)).toString(16).padStart(2, '0')).join(''); };
+const hash = i => { const x = Math.sin(i * 127.1 + 3.7) * 43758.5453; return x - Math.floor(x); };
+
+/* ── 時間軸 ── */
+const SEG = VERT
+  ? [['q', 0, 3], ['act', 3, 8, { up: 2 }], ['br', 8, 20, { i: 0 }], ['br', 20, 32, { i: 1, shadow: 1 }], ['rise', 32, 37], ['endS', 37, 40]]
+  : [['q', 0, 4], ['act', 4, 16, { up: 4 }], ['hook', 16, 21], ['wide', 21, 27], ...[0, 1, 2, 3, 4, 5, 6, 7].map(i => ['br', 27 + i * 12, 39 + i * 12, { i, shadow: i === 2, whale: i >= 4, reveal: i === 4, hud: i === 0 }]),
+     ['surf', 123, 133], ['free', 133, 169], ['end', 169, 185], ['logo', 185, 190]];
+const TOTAL = SEG[SEG.length - 1][2];
+// 字幕（三語 SRT 用）與配樂時間點
+const CAPS = [], CUES = { breaths: [], releases: [], shadow: null, whale: null, surface: null, segs: SEG.map(s => [s[0], s[1], s[2]]) };
+for (const [k, a, b, o] of SEG) {
+  if (k === 'q') CAPS.push([a, b, 'q', TX.q0 + ' ' + TX.q1 + TX.q2]);
+  if (k === 'act') { const u = o.up; CAPS.push([a, a + u, 'up', TX.up]); CAPS.push([a + u, b, 'down', TX.down + (VERT ? '' : ' · ' + TX.safe)]); CUES.breaths.push([a, u, b - a - u]); }
+  if (k === 'hook') CAPS.push([a, b, 'hook', TX.hook]);
+  if (k === 'wide') CAPS.push([a, b, 'wide', TX.wide + ' · ' + TX.link]);
+  if (k === 'br') { CAPS.push([a, a + 4, 'in', TX.inCap]); CAPS.push([a + 4, b, 'out' + o.i, TX.outCap.replace('%', TX.label[o.i])]); CUES.breaths.push([a, 4, 8]); CUES.releases.push(a + 5); if (o.shadow) CUES.shadow = a + 4; if (o.reveal) CUES.whale = a; }
+  if (k === 'rise') { CAPS.push([a, b, 'whale', TX.whale]); CUES.whale = a; CUES.surface = b - 1.2; }
+  if (k === 'surf') { CAPS.push([a, b, 'surf', TX.surf]); CUES.surface = a; }
+  if (k === 'free') { CAPS.push([a, a + 4, 'free', TX.free]); for (let j = 0; j < 3; j++) CUES.breaths.push([a + j * 12, 4, 8]); }
+  if (k === 'end' || k === 'endS') CAPS.push([a, b, 'end', TX.end1 + ' · ' + TX.end1s + (k === 'end' ? ' · ' + TX.end2 : ' · ' + TX.more)]);
+}
+window.CAPS = CAPS; window.CUES = CUES; window.TOTAL = TOTAL; window.FPS = FPS;
+
+/* ── 共用：疊在畫面上（螢幕座標）的東西 ── */
+let OV = [];
+function badge(x, y, up, s = 1) {   // 聳肩／放下小卡（跟 lv02_lib 的 actBadge 同造型、可換語言）
+  const col = up ? '#5a9ee0' : '#e0a23a', txt = up ? TX.bUp : TX.bDown, A = (yy, dir) => `M0,${yy} l0,${dir * 60} M-18,${yy + dir * 40} L0,${yy + dir * 62} L18,${yy + dir * 40}`;
+  OV.push(`<g transform="translate(${x},${y}) scale(${s}) rotate(${up ? -2 : 2},150,170)"><rect width="300" height="340" rx="28" fill="#fffaf0" filter="url(#cut)"/><rect x="100" y="-14" width="100" height="28" fill="#f3d98b" opacity=".85"/>
+    <g transform="translate(150,140) scale(.44)">${person(0, 0, 1, up)}</g>
+    <path transform="translate(40,0)" d="${A(up ? 150 : 90, up ? -1 : 1)}" stroke="${col}" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path transform="translate(260,0)" d="${A(up ? 150 : 90, up ? -1 : 1)}" stroke="${col}" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="150" y="312" text-anchor="middle" font-family="${FONT}" font-size="${ZH ? 46 : 36}" font-weight="700" fill="${col}">${txt}</text></g>`);
+}
+function sub(text, col = '#fffaf0', y = null) {   // 下方字幕條
+  const yy = y ?? (VERT ? 175 : 960), size = VERT ? (ZH ? 58 : 46) : (ZH ? 50 : 42), w = Math.min(SW - 60, text.length * size * (ZH ? 1.02 : .55) + 90);
+  OV.push(`<rect x="${(SW - w) / 2}" y="${yy - size * 1.05}" width="${w}" height="${size * 1.6}" rx="${size * .8}" fill="#0b1630" opacity=".62"/><text x="${SW / 2}" y="${yy}" text-anchor="middle" font-family="${FONT}" font-size="${size}" font-weight="700" fill="${col}">${text}</text>`);
+}
+function ovCard(x, y, w, h, text, size, rot, subt) { const keep = out; out = OV; card(x, y, w, h, text, size, rot, subt); out = keep; }
+function meter(L) {   // 深度計（螢幕左邊；直式放左側中段）
+  const x = VERT ? 30 : 60, y = VERT ? 560 : 170, h = VERT ? 700 : 760, cur = cl(L, 0, 8), dep = Math.round(cur >= 7 ? lerp(10, 0, cur - 7) : lerp(DEPTH[Math.floor(cur)], DEPTH[Math.min(7, Math.floor(cur) + 1)], cur % 1));
+  OV.push(`<rect x="${x}" y="${y}" width="60" height="${h}" rx="12" fill="#fffaf0" filter="url(#cut)"/>`);
+  SEA.forEach((c, i) => OV.push(`<rect x="${x + 12}" y="${y + 16 + (7 - i) * (h - 32) / 8}" width="36" height="${(h - 32) / 8 - 4}" fill="${c}"/>`));
+  const yy = y + 16 + (8 - cur) * (h - 32) / 8;
+  OV.push(`<path d="M${x + 60},${yy} l24,-14 v28 z" fill="#e5533c"/><text x="${x + 90}" y="${yy + 11}" font-family="${FONT}" font-size="32" font-weight="700" fill="#fffaf0">${dep}m</text>`);
+}
+
+function personK(x, y, s, k) {   // k：0＝放下 … 1＝聳到耳朵（連續動畫）
+  const sh = lerp(25, -95, k), g = [];
+  g.push(`<path d="M-150,170 Q-150,${40 + sh} -70,${20 + sh} L70,${20 + sh} Q150,${40 + sh} 150,170 Z" fill="#f2b98a" filter="url(#cut)"/>`);
+  g.push(`<path d="M-150,170 Q-150,${60 + sh} -70,${44 + sh} L70,${44 + sh} Q150,${60 + sh} 150,170 Z" fill="#5b7fb8" filter="url(#piece)"/>`);
+  if (k < .85) g.push(`<rect x="-26" y="-20" width="52" height="${Math.max(0, 70 + sh)}" fill="#f2b98a" filter="url(#piece)"/>`);
+  g.push(`<circle cx="0" cy="-70" r="62" fill="#f2b98a" filter="url(#cut)"/><path d="M-62,-80 Q-60,-140 0,-138 Q60,-140 62,-80 Q30,-110 -62,-80 Z" fill="#3a2a22" filter="url(#piece)"/>`);
+  g.push(k > .5 ? `<path d="M-22,-66 q8,-6 16,0 M8,-66 q8,-6 16,0" stroke="#2b2420" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="0" cy="-36" rx="10" ry="8" fill="#9a4a4a"/>`
+               : `<path d="M-22,-62 q8,6 16,0 M8,-62 q8,6 16,0" stroke="#2b2420" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M-12,-38 q12,8 24,0" stroke="#9a4a4a" stroke-width="5" fill="none" stroke-linecap="round"/>`);
+  return `<g transform="translate(${x},${y}) scale(${s})">${g.join('')}</g>`;
+}
+/* ── 場景（世界座標 1920×1080；直式時會依焦點裁中間一條） ── */
+let FOCUS = 960;
+function sceneQ(lt) {
+  seaBack([[380, '#0d1838', 10], [720, '#0a1430', 18], [880, '#070f26', 24]], '#101c40'); finish(.05);
+  const a = sm(lt / .4), C = VERT ? { x: 70, y: 420, w: 940, h: 560 } : { x: 300, y: 250, w: 1320, h: 420 };
+  OV.push(`<g opacity="${a}"><g filter="url(#cut)"><rect x="${C.x}" y="${C.y}" width="${C.w}" height="${C.h}" rx="40" fill="#fffaf0"/><path d="M${C.x + 120},${C.y + C.h} l-20,90 l110,-90 z" fill="#fffaf0"/></g>
+    <text x="${C.x + 80}" y="${C.y + 90}" font-family="${FONT}" font-size="40" fill="#8a7a6e">${TX.q0}</text>
+    <text x="${C.x + 80}" y="${C.y + (VERT ? 220 : 200)}" font-family="${FONT}" font-size="${VERT ? (ZH ? 74 : 56) : (ZH ? 66 : 54)}" font-weight="700" fill="#2b2420">${TX.q1}</text>
+    <text x="${C.x + 80}" y="${C.y + (VERT ? 330 : 295)}" font-family="${FONT}" font-size="${VERT ? (ZH ? 74 : 48) : (ZH ? 66 : 50)}" font-weight="700" fill="#2b2420">${TX.q2}</text></g>`);
+  const keep = out; out = OV; stone(VERT ? 820 : 1460, VERT ? 920 : 600, 52, 0, 12 + Math.sin(lt * 3) * 3); stone(VERT ? 900 : 1540, VERT ? 800 : 470, 40, 3, -10); stone(VERT ? 730 : 1380, VERT ? 800 : 470, 36, 1, 8); out = keep;
+}
+function sceneAct(lt, o) {
+  seaBack([[300, '#122050'], [640, '#101c46'], [900, '#0d1838']], '#16244f'); finish();
+  const up = lt < o.up, u = up ? lt / o.up : (lt - o.up) / (o.dur - o.up), k = up ? sm(u) : 1 - sm(u);
+  const P_ = VERT ? [540, 900] : [960, 600];
+  ovCard(VERT ? 90 : 460, VERT ? 220 : 70, VERT ? 900 : 1000, 140, TX.act, VERT ? (ZH ? 48 : 38) : (ZH ? 54 : 44), -1);
+  OV.push(`<rect x="${P_[0] - 330}" y="${P_[1] - 330}" width="660" height="640" rx="40" fill="#fffaf0" filter="url(#cut)"/>`);
+  // 依進度在「聳肩」與「放下」間補：用兩張疊、透明度交換
+  OV.push(personK(P_[0], P_[1] + 20, 1.25, k));
+  const col = up ? '#5a9ee0' : '#e0a23a', dir = up ? -1 : 1, ay = P_[1] - 120 + (up ? 80 : -40) - dir * 40 * (up ? sm(u) : sm(u));
+  for (const ax of [P_[0] - 260, P_[0] + 260]) OV.push(`<path d="M${ax},${ay} l0,${dir * 90} M${ax - 26},${ay + dir * 60} L${ax},${ay + dir * 92} L${ax + 26},${ay + dir * 60}" stroke="${col}" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`);
+  const n = up ? Math.min(4, Math.floor(lt) + 1) : Math.min(8, Math.floor((lt - o.up) * 8 / (o.dur - o.up)) + 1);
+  sub(`${up ? TX.up : TX.down}  ${n}`, col === '#5a9ee0' ? '#9fdcff' : '#ffd98a', VERT ? 1420 : 1000);
+  if (!VERT || !up) OV.push(`<text x="${SW / 2}" y="${VERT ? 1560 : 1060}" text-anchor="middle" font-family="${FONT}" font-size="${VERT ? 36 : 30}" fill="#cfe0ee">${TX.safe}</text>`);
+}
+function sceneHook(lt) {
+  seaBack([[380, '#0d1838', 10], [720, '#0a1430', 18], [880, '#070f26', 24]], '#101c40');
+  out.push(`<path d="M-40,${H} L-40,520 L260,600 L420,820 L560,980 L1360,980 L1520,800 L1700,620 L1960,560 L1960,${H} Z" fill="#050a1c" filter="url(#tear)"/>`);
+  lanternFish(1500 - lt * 30, 360, 1.1, -1); lanternFish(330 + lt * 20, 300, .7);
+  octo(960, 830 + Math.sin(lt * 2) * 6, .42, { state: 'out', pose: 'crouch', fill: .3, f: Math.floor(lt * 4) });
+  [[760, 860, 58], [880, 760, 52], [1040, 760, 54], [1160, 870, 58], [820, 960, 50], [960, 690, 48], [1110, 970, 50], [960, 990, 46]].forEach(([x, y, r], k) => { rope(x, y, 960, 860); stone(x, y, r, k, Math.sin(lt * 2 + k) * 6); });
+  finish(.1); ovCard(VERT ? 110 : 560, VERT ? 220 : 90, VERT ? 860 : 800, 150, TX.hook, VERT ? (ZH ? 70 : 54) : (ZH ? 76 : 56), -1.5);
+}
+function sceneWide(lt) {
+  out.push(`<rect width="${W}" height="${H}" fill="#9fd0e6"/>`); sun(1500, 70, 60);
+  out.push(`<path d="${wavy(150, 10, .012, 1 + lt * .3, 240)}" fill="#7fc3d9" filter="url(#tear)"/>`);
+  SEA.slice().reverse().forEach((c, i) => out.push(`<path d="${wavy(170 + i * 108, 12, .006 + i * .001, i * 1.3 + lt * .2, H + 60)}" fill="${c}" filter="url(#tear)"/>`));
+  fish(1280 - lt * 30, 300, .9, '#f39a3c'); fish(1330 - lt * 30, 320, .7, '#f39a3c'); jelly(520, 600 - lt * 8, .7); whale(1400 - lt * 20, 760, .32, { shadow: true, op: .9 }); lanternFish(300, 980, .6);
+  rays(5, 900, 260, '#e6f8ff', .1);
+  octo(980, 1010, .14, { state: 'shock', pose: 'crouch' }); for (let k = 0; k < 8; k++) stone(930 + (k % 4) * 22 - 30, 1040 - Math.floor(k / 4) * 18, 13, k);
+  finish(); FOCUS = 980;
+  const sz = VERT ? 46 : (ZH ? 54 : 40); ovCard(VERT ? 170 : 1240, VERT ? 1180 : 880, VERT ? 740 : 620, 130, TX.wide, sz, 1.5); meter(0);
+  OV.push(`<text x="${SW / 2}" y="${VERT ? 1420 : 1060}" text-anchor="middle" font-family="${FONT}" font-size="30" fill="#ffffff" opacity=".9">${TX.link} · ${TX.safe2}</text>`);
+}
+function sceneBreath(lt, o, short = false) {
+  const i = o.i, inh = lt < 4, u = inh ? lt / 4 : (lt - 4) / 8, L = i + (inh ? 0 : sm(u));
+  const base = mixc(SEA[Math.min(7, Math.floor(L))], SEA[Math.min(7, Math.floor(L) + 1)], L % 1);
+  out.push(`<rect width="${W}" height="${H}" fill="${base}"/>`);
+  // 紙帶隨上浮往下捲（看起來在往上浮）
+  const scroll = (L * 300) % 300;
+  for (let j = -1; j < 5; j++) { const y = 120 + j * 300 + scroll, c = mixc(base, j % 2 ? '#000814' : '#ffffff', .07 + .03 * (j % 2)); out.push(`<path d="${wavy(y, 14, .004 + ((j + 9) % 3) * .0013, j * 1.7 + lt * .15, y + 340)}" fill="${c}" filter="url(#tear)"/>`); }
+  if (L > 3.5) rays(6, 960, 240, '#e8faff', .05 + .03 * (L - 3.5));
+  // 這層的生物
+  const lay = Math.floor(L), t = lt;
+  if (lay <= 1) { lanternFish(1550 - t * 25, 300, .9, -1); lanternFish(300 + t * 18, 820, .6); }
+  if (lay === 1 || lay === 2) for (let k = 0; k < 12; k++) out.push(`<circle cx="${(300 + k * 120 + t * 20) % 2000}" cy="${250 + Math.sin(k + t * .5) * 30}" r="${4 + 4 * hash(k)}" fill="#7ad9ff" filter="url(#glow)" opacity=".75"/>`);
+  if (o.shadow && !inh) { whale(2300 - (lt - 4) * 380, 500, 1.15, { shadow: true, op: .9 }); out.push(`<path d="${wavy(760, 18, .007, 2, H + 60)}" fill="${mixc(base, '#000814', .15)}" filter="url(#tear)"/>`); }
+  if (lay === 3) { jelly(400, 700 - t * 10, .8); jelly(1500, 420 - t * 8, .6, '#a6c8ff'); }
+  if (lay >= 5) for (let k = 0; k < 7; k++) fish(200 + ((k * 260 + t * 40) % 1700), 230 + (k % 3) * 40 + Math.sin(t + k) * 10, .7, '#f39a3c', k % 2 ? 1 : -1);
+  if (o.whale) { const wx = o.reveal ? lerp(1700, 1280, sm(lt / 5)) : 1300 + Math.sin(t * .4) * 20; whale(wx, 640 + Math.sin(t * .6) * 15, o.reveal ? .85 : .7); if (o.reveal && lt > 3) for (let k = 0; k < 3; k++) out.push(`<text x="${wx + 280 + k * 60}" y="${360 - k * 45 - (lt % 2) * 10}" font-family="${FONT}" font-size="${52 - k * 6}" fill="#fffaf0" filter="url(#piece)">♪</text>`); }
+  // 章魚：吸＝鼓起來（伸展），吐＝噴水往上
+  const ox = short ? 960 : 900, oy = 520 + Math.sin(lt * 1.6) * 8 - (inh ? 0 : 30 * Math.sin(u * Math.PI));
+  octo(ox, oy, inh ? .5 + .06 * sm(u) : .54 - .04 * u, inh ? { state: 'in', pose: 'stretch', fill: .3 + .7 * u, f: Math.floor(lt * 6) } : { state: 'out', pose: 'push', fill: 1 - .8 * u, f: Math.floor(lt * 6) });
+  if (!inh) bubbles(Array.from({ length: 6 }, (_, k) => { const a = ((lt - 4) * .9 + k * .3) % 1.8; return [ox - 40 + Math.sin(k * 2 + lt) * 20, oy + 120 + a * 160, 6 + 6 * hash(k + i)]; }));
+  // 石頭：還綁著的圍在下面；這一口的那顆在吐氣 1 秒後斷繩往下沉
+  const left = 8 - i, rel = !inh && lt > 5;
+  for (let k = 0; k < left; k++) { const idx = i + k; if (k === 0 && rel) continue; const a = Math.PI * (.15 + .7 * (k + .5) / left), sx = ox + Math.cos(a) * 240 - 0, sy = oy + 170 + Math.sin(a) * 90; rope(sx, sy, ox, oy + 120); stone(sx, sy, 40, idx, Math.sin(lt * 2 + k) * 6); }
+  if (rel) { const d = lt - 5, a = Math.PI * (.15 + .7 * .5 / left), sx = ox + Math.cos(a) * 240 + d * 30, sy = oy + 170 + Math.sin(a) * 90 + d * d * 55; if (sy < H + 100) stone(sx, sy, 40, i, d * 40); }
+  finish(L < 2 ? .08 : 0); FOCUS = ox;
+  // 疊上去的：深度計、動作小卡、字幕、第 1 口的面罩 HUD
+  meter(L);
+  if (!(o.hud && inh)) badge(VERT ? 760 : 1560, VERT ? 270 : 60, inh, VERT ? .9 : 1);
+  if (inh) sub(`${TX.inCap}  ${[1, 2, 3, 4].slice(0, Math.min(4, Math.floor(lt) + 1)).join(' ')}`, '#9fdcff');
+  else sub(TX.outCap.replace('%', TX.label[i]) + `  ${Math.min(8, Math.floor(lt - 4) + 1)}`, '#ffd98a');
+  if (o.shadow && !inh && lt > 7) ovCard(VERT ? 260 : 1280, VERT ? 1500 : 780, VERT ? 560 : 560, 120, TX.shadow, ZH ? 52 : 44, -1.5);
+  if (o.reveal && lt > 2) ovCard(VERT ? 120 : 120, VERT ? 1500 : 780, VERT ? 840 : 720, 120, TX.whale, ZH ? 42 : 36, 1);
+  if (o.hud && inh) { OV.push(`<path d="M0,0 H${SW} V${SH} H0 Z M140,120 Q140,70 220,70 H1700 Q1780,70 1780,120 V900 Q1780,990 1680,990 H1140 Q1040,990 960,930 Q880,990 780,990 H240 Q140,990 140,900 Z" fill="#f4f6f8" fill-rule="evenodd" opacity="${sm(lt / .5) * (1 - sm((lt - 3.4) / .6))}"/>`);
+    OV.push(`<g opacity="${sm(lt / .5) * (1 - sm((lt - 3.4) / .6))}" font-family="${FONT}" font-weight="700" fill="#7ff0ff"><text x="230" y="190" font-size="40">${TX.depth} 1000m</text><text x="1690" y="190" font-size="40" text-anchor="end">${TX.stones} 8 / 8</text></g>`); }
+}
+function sceneRise(lt) {   // Short：鯨魚出現 → 快轉 6 層 → 破水
+  const u = sm(lt / 4), L = lerp(2, 8, u), base = mixc(SEA[Math.min(7, Math.floor(L))], SEA[Math.min(7, Math.floor(L) + 1)], L % 1);
+  out.push(`<rect width="${W}" height="${H}" fill="${base}"/>`);
+  const scroll = (L * 300) % 300; for (let j = -1; j < 5; j++) { const y = 120 + j * 300 + scroll; out.push(`<path d="${wavy(y, 14, .005, j * 1.7, y + 340)}" fill="${mixc(base, '#ffffff', .08)}" filter="url(#tear)"/>`); }
+  rays(6, 960, 240, '#e8faff', .05 + .12 * u); whale(1180, 620, .8);
+  octo(900, 480, .5, { state: 'happy', pose: 'idle', fill: .6, f: Math.floor(lt * 6) });
+  if (lt > 4.2) { out.push(`<rect width="${W}" height="${H}" fill="#fffaf0" opacity="${sm((lt - 4.2) / .4) * (1 - sm((lt - 4.6) / .4))}"/>`); }
+  finish(); FOCUS = 960; meter(L); ovCard(VERT ? 120 : 120, VERT ? 1500 : 860, VERT ? 840 : 720, 120, TX.whale, ZH ? 42 : 36, 1);
+}
+function sceneSurf(lt, free = false) {   // 破水日出（主片的 surf、free 共用）
+  out.push(`<rect width="${W}" height="${H}" fill="#ffb98a"/>`);
+  out.push(`<path d="${wavy(240, 12, .01, 1 + lt * .1, 520)}" fill="#ffcf9a" filter="url(#tear)"/><path d="${wavy(380, 10, .014, 3 + lt * .1, 560)}" fill="#ffdcae" filter="url(#tear)"/>`);
+  sun(960, 520 - (free ? 40 : sm(lt / 6) * 40), 120);
+  out.push(`<path d="${wavy(560, 16, .006, lt * .3, H + 60)}" fill="#5cc6b0" filter="url(#tear)"/><path d="${wavy(700, 18, .008, 2 + lt * .25, H + 60)}" fill="#3fb0a3" filter="url(#tear)"/><path d="${wavy(880, 22, .01, 4 + lt * .2, H + 60)}" fill="#2aa39a" filter="url(#tear)"/>`);
+  for (let k = 0; k < 9; k++) out.push(`<rect x="${880 + Math.sin(k * 3 + lt) * 60}" y="${600 + k * 40}" width="${60 + 120 * hash(k)}" height="10" rx="5" fill="#ffe9a6" opacity=".8" filter="url(#piece)"/>`);
+  whale(1450, 760, .45);
+  if (!free && lt < 4) for (let k = 0; k < 3; k++) out.push(`<path d="M${1600},560 q${-30 + k * 30},-${60 + sm(lt / .8) * 50} ${-40 + k * 50},-${100 + k * 10}" stroke="#e8faff" stroke-width="12" fill="none" stroke-linecap="round" opacity="${1 - sm((lt - 2) / 2)}" filter="url(#piece)"/>`);
+  [[420, 220], [500, 180], [1300, 160]].forEach(([x, y], k) => out.push(`<path d="M${x - 30 + lt * 12},${y + Math.sin(lt * 3 + k) * 6} q15,-18 30,0 q15,-18 30,0" stroke="#5a3a2a" stroke-width="6" fill="none" filter="url(#piece)"/>`));
+  const jump = !free && lt < 1.6 ? Math.sin(lt / 1.6 * Math.PI) * 160 : 0;
+  octo(640, 600 - jump + Math.sin(lt * 1.4) * 8, .62, free ? { state: (lt % 12) < 4 ? 'in' : 'out', pose: 'idle', fill: (lt % 12) < 4 ? .9 : .3, f: Math.floor(lt * 4) } : { state: 'happy', pose: lt < 1.6 ? 'jump' : 'idle', fill: .8, f: Math.floor(lt * 6) });
+  if (!free && lt < 2) bubbles([[560, 700, 20], [720, 690, 16], [640, 740, 24]], '#ffffff');
+  finish(); FOCUS = 720;
+  if (!free) ovCard(VERT ? 260 : 1200, VERT ? 1500 : 860, VERT ? 560 : 620, 140, TX.surf, 60, -1.5);
+  else { const c = lt % 12, inh = c < 4; badge(VERT ? 760 : 1560, VERT ? 270 : 60, inh, VERT ? .9 : 1); sub(lt < 4 ? TX.free : (inh ? TX.freeIn : TX.freeOut), inh ? '#9fdcff' : '#ffd98a'); }
+}
+function sceneEnd(lt, short = false) {
+  out.push(`<rect width="${W}" height="${H}" fill="#ffcf9a"/>`); sun(1650, 180, 70);
+  out.push(`<path d="${wavy(420, 14, .008, 1 + lt * .2, H + 60)}" fill="#5cc6b0" filter="url(#tear)"/><path d="${wavy(640, 16, .01, 3 + lt * .2, H + 60)}" fill="#29a298" filter="url(#tear)"/><path d="${wavy(860, 18, .012, 5 + lt * .2, H + 60)}" fill="#1d83a6" filter="url(#tear)"/>`);
+  for (let k = 0; k < 8; k++) stone(240 + k * 200, 980 + (k % 2) * 30, 30, k, Math.sin(k) * 20, { op: .55 });
+  octo(VERT ? 960 : 500, 720 + Math.sin(lt * 2) * 8, .45, { state: 'happy', pose: 'wave', fill: .6, f: Math.floor(lt * 6) });
+  finish(); FOCUS = 960;
+  const a = (d) => `opacity="${sm((lt - d) / .4)}"`;
+  if (VERT) { OV.push(`<g ${a(0)}>`); ovCard(60, 200, 960, 220, TX.end1, ZH ? 58 : 44, -1, TX.end1s); OV.push(`</g><g ${a(.8)}>`); ovCard(110, 1450, 860, 140, short ? TX.more : TX.end2, ZH ? 48 : 36, 1); OV.push(`</g>`); }
+  else { OV.push(`<g ${a(0)}>`); ovCard(300, 90, 1320, 200, TX.end1, ZH ? 66 : 50, -1, TX.end1s); OV.push(`</g><g ${a(1.2)}>`); ovCard(420, 380, 1080, 150, TX.end2, ZH ? 54 : 42, 1, TX.end2s); OV.push(`</g><g ${a(2.4)}>`); ovCard(1300, 640, 520, 110, TX.next, ZH ? 40 : 32, -2); OV.push(`</g>`); }
+}
+function sceneLogo(lt) {
+  out.push(`<rect width="${W}" height="${H}" fill="#0b1630"/>`); finish(); FOCUS = 960;
+  OV.push(`<image href="../品牌/logo-simple-color-whitevisor.svg" x="${SW / 2 - 160}" y="${SH / 2 - 260}" width="320" height="320" opacity="${sm(lt / .6)}"/>
+    <text x="${SW / 2}" y="${SH / 2 + 140}" text-anchor="middle" font-family="Avenir Next, sans-serif" font-size="44" font-weight="700" fill="#fffaf0" opacity="${sm((lt - .4) / .6)}">FeelFul · A Little Game. A Better Moment.</text>`);
+}
+
+window.setFrame = (t0) => {
+  const t = Math.floor(t0 * FPS) / FPS, fr = Math.floor(t0 * FPS);   // 12fps 定格
+  out = []; OV = []; OCTO = []; seed = 7; FOCUS = 960;
+  const [k, a, b, o = {}] = SEG.find(s => t >= s[1] && t < s[2]) || SEG[SEG.length - 1], lt = t - a, oo = { ...o, dur: b - a };
+  ({ q: sceneQ, act: sceneAct, hook: sceneHook, wide: sceneWide, br: (l, o) => sceneBreath(l, o, VERT), rise: sceneRise, surf: l => sceneSurf(l), free: l => sceneSurf(l, true), end: l => sceneEnd(l), endS: l => sceneEnd(l, true), logo: sceneLogo })[k](lt, oo);
+  const jx = (hash(fr) - .5) * 3, jy = (hash(fr + 99) - .5) * 3;   // 定格紙張的小抖動
+  const world = VERT ? `<g transform="translate(${jx},${jy}) scale(${SH / H}) translate(${-(FOCUS - (SW / 2) / (SH / H))},0)">${out.join('')}</g>` : `<g transform="translate(${jx},${jy})">${out.join('')}</g>`;
+  const fade = Math.min(1, t0 / .3, (TOTAL - t0) / .5);
+  const svg = document.getElementById('S'); svg.setAttribute('width', SW); svg.setAttribute('height', SH); svg.setAttribute('viewBox', `0 0 ${SW} ${SH}`);
+  svg.innerHTML = `<defs>${DEFS}</defs>${world}${OV.join('')}${fade < 1 ? `<rect width="${SW}" height="${SH}" fill="#000" opacity="${1 - fade}"/>` : ''}`;
+};
+setFrame(+(Q.get('t') || 0)); window.ready = true;
+</script>
+</body></html>

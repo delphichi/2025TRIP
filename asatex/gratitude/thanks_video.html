@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>感恩呼吸影片</title>
+<style>
+  html, body { margin: 0; background: #1b1714; }
+  #wrap { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+  #wrap canvas, #wrap svg { position: absolute; left: 0; top: 0; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="bg" width="1080" height="1920"></canvas>
+  <svg id="oc" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <canvas id="fg" width="1080" height="1920"></canvas>
+</div>
+<!-- 感恩呼吸・章魚種一塊田 影片頁（2026-11-23）：window.setFrame(t)；?lang=en；?t=秒
+     分鏡＝thanks25d.html v2（下半部兩條農地跟著長）。五法則 × 2 口氣 × 吸4吐6，1:52。
+     環境＝animate skill 剪紙工具（vendor/，MIT）；章魚＝品牌/角色標準/awaluz7.js（不改）。
+     window.EXPORT 給配樂／字幕用（看得到的東西才有聲音）。 -->
+<script>
+const FPS = 24, W = 1080, H = 1920;
+const SAFE = { top: 240, bottom: 420, right: 140 };
+const HAND = '"Hiragino Maru Gothic ProN", "Chalkboard SE", "PingFang TC", sans-serif';
+const CX = 470;
+</script>
+<script src="vendor/core.js"></script>
+<script src="vendor/cutpaper.js"></script>
+<script src="../品牌/角色標準/awaluz7.js"></script>
+<script>
+"use strict";
+const V_Q = new URLSearchParams(location.search), V_EN = V_Q.get('lang') === 'en';
+const V_BG = document.getElementById('bg').getContext('2d'), V_FG = document.getElementById('fg').getContext('2d');
+const V_OC = document.getElementById('oc');
+
+/* ── 時間軸 ── */
+const T = { B0: 5, BR: 10, NL: 5, NB: 2 };
+T.TW = T.B0 + T.NL * T.NB * T.BR; T.RS = T.TW; T.CA = T.RS + 4; T.TOTAL = T.CA + 3.5;   // 105 / 109 / 112.5
+window.TOTAL = T.TOTAL;
+const PH = [];
+for (let k = 0; k < T.NL; k++) for (let j = 0; j < T.NB; j++) { const t0 = T.B0 + (k * T.NB + j) * T.BR; PH.push({ k, j, io: 0, t0, t1: t0 + 4 }); PH.push({ k, j, io: 1, t0: t0 + 4, t1: t0 + 10 }); }
+const phaseAt = t => PH.find(p => t >= p.t0 && t < p.t1);
+const tIn = (k, j) => T.B0 + (k * T.NB + j) * T.BR, tOut = (k, j) => tIn(k, j) + 4;
+
+/* ── 文字（中／英）── */
+const TXT = V_EN ? {
+  laws: ['① Resonance', '② Cause & Effect', '③ Yin & Yang', '④ All Is One', '⑤ Let Nature Lead'],
+  cap: [[['In 4 · Listen to the field', 'Out 6 · Thank the soil'], ['In 4 · Listen to the field', 'Out 6 · Thank the soil']],
+        [['In 4 · Pick up a seed', 'Out 6 · Thank it, plant it'], ['In 4 · Pick up a seed', 'Out 6 · Thank it, plant it']],
+        [['In 4 · See the weeds and bugs', 'Out 6 · Thank the weeds'], ['In 4 · See the weeds and bugs', 'Out 6 · Thank the little bugs']],
+        [['In 4 · Water the field', 'Out 6 · Thank you · roots go down'], ['In 4 · Water the field', 'Out 6 · Thank you · leaves go up']],
+        [['In 4 · Sip some water', 'Out 6 · Thank yourself'], ['In 4 · Put the can down', 'Out 6 · Thank the sun, thank it all']]],
+  thanks: [[['Thank you, soil'], ['Thank you, soil']], [['Thank you, seed'], ['Thank you, seed']], [['Thank you, weeds'], ['Thank you, bugs']],
+           [['Thank you, water'], ['Thank you, fungi']], [['Thank you, me'], ['Thank you, sun', 'Thank you, everything']]],
+  inW: 'In', outW: 'Out', title: 'Gratitude Breathing', title2: 'An Octopus Plants a Field', sub: 'In 4 · Out 6 · one thank-you on every breath out', safe: 'No breath holding · 10 breaths, about 1.5 min',
+  snd: ['tweet', 'chirp', 'whoosh'], up: 'Leaves grow up', down: 'Roots grow down', myc: 'Fungi link everyone',
+  done1: '10 breaths · 10 thank-yous', done2: 'A whole field in bloom', cardA: 'Breathe in · Dream out', cardB: 'Gratitude Breathing · Plant a Field', ask: 'What are you thankful for today?',
+} : {
+  laws: ['① 波動共振', '② 因果循環', '③ 陰陽平衡', '④ 萬物一體', '⑤ 順應自然'],
+  cap: [[['吸 4 · 聽田裡的聲音', '吐 6 · 對土地說一句謝謝'], ['吸 4 · 聽田裡的聲音', '吐 6 · 對土地說一句謝謝']],
+        [['吸 4 · 拿起一顆種子', '吐 6 · 說謝謝，放進土裡'], ['吸 4 · 拿起一顆種子', '吐 6 · 說謝謝，放進土裡']],
+        [['吸 4 · 看見草和蟲', '吐 6 · 對雜草說謝謝'], ['吸 4 · 看見草和蟲', '吐 6 · 對小蟲說謝謝']],
+        [['吸 4 · 澆水', '吐 6 · 說謝謝 · 根往下長'], ['吸 4 · 澆水', '吐 6 · 說謝謝 · 葉子往上長']],
+        [['吸 4 · 喝一口水', '吐 6 · 謝謝自己'], ['吸 4 · 放下水壺', '吐 6 · 謝謝陽光、謝謝一切']]],
+  thanks: [[['謝謝土地'], ['謝謝土地']], [['謝謝種子'], ['謝謝種子']], [['謝謝雜草'], ['謝謝小蟲']], [['謝謝水'], ['謝謝菌絲']], [['謝謝自己'], ['謝謝陽光', '謝謝一切']]],
+  inW: '吸', outW: '吐', title: '感恩呼吸', title2: '章魚種一塊田', sub: '吸 4 · 吐 6　每吐一口，說一句謝謝', safe: '全程不憋氣 · 10 口氣，約 1 分半',
+  snd: ['啾啾', '唧唧', '呼～'], up: '葉子往上', down: '根往下', myc: '菌絲把大家連起來',
+  done1: '10 口氣 · 10 句謝謝', done2: '一整片花田', cardA: '深呼吸，用遊戲學習', cardB: '感恩呼吸 · 章魚種一塊田', ask: '你今天想謝謝什麼？留言告訴我',
+};
+const SKY = [['#f8cfb0', '#f6dfc4'], ['#cfe2ee', '#e3eef4'], ['#bfe0f0', '#dcedf6'], ['#bfe6d2', '#dff2e6'], ['#f7d98e', '#fbe8b8']];
+
+/* ── 共用畫法（同分鏡）── */
+const GY = 1180, HX = 520, FOOT = 1300, S7 = 0.5;
+let V_oc = [];
+const leafC = ['#5aa05a', '#3d7c46', '#7cbf6a'];
+function g_skyLayer(c1, c2) { ctx.fillStyle = c1; ctx.fillRect(0, 0, W, H); const R = RNG('skyband'); for (let i = 0; i < 5; i++) cut(rect(-40, 300 + i * 150 + R.n(20), W + 80, 70, 0), c2, { key: 'band' + i, shadow: false, tear: 2.2, grain: 0.5, shade: false }); }
+function g_sun(x, y, r, c = '#f6cf55') {
+  for (let i = 0; i < 12; i++) { const a = i / 12 * TAU + TT * 0.05; cut(capsulePts(x + Math.cos(a) * r * 1.15, y + Math.sin(a) * r * 1.15, x + Math.cos(a) * r * 1.55, y + Math.sin(a) * r * 1.55, r * 0.22), '#f3b84a', { key: 'ray' + i, sb: 5, sy: 3, tear: 0.6, grain: 0.4 }); }
+  cut(ellipsePts(x, y, r, r, 0, 40), c, { key: 'sun', crayon: '#e9a93a', crAl: 0.35 });
+}
+function g_moon(x, y, r, bg) { cut(ellipsePts(x, y, r, r, 0, 36), '#f6efc9', { key: 'moon', crayon: '#d9cf9a', crAl: 0.3 }); cut(ellipsePts(x + r * 0.45, y - r * 0.2, r * 0.85, r * 0.85, 0, 30), bg, { key: 'moonc', shadow: false, grain: 0.4, shade: false }); }
+function g_cloud(x, y, s, key) { cut(ellipsePts(x, y, 110 * s, 46 * s, 0, 24), '#fbf6ea', { key: key + 'a', sb: 8, grain: 0.4 }); cut(ellipsePts(x - 40 * s, y - 30 * s, 60 * s, 46 * s, 0, 20), '#fbf6ea', { key: key + 'b', shadow: false, grain: 0.4 }); cut(ellipsePts(x + 34 * s, y - 36 * s, 54 * s, 44 * s, 0, 20), '#fbf6ea', { key: key + 'c', shadow: false, grain: 0.4 }); }
+function g_hills() {
+  cut([[-40, GY - 120], [200, GY - 260], [420, GY - 170], [640, GY - 300], [900, GY - 190], [W + 40, GY - 250], [W + 40, GY + 20], [-40, GY + 20]], '#8cc084', { key: 'hill1', pat: pat.stripes('rgba(255,255,255,0.10)', 10, 34, -0.5) });
+  cut([[-40, GY - 60], [260, GY - 140], [560, GY - 80], [820, GY - 150], [W + 40, GY - 90], [W + 40, GY + 30], [-40, GY + 30]], '#6aae62', { key: 'hill2' });
+}
+function g_barn(x, y, s) {
+  cut([[x - 90 * s, y], [x - 90 * s, y - 110 * s], [x, y - 180 * s], [x + 90 * s, y - 110 * s], [x + 90 * s, y]], '#c8564a', { key: 'barn', pat: pat.lines('rgba(0,0,0,0.12)', 18) });
+  cut(rect(x - 30 * s, y - 70 * s, 60 * s, 70 * s, 3), '#f3ead6', { key: 'barnd', pat: pat.stripes('rgba(200,86,74,0.5)', 5, 20, 0.78) });
+}
+function g_fence(x0, x1, y) {
+  for (let x = x0; x <= x1; x += 90) cut(rect(x - 9, y - 90, 18, 100, 3), '#c08048', { key: 'post' + x, sb: 5, pat: pat.grainWood('rgba(90,50,20,0.25)') });
+  cut(rect(x0 - 20, y - 70, x1 - x0 + 40, 14, 3), '#dba26a', { key: 'rail1', sb: 4 }); cut(rect(x0 - 20, y - 36, x1 - x0 + 40, 14, 3), '#dba26a', { key: 'rail2', sb: 4 });
+}
+function g_field() {
+  cut([[-40, GY + 10], [W + 40, GY + 10], [W + 40, H + 40], [-40, H + 40]], '#8a5a3a', { key: 'soil', shadow: false, pat: pat.dots('rgba(255,235,200,0.10)', 3, 22), tear: 0, crayon: '#6d4329', crAl: 0.35 });
+  for (let i = 0; i < 4; i++) { const y = GY + 110 + i * i * 34 + i * 70; cut(rect(-40, y, W + 80, 18 + i * 6, 6), 'rgba(70,40,22,0.55)', { key: 'furrow' + i, shadow: false, grain: 0.3, shade: false, tear: 1.6 }); }
+  const P = [[-40, GY + 26]]; for (let x = -40; x <= W + 40; x += 22) P.push([x, GY - 8 - (x / 22 % 2 ? 22 : 0) * (0.6 + 0.4 * Math.sin(x))]); P.push([W + 40, GY + 26]);
+  cut(P, '#7cbf6a', { key: 'grassEdge', sb: 6, sy: 4 });
+}
+function g_bird(x, y, s, c, key, sing) {
+  cut(ellipsePts(x, y, 26 * s, 20 * s, 0, 18), c, { key: key + 'b', sb: 4, grain: 0.4 });
+  cut([[x + 22 * s, y - 4 * s], [x + 40 * s, y + 2 * s], [x + 22 * s, y + 6 * s]], '#f3b84a', { key: key + 'k', shadow: false, grain: false });
+  dot(x + 10 * s, y - 6 * s, 3.4 * s, PAL.ink);
+  cut([[x - 22 * s, y - 2 * s], [x - 46 * s, y - 14 * s], [x - 40 * s, y + 6 * s]], c, { key: key + 't', shadow: false, grain: false });
+  if (sing > 0) for (let i = 0; i < 3; i++) ink(arcPts(x + 40 * s, y - 4 * s, (22 + i * 16) * s * (0.7 + 0.3 * sing), -0.7, 0.3, 10), { w: 3.5, color: `rgba(42,29,24,${0.6 * sing})`, key: key + 'w' + i, amt: 0.6 });
+}
+function g_butterfly(x, y, s, c, key) {
+  const fl = 0.6 + 0.4 * Math.abs(Math.sin(TT * 9));
+  ctx.save(); ctx.translate(x, y); ctx.scale(fl, 1); ctx.translate(-x, -y);
+  cut(ellipsePts(x - 16 * s, y - 10 * s, 18 * s, 22 * s, -0.4, 16), c, { key: key + 'a', sb: 4, grain: false }); cut(ellipsePts(x + 16 * s, y - 10 * s, 18 * s, 22 * s, 0.4, 16), c, { key: key + 'b', sb: 4, grain: false });
+  cut(ellipsePts(x - 12 * s, y + 12 * s, 12 * s, 14 * s, 0.3, 14), c, { key: key + 'c', shadow: false, grain: false }); cut(ellipsePts(x + 12 * s, y + 12 * s, 12 * s, 14 * s, -0.3, 14), c, { key: key + 'd', shadow: false, grain: false });
+  ctx.restore();
+  ink([[x, y - 18 * s], [x, y + 20 * s]], { w: 4 * s, color: PAL.ink, key: key + 'e', amt: 0.3 });
+}
+function g_sprout(x, y, h, s, key, glow) {
+  if (s <= 0.01) return;
+  if (glow) { ctx.save(); ctx.shadowColor = 'rgba(255,240,150,0.9)'; ctx.shadowBlur = 30; }
+  ink([[x, y], [x + 4 * s, y - h * 0.5], [x, y - h]], { w: 7 * s, color: '#4f8f45', key: key + 's', amt: 0.6 });
+  cut(rot(ellipsePts(x - 26 * s, y - h, 28 * s, 13 * s, 0, 14), x, y - h, -0.4), '#7cbf6a', { key: key + 'l', sb: 4, sy: 3, grain: 0.5 });
+  cut(rot(ellipsePts(x + 26 * s, y - h, 28 * s, 13 * s, 0, 14), x, y - h, 0.4), '#5aa05a', { key: key + 'r', sb: 4, sy: 3, grain: 0.5 });
+  if (glow) ctx.restore();
+}
+function g_crop(x, y, h, key, kind, fr = 1) {
+  ink([[x, y], [x - 6, y - h * 0.5], [x + 2, y - h]], { w: 9, color: '#3d7c46', key: key + 'st', amt: 0.8 });
+  const R = RNG('crop', key), nl = Math.max(2, Math.min(5, Math.round(h / 55)));
+  for (let i = 0; i < nl; i++) { const yy = y - h * (0.25 + i * 0.75 / nl), sd = i % 2 ? 1 : -1; cut(rot(ellipsePts(x + sd * 40, yy, 42, 16, 0, 16), x, yy, sd * -0.35), leafC[i % 3], { key: key + 'lf' + i, sb: 4, grain: 0.5 }); }
+  if (fr <= 0.01) return;
+  if (kind === 'sun') { const pr = 52 * fr; for (let i = 0; i < 14; i++) { const a = i / 14 * TAU, px = x + 2 + Math.cos(a) * pr, py = y - h + Math.sin(a) * pr; cut(rot(ellipsePts(px, py, 26 * fr, 12 * fr, 0, 12), px, py, a), '#f6cf55', { key: key + 'p' + i, sb: 4, grain: false }); } cut(ellipsePts(x + 2, y - h, 40 * fr, 40 * fr, 0, 24), '#7a4a26', { key: key + 'c', pat: pat.dots('rgba(255,220,150,0.35)', 3, 10) }); if (fr > 0.6) face(x + 2, y - h - 2, 0.8 * fr, 'happy'); }
+  else if (kind === 'tom') { for (let i = 0; i < 3; i++) { const tx = x + R.n(40), ty = y - h * (0.45 + i * 0.17); cut(ellipsePts(tx, ty, 24 * fr, 22 * fr, 0, 18), '#e0503c', { key: key + 't' + i, crayon: '#b8352a', crAl: 0.3, sb: 5, grain: 0.4 }); } }
+  else { cut(capsulePts(x + 10, y - h * 0.55, x + 10 + 12 * fr, y - h * (0.55 + 0.35 * fr), 34 * fr), '#f6cf55', { key: key + 'corn', pat: pat.dots('rgba(200,140,40,0.45)', 4, 12) }); }
+}
+function g_weed(x, y, h, key) { const R = RNG('weed', key); for (let i = 0; i < 7; i++) { const a = -Math.PI / 2 + R.n(0.6) + Math.sin(TT * 1.3 + i) * 0.04, L = h * R.r(0.6, 1); cut(capsulePts(x, y, x + Math.cos(a) * L, y + Math.sin(a) * L, 14, 4), leafC[i % 3], { key: key + i, sb: 4, sy: 3, grain: 0.5 }); } }
+function g_ladybug(x, y, s, key, mood = 'smile') {
+  cut(ellipsePts(x, y, 34 * s, 28 * s, 0, 22), '#e0503c', { key: key + 'b', sb: 5, grain: 0.4 });
+  cut(ellipsePts(x - 30 * s, y, 18 * s, 16 * s, 0, 16), PAL.ink, { key: key + 'h', shadow: false, grain: false });
+  for (const [dx, dy] of [[0, -12], [12, 8], [-10, 10], [20, -6]]) dot(x + dx * s, y + dy * s, 5 * s, PAL.ink);
+  ink([[x + 2 * s, y - 27 * s], [x + 2 * s, y + 27 * s]], { w: 2.5 * s, color: PAL.ink, key: key + 'l', amt: 0.2 });
+  face(x - 32 * s, y + 1 * s, 0.32 * s, mood);
+}
+function g_ant(x, y, s, key) { const st = Math.sin(TT * 14) * 3; for (let i = 0; i < 3; i++) dot(x + i * 14 * s, y - (i === 1 ? 2 : 0) * s, (i === 2 ? 8 : 6) * s, '#3a2a22'); for (let i = 0; i < 3; i++) ink([[x + 14 * s, y], [x + (4 + i * 10) * s + (i % 2 ? st : -st), y + 12 * s]], { w: 2 * s, color: '#3a2a22', key: key + i, amt: 0.2 }); }
+function g_snail(x, y, s, key) { cut(capsulePts(x - 40 * s, y, x + 34 * s, y, 22 * s), '#e9c48f', { key: key + 'f', sb: 4, grain: 0.4 }); cut(ellipsePts(x - 6 * s, y - 24 * s, 30 * s, 30 * s, 0, 22), '#c08048', { key: key + 's', sb: 5, grain: 0.4 }); ink(arcPts(x - 6 * s, y - 24 * s, 16 * s, 0, TAU * 0.85, 18), { w: 3, color: '#7a4a26', key: key + 'sp', amt: 0.4 }); face(x + 30 * s, y - 6 * s, 0.25 * s, 'smile'); }
+function g_worm(x, y, s, key) { if (s <= 0.01) return; const P = []; for (let i = 0; i <= 10; i++) P.push([x + i * 9 * s, y - Math.sin(i * 0.8 + TT * 2) * 10 * s - i * 6 * s]); ink(P, { w: 22 * s, color: '#e79a9a', key: key, amt: 0.3 }); face(P[10][0], P[10][1] - 2, 0.3 * s, 'happy'); }
+function g_seed(x, y, s, key, glow) {
+  if (s <= 0.01) return;
+  if (glow) { ctx.save(); ctx.shadowColor = 'rgba(255,236,140,1)'; ctx.shadowBlur = 40; }
+  cut(rot(ellipsePts(x, y, 22 * s, 30 * s, 0, 18), x, y, 0.4), '#a8773f', { key, crayon: '#7a4a26', crAl: 0.4, sb: 6, grain: 0.4 });
+  if (glow) ctx.restore();
+  ink(arcPts(x - 4 * s, y - 2 * s, 12 * s, -1.2, 0.4, 8), { w: 3, color: 'rgba(255,240,200,0.8)', key: key + 'hi', amt: 0.2 });
+}
+function g_can(x, y, s, a, key) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(a);
+  cut(capsulePts(40 * s, -20 * s, 150 * s, -90 * s, 22 * s, 4), '#4c6fb5', { key: key + 'sp', sb: 5, grain: 0.4 });
+  cut(rect(-80 * s, -60 * s, 140 * s, 110 * s, 18 * s), '#4c6fb5', { key: key + 'b', pat: pat.stripes('rgba(255,255,255,0.18)', 10, 30) });
+  ink(arcPts(-10 * s, -60 * s, 56 * s, Math.PI, TAU, 14), { w: 12 * s, color: '#26315f', key: key + 'h', amt: 0.4 });
+  ctx.restore();
+}
+function g_cup(x, y, s, a, key) { ctx.save(); ctx.translate(x, y); ctx.rotate(a); cut([[-34 * s, -50 * s], [34 * s, -50 * s], [26 * s, 40 * s], [-26 * s, 40 * s]], '#a9d9c6', { key, sb: 6, pat: pat.dots('rgba(255,255,255,0.45)', 4, 16) }); cut(ellipsePts(0, -44 * s, 30 * s, 8 * s, 0, 16), '#cfe2ee', { key: key + 'w', shadow: false, grain: false }); ctx.restore(); }
+function g_stream(x0, y0, x1, y1, tl, key, n = 9) {     // 吐氣光點流：從章魚流向感謝的對象
+  if (tl < 0.3 || tl > 5.7) return;
+  const a = clamp((tl - 0.3) / 0.5) * clamp((5.7 - tl) / 0.6), R = RNG('gs', key);
+  ctx.save(); ctx.shadowColor = 'rgba(255,230,120,0.95)'; ctx.shadowBlur = 18;
+  for (let i = 0; i < n; i++) { const u = mod(tl * 0.45 + i / n, 1); if (u > tl * 0.45 + 0.02) continue; const x = lerp(x0, x1, u) + Math.sin(u * 9 + R.f() * 6) * 26, y = lerp(y0, y1, u) - Math.sin(u * Math.PI) * 120; sparkle(x, y, (8 + 10 * Math.sin(u * Math.PI)) * a, '#fff3b0'); }
+  ctx.restore();
+}
+function g_thanks(str, x, y, s, size = 58, r = -0.04) {
+  if (s <= 0.01) return;
+  const w = handW(str, size); x = clamp(x, w / 2 + 70, W - SAFE.right - w / 2 - 20);
+  tag(str, x, y, size, { rot: r, fill: '#fff8e6', s });
+  ctx.save(); ctx.shadowColor = 'rgba(255,200,90,0.9)'; ctx.shadowBlur = 20; sparkle(x + (w / 2 + 30) * s, y - size * 0.7 * s, 16 * s, '#ffe27a'); ctx.restore();
+}
+function fitTag(str, x, y, size, maxW, o) { let sz = size; while (handW(str, sz) + sz * 0.9 > maxW && sz > 24) sz -= 2; tag(str, x, y, sz, o); }
+
+/* ── 下半部兩條農地＋上排四株：依時間長 ── */
+const ROWS = [1610, 1800], FLC = ['#f3a3bf', '#f6cf55', '#8c7ad8', '#ffffff', '#ec7a4f', '#4c6fb5'];
+const ROW_T = [0, 1].map(r => ({ seed: tOut(1, r) + 0.5, sprout: tOut(2, r) + 0.5, bud: tIn(3, r) + 0.3, bloom: tOut(4, r) + 0.5 }));
+const ROW_PLANTS = []; [0, 1].forEach(r => { for (let i = 0; i < 8; i++) { const x = 80 + i * 132 + (r ? 66 : 0); if (x <= 1040) ROW_PLANTS.push({ r, i, x, y: ROWS[r], col: FLC[(i + r * 3) % FLC.length] }); } });
+const rowTimes = (p, st) => ROW_T[p.r][st] + p.i * (st === 'bud' ? 0.4 : 0.6);
+function g_flower(p) {
+  const { x, y } = p, key = `fr${p.r}_${p.i}`;
+  const ts = ['seed', 'sprout', 'bud', 'bloom'].map(s => rowTimes(p, s));
+  let st = 0; ts.forEach((tt, i) => { if (TT >= tt) st = i + 1; });
+  const sc = st ? 0.35 + 0.65 * popS(ts[st - 1]) : 1;
+  if (st <= 1) cut(ellipsePts(x, y + 4, 34, 11, 0, 14), '#4a2c1a', { key: key + 'h', shadow: false, grain: 0.3 });
+  if (st === 1) { g_seed(x, y - 6, 0.6 * sc, key + 's', true); return; }
+  if (st === 2) { g_sprout(x, y, 34 * sc, 0.7 * sc, key); return; }
+  if (st < 3) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc); ctx.translate(-x, -y);
+  const h = st === 3 ? 66 : 86, sway = Math.sin(TT * 1.4 + p.i) * 3;
+  ink([[x, y], [x + 4, y - h * 0.5], [x + sway, y - h]], { w: 6, color: '#4f8f45', key: key + 'st', amt: 0.5 });
+  cut(rot(ellipsePts(x - 22, y - h * 0.4, 24, 10, 0, 12), x - 22, y - h * 0.4, -0.5), '#7cbf6a', { key: key + 'l1', sb: 3, sy: 2, grain: false });
+  cut(rot(ellipsePts(x + 22, y - h * 0.55, 24, 10, 0, 12), x + 22, y - h * 0.55, 0.5), '#5aa05a', { key: key + 'l2', sb: 3, sy: 2, grain: false });
+  if (st === 3) { cut(ellipsePts(x + sway, y - h - 10, 14, 20, 0, 14), '#7cbf6a', { key: key + 'b', sb: 4, grain: false }); cut(ellipsePts(x + sway, y - h - 20, 9, 10, 0, 10), p.col, { key: key + 'bt', shadow: false, grain: false }); }
+  else { for (let i = 0; i < 6; i++) { const a = i / 6 * TAU + key.length; cut(ellipsePts(x + sway + Math.cos(a) * 22, y - h + Math.sin(a) * 22, 17, 17, 0, 12), p.col, { key: key + 'p' + i, sb: 4, sy: 3, grain: false }); } cut(ellipsePts(x + sway, y - h, 14, 14, 0, 12), p.col === '#f6cf55' ? '#c4542e' : '#f6cf55', { key: key + 'c', shadow: false, grain: false }); }
+  ctx.restore();
+}
+function g_rows(all) {
+  ROW_PLANTS.forEach(g_flower);
+  if (TT >= ROW_T[0].bloom) { ctx.save(); ctx.shadowColor = 'rgba(255,220,120,0.9)'; ctx.shadowBlur = 14; const R = RNG('fb'); for (let i = 0; i < 12; i++) { const ph = R.f() * TAU; sparkle(R.r(60, 1020), R.r(1480, 1860) - mod(TT * 12 + i * 30, 60), R.r(6, 12) * (0.5 + 0.5 * Math.sin(TT * 3 + ph)), '#fff3b0'); } ctx.restore(); }
+}
+const UP = [{ x: 200, kind: 'tom' }, { x: 420, kind: 'sun' }, { x: 640, kind: 'corn' }, { x: 860, kind: 'tom' }];
+UP[1].sprout = tOut(1, 0) + 2.8; UP[2].sprout = tOut(1, 1) + 2.8; UP[0].sprout = tOut(2, 0) + 1.2; UP[3].sprout = tOut(2, 1) + 1.2;
+function g_upper() {
+  const y = GY + 175;
+  UP.forEach((u, i) => {
+    if (TT < u.sprout) { cut(ellipsePts(u.x, y, 46, 14, 0, 16), '#4a2c1a', { key: 'hole' + i, shadow: false, grain: 0.3 }); return; }
+    const sc = 0.3 + 0.7 * popS(u.sprout), c0 = tIn(4, 0);
+    if (TT < c0) { const h = 30 + 40 * smooth(tIn(3, 0), c0, TT); g_sprout(u.x, y, h * sc, (0.75 + 0.25 * smooth(tIn(3, 0), c0, TT)) * sc, 'up' + i, TT - u.sprout < 1.5); return; }
+    const g = smooth(c0, T.TW, TT); g_crop(u.x, y, lerp(90, 300 - (i % 2) * 40, g), 'upc' + i, u.kind, smooth(0.45, 0.8, g));
+  });
+}
+
+/* ── 快取：天空、田（剪紙背景不 boil）── */
+const V_cache = {};
+function cached(key, fn) {
+  if (!V_cache[key]) { const c = document.createElement('canvas'); c.width = W; c.height = H; const save = ctx, sb = B; ctx = c.getContext('2d'); B = 0; fn(); ctx = save; B = sb; V_cache[key] = c; }
+  ctx.drawImage(V_cache[key], 0, 0);
+}
+const V_off = document.createElement('canvas'); V_off.width = W; V_off.height = H;
+
+/* ── 章魚 ── */
+const POSE = [[['stretch', 'crouch'], ['stretch', 'crouch']], [['wave', 'crouch'], ['wave', 'crouch']], [['stretch', 'idle'], ['stretch', 'idle']], [['push', 'idle'], ['push', 'idle']], [['idle', 'stretch'], ['push', 'stretch']]];
+function poseNow(t, p) {
+  const cur = POSE[p.k][p.j][p.io], i = PH.indexOf(p), prev = i > 0 ? POSE[PH[i - 1].k][PH[i - 1].j][PH[i - 1].io] : 'wave';
+  return aw7Tween(prev, cur, (t - p.t0) / 0.7);
+}
+function octo(st, x, headY, s, extra = {}) {
+  V_oc.push(`<g style="filter:drop-shadow(4px 10px 8px rgba(35,20,10,.35))">` + awaluz7({ state: st, x, y: headY, s, f: TT * 30, lively: 0.6, ...extra }) + '</g>');
+}
+
+/* ── 地表 ── */
+function surface(t, p) {
+  const k = p.k, tl = t - p.t0, inh = !p.io;
+  cached('sky' + k, () => g_skyLayer(SKY[k][0], SKY[k][1]));
+  if (k === 2) {                         // 陰陽：吸氣白天變大、吐氣夜晚變大
+    const sx = 640 + (inh ? -120 + 240 * smooth(0, 4, tl) : 120 - 240 * smooth(0, 6, tl));
+    cut([[sx, -40], [W + 40, -40], [W + 40, GY + 40], [sx - 210, GY + 40]], '#26315f', { key: 'night', shadow: false, tear: 2, grain: 0.4, shade: false });
+    const R = RNG('stars'); for (let i = 0; i < 40; i++) { const x = R.r(460, 1060), y = R.r(260, 1000), tw = 0.6 + 0.4 * Math.sin(t * 2.5 + i); if (x > sx - (y / (GY + 40)) * 210 + 30) sparkle(x, y, R.r(5, 11) * tw, '#fff6c8'); }
+    g_sun(190, 520, 70); if (900 > sx - 80) g_moon(880, 470, 64, '#26315f');
+  } else g_sun(830, k === 0 ? 700 - 120 * smooth(T.B0, tIn(1, 0), t) : 560, k === 4 ? 90 : 74);
+  if (k !== 2) { g_cloud(250 + mod(t * 6, 1300) - 200, 470, 1, 'c1'); g_cloud(620 + mod(t * 4, 1300) - 300, 380, 0.7, 'c2'); }
+  cached('land', () => { g_hills(); g_barn(150, GY - 40, 1); g_fence(560, 1040, GY - 20); g_field(); });
+  g_upper(); g_rows();
+  const bob = Math.sin(t * 1.6) * 6;
+  let ox = HX, oy = FOOT - 360 * S7 + bob;
+  const st = inh ? 'in' : 'out', fill = inh ? 0.3 + 0.65 * smooth(0, 4, tl) : 0.95 - 0.7 * smooth(0, 6, tl), pose = poseNow(t, p);
+  const sing = inh ? Math.max(0, Math.sin(tl * 2.4)) : 0;
+  if (k === 0) {
+    g_bird(660, GY - 112, 1, '#4c6fb5', 'b1', sing); g_bird(800, GY - 112, 0.9, '#f3a3bf', 'b2', inh ? Math.max(0, Math.sin(tl * 2.4 + 1.5)) : 0);
+    g_butterfly(220 + Math.sin(t * 0.5) * 60, 820 + Math.sin(t * 1.1) * 30, 1, '#8c7ad8', 'bf');
+    g_ant(140, GY + 70, 1.2, 'cricket');
+    if (inh) {
+      const a = smooth(0, 0.5, tl) * smooth(4, 3.4, tl);
+      for (let i = 0; i < 3; i++) ink(arcPts(170, GY + 60, (40 + i * 26) * (0.8 + 0.2 * Math.sin(tl * 6)), -2.4, -1.0, 12), { w: 4, color: `rgba(42,29,24,${0.55 * a})`, key: 'cr' + i, amt: 0.6 });
+      for (let i = 0; i < 3; i++) { const dx = mod(tl * 160 + i * 90, 500) - 100; ink([[60 + dx + i * 30, 820 + i * 50], [300 + dx + i * 40, 800 + i * 50], [380 + dx + i * 30, 830 + i * 50]], { w: 4, color: `rgba(255,255,255,${0.8 * a})`, key: 'wind' + i, amt: 3 }); }
+      ctx = V_FG;
+      [[TXT.snd[0], 760, GY - 230, 0.3], [TXT.snd[1], 220, GY - 40, 1.1], [TXT.snd[2], 330, 740, 1.9]].forEach(([s, x, y, d], i) => { const sc = popS(p.t0 + d) * smooth(4, 3.5, tl); if (sc > 0.01) tag(s, x, y, 40, { rot: [0.05, -0.05, 0.03][i], s: sc }); });
+      ctx = V_BG;
+    } else {
+      const g = smooth(0, 2, tl);
+      ctx.save(); ctx.shadowColor = 'rgba(255,220,120,0.9)'; ctx.shadowBlur = 50 * g; ctx.globalAlpha = g; cut(ellipsePts(560, GY + 230, 320 * (0.6 + 0.4 * g), 70, 0, 30), 'rgba(255,214,120,0.35)', { key: 'soilglow', shadow: false, grain: false, shade: false }); ctx.restore(); ctx.globalAlpha = 1;
+      oy += 30 * smooth(0, 0.7, tl);
+    }
+    if (t > tOut(0, 0) + 1.5) g_worm(760, GY + 260, 1.2 * popS(tOut(0, 0) + 1.5), 'worm');
+  }
+  if (k === 1) {
+    g_bird(700, GY - 112, 1, '#4c6fb5', 'b1'); g_butterfly(900 + Math.sin(t * 0.6) * 50, 760 + Math.sin(t) * 30, 0.9, '#f3a3bf', 'bf2'); cat(960, GY - 30, 0.6, '#8a8590', 'cat');
+    if (!inh) oy += 20 * smooth(0, 0.7, tl);
+  }
+  if (k === 2) {
+    g_weed(90, GY + 60, 170, 'w1'); g_weed(980, GY + 70, 190, 'w2'); g_weed(330, GY + 240, 120, 'w3');
+    g_ladybug(120 + Math.sin(t * 0.4) * 30, GY - 40, 1.2, 'lb', inh ? 'wow' : 'happy'); g_snail(960 - (t - tIn(2, 0)) * 1.5, GY + 250, 1.1, 'sn');
+    for (let i = 0; i < 4; i++) g_ant(mod(620 + (t - tIn(2, 0)) * 22 + i * 46, 560) + 480, GY + 300 + (i % 2) * 8, 1.3, 'an' + i);
+    g_butterfly(300 + Math.sin(t * 0.5) * 80, 820 + Math.sin(t * 1.3) * 30, 0.9, '#f3a3bf', 'bf3');
+    if (!inh) { const g = smooth(0, 1.5, tl); ctx.save(); ctx.globalAlpha = 0.25 * g; ctx.fillStyle = '#26315f'; ctx.beginPath(); ctx.ellipse(170, GY + 110, 160, 40, 0, 0, TAU); ctx.fill(); ctx.restore(); }
+  }
+  if (k === 3) { g_bird(700, GY - 112, 1, '#4c6fb5', 'b1'); g_ladybug(860, GY + 120, 0.9, 'lb2', 'happy'); ox = HX - 40; }
+  if (k === 4) { g_bird(660, GY - 112, 1, '#4c6fb5', 'b1', inh ? 0 : Math.max(0, Math.sin(tl * 2))); g_butterfly(880 + Math.sin(t * 0.7) * 60, 760 + Math.sin(t * 1.2) * 30, 1, '#8c7ad8', 'bf5'); if (!inh) oy -= 20 * smooth(0, 1, tl); }
+  return { ox, oy, st, fill, pose };
+}
+
+/* ── ④ 吐：剖面 ── */
+const SG = 820, PLANTS_X = [190, 400, 680, 900];
+function section(t, p, g) {
+  cached('sect', () => {
+    ctx.fillStyle = SKY[3][0]; ctx.fillRect(0, 0, W, SG); g_cloud(260, 420, 0.8, 'rc1');
+    cut([[-40, SG - 70], [300, SG - 150], [620, SG - 90], [W + 40, SG - 140], [W + 40, SG + 20], [-40, SG + 20]], '#8cc084', { key: 'rh' });
+    [['#8a5a3a', SG], ['#744a2f', SG + 330], ['#5e3b26', SG + 700], ['#4a2e1e', SG + 1000]].forEach(([c, y], i) => cut([[-40, y + 10], [W + 40, y], [W + 40, H + 40], [-40, H + 40]], c, { key: 'lay' + i, shadow: i === 0 ? false : undefined, tear: 2.4, pat: pat.dots('rgba(255,235,200,0.08)', 3, 24) }));
+    const R = RNG('stones'); for (let i = 0; i < 14; i++) cut(ellipsePts(R.r(40, 1040), R.r(SG + 120, 1850), R.r(14, 30), R.r(10, 20), R.f(), 14), '#a09080', { key: 'st' + i, sb: 3, grain: 0.4 });
+  });
+  g_sun(860, 430, 60);
+  // 菌絲：越深越晚亮
+  ctx.save(); ctx.shadowColor = 'rgba(255,240,170,0.95)'; ctx.shadowBlur = 16;
+  const RN = RNG('myc'), nodes = []; for (let i = 0; i < 46; i++) nodes.push([RN.r(30, 1050), RN.r(SG + 200, 1800)]);
+  const reach = y => clamp((g * 1.25 - (y - SG - 200) / 1600) * 3);
+  for (let i = 0; i < nodes.length; i++) for (let j = i + 1; j < nodes.length; j++) if (dist(nodes[i], nodes[j]) < 190) { const f = reach(Math.max(nodes[i][1], nodes[j][1])); if (f > 0) ink([nodes[i], [(nodes[i][0] + nodes[j][0]) / 2 + RN.n(20), (nodes[i][1] + nodes[j][1]) / 2 + RN.n(20)], nodes[j]], { w: 2.4, color: 'rgba(255,244,200,0.85)', key: 'm' + i + '_' + j, amt: 1.4, frac: f }); }
+  nodes.forEach(([x, y], i) => { const f = reach(y); if (f > 0.5) sparkle(x, y, (7 + (i % 3) * 3) * (0.7 + 0.3 * Math.sin(t * 3 + i)) * f, '#fff4c0'); });
+  ctx.restore();
+  // 根：往下一層一層長
+  PLANTS_X.forEach((px, kk) => {
+    const RR = RNG('root', kk);
+    const grow = (x, y, a, len, w, d) => { if (d > 4 || len < 30) return; const f = clamp((g - d * 0.18) / 0.18); const x2 = x + Math.cos(a) * len, y2 = y + Math.sin(a) * len, mx = (x + x2) / 2 + RR.n(14), n = d < 2 ? 2 : RR.f() < 0.6 ? 2 : 1, ch = []; for (let i = 0; i < n; i++) ch.push([a + RR.n(0.7), len * RR.r(0.62, 0.82)]); if (f > 0) ink([[x, y], [mx, (y + y2) / 2], [x2, y2]], { w, color: '#f1dcb8', key: `r${kk}_${d}_${x | 0}`, amt: 1, frac: f }); if (f >= 1) ch.forEach(([a2, l2]) => grow(x2, y2, a2, l2, w * 0.7, d + 1)); };
+    grow(px, SG + 10, Math.PI / 2, 220 + kk % 2 * 40, 9, 0);
+  });
+  PLANTS_X.forEach((px, kk) => g_crop(px, SG + 14, lerp(90, 250 + (kk % 2) * 40, g), 'rp' + kk, kk % 2 ? 'tom' : 'corn', smooth(0.6, 1, g)));
+}
+
+/* ── HUD ── */
+function hud(t, p) {
+  const tl = t - p.t0, du = p.t1 - p.t0, inh = !p.io;
+  const lawT = tIn(p.k, 0), ls = popS(lawT + 0.1), lw = TXT.laws[p.k];
+  tag(lw, 80 + handW(lw, 54) / 2 + 26, SAFE.top + 70, 54, { rot: -0.035, s: Math.max(ls, 0.01) });
+  const x = 840, y = SAFE.top + 90, r = 86, u = clamp(tl / du);
+  cut(ellipsePts(x, y, r, r, 0, 36), '#fbf6ea', { key: 'ring', sb: 10, grain: 0.5 });
+  ctx.lineCap = 'round'; ctx.lineWidth = 14; ctx.strokeStyle = 'rgba(42,29,24,0.12)'; ctx.beginPath(); ctx.arc(x, y, r - 20, 0, TAU); ctx.stroke();
+  ctx.strokeStyle = inh ? '#3f9f9a' : '#e9a93a'; ctx.beginPath(); ctx.arc(x, y, r - 20, -Math.PI / 2, -Math.PI / 2 + TAU * Math.max(0.001, u)); ctx.stroke();
+  const big = inh ? TXT.inW : TXT.outW, num = String(Math.max(1, Math.ceil(du - tl - 1e-6))), bs = V_EN ? 40 : 50;
+  handText(big, x - handW(big, bs) / 2, y + 4, bs, PAL.ink, { key: 'rb' }); handText(num, x - handW(num, 34) / 2, y + 46, 34, 'rgba(42,29,24,0.75)', { key: 'rn' });
+  const nb = `${p.j + 1}/2`; handText(nb, x - handW(nb, 28) / 2, y + r + 46, 28, 'rgba(42,29,24,0.6)', { key: 'nb' });
+  fitTag(TXT.cap[p.k][p.j][p.io], CX, H - SAFE.bottom - 40, 50, 860, { rot: 0.012, tape: false, fill: inh ? '#e3f3ee' : '#fff1d6', s: 0.85 + 0.15 * popS(p.t0) });
+}
+
+/* ── 片頭、結尾、片尾卡 ── */
+function intro(t) {
+  cached('sky0', () => g_skyLayer(SKY[0][0], SKY[0][1]));
+  g_sun(800, 700, 80); g_cloud(250 + t * 6 - 200, 470, 1, 'c1'); g_cloud(620 + t * 4 - 300, 380, 0.7, 'c2');
+  cached('land', () => { g_hills(); g_barn(150, GY - 40, 1); g_fence(560, 1040, GY - 20); g_field(); });
+  g_upper(); g_rows();
+  g_bird(640, GY - 112, 1, '#4c6fb5', 'b1'); g_bird(760, GY - 112, 0.9, '#f3a3bf', 'b2'); g_butterfly(930 + Math.sin(t) * 40, 900, 1, '#8c7ad8', 'bf');
+  octo('happy', HX, FOOT - 360 * S7 + Math.sin(t * 1.6) * 6, S7, { pose: 'wave', fill: 0.5 });
+  ctx = V_FG;
+  const out = clamp((T.B0 - 0.05 - t) / 0.35);
+  tag(TXT.title, 540, 470, V_EN ? 88 : 120, { rot: -0.03, fill: '#fff8e6', s: popS(0.3) * out });
+  tag(TXT.title2, 540, 640, V_EN ? 56 : 70, { rot: 0.02, s: popS(0.8) * out });
+  fitTag(TXT.sub, CX, H - SAFE.bottom - 120, 44, 860, { rot: 0.01, tape: false, fill: '#fff1d6', s: popS(1.4) * out });
+  fitTag(TXT.safe, CX, H - SAFE.bottom - 30, 36, 800, { rot: -0.01, tape: false, s: popS(2.0) * out });
+}
+function finale(t) {
+  const tl = t - T.RS;
+  cached('sky4', () => g_skyLayer(SKY[4][0], SKY[4][1]));
+  g_sun(830, 560, 90 + 6 * Math.sin(t * 2)); g_cloud(250 + mod(t * 6, 1300) - 200, 470, 1, 'c1'); g_cloud(620 + mod(t * 4, 1300) - 300, 380, 0.7, 'c2');
+  cached('land', () => { g_hills(); g_barn(150, GY - 40, 1); g_fence(560, 1040, GY - 20); g_field(); });
+  g_upper(); g_rows();
+  g_bird(660, GY - 112, 1, '#4c6fb5', 'b1', Math.max(0, Math.sin(tl * 3))); g_butterfly(880 + Math.sin(t * 0.7) * 60, 760, 1, '#8c7ad8', 'bf5'); g_butterfly(200 + Math.sin(t * 0.9) * 50, 880, 0.8, '#f3a3bf', 'bf6');
+  ctx.save(); ctx.shadowColor = 'rgba(255,220,120,0.9)'; ctx.shadowBlur = 16; const R = RNG('fin'); for (let i = 0; i < 26; i++) sparkle(R.r(40, 1040), R.r(300, 1400) - mod(tl * 40 + i * 37, 200), R.r(8, 16) * (0.5 + 0.5 * Math.sin(t * 4 + i)), '#fff3b0'); ctx.restore();
+  if (t < T.CA) octo('happy', HX, FOOT - 360 * S7 + Math.sin(t * 2.4) * 10 - 20 * Math.abs(Math.sin(t * 3)), S7, { pose: aw7Tween('stretch', 'wave', tl / 0.6), fill: 0.6 });
+  ctx = V_FG;
+  if (t < T.CA) { tag(TXT.done1, 540, 520, V_EN ? 64 : 76, { rot: -0.03, fill: '#fff8e6', s: popS(T.RS + 0.2) }); tag(TXT.done2, 540, 680, V_EN ? 54 : 62, { rot: 0.02, s: popS(T.RS + 0.7) }); }
+}
+function card(t) {
+  ctx = V_BG; const s = popS(T.CA);
+  ctx.save(); ctx.translate(540, 840); ctx.scale(s, s); ctx.translate(-540, -840);
+  cut(rect(150, 330, 780, 1020, 30), 'rgba(38,49,95,0.94)', { key: 'cardbg', tear: 2 }); ctx.restore();
+  const a = clamp((t - T.CA - 0.2) / 0.4);
+  V_oc.push(`<image href="../品牌/logo-simple-color-whitevisor.svg" x="300" y="380" width="480" height="480" opacity="${a}"/>`);
+  ctx = V_FG; ctx.globalAlpha = a;
+  handText('FeelFul', 540 - handW('FeelFul', 96, 700) / 2, 960, 96, '#fff', { weight: 700, key: 'ff' });
+  handText(TXT.cardA, 540 - handW(TXT.cardA, 46) / 2, 1040, 46, '#d8f6ff', { key: 'c1' });
+  const cbs = V_EN ? 34 : 38; handText(TXT.cardB, 540 - handW(TXT.cardB, cbs) / 2, 1110, cbs, '#aee6ff', { key: 'c2' });
+  ctx.globalAlpha = 1;
+  fitTag(TXT.ask, 540, 1250, 46, 760, { rot: -0.02, fill: '#fff8e6', s: popS(T.CA + 0.5) });
+}
+
+/* ── 一格 ── */
+function frame(t) {
+  TT = t; B = Math.floor(t * 12); F = Math.round(t * FPS); V_oc = [];
+  for (const c of [V_BG, V_FG]) { c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.clearRect(0, 0, W, H); }
+  ctx = V_BG;
+  if (t < T.B0) { intro(t); return; }
+  if (t >= T.RS) { ctx = V_BG; finale(t); if (t >= T.CA) card(t); return; }
+  const p = phaseAt(t), tl = t - p.t0, inh = !p.io;
+  // 剖面混合：④ 吐氣拉遠，下一口吸氣回到地表
+  let mix = 0;
+  if (p.k === 3 && p.io) mix = smooth(0, 1.0, tl);
+  const pi = PH.indexOf(p); if (inh && pi > 0 && PH[pi - 1].k === 3 && PH[pi - 1].io) mix = 1 - smooth(0, 0.9, tl);
+  const sf = surface(t, p);
+  let { ox, oy } = sf;
+  let s7 = S7;
+  if (mix > 0) {
+    const g = p.k === 3 && p.io ? (p.j ? 0.6 + 0.4 * smooth(0.6, 5.6, tl) : 0.6 * smooth(0.6, 5.6, tl)) : 1;
+    const save = ctx; ctx = V_off.getContext('2d'); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, W, H);
+    section(t, p, g); ctx = save;
+    ctx.globalAlpha = mix; ctx.drawImage(V_off, 0, 0); ctx.globalAlpha = 1;
+    ox = lerp(ox, 540, mix); oy = lerp(oy, SG - 360 * 0.3 + 6, mix); s7 = lerp(S7, 0.3, mix);
+    if (mix > 0.6 && p.k === 3 && p.io) {
+      ctx = V_FG;
+      cut([[1000, 640], [1030, 590], [1060, 640], [1040, 640], [1040, 700], [1020, 700], [1020, 640]], '#7cbf6a', { key: 'au', sb: 5 });
+      cut([[1000, 1060], [1030, 1110], [1060, 1060], [1040, 1060], [1040, 1000], [1020, 1000], [1020, 1060]], '#f1dcb8', { key: 'ad', sb: 5 });
+      tag(TXT.up, 300, 470, 46, { rot: -0.04, s: popS(p.t0 + 1.2) }); tag(TXT.down, 320, SG + 320, 46, { rot: 0.03, fill: '#fff8e6', s: popS(p.t0 + 1.8) });
+      if (p.j === 1) tag(TXT.myc, 640, 1360, 44, { rot: -0.02, fill: '#fff8e6', s: popS(p.t0 + 2.4) });
+      ctx = V_BG;
+    }
+  }
+  octo(sf.st, ox, oy, s7, { pose: sf.pose, fill: sf.fill });
+  // 前景：手上的東西、光點、感謝牌
+  ctx = V_FG;
+  const k = p.k, hy = oy;
+  if (k === 1) {
+    const hole = p.j ? 640 : 420, tip = [HX + 205, hy - 70];
+    if (inh) g_seed(tip[0], tip[1] - 20 * smooth(0.5, 3.5, tl), 1.6 * popS(p.t0 + 0.5), 'seedH', true);
+    else if (tl < 2.6) { const u = smooth(0, 2.5, tl); g_seed(lerp(tip[0], hole, u), lerp(tip[1] - 20, GY + 168, u) - Math.sin(u * Math.PI) * 160, lerp(1.6, 1.0, u), 'seedM', true); }
+  }
+  if (k === 3 && mix < 0.5) {
+    const tilt = inh ? -0.55 * smooth(0, 0.8, tl) : -0.55 * (1 - smooth(0, 0.6, tl));
+    g_can(ox + 250, hy + 60, 1, tilt, 'can');
+    if (inh && tl > 0.7) { ctx.save(); ctx.shadowColor = 'rgba(120,190,255,0.8)'; ctx.shadowBlur = 12; for (let i = 0; i < 16; i++) { const u = mod(tl * 1.2 + i / 16, 1), x = ox + 410 + u * 180 + (i % 3) * 10, y = hy - 10 + u * u * 330; cut(ellipsePts(x, y, 9, 14, 0, 10), '#8fc8f0', { key: 'drop' + i, shadow: false, grain: false, shade: false }); } ctx.restore(); }
+  }
+  if (k === 4) {
+    if (p.j === 0) {                    // 喝一口水
+      const up = inh ? smooth(0.3, 1.6, tl) * (1 - smooth(3.3, 4, tl)) : 0;
+      g_cup(lerp(ox - 170, ox - 40, up), lerp(hy + 140, hy + 70, up), 1.2, lerp(0, 0.7, up), 'cup');
+      g_can(ox + 250, hy + 60, 1, 0, 'can');
+    } else {                            // 放下水壺
+      g_cup(ox - 170, hy + 140, 1.2, 0, 'cup');
+      const dn = inh ? smooth(0.3, 2.6, tl) : 1;
+      g_can(lerp(ox + 250, 330, dn), lerp(hy + 60, GY + 250, dn) - Math.sin(dn * Math.PI) * 40, lerp(1, 0.9, dn), 0, 'can');
+    }
+  } else if (k === 3 && mix < 0.5 && !inh) { /* 剖面前的壺已在上面畫 */ }
+  if (p.io) {
+    const m = [hy + 50], sx = ox + 30 * (s7 / S7), sy = hy + 50 * (s7 / S7);
+    const TG = [[[700, GY + 230]], [[p.j ? 640 : 420, GY + 160]], [[170, GY - 30], [930, GY + 220]], [[540, 1150]], [[ox, hy - 160], [830, 560]]][k];
+    const tg = k === 2 ? TG[p.j] : k === 4 ? TG[p.j] : TG[0];
+    g_stream(sx, sy, tg[0], tg[1], tl, 's' + pi);
+    if (k === 4 && p.j === 1) g_stream(sx, sy, 160, GY + 120, tl - 1.2, 's2' + pi, 7);
+    const POS = [[[280, GY - 260]], [[790, GY - 280]], [[250, GY - 300], [800, GY - 240]], [[790, 990], [790, 1100]], [[260, 700], [760, 820], [330, GY - 170]]][k];
+    if (k === 2 || k === 3) { for (let jj = 0; jj <= p.j; jj++) { const tt0 = tOut(k, jj) + 0.8; g_thanks(TXT.thanks[k][jj][0], POS[jj][0], POS[jj][1], popS(tt0) * (jj < p.j ? 1 : smooth(6, 5.6, tl)), 54, jj ? 0.04 : -0.05); } }
+    else if (k === 4) { const list = p.j ? TXT.thanks[4][1] : TXT.thanks[4][0]; list.forEach((s, ii) => { const pos = p.j ? POS[1 + ii] : POS[0]; g_thanks(s, pos[0], pos[1], popS(p.t0 + 0.8 + ii * 1.4) * smooth(6, 5.6, tl), 52, ii ? 0.02 : -0.04); }); }
+    else g_thanks(TXT.thanks[k][p.j][0], POS[0][0], POS[0][1], popS(p.t0 + 0.8) * smooth(6, 5.6, tl), 58, k ? 0.04 : -0.04);
+  }
+  hud(t, p);
+}
+
+/* ── 給配樂／字幕 ── */
+window.EXPORT = {
+  T, phases: PH.map(p => ({ k: p.k, j: p.j, io: p.io, t0: p.t0, t1: p.t1, cap: TXT.cap[p.k][p.j][p.io], thanks: p.io ? TXT.thanks[p.k][p.j] : [] })),
+  chirp: [0, 1].flatMap(j => [0.3, 1.1, 1.9, 2.7].map(d => tIn(0, j) + d)),
+  soil: [0, 1].map(j => tOut(0, j) + 0.2), worm: tOut(0, 0) + 1.5,
+  seedUp: [0, 1].map(j => tIn(1, j) + 0.5), seedLand: [0, 1].map(j => tOut(1, j) + 2.5),
+  upSprout: UP.map(u => u.sprout).sort((a, b) => a - b),
+  rowSeed: ROW_PLANTS.map(p => rowTimes(p, 'seed')), rowSprout: ROW_PLANTS.map(p => rowTimes(p, 'sprout')), rowBud: ROW_PLANTS.map(p => rowTimes(p, 'bud')), rowBloom: ROW_PLANTS.map(p => rowTimes(p, 'bloom')),
+  water: [0, 1].map(j => [tIn(3, j) + 0.7, tIn(3, j) + 4]), section: [0, 1].map(j => tOut(3, j)),
+  sip: tIn(4, 0) + 1.6, canDown: tIn(4, 1) + 2.6,
+  thanks: PH.filter(p => p.io).flatMap(p => (p.k === 4 && p.j === 1 ? [0.8, 2.2] : [0.8]).map(d => p.t0 + d)),
+};
+
+window.setFrame = async function (t) {
+  frame(t);
+  V_OC.innerHTML = V_oc.join('');
+  await new Promise(r => requestAnimationFrame(() => r()));
+};
+(async () => {
+  await document.fonts.ready;
+  await new Promise(r => { const im = new Image(); im.onload = im.onerror = r; im.src = '../品牌/logo-simple-color-whitevisor.svg'; });
+  await window.setFrame(+(V_Q.get('t') || 0));
+  window.ready = true;
+})();
+</script>
+</body>
+</html>

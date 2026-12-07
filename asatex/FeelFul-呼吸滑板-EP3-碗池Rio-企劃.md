@@ -1,0 +1,12 @@
+# 呼吸滑板 EP3 碗池擺盪 Rio de Janeiro（12 月）
+- 10/30 用戶：「打鐵熱 再換一種障礙 換一個城市」→ 選碗池擺盪（原 Venice Beach）→ 改 Rio de Janeiro。
+- 呼吸法：方塊呼吸 4-4-4-4（新招，搜尋字 Box Breathing）。一圈：平台吸 4 → 站上碗池邊緣停 4（AXLE STALL）→ 衝下碗池擺到對面吐 4（BOWL CARVE）→ 對面邊緣停 4（ROCK TO FAKIE）。10 圈，總長 184 秒。
+- 三段：晨光碗池 → 午後金光 → 麵包山夕陽（段名不放城市名；RIO 字牌只在片頭片尾）。飛行物＝軍艦鳥隊形，每段一次。
+- Rio 元素：Copacabana 黑白波浪人行道（平台頂面）、圓頂山、麵包山＋纜車（第 3 段）。
+- 介面：右上「方塊呼吸計」——點沿方塊四邊走（上吸、右停、下吐、左停）。
+- 封面大字（10/30 用戶定）：「節奏呼吸｜放鬆情緒」／BREATHE IN RHYTHM｜RELAX YOUR MIND。
+- 程式：ad/src/levels/skate03course.ts、Skate03.tsx、skate03.json（23 句）；Root：Skate03／EN／Cover／CoverEN。
+- 標題：EN Box Breathing Exercise 4-4-4-4 for Anxiety 🛹 Skate a Bowl in Rio with a Tiny Octopus（84 字）。
+- 待辦：用戶看靜態 → 說「做成影片」→ make_breath.py 加 skate03 的 frames picks＋音效（BOX 版）→ 配音試聽 → 渲染。
+- 10/30 用戶問「三色球是什麼／軍艦鳥纜車在哪／耶穌像？」→ 拿掉碗底圓點（像球看不懂）；軍艦鳥改正對鏡頭的平面剪影（剪刀尾＋紅喉囊）；麵包山＋紅纜車拉近、整個第 3 段都在；加耶穌像山（圓頂峰＋白色張臂像，每 100 單位一座）。
+- 教訓：3D 側視時翅膀若往 z 伸，從鏡頭看只剩一條線 → 遠景小物件用正對鏡頭的剪影。

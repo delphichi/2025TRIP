@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><title>呼吸風光 MV（影片）</title>
+<!-- 〈呼吸風光 MV〉影片頁（2026-11-27）?lang=zh|en&t=秒 —— 分鏡 breathmv.html、節拍表 完成檔/breathmv/剪接節拍表.md
+     剪接節奏＝呼吸節奏：吸 4（每拍一刀、穿越機速度線、切點推近）／停 2（0.25 倍速慢動作、黑邊、白光一閃）／吐 6（每 3 拍一刀、深藍淡入淡出）。
+     每口吸氣第 4 拍＝家族特寫插入（Awaluz7／Calmar4／Sereno6／Aire8／小扇貝輪流）。開場 4 秒＋10 口 × 12 秒＋片尾 12 秒＝136 秒。
+     window.TOTAL、window.setFrame(t)、window.CAPS、window.CUES（cuts／holds／breaths／sprays／flashes 給配樂）。伺服器：asatex 根目錄 8765。 -->
+<style>html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#000}canvas,svg{display:block;position:absolute;left:0;top:0}</style>
+<script src="../品牌/角色標準/awaluz7.js"></script>
+<script src="../品牌/角色標準/family.js"></script>
+</head><body>
+<svg id="ov" xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" style="z-index:2"></svg>
+<script type="module">
+import * as THREE from '../park/vendor/three.module.js';
+const W = 1920, H = 1080, Q = new URLSearchParams(location.search), EN = Q.get('lang') === 'en';
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); renderer.setPixelRatio(1); renderer.setSize(W, H);
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; document.body.prepend(renderer.domElement);
+const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(72, W / H, .1, 2500);
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+const mat = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: .85, flatShading: true, ...o });
+const sh = m => { m.castShadow = true; m.receiveShadow = true; return m; };
+const tex = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; };
+const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), ease = u => (u = cl(u), u < .5 ? 2 * u * u : 1 - (-2 * u + 2) ** 2 / 2), lerp = (a, b, u) => a + (b - a) * u;
+const sst = (a, b, x) => { const t = cl((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+let rs = 3; const rnd = () => (rs = (rs * 16807) % 2147483647) / 2147483647;
+// ── 光與天空（每個場景組一套）──
+const SKY = { day: tex(4, 512, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); [[0, '#2f78d0'], [.5, '#8cc0ea'], [1, '#e8f2f7']].forEach(([o, c]) => gr.addColorStop(o, c)); g.fillStyle = gr; g.fillRect(0, 0, w, h); }),
+  sunset: tex(4, 512, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); [[0, '#2e3a7a'], [.42, '#d9788a'], [.66, '#ffb366'], [1, '#ffe2a8']].forEach(([o, c]) => gr.addColorStop(o, c)); g.fillStyle = gr; g.fillRect(0, 0, w, h); }),
+  under: tex(4, 512, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); [[0, '#6cc6ee'], [.3, '#1c6aac'], [1, '#05163a']].forEach(([o, c]) => gr.addColorStop(o, c)); g.fillStyle = gr; g.fillRect(0, 0, w, h); }) };
+const hemi = new THREE.HemisphereLight(0xffffff, 0x5a6a5a, 1.1); scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xfff2dc, 2.8); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -260, right: 260, top: 260, bottom: -260, far: 1400 }); scene.add(sun); scene.add(sun.target);
+// ── 島（全部放進 ISL，外海場景時整座推到遠方）──
+const ISL = new THREE.Group(); scene.add(ISL); const ia = m => (ISL.add(m), m);
+function height(x, z) {
+  let h = -6;
+  const x0 = 8 * Math.sin(z * .03), head = sst(-25, -48, z) * (1 - sst(-70, -82, z)), w = 9 + 14 * head + 3 * Math.sin(z * .2), Hr = (42 + 8 * Math.sin(z * .05)) + 10 * head;
+  if (z < 75 && z > -82) { const d = Math.abs(x - x0) / w; h = Math.max(h, Hr * (1 - Math.min(1, d ** 6)) - 6 * Math.min(1, d ** 6)); }
+  if (z >= 60) h = Math.max(h, 40 + 6 * Math.sin(x * .02) - Math.max(0, Math.abs(x) - 160) * .6);
+  if (x > 46 && z > -12) h = Math.max(h, 40 * sst(46, 54, x) + 3 * Math.sin(z * .1));
+  if (x > 22 && x < 48 && z > -12 && z < 62) { const sand = .5 + (x - 22) * .09; h = Math.max(h, Math.min(sand, h > 20 ? h : sand)); }
+  return h;
+}
+{ const geo = new THREE.PlaneGeometry(420, 420, 260, 260); geo.rotateX(-Math.PI / 2); const pa = geo.attributes.position, col = [];
+  for (let i = 0; i < pa.count; i++) { const x = pa.getX(i), z = pa.getZ(i) + 30; pa.setZ(i, z); pa.setY(i, height(x, z)); }
+  geo.computeVertexNormals(); const nm = geo.attributes.normal;
+  for (let i = 0; i < pa.count; i++) { const y = pa.getY(i), ny = nm.getY(i), x = pa.getX(i), z = pa.getZ(i), c = new THREE.Color(), n = Math.sin(x * .37) * Math.cos(z * .41) + Math.sin(x * .11 + z * .13);
+    if (y < 2.2) c.set(0xefe0b8).offsetHSL(0, 0, n * .02); else if (ny > .72) c.set(0x5f8a3e).offsetHSL(n * .015, 0, n * .05); else c.set(0xd8c9a0).offsetHSL(0, 0, -.1 + .08 * Math.sin(y * .8) + n * .02); col.push(c.r, c.g, c.b); }
+  geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); ia(sh(new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .9, flatShading: true }))));
+  // 灌木（長在平緩的草坡上）
+  const bush = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 0), mat(0x4f7a32), 2600); bush.castShadow = true; let n = 0; const M4 = new THREE.Matrix4(), q = new THREE.Quaternion(), s3 = new THREE.Vector3();
+  for (let k = 0; k < 40000 && n < 2600; k++) { const x = -200 + rnd() * 400, z = -170 + rnd() * 400, y = height(x, z); if (y < 6) continue; const e = .9, gx = (height(x + e, z) - height(x - e, z)) / (2 * e), gz = (height(x, z + e) - height(x, z - e)) / (2 * e); if (Math.hypot(gx, gz) > .5) continue;
+    const r = 1.2 + rnd() * 2.2; s3.set(r, r * (.6 + rnd() * .5), r); M4.compose(V(x, y + r * .3, z), q.setFromEuler(new THREE.Euler(0, rnd() * 6, 0)), s3); bush.setMatrixAt(n, M4); bush.setColorAt(n, new THREE.Color().setHSL(.26 + rnd() * .05, .4, .22 + rnd() * .1)); n++; }
+  bush.count = n; ia(bush); }
+{ const st = ia(sh(new THREE.Mesh(new THREE.CylinderGeometry(8, 10, 42, 9), mat(0xd8c9a0)))); st.position.set(-38, 15, -32); const cap = ia(sh(new THREE.Mesh(new THREE.SphereGeometry(8.6, 9, 6, 0, 6.3, 0, 1.4), mat(0x5f8a3e)))); cap.position.set(-38, 34, -32); }
+const shallow = ia(new THREE.Mesh(new THREE.CircleGeometry(1, 48), new THREE.MeshStandardMaterial({ color: 0x2fb8b0, roughness: .2, transparent: true, opacity: .8 }))); shallow.rotation.x = -Math.PI / 2; shallow.scale.set(30, 46, 1); shallow.position.set(34, .12, 22);
+const FOAM = []; for (let k = 0; k < 4; k++) { const pts = []; for (let q = 0; q <= 20; q++) { const u = q / 20; pts.push(V(24 + k * 2.2 + 5 * Math.sin(u * 3 + k), .3, -10 + 70 * u)); } FOAM.push(ia(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 40, .55, 5), mat(0xffffff, { roughness: .4 })))); }
+const ARCH = V(-150, 0, -10);
+for (let k = 0; k < 26; k++) { const a = k / 26 * Math.PI * 2; if (Math.abs(a - Math.PI * 1.5) < .34) continue; const r = 31 + 3 * Math.sin(k * 2.3), rsz = 6 + (k * 7 % 4);
+  const b = ia(sh(new THREE.Mesh(new THREE.IcosahedronGeometry(rsz, 1), mat(0xc8b48a)))); b.scale.set(1.1, 2.6 + (k % 3) * .3, 1.1); b.position.set(ARCH.x + Math.cos(a) * r, rsz * 1.3, ARCH.z + Math.sin(a) * r); b.rotation.set(k, k * 2, 0);
+  const g = ia(sh(new THREE.Mesh(new THREE.IcosahedronGeometry(rsz * .85, 1), mat(0x5f8a3e)))); g.scale.set(1.15, .3, 1.15); g.position.set(b.position.x, rsz * 1.3 + rsz * 2.6, b.position.z); }
+{ const arc = ia(sh(new THREE.Mesh(new THREE.TorusGeometry(10, 5.5, 8, 18, Math.PI), mat(0xb8a47a)))); arc.position.set(ARCH.x, 9, ARCH.z - 30); const top = ia(sh(new THREE.Mesh(new THREE.BoxGeometry(30, 10, 11), mat(0xb8a47a)))); top.position.set(ARCH.x, 23, ARCH.z - 30);
+  const tg = ia(sh(new THREE.Mesh(new THREE.BoxGeometry(31, 2.5, 12), mat(0x5f8a3e)))); tg.position.set(ARCH.x, 29, ARCH.z - 30);
+  [-1, 1].forEach(s2 => { const pl = ia(sh(new THREE.Mesh(new THREE.BoxGeometry(9, 22, 11), mat(0xc0ac80)))); pl.position.set(ARCH.x + s2 * 15, 9, ARCH.z - 30); });
+  const pool = ia(new THREE.Mesh(new THREE.CircleGeometry(26, 40), new THREE.MeshStandardMaterial({ color: 0x1fa8a0, roughness: .15, metalness: .2 }))); pool.rotation.x = -Math.PI / 2; pool.position.set(ARCH.x, .1, ARCH.z); }
+const PALMS = [];
+const palm = (x, y, z, lean = .2, hh = 14) => { const g = new THREE.Group(); g.position.set(x, y, z); const pts = []; for (let q = 0; q <= 6; q++) pts.push(V(Math.sin(q / 6 * 1.5) * lean * hh, q / 6 * hh, 0)); g.add(sh(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 12, .45, 6), mat(0x9a8566))));
+  const crown = new THREE.Group(); crown.position.copy(pts[6]); g.add(crown); for (let k = 0; k < 8; k++) { const a = k / 8 * Math.PI * 2, l = sh(new THREE.Mesh(new THREE.ConeGeometry(.9, 8, 4), mat(0x4f8a3e))); l.position.set(Math.cos(a) * 3, -1, Math.sin(a) * 3); l.rotation.set(Math.sin(a) * 1.9, 0, -Math.cos(a) * 1.9); crown.add(l); }
+  ia(g); PALMS.push(crown); };
+for (let r = 0; r < 14; r++) for (let c = -6; c < 6; c++) { const t = ia(sh(new THREE.Mesh(new THREE.BoxGeometry(24, 2 + r * 1.5, 11), mat(r % 2 ? 0x7aa83a : 0x8fbc48)))); t.position.set(c * 24 + 300, 40 + (2 + r * 1.5) / 2, 140 + r * 11); }
+for (let k = 0; k < 40; k++) palm(180 + (k * 37 % 240), 40 + Math.floor(((k * 53) % 150) / 11) * 1.5 + 1.5, 135 + (k * 53) % 150, .15 + (k % 4) * .08);
+// 雲
+const CLOUDS = new THREE.Group(); scene.add(CLOUDS);
+for (let k = 0; k < 18; k++) { const g = new THREE.Group(); for (let j = 0; j < 6; j++) { const s = new THREE.Mesh(new THREE.IcosahedronGeometry(10 + rnd() * 12, 1), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1, flatShading: true, emissive: 0x8899aa, emissiveIntensity: .25 })); s.position.set((j - 3) * 14 + rnd() * 6, rnd() * 6, rnd() * 10); s.scale.y = .6; g.add(s); }
+  g.position.set(-700 + rnd() * 1400, 170 + rnd() * 80, -900 + rnd() * 1000); CLOUDS.add(g); }
+// ── 海：遠方平面＋鏡頭下方會動的浪片 ──
+const SEAFAR = new THREE.Mesh(new THREE.PlaneGeometry(5000, 5000), new THREE.MeshStandardMaterial({ color: 0x1c4f86, roughness: .3, metalness: .3 })); SEAFAR.rotation.x = -Math.PI / 2; SEAFAR.position.y = -.4; SEAFAR.receiveShadow = true; scene.add(SEAFAR);
+const WG = new THREE.PlaneGeometry(360, 360, 150, 150); WG.rotateX(-Math.PI / 2);
+const WAVE = new THREE.Mesh(WG, new THREE.MeshStandardMaterial({ color: 0x1d5a96, roughness: .12, metalness: .35, flatShading: false })); WAVE.receiveShadow = true; scene.add(WAVE);
+const W0 = Float32Array.from(WG.attributes.position.array);
+function waves(tau, cx, cz) { const pa = WG.attributes.position; WAVE.position.set(Math.round(cx / 2.4) * 2.4, 0, Math.round(cz / 2.4) * 2.4);
+  for (let i = 0; i < pa.count; i++) { const x = W0[i * 3] + WAVE.position.x, z = W0[i * 3 + 2] + WAVE.position.z;
+    pa.setY(i, .35 * Math.sin(x * .09 + tau * 1.3) + .28 * Math.sin(z * .13 - tau * 1.1) + .16 * Math.sin((x + z) * .23 + tau * 2.1) + .08 * Math.sin(x * .6 - z * .4 + tau * 3)); }
+  pa.needsUpdate = true; WG.computeVertexNormals(); }
+// ── 海豚 ──
+function dolphin(L = 7) { const g = new THREE.Group(), body = sh(new THREE.Mesh(new THREE.LatheGeometry([...Array(14)].map((_, i) => { const u = i / 13; return new THREE.Vector2(Math.sin(u * Math.PI) ** .8 * L * .13 * (1 - u * .35), u * L - L / 2); }), 12), mat(0x8a96a6, { flatShading: false, roughness: .35 })));
+  body.rotation.x = Math.PI / 2; g.add(body); const fin = sh(new THREE.Mesh(new THREE.ConeGeometry(L * .07, L * .18, 4), mat(0x6a7686))); fin.position.set(0, L * .14, -L * .05); fin.rotation.x = -.5; g.add(fin);
+  const tail = sh(new THREE.Mesh(new THREE.BoxGeometry(L * .32, L * .02, L * .1), mat(0x6a7686))); tail.position.set(0, 0, -L * .52); g.add(tail); g.userData.tail = tail;
+  [-1, 1].forEach(s => { const p = sh(new THREE.Mesh(new THREE.BoxGeometry(L * .16, L * .015, L * .07), mat(0x6a7686))); p.position.set(s * L * .1, -L * .05, L * .12); p.rotation.y = s * .5; g.add(p); });
+  const beak = sh(new THREE.Mesh(new THREE.ConeGeometry(L * .03, L * .12, 6), mat(0x8a96a6))); beak.rotation.x = Math.PI / 2; beak.position.z = L * .54; g.add(beak); return g; }
+const SEA = new THREE.Group(); scene.add(SEA);        // 外海道具（海豚群、飛旋、衝浪）
+const POD = [[-10, 0], [-4, -8], [2, 4], [8, -4], [14, -14], [-16, -18], [4, -22]].map(([x, z], i) => { const d = dolphin(9); d.position.set(x, -.4, z); SEA.add(d); d.userData.base = V(x, 0, z); d.userData.ph = i * .7; return d; });
+const SPIN = dolphin(8); SEA.add(SPIN);
+const UW = new THREE.Group(); scene.add(UW);          // 水下
+const UWS = new THREE.Mesh(new THREE.PlaneGeometry(600, 600), new THREE.MeshBasicMaterial({ color: 0x9ae0f6, side: THREE.DoubleSide, transparent: true, opacity: .85 })); UWS.rotation.x = Math.PI / 2; UWS.position.y = 4; UW.add(UWS);
+const UPOD = [[-6, -14, -20, 8], [4, -10, -26, 9], [10, -18, -40, 7], [-14, -8, -44, 7], [16, -6, -60, 6], [-2, -4, -70, 6], [-20, -16, -32, 7]].map(([x, y, z, L], i) => { const d = dolphin(L); d.userData.base = V(x, y, z); d.userData.ph = i; UW.add(d); return d; });
+// 衝浪：浪壁＋浪板
+const SURF = new THREE.Group(); scene.add(SURF);
+const SG = new THREE.PlaneGeometry(120, 30, 120, 30); const S0 = Float32Array.from(SG.attributes.position.array);
+const SURFW = new THREE.Mesh(SG, new THREE.MeshStandardMaterial({ color: 0x2a6aa8, roughness: .1, metalness: .35, side: THREE.DoubleSide, flatShading: false })); SURF.add(SURFW);
+const waveY = (u, tau, x) => 7 * Math.sin(u * Math.PI * .55) + Math.max(0, u - .55) / .45 * 2 + .3 * Math.sin(x * .2 + tau * 2);
+function surfWave(tau) { const pa = SG.attributes.position; for (let i = 0; i < pa.count; i++) { const x = S0[i * 3], y = S0[i * 3 + 1], u = (y + 15) / 30, curl = Math.max(0, u - .55) / .45; pa.setXYZ(i, x, waveY(u, tau, x), -u * 14 + curl * curl * 6); } pa.needsUpdate = true; SG.computeVertexNormals(); }
+const BOARD = sh(new THREE.Mesh(new THREE.CapsuleGeometry(.5, 3.6, 4, 10), mat(0xf6f4ee))); BOARD.scale.set(1, 1, .22); SURF.add(BOARD);
+// ── 2D 角色貼片（每格重畫的章魚；沙灘上的家族）──
+const svgImg = (inner, vb) => new Promise(r => { const [, , vw, vh] = vb.split(' ').map(Number); const im = new Image(); im.onload = () => r(im); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" width="${vw * 2}" height="${vh * 2}">${inner}</svg>`); });
+const AWC = document.createElement('canvas'); AWC.width = 700; AWC.height = 760; const AWT = new THREE.CanvasTexture(AWC); AWT.colorSpace = THREE.SRGBColorSpace;
+const AW = new THREE.Mesh(new THREE.PlaneGeometry(700 / 760, 1), new THREE.MeshBasicMaterial({ map: AWT, transparent: true, alphaTest: .05, toneMapped: false, side: THREE.DoubleSide })); scene.add(AW);
+async function awDraw(opt) { const im = await svgImg(window.awaluz7(opt), '-350 -330 700 760'); const g = AWC.getContext('2d'); g.clearRect(0, 0, 700, 760); g.drawImage(im, 0, 0, 700, 760); AWT.needsUpdate = true; }
+const FAMS = [];
+for (const [who, x, y, z, h] of [['aw', 30, 1.4, 44, 3.2], ['calmar', 33, 1.6, 40, 3.2], ['sereno', 36, 1.8, 46, 3.2], ['aire', 39, 2.0, 41, 3.2], ['scallop', 34, 1.4, 50, 1.6]]) {
+  const svg = who === 'aw' ? window.awaluz7({ state: 'happy', pose: 'wave', f: 3 }) : window.aw7family({ who, s: 1, state: 'ready', fill: .6, f: 3 }); const im = await svgImg(svg, '-350 -330 700 760'), c = document.createElement('canvas'); c.width = 1400; c.height = 1520; c.getContext('2d').drawImage(im, 0, 0);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; const m = new THREE.Mesh(new THREE.PlaneGeometry(h * 700 / 760, h), new THREE.MeshBasicMaterial({ map: t, transparent: true, alphaTest: .05, toneMapped: false, side: THREE.DoubleSide })); m.userData.p = V(x, y + h / 2, z); ISL.add(m); FAMS.push(m); }
+// ── 場景組 ──
+function setLook(set) {
+  const sunsetS = set === 'sunset', under = set === 'under', open = set === 'sea' || set === 'surf';
+  scene.background = under ? SKY.under : sunsetS ? SKY.sunset : SKY.day;
+  scene.fog = under ? new THREE.FogExp2(0x16508a, .011) : new THREE.Fog(sunsetS ? 0xf0b080 : 0xd6e6f0, 260, 1500);
+  hemi.color.set(sunsetS ? 0xffd0a0 : 0xffffff); hemi.groundColor.set(under ? 0x0a2a50 : 0x5a6a5a); hemi.intensity = under ? 1.4 : 1.1;
+  sun.color.set(sunsetS ? 0xffa060 : 0xfff2dc); sun.intensity = sunsetS ? 2.4 : 2.8; sun.position.set(sunsetS ? -200 : -120, sunsetS ? 40 : 220, sunsetS ? -260 : 80);
+  ISL.visible = !under; ISL.position.set(open ? -120 : 0, open ? -4 : 0, open ? -700 : 0);
+  SEAFAR.visible = WAVE.visible = !under; SEAFAR.material.color.set(sunsetS ? 0x34508a : 0x1c4f86); WAVE.material.color.set(sunsetS ? 0x3a5a90 : 0x1d5a96);
+  CLOUDS.visible = !under; SEA.visible = set === 'sea'; SURF.visible = set === 'surf'; UW.visible = under; AW.visible = false;
+  FAMS.forEach(m => m.visible = sunsetS); }
+// ── 剪接表（EDL）──
+const BRS = 12, T0 = 4, NB = 10, TOTAL = T0 + NB * BRS + 12; window.TOTAL = TOTAL;
+const WHO = ['aw', 'calmar', 'sereno', 'aire', 'scallop'];
+const EDL = [];
+const S = (t0, t1, o) => EDL.push({ t0, t1, ...o });
+// 鏡頭簡寫：c＝[起點, 終點]、l＝[看向起, 看向終]、r＝[側傾起, 終]、sf＝慢動作倍率、kind＝fpv/cine/close/hold
+const shot = (set, kind, c, l, r = [0, 0], o = {}) => ({ set, kind, c, l, r, ...o });
+// 開場：從高空俯衝向恐龍岬
+S(0, T0, shot('day', 'fpv', [[-40, 160, 220], [0, 70, 120]], [[0, 30, 0], [0, 44, -30]], [.25, -.1]));
+const B = [
+  // [吸1, 吸2, 吸3, 停, 吐1, 吐2]
+  [shot('day', 'fpv', [[6, 48, 110], [4, 54, 60]], [[0, 46, -40], [0, 46, -60]], [-.15, -.05]), shot('day', 'fpv', [[2, 60, 40], [0, 58, 0]], [[0, 40, -60], [0, 40, -80]], [.1, .02]), shot('day', 'fpv', [[-20, 60, 10], [-10, 58, -20]], [[0, 50, -70], [0, 48, -90]], [-.08, .08]),
+   shot('day', 'hold', [[-60, 150, 120], [-58, 151, 117]], [[0, 20, -50], [0, 20, -52]]), shot('day', 'cine', [[-80, 46, -120], [-40, 24, -140]], [[0, 30, -60], [0, 26, -60]], [.12, 0]), shot('day', 'cine', [[-84, 6, -4], [-66, 5, -64]], [[-38, 14, -32], [-40, 10, -90]], [-.05, .05])],
+  [shot('day', 'fpv', [[-70, 30, -10], [-62, 32, -52]], [[-38, 20, -32], [-38, 22, -32]], [.2, .35]), shot('day', 'fpv', [[-58, 3, -66], [-48, 3, -84]], [[-30, 6, -75], [-28, 6, -80]], [-.1, .05]), shot('day', 'fpv', [[30, 26, -24], [31, 24, 10]], [[30, 0, 30], [30, 0, 40]], [0, .1]),
+   shot('day', 'hold', [[31, 2.2, -16], [31, 2.3, -15]], [[31, 1, 12], [31, 1, 12]], [0, 0], { spray: V(30, 1.2, -6) }), shot('day', 'cine', [[60, 3, -42], [32, 3, 0]], [[30, 2, 40], [30, 2, 45]], [-.12, 0]), shot('day', 'cine', [[18, 44, -4], [36, 48, 18]], [[30, 0, 25], [32, 0, 30]])],
+  [shot('day', 'fpv', [[-150, 40, -165], [-150, 30, -112]], [[-150, 10, -20], [-150, 10, -20]], [.06, -.04]), shot('day', 'fpv', [[-172, 20, -62], [-160, 18, -50]], [[-150, 10, -30], [-150, 10, -26]], [-.2, -.1]), shot('day', 'fpv', [[-150, 125, 72], [-150, 102, 42]], [[-150, 0, -15], [-150, 0, -15]], [0, .15]),
+   shot('day', 'hold', [[-150, 6, -24], [-150, 6, -26]], [[-150, 7, -100], [-150, 7, -100]]), shot('day', 'cine', [[-150, 5, -20], [-150, 4, -84]], [[-150, 6, -160], [-150, 6, -170]], [-.06, .04]), shot('day', 'cine', [[-150, 10, -112], [-138, 15, -134]], [[-150, 10, -30], [-150, 10, -30]])],
+  [shot('day', 'fpv', [[220, 70, 110], [262, 60, 132]], [[330, 48, 250], [340, 48, 260]], [-.5, -.3]), shot('day', 'fpv', [[300, 56, 148], [322, 54, 170]], [[340, 50, 260], [345, 50, 270]], [.3, .2]), shot('day', 'fpv', [[296, 124, 176], [312, 112, 202]], [[310, 40, 212], [312, 40, 220]], [0, -.1]),
+   shot('day', 'hold', [[276, 50, 142], [276.5, 50, 142.5]], [[300, 54, 162], [300, 54, 162]], [0, 0], { palms: 1 }), shot('day', 'cine', [[300, 70, 250], [300, 92, 300]], [[300, 60, 400], [300, 70, 420]]), shot('day', 'cine', [[0, 82, 210], [0, 92, 150]], [[0, 0, -200], [0, 0, -220]])],
+  [shot('under', 'cine', [[0, -24, 12], [0, -20, 6]], [[0, 2, -30], [0, 4, -32]], [0, 0], { uw: 1 }), shot('under', 'cine', [[6, -10, -8], [2, -9, -16]], [[-2, -6, -32], [-2, -4, -34]], [0, 0], { uw: 1 }), shot('under', 'cine', [[0, -7, -18], [0, -5, -24]], [[0, 4, -42], [0, 4, -44]], [0, 0], { uw: 1 }),
+   shot('sea', 'hold', [[0, 3, 24], [0, 3.1, 23.6]], [[-1, 11, 0], [-1, 11, 0]], [0, 0], { spin: 1 }), shot('sea', 'cine', [[0, 4, 26], [4, 3, 18]], [[0, 2, 0], [0, 1, -4]], [0, 0], { spin: 2 }), shot('under', 'cine', [[-30, -7, -18], [8, -7, -30]], [[0, -10, -40], [28, -10, -48]], [0, 0], { uw: 2 })],
+  [shot('sea', 'cine', [[-22, 3, 12], [0, 3, 12]], [[0, 1, -10], [6, 1, -10]], [0, 0], { pod: 1 }), shot('sea', 'cine', [[-8, 1.3, 7], [-4, 1.3, 5]], [[6, 1, -12], [8, 1, -12]], [0, 0], { pod: 1 }), shot('sea', 'cine', [[0, 4, 22], [0, 4.5, 20]], [[-120, 10, -700], [-120, 10, -700]], [0, 0], { pod: 1 }),
+   shot('sea', 'hold', [[0, 2.6, 16], [0, 2.7, 15.6]], [[0, .8, -6], [0, .8, -6]], [0, 0], { pod: 2 }), shot('sea', 'cine', [[0, 2.6, 16], [2, 3, 12]], [[0, .8, -6], [0, .8, -8]], [0, 0], { pod: 3 }), shot('sea', 'cine', [[0, 6, 18], [0, 10, 26]], [[0, 0, -8], [0, 0, -10]], [0, 0], { pod: 4 })],
+  [shot('surf', 'cine', [[-4, 1.6, 12], [-2, 1.6, 10]], [[6, 3, -6], [8, 3, -6]], [0, .05], { surf: 1 }), shot('surf', 'cine', [[14, 1.2, 14], [12, 1.4, 12]], [[6, 5, -6], [6, 6, -6]], [0, 0], { surf: 1 }), shot('surf', 'cine', [[20, 3, 8], [16, 3, 8]], [[0, 7, -8], [0, 7, -8]], [.1, .1], { surf: 1 }),
+   shot('surf', 'hold', [[-4, 2, 10], [-3.8, 2, 9.8]], [[4, 5, -4], [4, 5, -4]], [0, 0], { surf: 2 }), shot('surf', 'cine', [[-6, 1.4, 14], [6, 1.4, 12]], [[4, 3, 0], [14, 3, 0]], [.08, .05], { surf: 3 }), shot('surf', 'cine', [[20, 2, 16], [26, 2.2, 12]], [[10, 2, -2], [16, 2, -2]], [0, 0], { surf: 3, pod: 5 })],
+  [shot('surf', 'cine', [[30, 1.6, 12], [28, 1.6, 10]], [[20, 3, -6], [18, 3, -6]], [0, -.05], { surf: 1 }), shot('surf', 'cine', [[0, .9, 6], [2, 1, 6]], [[10, 6, -8], [12, 6, -8]], [0, 0], { surf: 1 }), shot('surf', 'cine', [[10, 9, 16], [10, 8, 12]], [[10, 2, -6], [10, 2, -6]], [0, 0], { surf: 1 }),
+   shot('surf', 'hold', [[8, 3, 6], [8.2, 3, 5.8]], [[8, 5, -8], [8, 5, -8]], [0, 0], { surf: 2 }), shot('surf', 'cine', [[0, 2, 10], [16, 2, 10]], [[10, 3, -2], [24, 3, -2]], [0, 0], { surf: 3 }), shot('sea', 'cine', [[0, 3, 40], [0, 5, 60]], [[-120, 6, -700], [-120, 6, -700]])],
+  [null, null, null, shot('close', 'hold', null, null, [0, 0], { line: 1 }), shot('close', 'close', null, null, [0, 0], { line: 2 }), shot('sea', 'cine', [[0, 4, 30], [0, 30, 80]], [[0, 0, -40], [0, 0, -60]], [0, 0], { pod: 1 })],
+  [shot('sunset', 'fpv', [[36, 6, -120], [36, 5, -70]], [[36, 3, 20], [36, 3, 20]], [.1, -.05]), shot('sunset', 'fpv', [[20, 8, -60], [26, 7, -40]], [[-200, 30, -260], [-200, 30, -260]], [-.15, -.05], { flare: 1 }), shot('sunset', 'fpv', [[34, 3, -20], [35, 3, 0]], [[35, 1, 40], [35, 1, 40]], [.05, 0]),
+   shot('sunset', 'hold', [[40, 4, 62], [39.8, 4, 61.6]], [[30, 2.6, -40], [30, 2.6, -40]]), shot('sunset', 'cine', [[40, 4, 62], [30, 2.5, 30]], [[30, 2.6, -40], [28, 2.2, -60]], [-.14, -.05]), shot('sunset', 'cine', [[34, 3.4, 34], [34, 3.6, 33]], [[34, 2.6, 46], [34, 2.6, 46]], [0, 0], { group: 1 })],
+];
+const CUES = { cuts: [], holds: [], breaths: [], sprays: [], flashes: [], dips: [] };
+for (let b = 0; b < NB; b++) { const s0 = T0 + b * BRS, R = B[b]; CUES.breaths.push(s0);
+  for (let k = 0; k < 3; k++) { const sh2 = b === 8 ? shot('close', 'close', null, null, [0, 0], { who: WHO[(k + 3) % 5] }) : R[k]; S(s0 + k, s0 + k + 1, { ...sh2, ph: 'in', beat: k + 1 }); if (k) CUES.cuts.push(s0 + k); }
+  S(s0 + 3, s0 + 4, { ...shot('close', 'close', null, null), who: b === 8 ? 'scallop' : WHO[b % 5], ph: 'in', beat: 4 }); CUES.cuts.push(s0 + 3);
+  S(s0 + 4, s0 + 6, { ...R[3], ph: 'hold', sf: .25 }); CUES.holds.push(s0 + 4); CUES.flashes.push(s0 + 4);
+  S(s0 + 6, s0 + 9, { ...R[4], ph: 'out', k: 0 }); S(s0 + 9, s0 + 12, { ...R[5], ph: 'out', k: 1 }); CUES.dips.push(s0 + 9);
+  if (R[3] && R[3].pod === 2) CUES.sprays.push(s0 + 6); }
+S(T0 + NB * BRS, TOTAL, { ...shot('sunset', 'cine', [[60, 14, -60], [90, 50, -10]], [[-200, 30, -260], [-200, 40, -260]]), ph: 'end' });
+window.CUES = CUES;
+// ── 文字 ──
+const TX = EN ? { hook: 'Mind too loud?', sub: 'Breathe with the cuts — IN 4 · HOLD 2 · OUT 6', IN: 'IN', HOLD: 'HOLD', OUT: 'OUT', end: ['How many breaths did you take?', 'Comment your city — next time, just count 4, 2, 6', 'A Little Game. A Better Moment.'] }
+  : { hook: '腦袋好吵？', sub: '跟著畫面呼吸：吸 4・停 2・吐 6', IN: '吸', HOLD: '停', OUT: '吐', end: ['你剛剛吐了幾口氣？', '留言你的城市；下次不用看片，自己數 4、2、6', 'A Little Game. A Better Moment.'] };
+window.CAPS = [[0, T0, `${TX.hook} ${TX.sub}`], [T0 + NB * BRS, TOTAL, `${TX.end[0]} ${TX.end[1]}`]];
+const SANS = 'PingFang TC, sans-serif', HUDC = '#8cf0ff', HUDB = 'rgba(8,30,70,.5)';
+const t2 = (x, y, s, size, col = '#fff', a = 'middle', wt = 800, ex = '') => `<text x="${x}" y="${y}" font-family="${SANS}" font-size="${size}" font-weight="${wt}" fill="${col}" text-anchor="${a}" ${ex}>${s}</text>`;
+const prj = v => { const p = v.clone().project(camera); return [(p.x + 1) / 2 * W, (1 - p.y) / 2 * H, p.z]; };
+const VO = 'M70,210 C70,74 220,40 960,40 C1700,40 1850,74 1850,210 L1850,860 C1850,1000 1770,1044 1560,1044 C1320,1044 1200,1010 1110,968 C1040,936 880,936 810,968 C720,1010 600,1044 360,1044 C150,1044 70,1000 70,860 Z';
+const charSVG = (who, o) => who === 'aw' ? window.awaluz7({ f: 3, ...o }) : window.aw7family({ who, s: 1, f: 3, ...o });
+// ── 每一格 ──
+window.setFrame = async (t) => {
+  const sh0 = EDL.find(e => t >= e.t0 && t < e.t1) || EDL[EDL.length - 1], u = cl((t - sh0.t0) / (sh0.t1 - sh0.t0)), sf = sh0.sf || 1, tau = sh0.t0 + (t - sh0.t0) * sf;
+  // 呼吸狀態
+  const bi = Math.floor((t - T0) / BRS), bu = t - T0 - bi * BRS, inB = t >= T0 && bi < NB, ph = !inB ? null : bu < 4 ? 'in' : bu < 6 ? 'hold' : 'out';
+  const fill = !inB ? .4 : ph === 'in' ? .3 + .7 * ease(bu / 4) : ph === 'hold' ? 1 : 1 - .7 * ease((bu - 6) / 6);
+  let o = '';
+  if (sh0.set === 'close') {   // 家族特寫（全 2D）
+    renderer.setClearColor(0x000000); renderer.clear();
+    const who = sh0.who, hold = sh0.ph === 'hold', line = sh0.line;
+    o += `<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fc8ee"/><stop offset=".55" stop-color="#2a7ab8"/><stop offset="1" stop-color="#0d3a70"/></linearGradient></defs><rect width="1920" height="1080" fill="url(#bg)"/>`;
+    for (let k = 0; k < 26; k++) { const x = ((k * 211) + tau * (20 + k % 5 * 8)) % 2100 - 90, y = (k * 113) % 1080 - Math.sin(tau * .6 + k) * 20; o += `<circle cx="${x}" cy="${y}" r="${40 + (k * 17) % 90}" fill="#fff" opacity="${.05 + (k % 4) * .03}"/>`; }
+    if (line) { const L = ['aw', 'calmar', 'sereno', 'aire', 'scallop'], st = line === 1 ? 'in' : 'out', fl = line === 1 ? 1 : 1 - .7 * ease(u);
+      L.forEach((w, i) => { const x = 260 + i * 350, sc = (w === 'scallop' ? .32 : .5) * (1 + .04 * fl); o += `<g transform="translate(${x},${560 + (w === 'scallop' ? 120 : 0)}) scale(${sc})">${charSVG(w, { state: w === 'aw' ? (line === 1 ? 'in' : 'out') : (line === 1 ? 'in' : 'out'), fill: fl, f: tau * 4 })}</g>`; }); }
+    else { const zoom = 1 + .06 * u, sc = (who === 'scallop' ? .9 : 1.25) * zoom; o += `<g transform="translate(${960 + Math.sin(tau) * 6},${600 - 10 * u}) scale(${sc})">${charSVG(who, { state: 'in', fill: .3 + .7 * (sh0.beat === 4 ? .6 + .4 * u : u), f: tau * 4 })}</g>`; }
+  } else {
+    setLook(sh0.set);
+    const c = sh0.c, l = sh0.l, e = sh0.kind === 'hold' ? u : sh0.kind === 'fpv' ? u * u * .4 + u * .6 : ease(u);
+    camera.position.set(lerp(c[0][0], c[1][0], e), lerp(c[0][1], c[1][1], e), lerp(c[0][2], c[1][2], e)); camera.lookAt(lerp(l[0][0], l[1][0], e), lerp(l[0][1], l[1][1], e), lerp(l[0][2], l[1][2], e)); camera.rotateZ(lerp(sh0.r[0], sh0.r[1], e));
+    camera.fov = sh0.kind === 'fpv' ? 78 - 8 * Math.exp(-u * 8) : sh0.kind === 'hold' ? 60 : 66; camera.updateProjectionMatrix(); camera.updateMatrixWorld();
+    // 動畫（用 tau，慢動作時變慢）
+    if (WAVE.visible) waves(tau, camera.position.x - (sh0.set === 'sea' || sh0.set === 'surf' ? 0 : ISL.position.x), camera.position.z);
+    FOAM.forEach((f, k) => { f.position.x = Math.sin(tau * .8 + k) * 1.4; });
+    PALMS.forEach((p, k) => { p.rotation.z = .08 * Math.sin(tau * 1.6 + k); p.rotation.x = .05 * Math.cos(tau * 1.3 + k); });
+    CLOUDS.position.x = tau * 2;
+    if (UW.visible) UPOD.forEach((d, i) => { const bs = d.userData.base, k = sh0.uw === 2 ? 0 : 1; d.position.set(bs.x + (sh0.uw === 2 ? tau * 3 - 30 : 0) * 1, bs.y + k * (tau % 40) * .35, bs.z - (sh0.uw === 2 ? 0 : (tau % 40) * .2)); d.rotation.set(sh0.uw === 2 ? 0 : -1.0, sh0.uw === 2 ? Math.PI / 2 : 0, 0); d.userData.tail.rotation.x = .3 * Math.sin(tau * 5 + i); d.rotation.x += .08 * Math.sin(tau * 3 + i); });
+    if (SEA.visible) { POD.forEach((d, i) => { const bs = d.userData.base, mode = sh0.pod || 0, ph2 = tau * 1.4 + d.userData.ph;
+        let y = -.6 + .5 * Math.sin(ph2); if (mode === 2) y = -.35 + .25 * u; if (mode === 3) y = -.1 - 1.2 * ease(u); if (mode === 4) y = -1.6; d.position.set(bs.x + (mode === 1 ? Math.sin(tau * .5 + i) * 2 : 0), y, bs.z - (mode === 1 ? tau * .6 % 20 : 0)); d.rotation.set(-.12 + (mode === 3 ? .4 * ease(u) : .15 * Math.cos(ph2)), .2 * Math.sin(i), 0); d.userData.tail.rotation.x = .3 * Math.sin(tau * 5 + i); d.visible = mode !== 5 || i < 3; });
+      const sp = sh0.spin || 0; SPIN.visible = sp > 0; if (sp) { const a = sp === 1 ? .38 + .24 * u : .62 + .38 * u; const x = lerp(-10, 8, a), y = 11 * 4 * a * (1 - a) - 1; SPIN.position.set(x - 1, y, 0); SPIN.rotation.set(-Math.PI / 2 * (1 - 2 * a) * .9, .3, a * Math.PI * 4); } }
+    if (SURF.visible) { surfWave(tau); SURF.position.set(0, 0, -4); const mode = sh0.surf || 1; let ax, ay, az, st, pose;
+      if (mode === 1) { ax = 2 + tau % 6 * .3; az = -1.5; ay = waveY(.15, tau, ax) + .2; st = 'in'; pose = 'stretch'; } else if (mode === 2) { ax = 4; az = -6.5; ay = waveY(.5, tau, ax) + .3; st = 'hold'; pose = 'crouch'; } else { ax = lerp(0, 18, u); az = lerp(-6, -3, u); ay = waveY(lerp(.45, .25, u), tau, ax) + .3; st = 'out'; pose = 'crouch'; }
+      BOARD.position.set(ax, ay - .1, az - 4); BOARD.rotation.set(Math.PI / 2, 0, mode === 1 ? 1.57 : .9); await awDraw({ state: st, pose, fill, f: tau * 6, lively: 1 }); AW.visible = true; const h = 3.4; AW.scale.set(h, h, 1); AW.position.set(ax, ay + h / 2 - .2, az - 4); AW.quaternion.copy(camera.quaternion); }
+    if (UW.visible) { await awDraw({ state: ph === 'out' ? 'out' : 'in', fill, f: tau * 6, lively: 1.2 }); AW.visible = true; const h = 3; AW.scale.set(h, h, 1); AW.position.set(sh0.uw === 2 ? lerp(-22, 8, u) : -9, sh0.uw === 2 ? -10 : -16 + (tau % 40) * .3, sh0.uw === 2 ? -30 : -8 - (tau % 40) * .2); AW.quaternion.copy(camera.quaternion); }
+    FAMS.forEach(m => { if (!m.visible) return; m.position.copy(m.userData.p).add(ISL.position); m.position.y += Math.abs(Math.sin(tau * 3 + m.userData.p.x)) * .25; m.quaternion.copy(camera.quaternion); });
+    renderer.render(scene, camera);
+    // 2D：水下光紋、水花、噴氣、夕陽光、速度線
+    if (UW.visible) { for (let k = 0; k < 30; k++) { const x = ((k * 151) + tau * 40) % 2000 - 40, y = 40 + (k * 37) % 320; o += `<path d="M${x},${y} q40,-18 80,0 t80,0" stroke="#bff0ff" stroke-width="3" fill="none" opacity="${.25 + .15 * Math.sin(tau * 2 + k)}"/>`; }
+      for (let k = 0; k < 7; k++) o += `<path d="M${300 + k * 220 + Math.sin(tau + k) * 30},0 L${200 + k * 240},1080" stroke="#bff0ff" stroke-width="${40 + k * 6}" opacity=".06"/>`; }
+    if (sh0.spray) { const [x, y, z] = prj(sh0.spray); if (z < 1) for (let k = 0; k < 90; k++) { const a = -Math.PI / 2 + (k % 13 - 6) * .12, r = (30 + (k * 37) % 300) * (.6 + .4 * u), g = (k * 53 % 100) / 100; o += `<circle cx="${x + Math.cos(a) * r}" cy="${y + Math.sin(a) * r * (1.2 - g * .4) + r * r * .002}" r="${2 + k % 5}" fill="#fff" opacity="${.85 - g * .4}"/>`; } }
+    if (sh0.spin) { const [x, y, z] = prj(SPIN.position); if (z < 1) for (let k = 0; k < 70; k++) { const a = k * 2.4 + (sh0.spin === 2 ? u * 2 : 0), r = 60 + (k * 37) % 240 * (sh0.spin === 2 ? 1 + u : 1); o += `<circle cx="${x + Math.cos(a) * r}" cy="${y + Math.sin(a) * r * .6 + 40}" r="${2 + k % 4}" fill="#fff" opacity="${sh0.spin === 2 ? .7 * (1 - u) : .75}"/>`; }
+      if (sh0.spin === 2) { const [sx, sy] = prj(V(6, 0, 0)); o += `<ellipse cx="${sx}" cy="${sy}" rx="${120 + 260 * u}" ry="${30 + 50 * u}" fill="#fff" opacity="${.8 * (1 - u)}"/>`; for (let k = 0; k < 40; k++) { const a = -Math.PI * (k / 40), r = 200 * ease(u) * (.5 + (k % 5) * .15); o += `<circle cx="${sx + Math.cos(a) * r * 1.6}" cy="${sy + Math.sin(a) * r}" r="${3 + k % 4}" fill="#fff" opacity="${.8 * (1 - u)}"/>`; } } }
+    if (sh0.pod === 2 || sh0.pod === 3) POD.forEach(d => { const v = d.position.clone().add(V(0, 1.4, 2.6)), [x, y, z] = prj(v); if (z > 1) return; const s = 900 / camera.position.distanceTo(v), k2 = sh0.pod === 2 ? .3 + .7 * u : 1 + .6 * u, op = sh0.pod === 2 ? .9 : .9 * (1 - u);
+      o += `<g opacity="${op}">${[...Array(12)].map((_, k) => `<circle cx="${x + (k % 4 - 1.5) * s * .14 * k2}" cy="${y - s * (.2 + Math.floor(k / 4) * .3) * k2}" r="${s * (.15 - Math.floor(k / 4) * .03)}" fill="#fff"/>`).join('')}</g>`; });
+    if (sh0.surf === 3) for (let k = 0; k < 60; k++) { const [x, y] = prj(AW.position); o += `<circle cx="${x - 60 - (k * 37) % 300}" cy="${y + 40 - (k * 53) % 160 + ((k * 37) % 300) * .25}" r="${2 + k % 5}" fill="#fff" opacity="${.3 + (k % 3) * .2}"/>`; }
+    if (sh0.set === 'sunset') { const [x, y, z] = prj(V(-200, 30, -260)); if (z < 1) o += `<defs><radialGradient id="sun"><stop offset="0" stop-color="#fff2c0"/><stop offset=".35" stop-color="#ffb060" stop-opacity=".55"/><stop offset="1" stop-color="#ffb060" stop-opacity="0"/></radialGradient></defs><circle cx="${x}" cy="${y}" r="300" fill="url(#sun)"/>`;
+      if (sh0.flare) for (let k = 1; k < 5; k++) o += `<circle cx="${x + (960 - x) * k * .45}" cy="${y + (540 - y) * k * .45}" r="${20 + k * 14}" fill="#ffe0a0" opacity=".12"/>`; }
+    if (sh0.kind === 'fpv') { const sp = 1 - u * .3; for (let k = 0; k < 26; k++) { const a = k / 26 * 6.283 + k, r0 = 520 + (k * 61) % 300, len = 120 + (k * 37) % 160; const x1 = 960 + Math.cos(a) * r0, y1 = 540 + Math.sin(a) * r0 * .62, x2 = 960 + Math.cos(a) * (r0 + len), y2 = 540 + Math.sin(a) * (r0 + len) * .62; o += `<path d="M${x1},${y1} L${x2},${y2}" stroke="#fff" stroke-width="2" opacity="${.18 * sp}"/>`; } }
+    if (sh0.kind === 'fpv') { o += `<defs><pattern id="knit" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#b9b2d6"/><path d="M0,7 L7,0 M7,14 L14,7" stroke="#d6d1ea" stroke-width="3"/></pattern></defs>
+      <path d="M-200,-200 H2120 V1280 H-200 Z ${VO}" fill="url(#knit)" fill-rule="evenodd"/><path d="${VO}" fill="none" stroke="#fff" stroke-width="26"/><path d="${VO}" fill="none" stroke="#3b2466" stroke-width="4"/>
+      <g transform="rotate(${-lerp(sh0.r[0], sh0.r[1], u) * 57.3},960,540)" opacity=".6"><path d="M700,540 h180 M1040,540 h180" stroke="${HUDC}" stroke-width="3"/><path d="M940,540 l20,14 l20,-14" stroke="${HUDC}" stroke-width="3" fill="none"/></g>
+      ${t2(250, 480, 'ALT', 18, HUDC, 'start')}${t2(250, 512, `${Math.round(camera.position.y)} m`, 28, '#fff', 'start', 900)}${t2(1670, 480, 'SPD', 18, HUDC, 'end')}${t2(1670, 512, `${58 + Math.round(20 * (1 - u))} km/h`, 28, '#fff', 'end', 900)}
+      <rect x="200" y="86" width="400" height="50" rx="25" fill="${HUDB}" stroke="${HUDC}" stroke-opacity=".6" stroke-width="2"/>${t2(226, 120, 'AWALUZ7 · FPV', 20, 'rgba(255,255,255,.85)', 'start', 800, 'letter-spacing="2"')}`; }
+  }
+  // 慢動作：上下黑邊
+  if (sh0.ph === 'hold') { const k = cl(u * 6) * cl((1 - u) * 6); o += `<rect width="1920" height="${110 * k}" fill="#000"/><rect y="${1080 - 110 * k}" width="1920" height="${110 * k}" fill="#000"/>${t2(1860, 80 + 110 * k - 110, '× 0.25', 22, 'rgba(255,255,255,.5)', 'end', 700)}`; }
+  // 呼吸提示（細膠囊）
+  if (ph) { const y0 = sh0.kind === 'fpv' ? 870 : 980; o += `<g opacity=".92"><rect x="660" y="${y0}" width="600" height="64" rx="32" fill="${HUDB}" stroke="${HUDC}" stroke-opacity=".5" stroke-width="2"/>`;
+    [['in', 740, TX.IN, '#7dd3ff', 4, bu], ['hold', 940, TX.HOLD, '#c9a0ff', 2, bu - 4], ['out', 1110, TX.OUT, '#ffb86b', 6, bu - 6]].forEach(([k, x, lb, col, n, v]) => { const on = ph === k; o += t2(x - 34, y0 + 42, lb, 26, on ? col : 'rgba(255,255,255,.35)', 'middle', 900);
+      for (let i = 0; i < n; i++) { const lit = on && i < Math.floor(v) + 1; o += `<circle cx="${x + i * 20}" cy="${y0 + 33}" r="${lit ? 7 : 5}" fill="${lit ? col : 'rgba(255,255,255,.15)'}"/>`; } }); o += '</g>'; }
+  // 白光（停的開頭）、深藍淡入淡出（吐的兩刀之間）
+  for (const f of CUES.flashes) if (t >= f && t < f + .25) o += `<rect width="1920" height="1080" fill="#fff" opacity="${.7 * (1 - (t - f) / .25)}"/>`;
+  for (const d of CUES.dips) { const k = 1 - Math.abs(t - d) / .35; if (k > 0) o += `<rect width="1920" height="1080" fill="#0a1a3a" opacity="${.85 * k}"/>`; }
+  // 開場字卡、片尾
+  if (t < T0) { const a = cl((t - .3) / .4) * cl((T0 - t) / .4); o += `<g opacity="${a}">${t2(960, 470, TX.hook, 110, '#fff', 'middle', 900, 'stroke="#0a1a3a" stroke-width="3" paint-order="stroke"')}${t2(960, 560, TX.sub, 38, '#ffe9a0', 'middle', 800, 'stroke="#0a1a3a" stroke-width="2" paint-order="stroke"')}</g>`; }
+  if (t >= T0 + NB * BRS) { const a = cl((t - T0 - NB * BRS - .5) / 1.2); o += `<g opacity="${a}"><rect width="1920" height="1080" fill="rgba(10,14,40,.35)"/>${t2(960, 330, TX.end[0], 72, '#fff6d0', 'middle', 900)}${t2(960, 410, TX.end[1], 34, '#fff', 'middle', 700)}
+    <image href="../品牌/logo-simple-color-whitevisor.svg" x="770" y="500" width="180" height="180"/>${t2(980, 590, 'FeelFul', 64, '#fff', 'start', 900)}${t2(984, 635, TX.end[2], 22, '#ffe9c0', 'start', 700)}</g>`; }
+  const fade = Math.max(1 - cl(t / .4), cl((t - (TOTAL - 1.5)) / 1.5));
+  o += `<rect width="1920" height="1080" fill="#000" opacity="${fade}"/>`;
+  document.getElementById('ov').innerHTML = o;
+};
+await window.setFrame(+(Q.get('t') || 0));
+window.ready = true;
+</script></body></html>

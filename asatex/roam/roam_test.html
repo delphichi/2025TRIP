@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><title>章魚漫遊 示範</title>
+<style>html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#cdeeff}canvas{display:block}
+#cap{position:absolute;left:40px;bottom:36px;background:rgba(255,255,255,.92);border-radius:20px;padding:12px 24px;font:900 34px 'PingFang TC',sans-serif;color:#2b2150}</style></head>
+<body><div id="cap"></div>
+<script src="../品牌/角色標準/awaluz7.js"></script>
+<script type="module">
+// 章魚漫遊（城市散步）示範：3D 低多邊形城市＋2D 標準 Awaluz7 紙片，跟拍用同一套 2.5D
+import * as THREE from '../park/vendor/three.module.js';
+const W = 1920, H = 1080, Q = new URLSearchParams(location.search), CITY = Q.get('city') || 'paris', SHOT = +(Q.get('shot') || 1);
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(W, H); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; document.body.prepend(renderer.domElement);
+const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(50, W / H, 0.05, 400);
+let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const mat = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.8, flatShading: true, ...o });
+const sh = m => { m.castShadow = true; m.receiveShadow = true; return m; };
+const box = (w, h, d, c, x, y, z, p = scene) => { const m = sh(new THREE.Mesh(new THREE.BoxGeometry(w, h, d), typeof c === 'object' ? c : mat(c))); m.position.set(x, y, z); p.add(m); return m; };
+const cyl = (rt, rb, h, c, x, y, z, seg = 12, p = scene) => { const m = sh(new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, seg), typeof c === 'object' ? c : mat(c))); m.position.set(x, y, z); p.add(m); return m; };
+const ball = (r, c, x, y, z, p = scene) => { const m = sh(new THREE.Mesh(new THREE.IcosahedronGeometry(r, 1), typeof c === 'object' ? c : mat(c))); m.position.set(x, y, z); p.add(m); return m; };
+function rod(a, b, r, c) { const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b); const m = sh(new THREE.Mesh(new THREE.CylinderGeometry(r, r, A.distanceTo(B), 6), mat(c))); m.position.copy(A).add(B).multiplyScalar(0.5); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), B.clone().sub(A).normalize()); scene.add(m); return m; }
+const prism = (w, h, d, c, x, y, z) => { const g = new THREE.CylinderGeometry(0, 1, 1, 4, 1); const m = sh(new THREE.Mesh(g, mat(c))); m.rotation.y = Math.PI / 4; m.scale.set(w * 0.71, h, d * 0.71); m.position.set(x, y + h / 2, z); scene.add(m); return m; };
+const sky = (top, bot) => { const c = document.createElement('canvas'); c.width = 4; c.height = 256; const g = c.getContext('2d'), gr = g.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, top); gr.addColorStop(1, bot); g.fillStyle = gr; g.fillRect(0, 0, 4, 256); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; scene.background = t; };
+scene.add(new THREE.HemisphereLight(0xffffff, 0x9a8f7a, 1.3));
+const sun = new THREE.DirectionalLight(0xfff0d8, 2.4); sun.position.set(-14, 22, 8); sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096);
+Object.assign(sun.shadow.camera, { left: -30, right: 30, top: 30, bottom: -30, near: 1, far: 90 }); scene.add(sun);
+const ground = (c, len = 120, w = 60) => { const g = new THREE.Mesh(new THREE.PlaneGeometry(w, len), mat(c)); g.rotation.x = -Math.PI / 2; g.position.z = -len / 2 + 10; g.receiveShadow = true; scene.add(g); };
+const windows = (x, z, w, h, face, c = 0x4a5a78, rows = 4, cols = 3, y0 = 1.2) => { for (let r = 0; r < rows; r++) for (let k = 0; k < cols; k++) { const wx = (k + 0.5) / cols * w - w / 2; box(0.08, 0.55, 0.38, c, x + face * 0.02, y0 + r * (h - y0) / rows, z + wx); } };
+let caption = '', landmarkY = 4;
+
+if (CITY === 'paris') {
+  sky('#8fc8f5', '#f6eadc'); scene.fog = new THREE.Fog(0xf3e9df, 30, 95); caption = 'Paris · 巴黎';
+  ground(0xd8cbb6); box(3.2, 0.02, 120, 0xbfae98, 0, 0.01, -50);                       // 石板路
+  for (const s of [-1, 1]) for (let i = 0; i < 9; i++) {
+    const z = -i * 5.2, h = 4.6 + rnd() * 1.2, x = s * 4.6, cream = [0xf2e6cf, 0xeedcc0, 0xf6ecd9][i % 3];
+    box(3, h, 5, cream, x, h / 2, z);
+    prism(3.2, 1.3, 5.2, 0x7d8aa3, x, h, z);                                           // 灰藍斜屋頂
+    windows(x - s * 1.5, z, 4.2, h, -s, 0x52617d, 3, 3, 1.6);
+    for (let r = 1; r < 3; r++) box(0.25, 0.06, 4.4, 0x2b2b38, x - s * 1.6, 1.3 + r * (h - 1.6) / 3, z);   // 鐵欄杆陽台
+    if (i % 2 === 0) { const aw = box(0.9, 0.08, 3.6, i % 4 ? 0xd94b4b : 0x2f6e5a, x - s * 1.9, 1.7, z); aw.rotation.z = s * 0.35;   // 咖啡館遮陽棚
+      for (const dz of [-1, 0.8]) { cyl(0.28, 0.28, 0.05, 0xffffff, x - s * 2.6, 0.55, z + dz); cyl(0.04, 0.04, 0.55, 0x333333, x - s * 2.6, 0.27, z + dz); } }
+    if (i % 2 === 1) { cyl(0.05, 0.06, 2.2, 0x23302a, s * 2.2, 1.1, z); ball(0.18, 0xfff3c4, s * 2.2, 2.3, z); }   // 路燈
+  }
+  for (let i = 0; i < 6; i++) { const z = -2.6 - i * 7; for (const s of [-1, 1]) { cyl(0.08, 0.1, 1.2, 0x7a5a3a, s * 2.6, 0.6, z); ball(0.75, 0x6fa35a, s * 2.6, 1.7, z); } }
+  // 鐵塔（遠景）
+  const T = [0, 0, -62], leg = 0x8a6a4f;
+  for (const [a, b] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) { rod([T[0] + a * 5, 0, T[2] + b * 5], [T[0] + a * 1.6, 9, T[2] + b * 1.6], 0.45, leg); rod([T[0] + a * 1.6, 9, T[2] + b * 1.6], [T[0] + a * 0.5, 22, T[2] + b * 0.5], 0.28, leg); }
+  box(5, 0.5, 5, leg, T[0], 6, T[2]); box(2.6, 0.4, 2.6, leg, T[0], 12.5, T[2]); cyl(0.12, 0.4, 6, leg, T[0], 25, T[2]);
+  landmarkY = 12;
+}
+if (CITY === 'kyoto') {
+  sky('#f2b7a0', '#fde6cf'); scene.fog = new THREE.Fog(0xf8dcc6, 28, 90); caption = 'Kyoto · 京都'; sun.color.set(0xffd2a8); sun.position.set(18, 14, -10);
+  ground(0xcfc3a8); for (let i = 0; i < 50; i++) box(1.1, 0.04, 0.9, 0xb8ab90, (i % 2) * 0.5 - 0.25, 0.02, -i * 1.1);   // 石板
+  for (const s of [-1, 1]) for (let i = 0; i < 10; i++) {
+    const z = -i * 4.4, h = 2.4 + (i % 3) * 0.3, x = s * 3.6;
+    box(3, h, 4.2, 0x5b3a26, x, h / 2, z);                                              // 木造町家
+    for (let k = -1; k <= 1; k++) box(0.05, h - 0.6, 0.06, 0x3a2416, x - s * 1.52, h / 2, z + k * 1.2);   // 格子
+    const roof = box(3.8, 0.18, 4.6, 0x4a4d55, x - s * 0.3, h + 0.15, z); roof.rotation.z = s * 0.28;
+    if (i < 9) { box(3.2, 1.4, 4, 0x6a4530, x + s * 0.1, h + 0.8, z); const r2 = box(3.6, 0.16, 4.4, 0x4a4d55, x - s * 0.2, h + 1.6, z); r2.rotation.z = s * 0.3; }
+    const ln = cyl(0.22, 0.22, 0.45, mat(0xe0473c, { emissive: 0xb02a20, emissiveIntensity: 0.35 }), x - s * 1.75, 2.0, z + 1.2, 10);   // 紅燈籠
+    box(0.6, 1.2, 0.05, 0xf3ead6, x - s * 1.56, 1.0, z - 1.1);                         // 暖簾
+  }
+  // 五重塔（遠景）
+  for (let k = 0; k < 5; k++) { const y = 1 + k * 2.6, w = 6 - k * 0.8; box(w * 0.62, 2.0, w * 0.62, 0x9b3a2c, 0, y, -52); const r = box(w + 1.2, 0.35, w + 1.2, 0x3f4148, 0, y + 1.1, -52); }
+  cyl(0.08, 0.15, 4, 0xc9a24a, 0, 15.5, -52);
+  // 鳥居
+  for (const s of [-1, 1]) cyl(0.22, 0.25, 4, 0xd8442f, s * 1.9, 2, -6, 12);
+  box(5.2, 0.3, 0.4, 0xd8442f, 0, 4.0, -6); box(4.4, 0.2, 0.3, 0xd8442f, 0, 3.3, -6); box(5.6, 0.2, 0.5, 0x2b2b2b, 0, 4.25, -6);
+  for (let i = 0; i < 30; i++) ball(0.06, 0xffc6d8, (rnd() - 0.5) * 6, 0.8 + rnd() * 3, -rnd() * 20);   // 櫻花瓣
+  landmarkY = 9;
+}
+if (CITY === 'valpo') {
+  sky('#7fc2f2', '#e8f5ff'); scene.fog = new THREE.Fog(0xe6f2fb, 35, 110); caption = 'Valparaíso · 瓦爾帕萊索';
+  const slope = 0.16, Y = z => -z * slope;                                          // 往前是上坡
+  const g = new THREE.Mesh(new THREE.PlaneGeometry(60, 140), mat(0xb9a58c)); g.rotation.x = -Math.PI / 2 + Math.atan(slope); g.position.set(0, Y(-60), -60); g.receiveShadow = true; scene.add(g);
+  for (let i = 0; i < 40; i++) box(2.6, 0.12, 0.6, 0xd9cbb5, 0, Y(-i * 1.6) + 0.06, -i * 1.6);   // 樓梯階
+  const C = [0xff6b6b, 0xffd166, 0x4ecdc4, 0x9b8cff, 0xff9f6e, 0x7fc8ff, 0xf78fb3, 0x6fbf73];
+  for (const s of [-1, 1]) for (let i = 0; i < 12; i++) {
+    const z = -i * 3.6, h = 2.6 + rnd() * 2.6, x = s * (3.2 + rnd() * 0.5), y0 = Y(z);
+    box(3, h, 3.4, C[(i * 3 + (s > 0 ? 1 : 0)) % 8], x, y0 + h / 2, z);
+    box(3.3, 0.14, 3.7, 0x9aa3ad, x, y0 + h + 0.07, z);                                 // 鐵皮屋頂
+    windows(x - s * 1.5, z, 2.8, h, -s, 0xffffff, 2, 2, 1.0);
+    if (i % 3 === 0) { const art = box(0.05, 1.4, 2.4, C[(i + 5) % 8], x - s * 1.53, y0 + 1.2, z); }  // 牆上塗鴉色塊
+  }
+  // 遠方的海、港口、纜車
+  const sea = new THREE.Mesh(new THREE.PlaneGeometry(400, 200), mat(0x3d9fd1, { roughness: 0.3 })); sea.rotation.x = -Math.PI / 2; sea.position.set(0, -2, 60); scene.add(sea);
+  box(1.4, 1.1, 2.0, 0xe85d4a, 6.5, Y(-14) + 1.2, -14); rod([6.5, Y(-4), -4], [6.5, Y(-30) + 0.3, -30], 0.06, 0x555555);
+  for (let i = 0; i < 6; i++) { cyl(0.04, 0.04, 0.9, 0x333333, (i % 2 ? 1.6 : -1.6), Y(-i * 6) + 0.45, -i * 6); }
+  landmarkY = 6;
+}
+
+// ── Awaluz7 紙片 ──
+const sprite = (svg, Hh) => new Promise(res => { const doc = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-350 -330 700 760" width="1400" height="1520">${svg}</svg>`; const img = new Image(); img.onload = () => { const c = document.createElement('canvas'); c.width = 1400; c.height = 1520; c.getContext('2d').drawImage(img, 0, 0); const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; res(new THREE.Mesh(new THREE.PlaneGeometry(Hh * 700 / 760, Hh), new THREE.MeshBasicMaterial({ map: tx, transparent: true, alphaTest: 0.05, toneMapped: false }))); }; img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(doc); });
+const gy = CITY === 'valpo' ? z => -z * 0.16 : () => 0;
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+let foot, pos, look, svg, Hh = 0.75;
+if (SHOT === 1) { foot = V(0, gy(-1.5) + 0.12, -1.5); pos = V(0.35, gy(0) + 0.6, 0.2); look = V(0, gy(-10) + 1.3 + (CITY === 'paris' ? 1.5 : 0), -10); svg = window.awaluz7({ view: 'back', state: 'rest', pose: 'idle', f: 6, lively: 1.4 }); }
+if (SHOT === 2) { foot = V(0.2, gy(-1.6) + 0.12, -1.6); pos = V(-0.5, gy(0.6) + 0.85, 0.6); look = V(0.2, gy(-1.6) + 0.55, -1.6); svg = window.awaluz7({ state: 'happy', pose: 'wave', f: 4 }); }
+camera.position.copy(pos); camera.lookAt(look);
+if (SHOT === 2 && CITY === 'valpo') { foot = V(0.3, gy(-5) + 0.12, -5); pos = V(-0.4, gy(-7.2) + 0.9, -7.2); look = V(0.3, gy(-5) - 0.6, 6); camera.position.copy(pos); camera.lookAt(look); }
+else if (SHOT === 2) { const L = V(0, landmarkY * 0.35, -40); const k = 0.18; const dir = look.clone().lerp(L, k); camera.lookAt(dir); }
+camera.updateMatrixWorld();
+const m = await sprite(svg, Hh); const up = V(0, 1, 0).applyQuaternion(camera.quaternion);
+m.position.copy(foot).add(up.multiplyScalar(Hh / 2)); m.quaternion.copy(camera.quaternion); scene.add(m);
+document.getElementById('cap').textContent = caption;
+renderer.render(scene, camera); document.title = 'done';
+</script></body></html>

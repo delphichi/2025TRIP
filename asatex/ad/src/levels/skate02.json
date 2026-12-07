@@ -1,0 +1,271 @@
+{
+  "id": "skate02",
+  "series": {
+    "zh": "呼吸滑板",
+    "en": "Breathing Skate",
+    "es": "Skate respirando"
+  },
+  "ep": 2,
+  "name": {
+    "zh": "大迴圈 Miami",
+    "en": "Miami Giant Loop",
+    "es": "Gran loop Miami"
+  },
+  "tech": "4-8-hold",
+  "voices": {
+    "zh": {
+      "sys": "a71c7dc48a9f4dc3b69df54f63769d63",
+      "awa": "e855dc04a51f48549b484e41c4d4d4cc"
+    },
+    "en": {
+      "sys": "say:Daniel",
+      "awa": "a325095a7cc049cebf39b1de9464fc73"
+    }
+  },
+  "versions": {
+    "long": {
+      "w": 1920,
+      "h": 1080,
+      "intro": 15,
+      "end": 9,
+      "steps": [
+        [
+          "in",
+          4
+        ],
+        [
+          "out",
+          8
+        ],
+        [
+          "hold",
+          2.909090909
+        ]
+      ],
+      "rounds": 11,
+      "note": "台詞全用 at 絕對秒；真正停氣 2×4／3×4／4×3 在 skate02course.ts"
+    }
+  },
+  "banners": [],
+  "labels": {},
+  "lines": [
+    {
+      "v": "long",
+      "id": "o1",
+      "who": "awa",
+      "at": 0.8,
+      "zh": "邁阿密！今天挑戰大迴圈！",
+      "en": "Miami! Today: the giant loop!",
+      "es": "¡Miami! ¡Hoy toca el gran loop!",
+      "tag": "[excited] ",
+      "zh_say": "邁阿密！今天挑戰大迴圈！"
+    },
+    {
+      "v": "long",
+      "id": "o2",
+      "who": "sys",
+      "at": 4.8,
+      "zh": "規則一樣：平台吸氣，長下坡長長吐氣，繞迴圈時停住。",
+      "en": "Same rules. On the platform, breathe in. Down the long hill, a long breath out. Around the loop, hold.",
+      "es": "Mismas reglas. En la plataforma, inhala. En la bajada, exhala largo. En el loop, aguanta.",
+      "tag": "[calm] "
+    },
+    {
+      "v": "long",
+      "id": "o3",
+      "who": "awa",
+      "at": 11.95,
+      "zh": "要倒過來了……先吐一口氣。",
+      "en": "We're going upside down… one breath out first.",
+      "es": "Vamos a dar la vuelta… primero suelto el aire.",
+      "tag": "[soft] "
+    },
+    {
+      "v": "long",
+      "id": "a1i",
+      "who": "sys",
+      "at": 15.15,
+      "zh": "吸氣 4 秒。",
+      "en": "Breathe in, four.",
+      "es": "Inhala, cuatro.",
+      "tag": "[calm] ",
+      "zh_say": "吸氣四秒。"
+    },
+    {
+      "v": "long",
+      "id": "a1o",
+      "who": "sys",
+      "at": 19.15,
+      "zh": "吐氣 8 秒，比上次更長，慢慢衝下去。",
+      "en": "Breathe out for eight. Longer than before. Ride it down.",
+      "es": "Exhala ocho. Más largo que antes. Baja suave.",
+      "tag": "[calm] ",
+      "zh_say": "吐氣八秒，比上次更長，慢慢衝下去。"
+    },
+    {
+      "v": "long",
+      "id": "a1h",
+      "who": "sys",
+      "at": 27.15,
+      "zh": "繞一圈！停住。",
+      "en": "Loop! Hold.",
+      "es": "¡Loop! Aguanta.",
+      "tag": "[calm] "
+    },
+    {
+      "v": "long",
+      "id": "a2i",
+      "who": "awa",
+      "at": 29.15,
+      "zh": "從平台看，海好藍！",
+      "en": "The ocean looks so blue from up here!",
+      "es": "¡El mar se ve tan azul desde aquí!",
+      "tag": "[excited] "
+    },
+    {
+      "v": "long",
+      "id": "a2o",
+      "who": "sys",
+      "at": 33.15,
+      "zh": "吐得越長，衝得越快。",
+      "en": "The longer you breathe out, the faster you go.",
+      "es": "Cuanto más largo exhalas, más rápido vas.",
+      "tag": "[calm] "
+    },
+    {
+      "v": "long",
+      "id": "a2h",
+      "who": "awa",
+      "at": 41.15,
+      "zh": "我倒過來了！",
+      "en": "I'm upside down!",
+      "es": "¡Estoy de cabeza!",
+      "tag": "[excited] "
+    },
+    {
+      "v": "long",
+      "id": "b1i",
+      "who": "sys",
+      "at": 71.15,
+      "zh": "Ocean Drive 夕陽，停氣加到 3 秒。",
+      "en": "Ocean Drive at sunset. Hold goes up to three.",
+      "es": "Ocean Drive al atardecer. Aguanta hasta tres.",
+      "tag": "[calm] ",
+      "zh_say": "海洋大道夕陽，停氣加到三秒。"
+    },
+    {
+      "v": "long",
+      "id": "b1o",
+      "who": "awa",
+      "at": 75.15,
+      "zh": "整條海灘都在發光……",
+      "en": "The whole beach is glowing…",
+      "es": "Toda la playa brilla…",
+      "tag": "[soft] "
+    },
+    {
+      "v": "long",
+      "id": "b1h",
+      "who": "sys",
+      "at": 83.15,
+      "zh": "停，1、2、3。",
+      "en": "Hold. One, two, three.",
+      "es": "Aguanta. Uno, dos, tres.",
+      "tag": "[calm] ",
+      "zh_say": "停，一、二、三。"
+    },
+    {
+      "v": "long",
+      "id": "b2o",
+      "who": "sys",
+      "at": 90.15,
+      "zh": "長長吐氣，肩膀放鬆。",
+      "en": "Long breath out. Drop your shoulders.",
+      "es": "Exhala largo. Relaja los hombros.",
+      "tag": "[calm] "
+    },
+    {
+      "v": "long",
+      "id": "c1i",
+      "who": "sys",
+      "at": 131.15,
+      "zh": "最後一段，海灣夜色。停 4 秒。",
+      "en": "Last stretch. The bay at dusk. Hold for four.",
+      "es": "Último tramo. La bahía al anochecer. Aguanta cuatro.",
+      "tag": "[calm] ",
+      "zh_say": "最後一段，海灣夜色。停四秒。"
+    },
+    {
+      "v": "long",
+      "id": "c1o",
+      "who": "awa",
+      "at": 135.15,
+      "zh": "轉得越多，心卻越來越靜。",
+      "en": "More loops, calmer mind.",
+      "es": "Más vueltas, más calma.",
+      "tag": "[soft] "
+    },
+    {
+      "v": "long",
+      "id": "c1h",
+      "who": "sys",
+      "at": 143.15,
+      "zh": "不舒服就跳過停氣，照常呼吸。",
+      "en": "If holding feels hard, skip it. Just breathe.",
+      "es": "Si aguantar cuesta, sáltalo. Solo respira.",
+      "tag": "[calm] "
+    },
+    {
+      "v": "long",
+      "id": "c3i",
+      "who": "sys",
+      "at": 163.15,
+      "zh": "最後一圈。",
+      "en": "Last loop.",
+      "es": "Último loop.",
+      "tag": "[calm] "
+    },
+    {
+      "v": "long",
+      "id": "c3o",
+      "who": "awa",
+      "at": 167.15,
+      "zh": "全部吐完……",
+      "en": "All the way out…",
+      "es": "Suéltalo todo…",
+      "tag": "[soft] "
+    },
+    {
+      "v": "long",
+      "id": "e1",
+      "who": "sys",
+      "at": 179.3,
+      "zh": "11 圈，完成。",
+      "en": "Eleven loops. Complete.",
+      "es": "Once loops. Completado.",
+      "tag": "[calm] ",
+      "zh_say": "十一圈，完成。"
+    },
+    {
+      "v": "long",
+      "id": "e2",
+      "who": "awa",
+      "at": 182.0,
+      "zh": "急速滑行，平衡能量！下個月見！",
+      "en": "Full speed, calm energy! See you next month!",
+      "es": "¡A toda velocidad, energía en calma! ¡Nos vemos el próximo mes!",
+      "tag": "[excited] "
+    }
+  ],
+  "meta": {},
+  "titles": {
+    "en": "Long Exhale Breathing Exercise for Stress 🛹 Skate a Giant Loop in Miami with a Tiny Octopus",
+    "zh": "3 分鐘長吐氣呼吸練習｜減壓放鬆 🛹 跟小章魚在邁阿密滑 360° 大迴圈 · 呼吸電玩 FeelFul",
+    "es": "Respiración con exhalación larga para el estrés 🛹 Gran loop en Miami con un pulpito · FeelFul"
+  },
+  "desc": {
+    "zh": "🫁 這是教「長吐氣」呼吸練習的電玩影片。規則只有三個：平台上吸氣 4 秒、長下坡吐氣 8 秒、繞 360° 大迴圈時停住（2 → 3 → 4 秒慢慢加）。吐氣比吸氣長，身體最容易放鬆。\n\n小章魚 Awaluz7 在邁阿密滑 11 圈大迴圈：South Beach → Ocean Drive 夕陽 → Biscayne 黃昏。到迴圈頂端會整個倒過來，跟著呼吸，把壓力滑走。\n\n0:00 開場：三個規則\n0:15 第 1 段 South Beach（停 2 秒）\n1:11 第 2 段 Ocean Drive 夕陽（停 3 秒）\n2:11 第 3 段 Biscayne 黃昏（停 4 秒）\n2:59 11 圈完成\n\n⚠ 停氣時不舒服就跳過，照常呼吸就好。\n※ 本影片幫助放鬆，不是醫療。\n\n👉 訂閱 FeelFul，深呼吸，用遊戲學習：https://www.youtube.com/@FeelFul?sub_confirmation=1\n\n#呼吸練習 #長吐氣 #減壓 #滑板 #邁阿密 #FeelFul",
+    "en": "🫁 A breathing exercise you play like a video game — long exhale breathing for stress. Three rules: inhale 4 s on the platform, exhale 8 s down the long ramp, hold while you ride the giant 360° loop (2 → 3 → 4 s). A longer exhale than inhale helps your body calm down.\n\nAwaluz7 the tiny octopus skates 11 laps of a giant loop in Miami: South Beach → Ocean Drive sunset → Biscayne dusk — and goes fully upside down at the top. Breathe in sync, skate off stress.\n\n0:00 Intro: the three rules\n0:15 Stage 1 South Beach (hold 2 s)\n1:11 Stage 2 Ocean Drive sunset (hold 3 s)\n2:11 Stage 3 Biscayne dusk (hold 4 s)\n2:59 11 laps complete\n\n⚠ If holding feels uncomfortable, skip it and breathe normally.\n※ For relaxation only, not medical advice.\n\n👉 Subscribe to FeelFul — breathe deep, learn through play: https://www.youtube.com/@FeelFul?sub_confirmation=1\n\n#breathingexercise #longexhale #stressrelief #skateboarding #Miami #FeelFul",
+    "es": "🫁 Un ejercicio de respiración que se juega como un videojuego: exhalación larga para el estrés. Tres reglas: inhala 4 s en la plataforma, exhala 8 s en la rampa larga, retén mientras recorres el gran loop de 360° (2 → 3 → 4 s). Exhalar más largo que inhalar ayuda a calmar el cuerpo.\n\nEl pulpito Awaluz7 patina 11 vueltas de un loop gigante en Miami: South Beach → atardecer en Ocean Drive → anochecer en Biscayne, y queda de cabeza en la cima.\n\n0:00 Intro: las tres reglas\n0:15 Etapa 1 South Beach (retén 2 s)\n1:11 Etapa 2 atardecer en Ocean Drive (retén 3 s)\n2:11 Etapa 3 anochecer en Biscayne (retén 4 s)\n2:59 11 vueltas completas\n\n⚠ Si retener te incomoda, sáltalo y respira normal.\n※ Solo para relajarse, no es consejo médico.\n\n👉 Suscríbete a FeelFul: https://www.youtube.com/@FeelFul?sub_confirmation=1\n\n#respiracion #ejerciciosderespiracion #estres #skate #Miami #FeelFul"
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "date": "2026-10-24",
+  "platform": "macOS arm64",
+  "node": "v25.6.0",
+  "tests": {
+    "policy": 13,
+    "reuse": 7,
+    "pythonCache": 1
+  },
+  "preservation": {
+    "简体": {
+      "skillValidation": "PASS",
+      "coreSkillWorkflowUnchanged": true,
+      "preservedResourceFiles": 143
+    },
+    "繁体": {
+      "skillValidation": "PASS",
+      "coreSkillWorkflowUnchanged": true,
+      "preservedResourceFiles": 145
+    }
+  },
+  "samples": {
+    "简体": {
+      "duration": 2,
+      "frames": 60,
+      "size": [
+        1920,
+        1080
+      ],
+      "fps": "30/1",
+      "audio": true,
+      "errors": [],
+      "timelineDuration": 2,
+      "repeatSeekIdentical": true,
+      "subjectiveListening": false,
+      "audioPeakDbfs": -34.12544924984463,
+      "clippedSamples": 0,
+      "imagesLoaded": true,
+      "repeatSeekStateIdentical": true,
+      "pass": true,
+      "warnings": [],
+      "provenance": {
+        "stage": "verify",
+        "inputSha256": "293de067248cb3c2c08b321082a04514453649ed3277eb0170d1cab6bfb5b294",
+        "command": [
+          "verify",
+          "output.mp4"
+        ],
+        "output": "output.mp4",
+        "outputSha256": "481b6407bf00ebdb2be2c6af8e0a42cd2dde2e7e5dc34a4772aa45051aa093f2",
+        "recordedAt": "2026-10-24T09:14:07.707Z"
+      },
+      "outputBytes": 63752,
+      "nodeModulesIsLink": true,
+      "nodeModulesRealPath": "<本机已有兼容环境>/node_modules",
+      "caption": [
+        {
+          "start": 0,
+          "end": 1.9,
+          "text": "效率80% 温度−20.5℃"
+        }
+      ]
+    },
+    "繁体": {
+      "duration": 2,
+      "frames": 60,
+      "size": [
+        1920,
+        1080
+      ],
+      "fps": "30/1",
+      "audio": true,
+      "errors": [],
+      "timelineDuration": 2,
+      "repeatSeekIdentical": true,
+      "subjectiveListening": false,
+      "audioPeakDbfs": -34.12544924984463,
+      "clippedSamples": 0,
+      "imagesLoaded": true,
+      "repeatSeekStateIdentical": true,
+      "pass": true,
+      "warnings": [],
+      "provenance": {
+        "stage": "verify",
+        "inputSha256": "39d75d2f18b21dedd4fba490da26ba50e8870a0799a9c4fe5d6a1877cf9268a5",
+        "command": [
+          "verify",
+          "output.mp4"
+        ],
+        "output": "output.mp4",
+        "outputSha256": "0f864c69589fd9b0ccadc2c5990fa1769a9e82a8f0bf4afb0e83f2e07d3aebf9",
+        "recordedAt": "2026-10-24T09:15:03.950Z"
+      },
+      "outputBytes": 65146,
+      "nodeModulesIsLink": true,
+      "nodeModulesRealPath": "<本机已有兼容环境>/node_modules",
+      "caption": [
+        {
+          "start": 0,
+          "end": 1.9,
+          "text": "效率80% 溫度−20.5℃"
+        }
+      ]
+    },
+    "独立解压工程": {
+      "duration": 2,
+      "frames": 60,
+      "size": [
+        1920,
+        1080
+      ],
+      "fps": "30/1",
+      "audio": true,
+      "errors": [],
+      "timelineDuration": 2,
+      "repeatSeekIdentical": true,
+      "subjectiveListening": false,
+      "audioPeakDbfs": -34.12544924984463,
+      "clippedSamples": 0,
+      "imagesLoaded": true,
+      "repeatSeekStateIdentical": true,
+      "pass": true,
+      "warnings": [],
+      "provenance": {
+        "stage": "verify",
+        "inputSha256": "293de067248cb3c2c08b321082a04514453649ed3277eb0170d1cab6bfb5b294",
+        "command": [
+          "verify",
+          "output.mp4"
+        ],
+        "output": "output.mp4",
+        "outputSha256": "481b6407bf00ebdb2be2c6af8e0a42cd2dde2e7e5dc34a4772aa45051aa093f2",
+        "recordedAt": "2026-10-24T09:16:55.128Z"
+      },
+      "outputBytes": 63752,
+      "nodeModulesIsLink": false,
+      "nodeModulesRealPath": "<临时独立解压工程>/node_modules",
+      "caption": [
+        {
+          "start": 0,
+          "end": 1.9,
+          "text": "效率80% 温度−20.5℃"
+        }
+      ]
+    }
+  },
+  "sameDependencyTree": true,
+  "portableVideoSameHash": true
+}

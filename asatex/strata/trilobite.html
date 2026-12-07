@@ -1,0 +1,44 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- 材質畫風〈三葉蟲〉：頁岩石板＋低角度側光——化石是石板上淺淺的浮雕，光從右上斜斜掃過才看得出來。
+     做法：高度圖（石板分層台階＋三葉蟲頭／胸節／尾＋複眼）→ 低角度光（凹凸被放大）、深灰藍頁岩、化石上一點黃鐵礦金色光澤。 -->
+<style>html,body{margin:0;background:#111}canvas{display:block}</style>
+<script src="../品牌/角色標準/awaluz7.js"></script><script src="matlib.js"></script>
+</head><body><canvas id="c" width="1080" height="1080"></canvas>
+<script>
+const out = document.getElementById('c').getContext('2d'), R = rng(57), N = noise(21);
+const hm = mk(), h = hm.getContext('2d');
+h.fillStyle = gray(110); h.fillRect(0, 0, W, H);
+// 頁岩剝落的台階
+for (let k = 0; k < 6; k++) { h.fillStyle = gray(110 + (k % 2 ? 14 : -10)); h.beginPath(); h.moveTo(0, H); const y0 = 240 + k * 150; for (let x = 0; x <= W; x += 8) h.lineTo(x, y0 + 30 * Math.sin(x * .004 + k * 2) + 10 * Math.sin(x * .02 + k)); h.lineTo(W, H); h.fill(); }
+// 三葉蟲：中軸＋左右肋葉，三段（頭、胸、尾）
+function trilo(cx, cy, s, rot, hi) {
+  h.save(); h.translate(cx, cy); h.rotate(rot); h.scale(s, s);
+  h.fillStyle = gray(hi); h.beginPath(); h.ellipse(0, -150, 150, 90, 0, Math.PI, 0); h.lineTo(150, -140); h.quadraticCurveTo(170, -90, 120, -80); h.lineTo(-120, -80); h.quadraticCurveTo(-170, -90, -150, -140); h.fill();   // 頭甲
+  h.fillStyle = gray(hi + 25); h.beginPath(); h.ellipse(0, -160, 42, 62, 0, 0, 6.283); h.fill();                                // 頭鞍
+  for (const sx of [-1, 1]) { h.fillStyle = gray(hi + 35); h.beginPath(); h.ellipse(sx * 82, -150, 24, 18, sx * .5, 0, 6.283); h.fill();   // 複眼
+    for (let e = 0; e < 10; e++) { h.fillStyle = gray(hi + 10); h.beginPath(); h.arc(sx * 82 + Math.cos(e) * 12, -150 + Math.sin(e * 1.7) * 9, 2.2, 0, 6.283); h.fill(); } }
+  for (let k = 0; k < 11; k++) { const y = -70 + k * 22, w = 128 - k * 4;                                                         // 胸節
+    h.fillStyle = gray(hi + (k % 2 ? 8 : 0)); h.beginPath(); h.roundRect(-w, y, w * 2, 18, 9); h.fill();
+    h.fillStyle = gray(hi + 30); h.beginPath(); h.roundRect(-30, y + 1, 60, 16, 8); h.fill();
+    h.strokeStyle = gray(hi - 40); h.lineWidth = 3; h.beginPath(); h.moveTo(-w + 6, y + 19); h.lineTo(w - 6, y + 19); h.stroke(); }
+  h.fillStyle = gray(hi); h.beginPath(); h.ellipse(0, 185, 88, 54, 0, 0, Math.PI); h.lineTo(-88, 172); h.lineTo(88, 172); h.fill();   // 尾甲
+  h.restore();
+}
+trilo(430, 590, 1.25, -.18, 175); trilo(820, 380, .45, .5, 160);
+// 碎殼、小腕足類
+for (let i = 0; i < 14; i++) { const x = R.rr(80, 1000), y = R.rr(300, 980), r = R.rr(8, 22); h.fillStyle = gray(R.rr(140, 170)); h.beginPath(); h.ellipse(x, y, r, r * .7, R.rr(0, 3), 0, 6.283); h.fill(); }
+const COL = (x, y) => { const n = N.fbm(x * .006, y * .006), n2 = N.vn(x * .08, y * .02); return [62 + n * 30 + n2 * 8, 68 + n * 30 + n2 * 8, 78 + n * 28 + n2 * 8]; };
+const HM = h.getImageData(0, 0, W, H).data;
+shade(out, hm, (x, y, s) => {
+  const base = COL(x, y), fossil = Math.max(0, (HM[s.i] - 150) / 100);   // 化石部分
+  const low = .35 + 1.2 * s.dif;                                            // 低角度光：亮暗對比大
+  let c = base.map(v => v * low);
+  c = c.map((v, k) => v + [210, 170, 80][k] * s.spec(30) * fossil * .9 + 255 * s.spec(120) * .3);   // 黃鐵礦光澤
+  return c.map(v => Math.min(255, v + (N.vn(x * .9, y * .9) - .5) * 10));
+}, { small: 1.6, big: 12, bump: 14 });
+// 低角度光：左下暗一點
+{ const g = out.createLinearGradient(1080, 0, 0, 1080); g.addColorStop(0, 'rgba(255,240,210,.10)'); g.addColorStop(1, 'rgba(0,0,10,.35)'); out.fillStyle = g; out.fillRect(0, 0, W, H); }
+card(out, { title: '三葉蟲', sub1: '約 5 億年前', sub2: '最早有複眼的動物之一', titleCol: '#e8e2d6', subCol: '#d8d2c6', size: 140, ty: 190,
+  cap1: '在海底爬了將近 3 億年，比恐龍還久', cap2: '畫法：低角度側光，淺浮雕才看得出來', foot: '海底往下挖' });
+awaluz(out, { state: 'in', x: 880, y: 940, sc: .26, tint: 'rgba(255,220,160,.25)', side: 'right', shadowDx: -30, shadowCol: 'rgba(0,0,0,.55)' }).then(() => document.title = 'done');
+</script></body></html>

@@ -1,0 +1,35 @@
+{
+  "max_batch_seconds": 60,
+  "total_duration_estimate_seconds_range": null,
+  "estimate_status": "待确认",
+  "long_video_risk_explained": false,
+  "risk_explanation": "超过一分钟的内容分段制作；风格一致性、返工、制作时间和 Token 消耗更难控制",
+  "shared_style": {
+    "visual_style_id": null,
+    "motion_ids": [],
+    "voice": null,
+    "rate": null,
+    "confirmed": false
+  },
+  "batches": [
+    {
+      "id": "B01",
+      "title": "",
+      "content_unit_ids": [],
+      "scope": "",
+      "estimated_duration_seconds_range": null,
+      "includes_intro_outro": true,
+      "transition_to_next": "",
+      "status": "待选择",
+      "scope_and_duration_confirmed": false,
+      "storyboard_and_display_captions_confirmed": false,
+      "preview_confirmed": false,
+      "measured_duration_seconds": null,
+      "delivered_files": []
+    }
+  ],
+  "current_batch_id": null,
+  "confirmation_records": [],
+  "later_batches_outline_only": true,
+  "next_user_action": "请选择或确认本次制作的段落"
+}

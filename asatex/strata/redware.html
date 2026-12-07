@@ -1,0 +1,48 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- 畫風〈紅陶〉：整張是一個陶罐的表面——橘紅陶土、拋光的橫向擦痕、一圈一圈的弦紋、深色泥漿畫的紋飾、窯燒的黑色煙燻斑、邊緣暗角。
+     內容：約 3500 年前米諾斯「海洋風格」陶器常畫的章魚（裝飾紋樣，不是 Awaluz7；Awaluz7 維持原本 2D 站在前面）。 -->
+<style>html,body{margin:0;background:#111}canvas{display:block}</style>
+<script src="../品牌/角色標準/awaluz7.js"></script><script src="matlib.js"></script>
+</head><body><canvas id="c" width="1080" height="1080"></canvas>
+<script>
+const c = document.getElementById('c').getContext('2d'), R = rng(19), N = noise(12);
+// 陶土底：中間亮（罐子鼓起）、上下暗＋拋光擦痕
+const img = c.createImageData(W, H), d = img.data;
+for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+  const i = (y * W + x) * 4, bulge = Math.cos((x - 540) / 760 * Math.PI) * .5 + .5, n = N.fbm(x * .004, y * .03), streak = N.vn(x * .002, y * .6);
+  const smoke = Math.max(0, N.fbm(x * .003 + 5, y * .004 + 2) - .55) * 3;          // 窯燒煙燻
+  const base = [206, 92, 44].map((v, k) => v * (.62 + .45 * bulge) * (.9 + .15 * n + .06 * streak));
+  const s = Math.min(1, smoke); const col = base.map((v, k) => v * (1 - s * .75) + [40, 22, 14][k] * s * .75);
+  d[i] = col[0]; d[i + 1] = col[1]; d[i + 2] = col[2]; d[i + 3] = 255;
+}
+c.putImageData(img, 0, 0);
+// 弦紋（凹槽：上暗下亮）
+const groove = (y, w = 3) => { c.strokeStyle = 'rgba(60,20,8,.5)'; c.lineWidth = w; c.beginPath(); for (let x = 0; x <= W; x += 10) c.lineTo(x, y + 3 * Math.sin(x * .004)); c.stroke(); c.strokeStyle = 'rgba(255,190,140,.25)'; c.lineWidth = w * .6; c.beginPath(); for (let x = 0; x <= W; x += 10) c.lineTo(x, y + w + 3 * Math.sin(x * .004)); c.stroke(); };
+[250, 262, 860, 872].forEach(y => groove(y));
+// 泥漿彩繪：深褐色（像毛筆一筆）
+const slip = 'rgba(52,22,12,.88)';
+function brush(pts, w) { for (let k = 0; k < 3; k++) { c.strokeStyle = slip; c.lineWidth = w * (1 - k * .25); c.lineCap = 'round'; c.lineJoin = 'round'; c.globalAlpha = .55; c.beginPath(); pts.forEach(([x, y], j) => j ? c.lineTo(x + R.rr(-1, 1), y + R.rr(-1, 1)) : c.moveTo(x, y)); c.stroke(); } c.globalAlpha = 1; }
+// 一圈圓點帶
+for (let x = 40; x < W; x += 74) { c.fillStyle = slip; c.beginPath(); c.ellipse(x, 300, 22, 18, 0, 0, 6.283); c.fill(); c.fillStyle = 'rgba(255,170,110,.15)'; c.beginPath(); c.ellipse(x + 5, 294, 8, 5, 0, 0, 6.283); c.fill(); }
+// 章魚紋（米諾斯風：大眼、捲曲的觸手、身上的點）
+{ const cx = 470, cy = 520;
+  c.fillStyle = slip; c.beginPath(); c.ellipse(cx, cy - 40, 80, 100, 0, 0, 6.283); c.fill();
+  c.fillStyle = 'rgba(206,92,44,1)'; [[-30, -20], [30, -20]].forEach(([dx, dy]) => { c.beginPath(); c.ellipse(cx + dx, cy + dy, 20, 15, 0, 0, 6.283); c.fill(); }); c.fillStyle = slip; [[-30, -18], [30, -18]].forEach(([dx, dy]) => { c.beginPath(); c.arc(cx + dx, cy + dy, 8, 0, 6.283); c.fill(); });
+  for (let a = 0; a < 8; a++) { const ang = Math.PI * (.05 + a / 7 * .9), pts = []; let x = cx + Math.cos(ang) * 50, y = cy + 30, dir = ang, L = 0;
+    for (let s = 0; s < 70; s++) { L += 6; dir += (s > 40 ? .18 : .03) * (a < 4 ? 1 : -1); x += Math.cos(dir) * 6 * (1 + .6 * Math.cos(ang)); y += Math.sin(dir) * 6; pts.push([x, y]); }
+    brush(pts, 18); pts.forEach(([x, y], j) => { if (j % 6 === 3 && j < 50) { c.fillStyle = 'rgba(206,92,44,.9)'; c.beginPath(); c.arc(x, y, 4, 0, 6.283); c.fill(); } }); }
+  for (let i = 0; i < 14; i++) { c.fillStyle = 'rgba(206,92,44,.85)'; c.beginPath(); c.arc(cx + R.rr(-50, 50), cy - 90 + R.rr(-30, 30), R.rr(4, 8), 0, 6.283); c.fill(); }
+  // 水草和海膽填空（米諾斯陶器常見）
+  [[150, 700], [820, 680], [880, 470], [140, 450]].forEach(([x, y]) => { brush([[x, y + 60], [x - 10, y + 20], [x + 6, y - 20], [x - 4, y - 60]], 10); c.fillStyle = slip; c.beginPath(); c.arc(x + 40, y + 70, 14, 0, 6.283); c.fill(); for (let k = 0; k < 12; k++) { const t = k / 12 * 6.283; brush([[x + 40 + Math.cos(t) * 14, y + 70 + Math.sin(t) * 14], [x + 40 + Math.cos(t) * 28, y + 70 + Math.sin(t) * 28]], 3); } }); }
+// 刮痕與剝落
+for (let i = 0; i < 30; i++) { const x = R.rr(0, W), y = R.rr(0, H); c.fillStyle = 'rgba(240,170,120,.35)'; c.beginPath(); c.ellipse(x, y, R.rr(2, 10), R.rr(1, 4), R.rr(0, 3), 0, 6.283); c.fill(); }
+// 暗角（罐子的弧度）
+{ const g = c.createRadialGradient(540, 560, 260, 540, 560, 820); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(30,10,4,.6)'); c.fillStyle = g; c.fillRect(0, 0, W, H); }
+// 標題（亮陶色、像刻在陶上）
+c.font = '600 150px "Songti TC",serif'; c.fillStyle = 'rgba(255,190,140,.55)'; c.fillText('紅陶', 64, 200); c.fillStyle = 'rgba(120,40,16,.55)'; c.fillText('紅陶', 60, 196);
+c.font = '500 34px "Songti TC",serif'; c.fillStyle = 'rgba(255,215,180,.85)'; c.fillText('約 3500 年前', 400, 120); c.font = '400 26px "Songti TC",serif'; c.fillText('米諾斯陶器上的章魚', 400, 164);
+c.textAlign = 'right'; c.font = '400 24px "Songti TC",serif'; c.fillStyle = 'rgba(255,215,180,.85)';
+c.fillText('三千多年前的克里特島人，就把章魚畫在罐子上', W - 50, 1010); c.fillText('畫法：橘紅陶土＋深色泥漿彩繪＋窯燒煙燻', W - 50, 1046);
+c.textAlign = 'left'; c.font = '600 26px "PingFang TC",sans-serif'; c.fillText('海底往下挖', 50, 1046);
+awaluz(c, { state: 'happy', x: 860, y: 900, sc: .27, tint: 'rgba(255,150,80,.35)', side: 'left', shadowCol: 'rgba(40,10,0,.45)' }).then(() => document.title = 'done');
+</script></body></html>

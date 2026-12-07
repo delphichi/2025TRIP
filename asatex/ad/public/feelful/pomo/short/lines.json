@@ -1,0 +1,41 @@
+[
+ {
+  "id": "q01",
+  "seg": "0:00",
+  "who": "Emily",
+  "sub": "Study with me until this room is complete.",
+  "say": "Study with me until this room is complete.",
+  "tag": "",
+  "watch": [],
+  "audio": "public/feelful/pomo/short/q01.wav",
+  "duration": 2.73,
+  "status": "通過",
+  "heard": "Study with me until this room is complete."
+ },
+ {
+  "id": "q02",
+  "seg": "0:43",
+  "who": "Emily",
+  "sub": "Now breathe with me. In, and out.",
+  "say": "Now breathe with me. In, and out.",
+  "tag": "",
+  "watch": [],
+  "audio": "public/feelful/pomo/short/q02.wav",
+  "duration": 3.17,
+  "status": "通過",
+  "heard": "Now breathe with me in and out."
+ },
+ {
+  "id": "q03",
+  "seg": "0:53",
+  "who": "Emily",
+  "sub": "The full twenty-five minute session is on the channel.",
+  "say": "The full twenty-five minute session is on the channel.",
+  "tag": "",
+  "watch": [],
+  "audio": "public/feelful/pomo/short/q03.wav",
+  "duration": 3.0,
+  "status": "通過",
+  "heard": "The full 25-minute session is on the channel."
+ }
+]

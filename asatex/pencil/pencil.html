@@ -1,0 +1,147 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- 鉛筆素描→色鉛筆（2026-11-30）：仿畫法不仿畫面。技法＝抖動重描線、斜線排線上陰影、色鉛筆顆粒排線；
+     火車開過的地方（左邊）變彩色，還沒到的地方（右邊）是鉛筆稿。原創畫面＝海岸線鐵道，Awaluz7 在車窗。
+     ?x=0..1 控制彩色範圍（之後做影片＝隨火車往右推） -->
+<style>html,body{margin:0;background:#222}canvas{display:block}</style>
+<script src="../品牌/角色標準/awaluz7.js"></script>
+</head><body><canvas id="c" width="1600" height="900"></canvas>
+<script>
+const W = 1600, H = 900, cv = document.getElementById('c'), c = cv.getContext('2d');
+const Q = new URLSearchParams(location.search), XC = +(Q.get('x') || .56) * W;
+let seed = 5; const R = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+// 兩層畫布：pencil（全灰）＋ color（全彩），最後依火車位置合成
+const mk = () => { const o = document.createElement('canvas'); o.width = W; o.height = H; return o.getContext('2d') };
+const P = mk(), C = mk();
+
+// ---- 筆具
+function line(g, pts, col, w = 1.6, passes = 2, jit = 1.2, a = .8) {
+  for (let k = 0; k < passes; k++) {
+    g.strokeStyle = col; g.globalAlpha = a * (k ? .55 : 1); g.lineWidth = w * (k ? .7 : 1); g.lineCap = 'round'; g.lineJoin = 'round';
+    g.beginPath(); pts.forEach(([x, y], i) => { const X = x + (R() - .5) * jit, Y = y + (R() - .5) * jit; i ? g.lineTo(X, Y) : g.moveTo(X, Y) }); g.stroke();
+  }
+  g.globalAlpha = 1;
+}
+function hatch(g, clip, ang, gap, col, w = 1, a = .5, len = 1, dens = () => 1) {
+  g.save(); clip(g); g.clip();
+  const ca = Math.cos(ang), sa = Math.sin(ang), D = Math.hypot(W, H);
+  for (let s = -D; s < D; s += gap) {
+    const ox = W / 2 + -sa * s, oy = H / 2 + ca * s;
+    for (let t = -D; t < D; t += 40 + R() * 60) {
+      const x = ox + ca * t, y = oy + sa * t; if (R() > dens(x, y)) continue;
+      const L = (20 + R() * 60) * len;
+      g.strokeStyle = col; g.globalAlpha = a * (.5 + R() * .5); g.lineWidth = w * (.6 + R() * .7);
+      g.beginPath(); g.moveTo(x, y); g.lineTo(x + ca * L + (R() - .5) * 2, y + sa * L + (R() - .5) * 2); g.stroke();
+    }
+  }
+  g.restore(); g.globalAlpha = 1;
+}
+const poly = (pts) => (g) => { g.beginPath(); pts.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.closePath(); };
+const ridge = (x0, x1, base, amp, f, ph) => { const p = []; for (let x = x0; x <= x1; x += 6) p.push([x, base - amp * Math.max(0, Math.sin((x - x0) / (x1 - x0) * Math.PI)) * (0.75 + .25 * Math.sin(x * f + ph)) - 8 * Math.sin(x * f * 5 + ph)]); return p; };
+
+// ---- 場景元素（同一份畫兩次：灰／彩）
+const MT1 = ridge(-40, 900, 470, 330, .012, 1), MT2 = ridge(500, 1250, 450, 210, .015, 3), MT3 = ridge(1050, 1660, 445, 150, .02, 5);
+const SEA_Y = 455;
+const rail = (u) => { // 0（遠）→1（近）：鐵道從遠方海岸彎過來
+  const x = 1380 - 1150 * u + 160 * Math.sin(u * 3.1), y = 470 + 420 * u * u; return [x, y];
+};
+function scene(g, color) {
+  const pen = color ? '#3a3530' : '#2e2e2e';
+  g.fillStyle = '#f4eee0'; g.fillRect(0, 0, W, H);   // 紙
+  // 天空：色鉛筆淡藍（彩色才有）
+  if (color) hatch(g, (g) => g.rect(0, 0, W, SEA_Y), -.35, 6, '#8dbbe0', 2.4, .38, 1.4);
+  // 雲：外框＋下緣陰影（立體感）
+  for (const [cx, cy, s] of [[300, 120, 1], [820, 80, .8], [1250, 150, 1.1], [1500, 70, .6]]) {
+    const pts = []; for (let i = 0; i <= 40; i++) { const t = i / 40 * Math.PI; pts.push([cx - 160 * s * Math.cos(t), cy - (22 + 26 * Math.abs(Math.sin(t * 3))) * s * Math.sin(t)]) }
+    pts.push([cx - 160 * s, cy]);
+    g.fillStyle = '#f6f1e4'; poly(pts)(g); g.fill();
+    hatch(g, (g) => { g.beginPath(); g.ellipse(cx, cy - 4 * s, 150 * s, 18 * s, 0, 0, 6.283) }, .2, 5, color ? '#6f9cc8' : '#777', 1.4, .45);
+    line(g, pts, pen, 1.4, 2, 1);
+    line(g, [[cx - 170 * s, cy + 2], [cx + 175 * s, cy + 2]], pen, 1.1, 1, 1.5, .6);
+  }
+  // 海
+  if (color) hatch(g, (g) => g.rect(0, SEA_Y, W, 60), 0, 4, '#4f90b8', 2, .4, 2);
+  for (let i = 0; i < 30; i++) { const y = SEA_Y + 4 + R() * 50, x = 700 + R() * 900; line(g, [[x, y], [x + 30 + R() * 50, y]], color ? '#2f6e96' : '#666', 1, 1, .6, .5) }
+  // 山（遠到近）
+  [[MT3, 1, '#8aa6c4'], [MT2, 1.15, '#7d9bbd'], [MT1, 1.3, '#6f8fb2']].forEach(([m, k, col], i) => {
+    const sh = [...m, [m[m.length - 1][0], 560], [m[0][0], 560]];
+    g.fillStyle = '#f6f1e4'; poly(sh)(g); g.fill();
+    // 背光面排線（山脊右側較密）
+    hatch(g, poly(sh), 1.05, 6 - i, color ? col : '#555', 1.1, .55, .9, (x, y) => .25 + .6 * (0.5 + .5 * Math.sin(x * .02 + i)));
+    if (color) hatch(g, poly(sh), -.5, 7, i === 0 ? '#7fa85a' : '#9dbb7e', 2.2, .4, 1.2, (x, y) => y > 380 ? .9 : .25);
+    line(g, m, pen, 2.2 - i * .3, 2, 1.2);
+  });
+  // 平原：田地格子＋色塊
+  const plain = poly([[0, 520], [W, 470], [W, H], [0, H]]);
+  g.fillStyle = '#f6f1e4'; plain(g); g.fill();
+  if (color) { hatch(g, plain, -.08, 4, '#9cc06a', 2.4, .5, 2); hatch(g, poly([[220, 600], [520, 590], [480, 640], [170, 650]]), -.1, 4, '#e0a944', 2, .55, 2); hatch(g, poly([[600, 560], [860, 552], [840, 585], [580, 592]]), -.1, 4, '#c9b64e', 2, .5, 2); }
+  for (let i = 0; i < 9; i++) { const y = 530 + i * i * 6; line(g, [[0, y + 50 - i * 5], [W, y - 10]], pen, .9, 1, 1, .35) }
+  for (let i = 0; i < 12; i++) { const x = 100 + i * 140; line(g, [[x, 520], [x - 300 + i * 40, H]], pen, .8, 1, 1, .25) }
+  // 椰子樹
+  for (const [x, y, s] of [[120, 600, 1], [175, 610, .8], [1480, 540, .7], [1530, 548, .9]]) {
+    line(g, [[x, y], [x + 4 * s, y - 60 * s], [x + 2 * s, y - 110 * s]], pen, 2, 2, 1);
+    for (let k = 0; k < 7; k++) { const a = -Math.PI + k / 6 * Math.PI, ex = x + 2 * s + Math.cos(a) * 45 * s, ey = y - 110 * s + Math.sin(a) * 18 * s + 18 * s; line(g, [[x + 2 * s, y - 110 * s], [(x + ex) / 2, y - 125 * s], [ex, ey]], color ? '#3f7a3a' : pen, 1.6, 2, 1) }
+  }
+  // 鐵道＋電線桿
+  const L = [], Rr = []; for (let i = 0; i <= 60; i++) { const u = i / 60, [x, y] = rail(u), w = 6 + 80 * u * u; L.push([x - w, y]); Rr.push([x + w, y]); }
+  line(g, L, pen, 1.8, 2, .8); line(g, Rr, pen, 1.8, 2, .8);
+  for (let i = 0; i <= 40; i++) { const u = (i / 40) ** 1.2, [x, y] = rail(u), w = 6 + 80 * u * u; line(g, [[x - w * 1.25, y + 2], [x + w * 1.25, y + 2]], pen, 1 + 2 * u, 1, .6, .7) }
+  for (let i = 1; i <= 10; i++) { const u = (i / 10) ** 1.3, [x, y] = rail(u), w = 6 + 80 * u * u, h = 30 + 260 * u * u; line(g, [[x + w * 1.6, y], [x + w * 1.6, y - h]], pen, 1 + u * 1.5, 2, .8); line(g, [[x + w * 1.6, y - h * .92], [x - w * .2, y - h * .92]], pen, .8 + u, 1, .6) }
+  // 芒草前景
+  for (let i = 0; i < 26; i++) { const x = 1150 + R() * 450, y = H + 10, h = 120 + R() * 160, b = 30 + R() * 50;
+    line(g, [[x, y], [x + b * .3, y - h * .6], [x + b, y - h]], pen, 1.3, 2, 1);
+    for (let k = 0; k < 10; k++) { const t = .55 + k * .045, px = x + b * t * t, py = y - h * t; line(g, [[px, py], [px + 14, py - 6 + (R() - .5) * 8]], color ? '#b89a6a' : '#777', 1, 1, 1, .7) } }
+}
+scene(P, false); seed = 5; scene(C, true);
+
+// ---- 火車（兩層都畫；彩色版有藍色腰帶）：在鐵道 u=.58 附近，往畫面左下開
+function train(g, color) {
+  const pen = color ? '#3a3530' : '#2e2e2e';
+  const hw = (u) => (6 + 80 * u * u) * 1.15, ht = (u) => 14 + 250 * u * u;
+  const bR = (u) => { const [x, y] = rail(u); return [x + hw(u), y - 3] }, bL = (u) => { const [x, y] = rail(u); return [x - hw(u), y - 3] };
+  const up = (p, h) => [p[0], p[1] - h];
+  const cars = [[.42, .55], [.56, .71], [.72, .9]];
+  window.__win = null;
+  cars.forEach(([u0, u1], ci) => {
+    const N = 10, sideTop = [], sideBot = [], roofL = [];
+    for (let i = 0; i <= N; i++) { const u = u0 + (u1 - u0) * i / N; sideBot.push(bR(u)); sideTop.push(up(bR(u), ht(u))); roofL.push(up(bL(u), ht(u) * .98)); }
+    const roof = [...sideTop, ...roofL.slice().reverse()], side = [...sideBot, ...sideTop.slice().reverse()];
+    const front = [bL(u1), bR(u1), up(bR(u1), ht(u1)), up(bL(u1), ht(u1) * .98)];
+    // 屋頂（較暗）
+    g.fillStyle = color ? '#dfe3e6' : '#ece7da'; poly(roof)(g); g.fill(); hatch(g, poly(roof), -.3, 4, color ? '#8b98a6' : '#777', 1, .45);
+    // 側面
+    g.fillStyle = color ? '#f7f6f2' : '#f6f1e4'; poly(side)(g); g.fill(); hatch(g, poly(side), 1.2, 7, color ? '#c2ccd6' : '#999', .9, .3);
+    const at = (t, k) => { const u = u0 + (u1 - u0) * t, b = bR(u); return [b[0], b[1] - ht(u) * k]; };
+    const strip = (k0, k1, col) => { const pts = []; for (let i = 0; i <= N; i++) pts.push(at(i / N, k0)); for (let i = N; i >= 0; i--) pts.push(at(i / N, k1)); g.fillStyle = col; poly(pts)(g); g.fill(); hatch(g, poly(pts), .1, 3, col, 1.4, .8); };
+    strip(.22, .3, color ? '#2f6db5' : '#666'); strip(.31, .34, color ? '#e8b23a' : '#999');
+    // 車窗
+    for (let k = 1; k <= 6; k++) { const t0 = (k - .35) / 7, t1 = (k + .35) / 7, q = [at(t0, .5), at(t1, .5), at(t1, .78), at(t0, .78)];
+      g.fillStyle = color ? '#bcd8ea' : '#ddd'; poly(q)(g); g.fill(); line(g, [...q, q[0]], pen, 1, 1, .4);
+      if (ci === 2 && k === 3) window.__win = q; }
+    line(g, [...side, side[0]], pen, 1.8, 2, .8); line(g, roof, pen, 1.4, 1, .8);
+    if (ci === 2) { g.fillStyle = color ? '#eef1f3' : '#f1ecdf'; poly(front)(g); g.fill(); hatch(g, poly(front), .7, 4, color ? '#7f8d9a' : '#777', 1, .5);
+      const wf = [[front[0][0] * .75 + front[1][0] * .25, front[2][1] + ht(u1) * .18], [front[0][0] * .25 + front[1][0] * .75, front[2][1] + ht(u1) * .18], [front[0][0] * .25 + front[1][0] * .75, front[2][1] + ht(u1) * .45], [front[0][0] * .75 + front[1][0] * .25, front[2][1] + ht(u1) * .45]];
+      g.fillStyle = color ? '#2c3e50' : '#555'; poly(wf)(g); g.fill(); line(g, [...front, front[0]], pen, 2, 2, .8); }
+    if (ci === 1) { const m = sideTop[5]; line(g, [[m[0] - 12, m[1]], [m[0] - 4, m[1] - 34], [m[0] + 14, m[1] - 40]], pen, 1.6, 1, .6); }
+  });
+}
+train(P, false); train(C, true);
+
+// ---- 合成：火車開過的地方（左）彩色，交界用不規則筆刷邊
+c.drawImage(P.canvas, 0, 0);
+const M = mk(); M.fillStyle = '#000'; M.beginPath(); M.moveTo(0, 0);
+for (let y = 0; y <= H; y += 10) M.lineTo(XC + 60 * Math.sin(y * .02) + 30 * (R() - .5) + (y - H / 2) * -.25, y);
+M.lineTo(0, H); M.fill();
+M.globalCompositeOperation = 'source-in'; M.drawImage(C.canvas, 0, 0);
+c.drawImage(M.canvas, 0, 0);
+// 紙紋
+const id = c.getImageData(0, 0, W, H), d = id.data; for (let i = 0; i < d.length; i += 4) { const n = (R() - .5) * 16; d[i] += n; d[i + 1] += n; d[i + 2] += n } c.putImageData(id, 0, 0);
+
+// Awaluz7 從車窗探頭（最前一節）
+const gsv = awaluz7({ state: 'happy', pose: 'wave', x: 0, y: 0, s: 1, f: 0, fill: .3, lively: .6 });
+const tmp = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); tmp.style.position = 'absolute'; tmp.innerHTML = gsv; document.body.appendChild(tmp); const bb = tmp.getBBox(); tmp.remove();
+const pad = 30, vw = bb.width + pad * 2, vh = bb.height + pad * 2, img = new Image();
+img.onload = () => { const q = window.__win, xs = q.map(p => p[0]), ys = q.map(p => p[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const hh = (y1 - y0) * 1.25, ww = hh * vw / vh;
+  c.save(); poly(q)(c); c.clip(); c.drawImage(img, (x0 + x1) / 2 - ww / 2, y0 - hh * .05, ww, hh); c.restore(); line(c, [...q, q[0]], '#3a3530', 1.2, 1, .4); document.title = 'done'; };
+img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${bb.x - pad} ${bb.y - pad} ${vw} ${vh}" width="${vw}" height="${vh}">${gsv}</svg>`);
+</script></body></html>

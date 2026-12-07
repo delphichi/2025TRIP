@@ -1,0 +1,74 @@
+{
+ "ep": 3,
+ "slug": "chick",
+ "answer": [
+  "小雞",
+  "A chick",
+  "Un pollito"
+ ],
+ "pattern": "ep03_chick.txt",
+ "table": "#f3d9c4",
+ "board": "#e6e9ec",
+ "peg": "#eef2f5",
+ "colors": {
+  "P": "#f37fa4",
+  "O": "#f08a1c",
+  "K": "#1b1b1b",
+  "Y": "#f7cf3a"
+ },
+ "order": [
+  "P",
+  "O",
+  "K",
+  "Y"
+ ],
+ "names": {
+  "P": [
+   "粉紅",
+   "pink",
+   "rosa"
+  ],
+  "O": [
+   "橘色",
+   "orange",
+   "naranja"
+  ],
+  "K": [
+   "黑色",
+   "black",
+   "negro"
+  ],
+  "Y": [
+   "黃色",
+   "yellow",
+   "amarillo"
+  ]
+ },
+ "hints": [
+  [
+   "粉紅色小點……？",
+   "Little pink dots…?",
+   "¿Puntos rosa…?"
+  ],
+  [
+   "一點點橘色……",
+   "A bit of orange…",
+   "Un poco de naranja…"
+  ],
+  [
+   "兩隻眼睛！",
+   "Two eyes!",
+   "¡Dos ojos!"
+  ],
+  [
+   "最後一口，揭曉！",
+   "Last one — reveal!",
+   "¡Última: revelación!"
+  ]
+ ],
+ "titles": {
+  "zh": "專注呼吸｜吸4吐6・猜猜我拼什麼？3D 拼豆猜圖 EP3 🐙 FeelFul",
+  "en": "Focus Breathing | 4-6 — Guess the Bead Picture! 3D Perler Puzzle EP3 🐙 FeelFul",
+  "es": "Respiración para concentrarse | 4-6: ¡Adivina el dibujo de cuentas! EP3 🐙 FeelFul"
+ }
+}

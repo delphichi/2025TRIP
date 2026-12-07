@@ -1,0 +1,62 @@
+{
+ "ep": 9,
+ "slug": "mushroom",
+ "answer": [
+  "蘑菇",
+  "A mushroom",
+  "Un hongo"
+ ],
+ "pattern": "ep09_mushroom.txt",
+ "table": "#3f8a5a",
+ "board": "#e6e9ec",
+ "peg": "#eef2f5",
+ "colors": {
+  "H": "#fbf6ee",
+  "S": "#efd9b4",
+  "R": "#d9302c"
+ },
+ "order": [
+  "H",
+  "S",
+  "R"
+ ],
+ "names": {
+  "H": [
+   "白色",
+   "white",
+   "blanco"
+  ],
+  "S": [
+   "米色",
+   "beige",
+   "beige"
+  ],
+  "R": [
+   "紅色",
+   "red",
+   "rojo"
+  ]
+ },
+ "hints": [
+  [
+   "白色的圓點……？",
+   "White spots…?",
+   "¿Puntos blancos…?"
+  ],
+  [
+   "米色一根……",
+   "A beige stick…",
+   "Un palito beige…"
+  ],
+  [
+   "最後一口，揭曉！",
+   "Last one — reveal!",
+   "¡Última: revelación!"
+  ]
+ ],
+ "titles": {
+  "zh": "專注呼吸｜吸4吐6・猜猜我拼什麼？3D 拼豆猜圖 EP9 🐙 FeelFul",
+  "en": "Focus Breathing | 4-6 — Guess the Bead Picture! 3D Perler Puzzle EP9 🐙 FeelFul",
+  "es": "Respiración para concentrarse | 4-6: ¡Adivina el dibujo de cuentas! EP9 🐙 FeelFul"
+ }
+}

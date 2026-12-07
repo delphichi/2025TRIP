@@ -1,0 +1,92 @@
+1
+00:00:00,300 --> 00:00:04,900
+Respiración de gratitud · Isla de bloques · Día 1 · Misión: pasar la primera noche · Gane o falle, di gracias · Inhala 4, exhala 6, sin aguantar el aire
+
+2
+00:00:05,000 --> 00:00:09,000
+① Recolectar · Inhala 4 · golpea el árbol tres veces
+
+3
+00:00:09,000 --> 00:00:15,000
+① Recolectar · Exhala 6 · gracias, árbol · ✓ Éxito
+
+4
+00:00:15,000 --> 00:00:19,000
+① Recolectar · Inhala 4 · golpea la piedra
+
+5
+00:00:19,000 --> 00:00:25,000
+① Recolectar · Exhala 6 · gracias, piedra · ✓ Éxito
+
+6
+00:00:25,000 --> 00:00:29,000
+② Fabricar · Inhala 4 · pon los materiales en la cuadrícula
+
+7
+00:00:29,000 --> 00:00:35,000
+② Fabricar · Exhala 6 · gracias, fallo, por enseñarme la receta · ✗ Fallo
+
+8
+00:00:35,000 --> 00:00:39,000
+② Fabricar · Inhala 4 · prueba otro orden
+
+9
+00:00:39,000 --> 00:00:45,000
+② Fabricar · Exhala 6 · gracias a mí por intentarlo otra vez · ✓ Éxito
+
+10
+00:00:45,000 --> 00:00:49,000
+③ Construir · Inhala 4 · apila bloque a bloque
+
+11
+00:00:49,000 --> 00:00:55,000
+③ Construir · Exhala 6 · gracias por mostrarme dónde era débil · ✗ Fallo
+
+12
+00:00:55,000 --> 00:00:59,000
+③ Construir · Inhala 4 · pon un pilar, devuelve el techo
+
+13
+00:00:59,000 --> 00:01:05,000
+③ Construir · Exhala 6 · gracias, cada bloque · ✓ Éxito
+
+14
+00:01:05,000 --> 00:01:09,000
+④ Cultivar · Inhala 4 · labra la tierra, cava un canal
+
+15
+00:01:09,000 --> 00:01:15,000
+④ Cultivar · Exhala 6 · gracias, agua, por recordarme ir despacio · ✗ Fallo
+
+16
+00:01:15,000 --> 00:01:19,000
+④ Cultivar · Inhala 4 · arregla el canal, siembra
+
+17
+00:01:19,000 --> 00:01:25,000
+④ Cultivar · Exhala 6 · gracias, tierra y agua · ✓ Éxito
+
+18
+00:01:25,000 --> 00:01:29,000
+⑤ Primera noche · Inhala 4 · anochece, pon una lámpara
+
+19
+00:01:29,000 --> 00:01:35,000
+⑤ Primera noche · Exhala 6 · gracias, luz · ✓ Éxito
+
+20
+00:01:35,000 --> 00:01:39,000
+⑤ Primera noche · Inhala 4 · siéntate y mira tu isla
+
+21
+00:01:39,000 --> 00:01:45,000
+⑤ Primera noche · Exhala 6 · gracias a mí, a los aciertos de hoy y también a los fallos · ✓ Éxito
+
+22
+00:01:45,300 --> 00:01:49,000
+10 respiraciones · 10 gracias · 3 fallos · Gracias, día uno
+
+23
+00:01:49,000 --> 00:01:52,500
+Día 2: ¿qué construimos? A Muelle / B Jardín / C Faro · Cuéntame en los comentarios
+

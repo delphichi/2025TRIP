@@ -1,0 +1,38 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  :root { --zh: "PingFang TC", "Heiti TC", sans-serif; }
+  html, body { margin: 0; background: #000; overflow: hidden; }
+  #wrap { position: relative; width: 1920px; height: 1080px; }
+  canvas { display: block; }
+  .bar { position: absolute; left: 0; right: 0; height: 84px; background: #000; z-index: 5; }
+  #top { top: 0; } #bot { bottom: 0; }
+  #cap, #hud, #end { position: absolute; left: 0; right: 0; text-align: center; z-index: 6; opacity: 0; font-family: var(--zh); color: #fff; }
+  #cap { top: 130px; font-size: 52px; letter-spacing: 6px; font-weight: 600; text-shadow: 0 2px 22px rgba(20,0,40,.8), 0 0 30px rgba(255,200,120,.35); }
+  #cap small { display: block; margin-top: 12px; font-size: 26px; letter-spacing: 3px; font-weight: 400; opacity: .8; }
+  #hud { bottom: 140px; font-size: 60px; letter-spacing: 14px; font-weight: 600; color: #fff4d6; text-shadow: 0 0 18px #ffb84a, 0 0 40px #ff8a3d; }
+  #end { top: 200px; font-size: 76px; letter-spacing: 12px; font-weight: 700; text-shadow: 0 0 14px #ffe2a0, 0 0 40px #ffb84a, 0 0 80px #ff8a3d; }
+  #end small { display: block; margin-top: 16px; font-size: 28px; letter-spacing: 4px; font-weight: 400; color: #ffeccc; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "./node_modules/three/build/three.module.js",
+  "three/addons/": "./node_modules/three/examples/jsm/"
+} }
+</script>
+<!-- 角色標準畫法（品牌/角色標準/ 的複本，不要在這裡改造型） -->
+<script src="./awaluz7.js"></script>
+<script src="./family.js"></script>
+</head>
+<body>
+<div id="wrap">
+  <div class="bar" id="top"></div><div class="bar" id="bot"></div>
+  <div id="cap">慢慢吐一口氣，螢火蟲就醒一隻<small>One slow breath out wakes one firefly</small></div>
+  <div id="hud"></div>
+  <div id="end">一起吐氣，就亮了<small>Breathe out together</small></div>
+</div>
+<script type="module" src="./scene.js"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- 〈筆觸〉試畫 02（2026-11-27）：用戶「你畫的跟他的太像，應該比照原則：仿畫法、不仿畫面」＋「厚塗光影、筆觸有大有小、有疏有密」。
+     v1（brushfield.html）夜空＋柏樹＋彩色花丘＋主角正中＝太像原畫，保留不刪。
+     v2 自己的畫面：黃昏海邊沙丘，風吹長草，Awaluz7 在左三分之一放風箏，遠方岬角燈塔。
+     畫法：每筆三層（背光暗邊→本色→向光亮邊＝厚塗光影）；筆觸大小跟遠近走（遠小近大）＋偶爾特大筆；密度用雜訊場（有的地方露底色、有的地方堆厚）。 -->
+<style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<script src="../品牌/角色標準/awaluz7.js"></script>
+</head><body>
+<canvas id="C" width="1920" height="1080"></canvas>
+<script>
+const W = 1920, H = 1080, c = document.getElementById('C').getContext('2d');
+let sd = 13; const R = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+const SUN = [1480, 600];
+const nz = (x, y) => .5 + .25 * Math.sin(x * .011 + y * .007) + .15 * Math.sin(x * .027 - y * .019 + 2) + .1 * Math.sin(x * .061 + y * .043);
+const hsl = (h, s, l, a = 1) => `hsla(${h},${s}%,${Math.max(0, Math.min(100, l))}%,${a})`;
+// 一筆厚塗：暗邊（背光側）→ 本色 → 亮邊（向光側）
+function brush(x, y, col, L, w, ang, bend = .3) {
+  const [h, s, l] = col, dx = Math.cos(ang) * L / 2, dy = Math.sin(ang) * L / 2, b = (R() - .4) * L * bend;
+  const lx = SUN[0] - x, ly = SUN[1] - y, ln = Math.hypot(lx, ly) || 1, ox = lx / ln * w * .28, oy = ly / ln * w * .28;
+  const path = (sx, sy) => { c.beginPath(); c.moveTo(x - dx + sx, y - dy + sy); c.quadraticCurveTo(x - Math.sin(ang) * b + sx, y + Math.cos(ang) * b + sy, x + dx + sx, y + dy + sy) };
+  c.lineCap = 'round';
+  c.strokeStyle = hsl(h, s, l - 16, .75); c.lineWidth = w * .9; path(-ox, -oy); c.stroke();
+  c.strokeStyle = hsl(h, s, l, .95); c.lineWidth = w; path(0, 0); c.stroke();
+  c.strokeStyle = hsl(h - 4, s - 5, l + 15, .8); c.lineWidth = w * .32; path(ox * 1.3, oy * 1.3); c.stroke();
+}
+const jit = ([h, s, l], dh = 6, dl = 10) => [h + (R() - .5) * dh, s + (R() - .5) * 10, l + (R() - .5) * dl];
+// 一塊區域：底色先鋪（露出來的地方像畫布打底），再依密度場刷
+function region(n, pick, col, size, ang, dens = 1, bend, lenK = 2.6) {
+  for (let i = 0; i < n; i++) {
+    const p = pick(); if (!p) continue; const [x, y] = p;
+    if (R() > Math.min(1, dens * (.35 + nz(x, y) * .9))) continue;          // 疏密
+    const sz = size(x, y) * (.5 + nz(x * 1.7, y * 1.3) * .9) * (.6 + R() * .8) * (R() < .05 ? 2 : 1);        // 大小
+    brush(x, y, jit(col(x, y)), sz * lenK, sz, ang(x, y), bend);
+  }
+}
+// 打底
+const g = c.createLinearGradient(0, 0, 0, 600); g.addColorStop(0, '#5d8fb0'); g.addColorStop(.6, '#e9b48c'); g.addColorStop(1, '#f6d39b');
+c.fillStyle = g; c.fillRect(0, 0, W, 600); c.fillStyle = '#3f7d86'; c.fillRect(0, 590, W, 80); c.fillStyle = '#c9a26a'; c.fillRect(0, 660, W, 420);
+// 天空：上面小筆觸偏冷、近地平線暖（色相 藍→紫→粉→橘 往上繞，避開綠）；雲＝橢圓疊成、上冷紫下金桃
+region(16000, () => [R() * W, R() * 600], (x, y) => { const t = Math.min(1, Math.max(0, (y - 120 + (nz(x, y) - .5) * 160) / 380)); return [(205 + t * 182) % 360, 38 + t * 34, 55 + t * 20] }, (x, y) => 3 + y * .004, (x, y) => (R() - .5) * .35 + .15 * Math.sin(x * .004 + y * .01), 1.4, .45, 4.2);
+[[330, 170, 300], [990, 110, 260], [760, 310, 340], [1520, 230, 220], [1260, 400, 300]].forEach(([cx, cy, cw]) => {
+  const blobs = [[0, 0, 1], [-cw * .45, cw * .07, .7], [cw * .45, cw * .06, .75], [cw * .15, -cw * .12, .6]];
+  const inside = (x, y) => blobs.some(([bx, by, k]) => ((x - cx - bx) / (cw * .55 * k)) ** 2 + ((y - cy - by) / (cw * .17 * k)) ** 2 < 1);
+  region(1600, () => { const x = cx + (R() - .5) * cw * 2, y = cy + (R() - .5) * cw * .6; return inside(x, y) ? [x, y] : null },
+    (x, y) => { const t = Math.min(1, Math.max(0, (y - cy + cw * .15) / (cw * .3))); return [(265 + t * 125) % 360, 28 + t * 50, 74 + t * 10] }, () => 5, (x, y) => (R() - .5) * .3, 1.6, .5, 3.4) });
+// 太陽：放射短筆
+c.fillStyle = '#fff0c4'; c.beginPath(); c.arc(SUN[0], SUN[1] - 30, 54, 0, 7); c.fill();
+for (let i = 0; i < 260; i++) { const a = R() * 6.283, r = 50 + R() * 90; brush(SUN[0] + Math.cos(a) * r, SUN[1] - 30 + Math.sin(a) * r * .8, jit([42, 95, 82]), 22, 7, a + 1.57, .1) }
+// 海：橫筆，太陽倒影一條金色碎光
+region(4200, () => [R() * W, 592 + R() * 72], (x, y) => Math.abs(x - SUN[0]) < 90 + (y - 590) * 1.6 && R() < .7 ? [40, 95, 76] : [188, 42, 38 + (y - 590) * .1], (x, y) => 3.5 + (y - 590) * .05, () => (R() - .5) * .08, 1.4, .05);
+// 遠方岬角＋燈塔
+c.fillStyle = '#5c6f6a'; c.beginPath(); c.moveTo(1640, 600); c.quadraticCurveTo(1760, 520, 1920, 540); c.lineTo(1920, 610); c.fill();
+region(500, () => { const x = 1650 + R() * 270, y = 545 + R() * 60; return y > 600 - (x - 1640) * .4 ? [x, y] : null }, () => [160, 14, 40], () => 4, () => -.3, 1.4, .2);
+c.fillStyle = '#f4eee2'; c.fillRect(1786, 482, 18, 70); c.fillStyle = '#c8473a'; c.fillRect(1786, 498, 18, 10); c.fillRect(1786, 522, 18, 10); c.fillStyle = '#ffe39a'; c.fillRect(1784, 470, 22, 14);
+// 沙丘：中景小筆，斜坡方向
+const dune = x => 660 - 70 * Math.sin(x * .0026 + .8) - 25 * Math.sin(x * .007);
+c.fillStyle = '#d2a873'; c.beginPath(); c.moveTo(0, H); for (let x = 0; x <= W; x += 10) c.lineTo(x, dune(x)); c.lineTo(W, H); c.fill();
+region(9000, () => { const x = R() * W, y = dune(x) + R() * 200; return [x, y] }, (x, y) => [32, 52, 66 - (y - 600) * .03], (x, y) => 4 + (y - 600) * .02, (x, y) => -.12 + .2 * Math.sin(x * .004), 1, .25);
+// 風箏線先畫（在章魚後面一點）
+const KITE = [1180, 230];
+// Awaluz7（原樣 2D），左三分之一；之後前景草蓋住下半
+const gsv = awaluz7({ state: 'happy', pose: 'wave', x: 0, y: 0, s: 1, f: 0, fill: .3, lively: .6 });
+const tmp = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); tmp.innerHTML = gsv; document.body.appendChild(tmp); const bb = tmp.getBBox(); tmp.remove();
+const pad = 30, vw = bb.width + pad * 2, vh = bb.height + pad * 2;
+const img = new Image();
+img.onload = () => {
+  const sc = .42, dw = vw * sc, dh = vh * sc, ox = 560 - dw / 2, oy = 860 - dh;
+  // 風箏線＋風箏（菱形紙鳶、尾巴蝴蝶結）
+  c.strokeStyle = 'rgba(250,240,220,.85)'; c.lineWidth = 2.5; c.beginPath(); c.moveTo(ox + dw * .78, oy + dh * .18); c.quadraticCurveTo(900, 520, KITE[0], KITE[1] + 40); c.stroke();
+  const kp = [[KITE[0], KITE[1] - 70], [KITE[0] + 52, KITE[1]], [KITE[0], KITE[1] + 46], [KITE[0] - 52, KITE[1]]];
+  c.fillStyle = '#d4513a'; c.beginPath(); kp.forEach((p, i) => i ? c.lineTo(...p) : c.moveTo(...p)); c.fill();
+  region(60, () => { const x = KITE[0] + (R() - .5) * 90, y = KITE[1] + (R() - .5) * 100; return Math.abs(x - KITE[0]) / 52 + Math.abs(y - KITE[1] + 12) / 58 < 1 ? [x, y] : null }, (x) => x < KITE[0] ? [8, 72, 54] : [42, 88, 60], () => 4, () => .9, 2, .1);
+  for (let i = 0; i < 6; i++) brush(KITE[0] + 8 + i * 22 + Math.sin(i) * 10, KITE[1] + 70 + i * 26, [i % 2 ? 42 : 350, 85, 66], 22, 8, .4 + (i % 2) * .8, .2);
+  c.save(); c.shadowColor = 'rgba(255,214,140,.85)'; c.shadowBlur = 20; c.drawImage(img, ox, oy, dw, dh); c.restore(); c.drawImage(img, ox, oy, dw, dh);
+  // 前景長草：近大遠小、往右倒（風從左吹）、鼠尾草綠＋逆光金邊；密度場讓它一叢一叢
+  const grassTop = x => 790 + 40 * Math.sin(x * .004 + 1) + 20 * Math.sin(x * .013);
+  region(16000, () => { const x = R() * W, y = grassTop(x) + Math.pow(R(), .8) * (H - grassTop(x) + 40); return [x, y] },
+    (x, y) => R() < .22 ? [44, 70, 62] : [78 + (R() - .5) * 20, 30, 48 - (y - 780) * .04], (x, y) => 5 + (y - 760) * .045, (x, y) => -1.57 + .45 + .25 * Math.sin(x * .01) + (R() - .5) * .3, 1.25, .45);
+  region(7000, () => { const x = R() * W, y = grassTop(x) - 30 + Math.pow(R(), .7) * (H - grassTop(x) + 60); return [x, y] },
+    (x, y) => R() < .3 ? [46, 80, 70] : [86, 28, 40], (x, y) => 2 + (y - 760) * .012, (x, y) => -1.57 + .55 + .3 * Math.sin(x * .02), 1.2, .9, 9);
+  // 草叢裡的小白花、黃花（大小跟遠近）
+  for (let i = 0; i < 140; i++) { const x = R() * W, y = grassTop(x) + R() * (H - grassTop(x)); if (nz(x, y) < .55) continue; const s = 3 + (y - 780) * .025;
+    for (let k = 0; k < 4; k++) brush(x + (R() - .5) * s * 2, y + (R() - .5) * s * 2, R() < .5 ? [48, 90, 78] : [40, 30, 94], s * 1.6, s, R() * 6, .1) }
+  window.ready = true;
+};
+img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${vw}" height="${vh}" viewBox="${bb.x - pad} ${bb.y - pad} ${vw} ${vh}">${gsv}</svg>`);
+</script></body></html>

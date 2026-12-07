@@ -1,0 +1,44 @@
+1
+00:00:01,000 --> 00:00:04,670
+Defense skill! Bubble Shield!
+
+2
+00:00:04,700 --> 00:00:06,280
+SHIELD ACTIVATED!
+
+3
+00:00:11,000 --> 00:00:12,400
+ERROR! Shield out of control!
+
+4
+00:00:13,000 --> 00:00:16,520
+Is this a defense skill or a catapult?!
+
+5
+00:00:16,500 --> 00:00:20,000
+NEW OBJECTIVE: Cross the coral maze
+
+6
+00:00:20,500 --> 00:00:23,960
+New objective! Activate the three current switches!
+
+7
+00:00:26,000 --> 00:00:29,480
+No! Wrong direction! Reset!
+
+8
+00:00:48,000 --> 00:00:49,400
+ENERGY 100%!
+
+9
+00:00:49,300 --> 00:00:51,390
+Eight-arm sync!
+
+10
+00:00:51,200 --> 00:00:53,660
+SPECIAL MOVE — TIDAL BURST!
+
+11
+00:01:00,000 --> 00:01:02,480
+COMBO! Escape successful!
+

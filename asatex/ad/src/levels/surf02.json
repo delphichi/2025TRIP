@@ -1,0 +1,239 @@
+{
+ "id": "surf02",
+ "series": {
+  "zh": "呼吸衝浪",
+  "en": "Breathing Surf",
+  "es": "Surf respirando"
+ },
+ "ep": 2,
+ "name": {
+  "zh": "鑽進浪管 Tahiti",
+  "en": "Tahiti Barrel Ride",
+  "es": "Tubo en Tahití"
+ },
+ "tech": "478",
+ "voices": {
+  "zh": {
+   "sys": "a71c7dc48a9f4dc3b69df54f63769d63",
+   "awa": "e855dc04a51f48549b484e41c4d4d4cc"
+  },
+  "en": {
+   "sys": "say:Daniel",
+   "awa": "a325095a7cc049cebf39b1de9464fc73"
+  }
+ },
+ "versions": {
+  "long": {
+   "w": 1920,
+   "h": 1080,
+   "intro": 15,
+   "end": 9,
+   "steps": [
+    [
+     "in",
+     4
+    ],
+    [
+     "hold",
+     7
+    ],
+    [
+     "out",
+     8
+    ]
+   ],
+   "rounds": 9,
+   "note": "4-7-8 呼吸；台詞全用 at 絕對秒；時間軸在 surf02course.ts"
+  }
+ },
+ "banners": [],
+ "labels": {},
+ "lines": [
+  {
+   "v": "long",
+   "id": "o1",
+   "who": "awa",
+   "at": 0.8,
+   "zh": "大溪地！今天要鑽浪管！",
+   "en": "Tahiti! Time to ride the barrel!",
+   "es": "¡Tahití! ¡A meterse en el tubo!",
+   "tag": "[excited] "
+  },
+  {
+   "v": "long",
+   "id": "o2",
+   "who": "sys",
+   "at": 3.8,
+   "zh": "規則：起乘吸氣 4 秒，浪管裡停 7 秒，衝出來吐氣 8 秒。",
+   "en": "Rules. Take off, breathe in for four. In the barrel, hold for seven. Shoot out, breathe out for eight.",
+   "es": "Reglas. Despega, inhala cuatro. En el tubo, aguanta siete. Sal, exhala ocho.",
+   "tag": "[calm] ",
+   "zh_say": "規則：起乘吸氣四秒，浪管裡停七秒，衝出來吐氣八秒。"
+  },
+  {
+   "v": "long",
+   "id": "o3",
+   "who": "awa",
+   "at": 11.6,
+   "zh": "吐氣比吸氣長，慢慢來。",
+   "en": "Breathe out longer than in. Nice and slow.",
+   "es": "Exhala más largo. Despacio.",
+   "tag": "[soft] "
+  },
+  {
+   "v": "long",
+   "id": "a1i",
+   "who": "sys",
+   "at": 15.15,
+   "zh": "起乘，吸氣 4 秒。",
+   "en": "Take off. Breathe in, four.",
+   "es": "Despega. Inhala, cuatro.",
+   "tag": "[calm] ",
+   "zh_say": "起乘，吸氣四秒。"
+  },
+  {
+   "v": "long",
+   "id": "a1h",
+   "who": "sys",
+   "at": 19.15,
+   "zh": "進浪管，停 7 秒。",
+   "en": "Into the barrel. Hold, seven.",
+   "es": "Al tubo. Aguanta, siete.",
+   "tag": "[calm] ",
+   "zh_say": "進浪管，停七秒。"
+  },
+  {
+   "v": "long",
+   "id": "a1o",
+   "who": "sys",
+   "at": 26.15,
+   "zh": "衝出去，慢慢吐 8 秒。",
+   "en": "Shoot out. Breathe out slowly, eight.",
+   "es": "Sal. Exhala despacio, ocho.",
+   "tag": "[calm] ",
+   "zh_say": "衝出去，慢慢吐八秒。"
+  },
+  {
+   "v": "long",
+   "id": "b1",
+   "who": "awa",
+   "at": 38.6,
+   "zh": "浪管裡好安靜……",
+   "en": "So quiet in here...",
+   "es": "Qué silencio aquí...",
+   "tag": "[whisper] "
+  },
+  {
+   "v": "long",
+   "id": "w1",
+   "who": "awa",
+   "at": 47.3,
+   "zh": "看！鯨魚跳起來了！",
+   "en": "Look! A whale!",
+   "es": "¡Mira! ¡Una ballena!",
+   "tag": "[excited] "
+  },
+  {
+   "v": "long",
+   "id": "b2",
+   "who": "sys",
+   "at": 64.6,
+   "zh": "吸 4、停 7、吐 8，你做得很好。",
+   "en": "In four, hold seven, out eight. You're doing great.",
+   "es": "Cuatro, siete, ocho. Lo haces muy bien.",
+   "tag": "[calm] ",
+   "zh_say": "吸四、停七、吐八，你做得很好。"
+  },
+  {
+   "v": "long",
+   "id": "s2",
+   "who": "awa",
+   "at": 72.3,
+   "zh": "中午了！海水好透明！",
+   "en": "Noon! The water's so clear!",
+   "es": "¡Mediodía! ¡El agua es transparente!",
+   "tag": "[excited] "
+  },
+  {
+   "v": "long",
+   "id": "c1",
+   "who": "sys",
+   "at": 95.3,
+   "zh": "停氣的時候，肩膀放鬆。",
+   "en": "While you hold, let your shoulders drop.",
+   "es": "Mientras aguantas, suelta los hombros.",
+   "tag": "[calm] "
+  },
+  {
+   "v": "long",
+   "id": "c2",
+   "who": "awa",
+   "at": 121.4,
+   "zh": "吐長一點，心就慢下來了。",
+   "en": "A long breath out slows your heart.",
+   "es": "Exhalar largo calma el corazón.",
+   "tag": "[soft] "
+  },
+  {
+   "v": "long",
+   "id": "s3",
+   "who": "awa",
+   "at": 129.3,
+   "zh": "紫色黃昏，最後三道浪！",
+   "en": "Violet dusk. Last three waves!",
+   "es": "Atardecer violeta. ¡Tres olas más!",
+   "tag": "[excited] "
+  },
+  {
+   "v": "long",
+   "id": "w3",
+   "who": "awa",
+   "at": 161.3,
+   "zh": "鯨魚又來了！",
+   "en": "The whale's back!",
+   "es": "¡Volvió la ballena!",
+   "tag": "[excited] "
+  },
+  {
+   "v": "long",
+   "id": "l1",
+   "who": "sys",
+   "at": 167.15,
+   "zh": "最後一道浪。",
+   "en": "Last wave.",
+   "es": "Última ola.",
+   "tag": "[calm] "
+  },
+  {
+   "v": "long",
+   "id": "e1",
+   "who": "sys",
+   "at": 186.3,
+   "zh": "九道浪管，全部完成！",
+   "en": "Nine barrels, all done!",
+   "es": "¡Nueve tubos, listo!",
+   "tag": "[warm] "
+  },
+  {
+   "v": "long",
+   "id": "e2",
+   "who": "awa",
+   "at": 189.6,
+   "zh": "吐掉壓力，下次見！",
+   "en": "Breathe out the stress. See you next time!",
+   "es": "Suelta el estrés. ¡Hasta la próxima!",
+   "tag": "[excited] "
+  }
+ ],
+ "meta": {},
+ "titles": {
+  "en": "4-7-8 Breathing Exercise for Anxiety & Sleep 🏄 Ride a Barrel Wave in Tahiti with a Tiny Octopus",
+  "zh": "3 分鐘 4-7-8 呼吸法｜舒緩焦慮 好入睡 🏄 跟小章魚在大溪地 Teahupo'o 鑽浪管 · 呼吸電玩 FeelFul",
+  "es": "Respiración 4-7-8 para ansiedad y sueño 🏄 Surf en un tubo en Tahití con un pulpito · FeelFul"
+ },
+ "desc": {
+  "zh": "🫁 這是教「4-7-8 呼吸法」的電玩影片。4-7-8＝吸 4 秒、停 7 秒、吐 8 秒，吐氣比吸氣長一倍，是睡前和緊張時常用的放鬆呼吸。\n\n小章魚 Awaluz7 在大溪地 Teahupo'o 衝管浪：被浪接起時吸氣、鑽進浪管裡停氣、從浪管衝出來吐氣，一共 9 道浪管。右上角的 4-7-8 計會告訴你現在在哪一段。\n\n0:00 開場：三個規則\n0:15 第 1 段 晨霧翡翠\n1:12 第 2 段 正午礁湖\n2:09 第 3 段 紫霞黃昏\n3:06 9 道浪管完成\n\n※ 停氣 7 秒如果不舒服，就停短一點；本影片幫助放鬆，不是醫療。\n\n👉 訂閱 FeelFul，深呼吸，用遊戲學習：https://www.youtube.com/@FeelFul?sub_confirmation=1\n\n#478呼吸法 #呼吸練習 #放鬆 #助眠 #衝浪 #大溪地 #FeelFul",
+  "en": "🫁 A 4-7-8 breathing exercise you play like a video game. 4-7-8 = inhale 4 s, hold 7 s, exhale 8 s. The long exhale makes it a favorite for falling asleep and calming anxiety.\n\nAwaluz7 the tiny octopus surfs the famous barrel at Teahupo'o, Tahiti: breathe in as the wave picks you up, hold inside the barrel, breathe out as you shoot out — 9 barrels in all. The 4-7-8 meter in the top-right corner shows where you are.\n\n0:00 Intro: three rules\n0:15 Stage 1 Misty Dawn\n1:12 Stage 2 Lagoon Noon\n2:09 Stage 3 Violet Dusk\n3:06 9 barrels complete\n\n※ If the 7-second hold feels uncomfortable, hold for less. For relaxation only, not medical advice.\n\n👉 Subscribe to FeelFul — breathe deep, learn through play: https://www.youtube.com/@FeelFul?sub_confirmation=1\n\n#478breathing #breathingexercise #anxietyrelief #sleep #surfing #Tahiti #FeelFul",
+  "es": "🫁 Respiración 4-7-8 que se juega como un videojuego: inhala 4 s, aguanta 7 s, exhala 8 s. La exhalación larga ayuda a dormir y a calmar la ansiedad.\n\nEl pulpito Awaluz7 surfea el famoso tubo de Teahupo'o, Tahití: inhala cuando la ola te levanta, aguanta dentro del tubo, exhala al salir. 9 tubos en total.\n\n0:00 Intro: tres reglas\n0:15 Etapa 1 Amanecer con niebla\n1:12 Etapa 2 Laguna al mediodía\n2:09 Etapa 3 Atardecer violeta\n3:06 9 tubos completos\n\n※ Si aguantar 7 segundos incomoda, aguanta menos. Solo para relajarse, no es consejo médico.\n\n👉 Suscríbete a FeelFul: https://www.youtube.com/@FeelFul?sub_confirmation=1\n\n#respiracion478 #respiracion #ansiedad #dormir #surf #Tahiti #FeelFul"
+ }
+}

@@ -1,0 +1,56 @@
+1
+00:00:00,400 --> 00:00:04,120
+Repair skill needs energy! Hold to charge!
+
+2
+00:00:05,600 --> 00:00:09,710
+Watch the orb, follow the rhythm! Ready—
+
+3
+00:00:10,000 --> 00:00:12,430
+Breathe in, hold to charge!
+
+4
+00:00:14,000 --> 00:00:16,350
+Hold, lock the energy
+
+5
+00:00:16,000 --> 00:00:19,070
+Slowly breathe out, steady the energy
+
+6
+00:00:22,300 --> 00:00:23,940
+CHARGE SUCCESSFUL
+
+7
+00:00:27,200 --> 00:00:30,180
+Only 35%? Not enough!
+
+8
+00:00:30,200 --> 00:00:32,420
+Over there! Another set!
+
+9
+00:00:33,000 --> 00:00:35,450
+Charge again, breathe in!
+
+10
+00:00:37,000 --> 00:00:39,020
+Hold, steady
+
+11
+00:00:39,000 --> 00:00:41,800
+Breathe out, release the shake
+
+12
+00:00:45,300 --> 00:00:47,690
+ENERGY 100%!
+
+13
+00:00:50,200 --> 00:00:53,740
+Full! Healing orb ready!
+
+14
+00:00:55,200 --> 00:00:59,030
+Hurry! My standby screen is about to pop up!
+

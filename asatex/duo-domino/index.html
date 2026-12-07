@@ -1,0 +1,231 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#24262b}canvas{display:block}
+#cap{position:absolute;left:56px;bottom:44px;color:#e9e4f7;font:400 26px "PingFang TC",sans-serif;letter-spacing:.06em;opacity:.85;text-shadow:0 2px 10px #000}</style>
+<script type="importmap">{"imports":{"three":"../evolution/vendor/three.module.js","three/addons/":"../evolution/vendor/addons/"}}</script>
+</head><body>
+<div id="cap"></div>
+<script type="module">
+// Awaluz7 × 折疊手機骨牌 — 關鍵畫面靜態示意（2026-10-24）
+// 手機＝「長得像 iPhone Duo 的折疊機」，不放 Apple 標誌與字樣。Awaluz7＝10/24 品牌版：Vision Pro 風透亮面罩＋星星眼。
+// 用法：在 asatex/ 開 python3 -m http.server 8765，再開 http://localhost:8765/duo-domino/  （?wave=36 調整骨牌倒到哪）
+import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const W = 1920, H = 1080, Q = new URLSearchParams(location.search);
+const SHOT = Q.get('shot') || 'chase';   // kick＝片頭踢倒第一支、chase＝追逐、end＝全倒完後翻身落地
+document.getElementById('cap').textContent = SHOT === 'kick' ? '示意（片頭）：Awaluz7 踢倒第一支折疊機 → 翻身跳上骨牌' : SHOT === 'end' ? '示意：骨牌全倒 → Awaluz7 翻身旋轉落地，站在攤開的折疊機旁' : '示意：Awaluz7 踢倒第一支 → 折疊手機一路倒下，追著她跑';
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(W, H);
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.1;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.prepend(renderer.domElement);
+const scene = new THREE.Scene();
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;   // 讓拋光金屬邊框有東西可以反射
+scene.environment.intensity = 1;
+scene.background = new THREE.Color(0x24262b); scene.fog = new THREE.FogExp2(0x24262b, 0.022);
+
+// ── 光 ──
+scene.add(new THREE.HemisphereLight(0xe8eefc, 0x2a2420, 0.9));
+const key = new THREE.DirectionalLight(0xfff4e6, 2.6); key.position.set(10, 18, 8); key.castShadow = true;
+key.shadow.mapSize.set(4096, 4096); Object.assign(key.shadow.camera, { left: -30, right: 30, top: 30, bottom: -30, near: 1, far: 80 }); key.shadow.bias = -0.0004; key.shadow.normalBias = 0.02;
+scene.add(key);
+const rim = new THREE.DirectionalLight(0xb9a8ff, 1.2); rim.position.set(-8, 6, -14); scene.add(rim);
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(300, 300), new THREE.MeshStandardMaterial({ color: 0x45484e, roughness: 0.82 }));
+floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+
+// ── 小工具 ──
+const sh = m => { m.castShadow = true; m.receiveShadow = true; return m; };
+function rrShape(w, h, r) { const s = new THREE.Shape(), x = -w / 2, y = -h / 2; s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r); s.lineTo(x + w, y + h - r); s.quadraticCurveTo(x + w, y + h, x + w - r, y + h); s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r); s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y); return s; }
+function dShape(w, h, rl, rr) {  // 闔上的折疊機像大寫 D：左邊轉軸直、右邊大圓角
+  const s = new THREE.Shape(), x0 = -w / 2, x1 = w / 2, y0 = -h / 2, y1 = h / 2;
+  s.moveTo(x0 + rl, y0); s.lineTo(x1 - rr, y0); s.quadraticCurveTo(x1, y0, x1, y0 + rr); s.lineTo(x1, y1 - rr); s.quadraticCurveTo(x1, y1, x1 - rr, y1);
+  s.lineTo(x0 + rl, y1); s.quadraticCurveTo(x0, y1, x0, y1 - rl); s.lineTo(x0, y0 + rl); s.quadraticCurveTo(x0, y0, x0 + rl, y0); return s; }
+function sweep(points, radiusFn, seg = 60, rad = 14) {
+  const curve = new THREE.CatmullRomCurve3(points), fr = curve.computeFrenetFrames(seg, false), pos = [], idx = [];
+  for (let i = 0; i <= seg; i++) { const u = i / seg, P = curve.getPointAt(u), N = fr.normals[i], Bn = fr.binormals[i], r = radiusFn(u);
+    for (let j = 0; j <= rad; j++) { const v = j / rad * Math.PI * 2, c = Math.cos(v) * r, s = Math.sin(v) * r; pos.push(P.x + N.x * c + Bn.x * s, P.y + N.y * c + Bn.y * s, P.z + N.z * c + Bn.z * s); } }
+  for (let i = 0; i < seg; i++) for (let j = 0; j < rad; j++) { const a = i * (rad + 1) + j, b = a + rad + 1; idx.push(a, b, a + 1, b, b + 1, a + 1); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); return { geo: g, curve };
+}
+
+// ── 折疊手機（闔上狀態）──
+const PW = 1.0, PH = 1.3, PT = 0.065;   // 闔上接近方形（寬:高≈0.77）；PT＝單層厚度，闔上是上下兩層   // 闔上接近方形（寬:高≈0.8）
+const bodyGeo = new THREE.ExtrudeGeometry(dShape(PW, PH, 0.05, 0.34), { depth: PT, bevelEnabled: true, bevelSize: 0.02, bevelThickness: 0.02, bevelSegments: 4, curveSegments: 16 });
+bodyGeo.translate(0, PH / 2, -PT - 0.02);              // 底邊在 y=0，背面（有鏡頭那面）在 z=0 附近朝 +z
+const bumpGeo = new THREE.ExtrudeGeometry(rrShape(0.64, 0.32, 0.15), { depth: 0.03, bevelEnabled: true, bevelSize: 0.01, bevelThickness: 0.01, bevelSegments: 3 });
+const lensGeo = new THREE.CylinderGeometry(0.105, 0.105, 0.045, 40); lensGeo.rotateX(Math.PI / 2);
+const ringGeo = new THREE.TorusGeometry(0.11, 0.016, 12, 40);
+const metal = new THREE.MeshStandardMaterial({ color: 0xf2f3f6, metalness: 1.0, roughness: 0.12 });   // 拋光鏡面銀邊
+const glassBlack = new THREE.MeshPhysicalMaterial({ color: 0x3a0f22, roughness: 0.05, metalness: 0.2, clearcoat: 1 });
+const screenMat = new THREE.MeshStandardMaterial({ color: 0x0d0f16, roughness: 0.15, metalness: 0.3 });
+const backMats = { pearl: 0xeee4d3, lav: 0xd3c6f3, pink: 0xf6c0da };   // 主色＝奶油米白（照用戶參考圖）
+function phone(kind) {
+  const g = new THREE.Group();
+  const back = new THREE.MeshPhysicalMaterial({ color: backMats[kind], roughness: 0.32, clearcoat: 0.8, clearcoatRoughness: 0.2 });
+  g.add(sh(new THREE.Mesh(bodyGeo, [back, metal])));
+  const layer2 = new THREE.Mesh(bodyGeo, [screenMat, metal]); layer2.position.z = -(PT + 0.04 + 0.008); g.add(sh(layer2));   // 闔上：上下兩層，中間一道細縫
+  // 轉軸：直邊一條金屬圓柱（照參考圖）
+  const hinge = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, PH - 0.06, 20), metal); hinge.position.set(-PW / 2 - 0.01, PH / 2, -PT - 0.04); g.add(sh(hinge));
+  const bumpWhite = new THREE.MeshPhysicalMaterial({ color: 0xf7f4ee, roughness: 0.25, clearcoat: 1 });
+  const bump = new THREE.Mesh(bumpGeo, bumpWhite); bump.position.set(-0.1, PH - 0.26, 0.0); g.add(sh(bump));
+  for (const x of [-0.27, -0.02]) { const l = new THREE.Mesh(lensGeo, glassBlack); l.position.set(x, PH - 0.26, 0.055); const r = new THREE.Mesh(ringGeo, metal); r.position.set(x, PH - 0.26, 0.075); g.add(l, r); }
+  const fl = new THREE.Mesh(new THREE.CircleGeometry(0.025, 16), new THREE.MeshBasicMaterial({ color: 0xfff6d8 })); fl.position.set(0.16, PH - 0.2, 0.05); g.add(fl);
+  const scr = new THREE.Mesh(new THREE.ShapeGeometry(dShape(PW - 0.08, PH - 0.08, 0.04, 0.3)), screenMat); scr.rotation.y = Math.PI; scr.position.set(0, PH / 2, -2 * PT - 0.1); g.add(scr);
+  return g;
+}
+
+// ── 骨牌排列：從遠（第 0 支，被踢倒）到近；往 +z（鏡頭方向）倒 ──
+const SP = 0.78, N0 = 48, WAVE = SHOT === 'end' ? 999 : SHOT === 'kick' ? -0.2 : parseFloat(Q.get('wave') || '38'), N = SHOT !== 'chase' ? N0 : Math.round(WAVE) + 3 + 7;  // 追逐：她前面留 6 支站著；結尾：全倒
+const xs = i => 2.4 * Math.sin(i * 0.085), zs = i => -(N - 1 - i) * SP;
+const deg = Math.PI / 180;
+const tilt = i => { const s = WAVE - i + 0.6; if (s <= 0) return 0; if (s < 1) return 34 * s * deg; return Math.min(82, 38 + (s - 1) * 9) * deg; };
+const kinds = i => (i % 7 === 3 ? 'pink' : i % 4 === 1 ? 'lav' : 'pearl');
+for (let i = 0; i < N; i++) {
+  const piv = new THREE.Group(); piv.rotation.order = 'YXZ';
+  const head = Math.atan2(2.4 * 0.085 * Math.cos(i * 0.085), SP);
+  piv.position.set(xs(i), 0, zs(i)); piv.rotation.y = head; piv.rotation.x = tilt(i);
+  piv.add(phone(kinds(i))); scene.add(piv);
+}
+// 浪頭的灰塵
+if (SHOT === 'chase') for (let k = 0; k < 14; k++) { const d = new THREE.Mesh(new THREE.SphereGeometry(0.08 + Math.random() * 0.12, 12, 8), new THREE.MeshStandardMaterial({ color: 0xbfc3cc, transparent: true, opacity: 0.25, roughness: 1 }));
+  const i = WAVE - 0.5 + (Math.random() - 0.5) * 2; d.position.set(xs(i) + (Math.random() - 0.5) * 1.2, 0.1 + Math.random() * 0.5, zs(i) + (Math.random() - 0.5) * 0.8); scene.add(d); }
+
+// ── Awaluz7（品牌版：透亮曲面面罩＋星星眼）──
+function awaluz(pose = 'run') {
+  const g = new THREE.Group();
+  const pink = new THREE.MeshStandardMaterial({ color: 0xff8cc2, roughness: 0.4, emissive: 0x7a2050, emissiveIntensity: 0.4, envMapIntensity: 0.25 });   // 環境光只給一點，免得粉紅被洗白
+  const head = new THREE.Mesh(new THREE.SphereGeometry(1, 56, 40), pink); head.scale.set(1, 1.12, 0.97); head.position.y = 1.05; g.add(sh(head));
+  const hl = new THREE.Mesh(new THREE.SphereGeometry(0.18, 16, 12), new THREE.MeshBasicMaterial({ color: 0xffe9f3, transparent: true, opacity: 0.7 })); hl.scale.set(1.7, 0.6, 0.4); hl.position.set(-0.35, 1.9, 0.6); hl.rotation.z = 0.4; g.add(hl);
+  // 星星眼（在面罩玻璃後面）
+  const iris = new THREE.MeshStandardMaterial({ color: 0x6a3fd8, emissive: 0x3a1f8a, emissiveIntensity: 0.45, roughness: 0.25, envMapIntensity: 0.4 });
+  const star = (() => { const s = new THREE.Shape(), r = 0.06, q = 0.017; s.moveTo(0, r); s.lineTo(q, q); s.lineTo(r, 0); s.lineTo(q, -q); s.lineTo(0, -r); s.lineTo(-q, -q); s.lineTo(-r, 0); s.lineTo(-q, q); s.closePath(); return new THREE.ShapeGeometry(s); })();
+  for (const x of [-0.33, 0.33]) {
+    const e = new THREE.Mesh(new THREE.SphereGeometry(0.2, 32, 20), iris); e.scale.set(1, 1.12, 0.45); e.position.set(x, 1.1, 0.86); g.add(e);
+    const w = new THREE.Mesh(new THREE.SphereGeometry(0.06, 16, 10), new THREE.MeshBasicMaterial({ color: 0xffffff })); w.scale.set(1.2, 0.9, 0.4); w.position.set(x + 0.06, 1.2, 0.95); g.add(w);
+    const st = new THREE.Mesh(star, new THREE.MeshBasicMaterial({ color: 0xffffff })); st.position.set(x - 0.06, 1.04, 0.955); g.add(st);
+  }
+  // 面罩：鵝卵石形外框（中間挖空）＋透亮玻璃，往兩側彎
+  const k = 0.0069, P = (x, y, sx = 1, sy = 1) => [x * k * sx, -y * k * sy];
+  const visorPath = (sx, sy, path) => { const p = path; p.moveTo(...P(-150, 0, sx, sy));
+    p.bezierCurveTo(...P(-150, -56, sx, sy), ...P(-116, -80, sx, sy), ...P(-60, -84, sx, sy)); p.bezierCurveTo(...P(-20, -87, sx, sy), ...P(20, -87, sx, sy), ...P(60, -84, sx, sy));
+    p.bezierCurveTo(...P(116, -80, sx, sy), ...P(150, -56, sx, sy), ...P(150, 0, sx, sy)); p.bezierCurveTo(...P(150, 48, sx, sy), ...P(122, 68, sx, sy), ...P(80, 68, sx, sy));
+    p.bezierCurveTo(...P(50, 68, sx, sy), ...P(36, 56, sx, sy), ...P(22, 42, sx, sy)); p.bezierCurveTo(...P(12, 32, sx, sy), ...P(-12, 32, sx, sy), ...P(-22, 42, sx, sy));
+    p.bezierCurveTo(...P(-36, 56, sx, sy), ...P(-50, 68, sx, sy), ...P(-80, 68, sx, sy)); p.bezierCurveTo(...P(-122, 68, sx, sy), ...P(-150, 48, sx, sy), ...P(-150, 0, sx, sy)); return p; };
+  const bend = geo => { const p = geo.attributes.position; for (let i = 0; i < p.count; i++) p.setZ(i, p.getZ(i) - p.getX(i) ** 2 * 0.55); geo.computeVertexNormals(); return geo; };
+  const outer = visorPath(1, 1, new THREE.Shape()); outer.holes.push(visorPath(0.89, 0.86, new THREE.Path()));
+  const frame = new THREE.Mesh(bend(new THREE.ExtrudeGeometry(outer, { depth: 0.09, bevelEnabled: true, bevelSize: 0.02, bevelThickness: 0.02, bevelSegments: 3, curveSegments: 24 })), new THREE.MeshStandardMaterial({ color: 0xeef0f5, metalness: 0.55, roughness: 0.25 }));
+  const glass = new THREE.Mesh(bend(new THREE.ExtrudeGeometry(visorPath(0.9, 0.87, new THREE.Shape()), { depth: 0.015, bevelEnabled: false, curveSegments: 24 })), new THREE.MeshPhysicalMaterial({ color: 0xd9d2ff, transparent: true, opacity: 0.28, roughness: 0.04, metalness: 0.1, clearcoat: 1, depthWrite: false }));
+  glass.position.z = 0.05;
+  const visor = new THREE.Group(); visor.add(frame, glass); visor.position.set(0, 1.12, 0.93); g.add(visor);
+  const strap = new THREE.Mesh(new THREE.TorusGeometry(1.0, 0.06, 10, 72, Math.PI * 1.15), new THREE.MeshStandardMaterial({ color: 0xb9b2d6, roughness: 0.6 })); strap.rotation.x = Math.PI / 2; strap.rotation.z = Math.PI - 0.07 * Math.PI;  // 只在兩側和後腦，不穿過臉 strap.position.y = 1.12; strap.scale.set(1.02, 0.99, 1); g.add(strap);
+  // 慌張的「喔」嘴＋腮紅＋汗滴
+  if (pose === 'run' || pose === 'kick') { const mouth = new THREE.Mesh(new THREE.SphereGeometry(0.1, 20, 12), new THREE.MeshStandardMaterial({ color: 0x3a1630, roughness: 0.5 })); mouth.scale.set(1, 0.85, 0.35); mouth.position.set(0, 0.6, 0.93); g.add(mouth); }
+  else { const sm = new THREE.Mesh(new THREE.TorusGeometry(0.12, 0.028, 10, 24, Math.PI), new THREE.MeshStandardMaterial({ color: 0x3a1630 })); sm.rotation.z = Math.PI; sm.position.set(0, 0.66, 0.94); g.add(sm); }
+  for (const x of [-0.55, 0.55]) { const b = new THREE.Mesh(new THREE.SphereGeometry(0.12, 14, 10), new THREE.MeshBasicMaterial({ color: 0xff6f9f, transparent: true, opacity: 0.5 })); b.scale.set(1.4, 0.65, 0.4); b.position.set(x, 0.7, 0.8); g.add(b); }
+  if (pose === 'run') { const drop = new THREE.Mesh(new THREE.SphereGeometry(0.09, 16, 12), new THREE.MeshPhysicalMaterial({ color: 0xbfe8ff, roughness: 0.05, clearcoat: 1, transparent: true, opacity: 0.85 })); drop.scale.set(0.8, 1.2, 0.8); drop.position.set(1.0, 1.75, 0.35); g.add(drop); }
+  // 觸手：兩隻前伸擺動、兩隻踩在手機頂邊、四隻往後飄（跑步）
+  const T = [
+    [[-0.55, 0.35, 0.35], [-1.15, 0.7, 0.9], [-1.4, 1.25, 1.05], [-1.25, 1.5, 0.9]],
+    [[0.55, 0.35, 0.35], [1.2, 0.55, 0.75], [1.55, 0.95, 0.6], [1.5, 1.25, 0.45]],
+    [[-0.22, 0.25, 0.2], [-0.25, -0.35, 0.45], [-0.18, -0.85, 0.35], [-0.05, -0.9, 0.55]],
+    [[0.22, 0.25, 0.2], [0.3, -0.3, 0.1], [0.25, -0.85, -0.05], [0.42, -0.9, 0.1]],
+    [[-0.45, 0.3, -0.4], [-0.95, 0.15, -1.2], [-1.35, 0.5, -1.9], [-1.2, 0.8, -2.05]],
+    [[0.45, 0.3, -0.4], [0.95, 0.2, -1.15], [1.4, 0.6, -1.8], [1.3, 0.9, -1.95]],
+    [[-0.15, 0.25, -0.55], [-0.35, -0.1, -1.4], [-0.5, 0.3, -2.2], [-0.35, 0.55, -2.35]],
+    [[0.15, 0.25, -0.55], [0.4, -0.05, -1.45], [0.6, 0.35, -2.25], [0.45, 0.6, -2.4]],
+  ];
+  if (pose === 'kick') T.splice(0, T.length,   // 片頭：一隻觸手往前踢，兩隻張開保持平衡，其餘撐地
+    [[0.1, 0.2, 0.45], [0.2, 0.0, 1.1], [0.25, 0.15, 1.75], [0.2, 0.35, 2.05]],
+    [[-0.5, 0.4, 0.2], [-1.1, 0.9, 0.1], [-1.45, 1.35, -0.1], [-1.35, 1.6, -0.2]],
+    [[0.5, 0.4, 0.2], [1.1, 0.95, 0.15], [1.45, 1.4, 0.0], [1.35, 1.65, -0.1]],
+    ...[1.3, 2.1, 3.1, 4.0, 4.9].map(a0 => { const c = Math.cos(a0), n = Math.sin(a0);
+      return [[c * 0.5, 0.25, n * 0.5], [c * 0.95, -0.55, n * 0.95], [c * 1.4, -0.88, n * 1.4], [c * 1.6, -0.72, n * 1.6]]; }));
+  if (pose === 'land') T.splice(0, T.length,   // 落地「登登！」：兩隻觸手高舉 V 字，六隻往外攤在地上
+    [[-0.5, 0.4, 0.3], [-1.0, 1.0, 0.5], [-1.25, 1.7, 0.45], [-1.05, 1.95, 0.4]],
+    [[0.5, 0.4, 0.3], [1.0, 1.0, 0.5], [1.25, 1.7, 0.45], [1.05, 1.95, 0.4]],
+    ...[0.15, 0.95, 1.75, 2.55, 3.35, 4.15].map(a0 => { const a = a0 + Math.PI / 2, c = Math.cos(a), n = Math.sin(a);
+      return [[c * 0.5, 0.25, n * 0.5], [c * 1.0, -0.55, n * 1.0], [c * 1.55, -0.88, n * 1.55], [c * 1.75, -0.7, n * 1.75]]; }));
+  const sucker = new THREE.MeshStandardMaterial({ color: 0xfde3f0, roughness: 0.5 });
+  T.forEach((pts, n) => {
+    const s = sweep(pts.map(p => new THREE.Vector3(...p)), u => 0.21 * (1 - 0.78 * u));
+    g.add(sh(new THREE.Mesh(s.geo, pink)));
+    if (n < 2) for (let j = 1; j <= 5; j++) { const u = 0.18 + j * 0.13, p = s.curve.getPointAt(u); const m = new THREE.Mesh(new THREE.SphereGeometry(0.075 * (1 - 0.7 * u) * (j % 2 ? 1 : 0.7), 12, 8), sucker); m.position.copy(p).add(new THREE.Vector3(0, -0.13 * (1 - 0.7 * u), 0)); g.add(m); }
+  });
+  return g;
+}
+const camera = new THREE.PerspectiveCamera(36, W / H, 0.1, 300);
+let focusObj;
+if (SHOT === 'chase') {
+  const AI = Math.round(WAVE) + 3;   // 她站在浪頭前 3 支
+  const AS = 0.5, awa = awaluz('run'); awa.scale.setScalar(AS);
+  awa.position.set(xs(AI), PH + 0.9 * AS, zs(AI)); awa.rotation.y = 0.55; awa.rotation.x = 0.1; scene.add(awa); focusObj = awa;
+  camera.position.set(xs(AI) + 5.2, 3.0, zs(AI) + 4.6); camera.lookAt(xs(AI) - 1.6, 1.4, zs(AI) - 4.5);
+} else if (SHOT === 'kick') {
+  const x0 = xs(0), z0 = zs(0), hd = Math.atan2(2.4 * 0.085, SP);
+  const AS = 0.5, awa = awaluz('kick'); awa.scale.setScalar(AS);
+  awa.position.set(x0 - Math.sin(hd) * 1.2, 0.9 * AS * 0.95, z0 - 1.25); awa.rotation.y = hd; scene.add(awa); focusObj = awa;
+  // 撞擊星芒
+  const burst = (() => { const sh2 = new THREE.Shape(), n = 8; for (let k = 0; k <= n * 2; k++) { const a = k / (n * 2) * Math.PI * 2, r = k % 2 ? 0.09 : 0.26; const f = k ? 'lineTo' : 'moveTo'; sh2[f](Math.cos(a) * r, Math.sin(a) * r); } return sh2; })();
+  const bm = new THREE.Mesh(new THREE.ShapeGeometry(burst), new THREE.MeshBasicMaterial({ color: 0xffe066, side: THREE.DoubleSide }));
+  bm.position.set(x0 + 0.05, 0.42, z0 - 0.2); bm.lookAt(x0 + 6, 2.2, z0 + 3); scene.add(bm);
+  // 殘影：踢完翻身跳上第 2 支骨牌頂端
+  const start = awa.position.clone(), end = new THREE.Vector3(xs(2), PH + 0.9 * AS, zs(2));
+  for (let k = 1; k <= 3; k++) {
+    const u = k / 3, gh = awaluz(k === 3 ? 'run' : 'land');
+    gh.traverse(o => { if (o.material) { o.material = o.material.clone(); o.material.transparent = true; o.material.opacity = 0.12 + 0.07 * k; o.material.depthWrite = false; } });
+    gh.scale.setScalar(AS); gh.position.lerpVectors(start, end, u); gh.position.y += Math.sin(Math.PI * Math.min(u, 0.85)) * 1.6;
+    gh.rotation.set(-Math.PI * 2 * Math.min(u, 0.9), hd, 0); scene.add(gh);
+  }
+  const arc = new THREE.CatmullRomCurve3([0, 0.25, 0.5, 0.75, 1].map(u => new THREE.Vector3().lerpVectors(start, end, u).add(new THREE.Vector3(0, Math.sin(Math.PI * Math.min(u, 0.85)) * 1.6 + 0.6, 0))));
+  for (let k = 0; k < 20; k++) { const d = new THREE.Mesh(new THREE.SphereGeometry(0.035, 10, 8), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.7 })); d.position.copy(arc.getPointAt(k / 19)); scene.add(d); }
+  camera.position.set(x0 + 7.2, 3.9, z0 + 4.2); camera.lookAt(x0 + 0.4, 1.3, z0 + 1.0);   // 拉遠：踢、倒、跳上骨牌都進畫面
+} else {
+  // 攤開的折疊機（像 iPad）立在最後一支骨牌前方，螢幕放 FeelFul logo＋定位語
+  const xe = xs(N - 1), ze = zs(N - 1);
+  const UW = 2.0, UH = 1.25, open = new THREE.Group();
+  const shell = new THREE.Mesh(new THREE.ExtrudeGeometry(rrShape(UW, UH, 0.2), { depth: 0.05, bevelEnabled: true, bevelSize: 0.015, bevelThickness: 0.015, bevelSegments: 3 }), [new THREE.MeshPhysicalMaterial({ color: 0xf3f1ec, roughness: 0.3, clearcoat: 0.8 }), metal]);
+  shell.position.z = -0.05; open.add(sh(shell));
+  const tex = (() => { const c = document.createElement('canvas'); c.width = 1600; c.height = 1000; const x = c.getContext('2d');
+    const gr = x.createLinearGradient(0, 0, 1600, 1000); gr.addColorStop(0, '#fbe9f4'); gr.addColorStop(1, '#e7defb'); x.fillStyle = gr; x.fillRect(0, 0, 1600, 1000);
+    x.strokeStyle = '#ece4f6'; x.lineWidth = 46; x.beginPath(); x.arc(470, 500, 330, 0, Math.PI * 2); x.stroke();
+    const g2 = x.createLinearGradient(140, 830, 800, 170); g2.addColorStop(0, '#ff8cc6'); g2.addColorStop(1, '#8b5cf6'); x.strokeStyle = g2; x.lineCap = 'round'; x.lineWidth = 56;
+    x.beginPath(); x.arc(470, 500, 330, Math.PI / 2 - Math.PI * 0.62, Math.PI / 2 + Math.PI * 0.62); x.stroke();
+    x.fillStyle = '#3a2464'; x.font = '700 150px "Avenir Next", sans-serif'; x.fillText('FeelFul', 880, 420);
+    x.font = '500 76px "PingFang TC"'; x.fillText('深呼吸，用遊戲學習', 880, 560);
+    x.fillStyle = '#8b5cf6'; x.font = '600 46px "Avenir Next", sans-serif'; x.fillText('BREATHE IN · DREAM OUT', 885, 660);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return { t, c, x }; })();
+  const img = new Image(); img.src = '../品牌/logo-simple-color-whitevisor.svg';   // 10/24 用戶：螢幕上的 logo 眼鏡改白色
+  await new Promise(r => { img.onload = r; img.onerror = r; });
+  if (img.width) { tex.x.drawImage(img, 190, 220, 560, 560); tex.t.needsUpdate = true; }
+  const scr = new THREE.Mesh(new THREE.ShapeGeometry(rrShape(UW - 0.1, UH - 0.1, 0.16)), new THREE.MeshBasicMaterial({ map: tex.t }));
+  { const uv = scr.geometry.attributes.uv, p = scr.geometry.attributes.position; for (let i = 0; i < p.count; i++) uv.setXY(i, (p.getX(i) + (UW - 0.1) / 2) / (UW - 0.1), (p.getY(i) + (UH - 0.1) / 2) / (UH - 0.1)); }
+  scr.position.z = 0.02; open.add(scr);
+  const crease = new THREE.Mesh(new THREE.PlaneGeometry(0.006, UH - 0.12), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.35 })); crease.position.z = 0.025; open.add(crease);
+  const stand = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.05, 0.5), metal); stand.position.set(0, -UH / 2 - 0.02, -0.15); open.add(sh(stand));
+  open.position.set(xe + 4.0, UH / 2 + 0.05, ze + 1.4); open.rotation.y = -0.3; scene.add(open);
+  // Awaluz7 落地＋翻身殘影（沿弧線從最後一支骨牌頂端翻過來）
+  const AS = 0.5, awa = awaluz('land'); awa.scale.setScalar(AS); awa.position.set(xe + 2.3, 0.9 * AS * 0.95, ze + 1.9); awa.rotation.y = -0.2; scene.add(awa); focusObj = awa;
+  const start = new THREE.Vector3(xe, PH + 0.5, ze + 0.6), end = awa.position.clone();   // 從最後一支骨牌頂端起跳
+  for (let k = 1; k <= 3; k++) {
+    const u = k / 4, gh = awaluz('run');
+    gh.traverse(o => { if (o.material) { o.material = o.material.clone(); o.material.transparent = true; o.material.opacity = 0.1 + 0.06 * k; o.material.depthWrite = false; } });
+    gh.scale.setScalar(AS); gh.position.lerpVectors(start, end, u); gh.position.y += Math.sin(Math.PI * u) * 1.8;
+    gh.rotation.set(0, -0.2, -Math.PI * 2 * u); scene.add(gh);
+  }
+  const arc = new THREE.CatmullRomCurve3([0, 0.25, 0.5, 0.75, 1].map(u => new THREE.Vector3().lerpVectors(start, end, u).add(new THREE.Vector3(0, Math.sin(Math.PI * u) * 1.8 + 0.55, 0))));
+  for (let k = 0; k < 22; k++) { const d = new THREE.Mesh(new THREE.SphereGeometry(0.035, 10, 8), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.7 })); d.position.copy(arc.getPointAt(k / 21)); scene.add(d); }
+  camera.position.set(xe + 3.2, 2.5, ze + 9.2); camera.lookAt(xe + 1.9, 1.2, ze - 0.3);
+}
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+composer.addPass(new BokehPass(scene, camera, { focus: camera.position.distanceTo(focusObj.position), aperture: 0.0012, maxblur: 0.007 }));
+composer.addPass(new OutputPass());
+composer.render();
+document.title = 'done';
+</script>
+</body></html>

@@ -1,0 +1,79 @@
+1
+00:00:00,400 --> 00:00:08,800
+¿Piensas en mañana antes de dormir?
+
+2
+00:00:03,300 --> 00:00:08,800
+Embudo: inhala 4, pausa 4, exhala 8
+
+3
+00:00:06,300 --> 00:00:08,800
+¿Puedes soltar las 5 cosas?
+
+4
+00:00:09,000 --> 00:00:13,000
+Inhala, vierte el desorden
+
+5
+00:00:13,000 --> 00:00:17,000
+Pausa suave, reúnelo aquí
+
+6
+00:00:17,000 --> 00:00:25,000
+Exhala, deja que se vacíe
+
+7
+00:00:25,000 --> 00:00:29,000
+Inhala, vierte el desorden
+
+8
+00:00:29,000 --> 00:00:33,000
+Pausa suave, reúnelo aquí
+
+9
+00:00:33,000 --> 00:00:41,000
+Exhala, deja que se vacíe
+
+10
+00:00:41,000 --> 00:00:45,000
+Inhala, vierte el desorden
+
+11
+00:00:45,000 --> 00:00:49,000
+Pausa suave, reúnelo aquí
+
+12
+00:00:49,000 --> 00:00:57,000
+Exhala, deja que se vacíe
+
+13
+00:00:57,000 --> 00:01:01,000
+Inhala, vierte el desorden
+
+14
+00:01:01,000 --> 00:01:05,000
+Pausa suave, reúnelo aquí
+
+15
+00:01:05,000 --> 00:01:13,000
+Exhala, deja que se vacíe
+
+16
+00:01:13,000 --> 00:01:17,000
+Inhala, vierte el desorden
+
+17
+00:01:17,000 --> 00:01:21,000
+Pausa suave, reúnelo aquí
+
+18
+00:01:21,000 --> 00:01:29,000
+Exhala, sueltas lo último
+
+19
+00:01:29,300 --> 00:01:33,800
+Regálate un minuto. Respira bien.
+
+20
+00:01:33,900 --> 00:01:38,600
+¿Qué soltaste hoy?

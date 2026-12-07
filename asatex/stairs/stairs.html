@@ -1,0 +1,227 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- 〈呼吸階梯〉分鏡（2026-11-27）：?shot=0 開場書桌／1 第一階吸氣／2 走到一半吐氣／3 推開門。helpers 從 wavequest/surf.html 複製；構圖、配色自己設計，不照參考圖。
+     原〈浪之試煉〉STAGE 2・朝日衝浪：往太陽衝浪（鏡頭在 Awaluz7 背後，浪一排排從地平線往鏡頭推）
+     2026-11-26 用戶：「可以往太陽方向衝浪？」；Awaluz7 用 view:'back' 背影（原本 2D，不紙化）；helpers 從 wave.html 複製
+     ?t=0..1 往前推進的程度（做影片時就是時間） -->
+<style>html,body{margin:0;background:#000}svg{display:block}</style>
+<script src="../品牌/角色標準/awaluz7.js"></script>
+</head><body>
+<svg id="S" xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080"></svg>
+<script>
+const W = 1920, H = 1080, CAM = 0;
+const Q = new URLSearchParams(location.search), SHOT = +(Q.get('shot') || 0);
+const FONT = 'Hiragino Maru Gothic ProN, PingFang TC, sans-serif';
+const out = [];
+const P = (pts, close = true) => 'M' + pts.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' L') + (close ? ' Z' : '');
+const DEFS = `
+<filter id="cut" x="-20%" y="-20%" width="140%" height="160%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="3" result="n"/>
+  <feDisplacementMap in="SourceGraphic" in2="n" scale="3" result="g"/>
+  <feOffset in="g" dx="5" dy="8" result="o"/><feGaussianBlur in="o" stdDeviation="3" result="ob"/>
+  <feColorMatrix in="ob" type="matrix" values="0 0 0 0 .05  0 0 0 0 .07  0 0 0 0 .1  0 0 0 .55 0" result="sh"/>
+  <feMerge><feMergeNode in="sh"/><feMergeNode in="g"/></feMerge>
+</filter>
+<filter id="tear" x="-5%" y="-20%" width="110%" height="150%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="9" result="n"/>
+  <feDisplacementMap in="SourceGraphic" in2="n" scale="8" result="g"/>
+  <feOffset in="g" dx="0" dy="-7" result="up"/>
+  <feFlood flood-color="#f7efdf"/><feComposite in2="up" operator="in" result="core0"/>
+  <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="21" result="n2"/>
+  <feDisplacementMap in="core0" in2="n2" scale="7" result="core"/>
+  <feOffset in="core" dx="4" dy="-2" result="o"/><feGaussianBlur in="o" stdDeviation="4" result="ob"/>
+  <feColorMatrix in="ob" type="matrix" values="0 0 0 0 .04  0 0 0 0 .06  0 0 0 0 .09  0 0 0 .6 0" result="sh"/>
+  <feMerge><feMergeNode in="sh"/><feMergeNode in="core"/><feMergeNode in="g"/></feMerge>
+</filter>
+<filter id="fiber" x="0" y="0" width="100%" height="100%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="2" result="a"/>
+  <feTurbulence type="fractalNoise" baseFrequency="0.02 0.12" numOctaves="2" seed="8" result="b"/>
+  <feComposite in="a" in2="b" operator="arithmetic" k2="0.8" k3="0.3" result="m"/>
+  <feColorMatrix in="m" type="matrix" values="0 0 0 0 .45  0 0 0 0 .38  0 0 0 0 .3  -1.4 0 0 0 .78"/>
+</filter>
+<radialGradient id="light" cx="0.62" cy="0.3" r="0.9"><stop offset="0" stop-color="#fff3d6" stop-opacity=".18"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#06121c" stop-opacity=".35"/></radialGradient>`;
+function cloudPuff(x, y, sc, c, line) {
+  const bumps = [[-90, 10, 42], [-45, -18, 56], [10, -30, 64], [66, -12, 52], [110, 12, 38], [-20, 20, 48], [50, 22, 46]];
+  out.push(`<g filter="url(#cut)">${bumps.map(([a, b, r]) => `<circle cx="${x + a * sc}" cy="${y + b * sc}" r="${r * sc}" fill="${c}"/>`).join('')}<rect x="${x - 125 * sc}" y="${y + 8 * sc}" width="${250 * sc}" height="${44 * sc}" rx="${22 * sc}" fill="${c}"/></g>`);
+  bumps.slice(1, 5).forEach(([a, b, r]) => {
+    const R = r * sc * 0.5;
+    out.push(`<path d="M${x + a * sc - R},${y + b * sc + R * 0.2} a${R},${R} 0 1 1 ${R * 1.1},${R * 0.7} a${R * 0.5},${R * 0.5} 0 1 1 ${-R * 0.5},${-R * 0.5}" fill="none" stroke="${line}" stroke-width="${2.5 * sc + 1}" opacity=".6"/>`);
+  });
+}
+// 陡峭的山：左坡亮、右坡暗，山脊鋸齒；回傳山頂座標
+function crag(x, base, w, h, cl, cd, sv) {
+  let sd = sv; const R = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+  const top = [x + w * 0.08 * (R() - 0.5), base - h], L = [[x - w / 2, base]], Rt = [];
+  for (let i = 1; i < 7; i++) { const t = i / 7; L.push([x - w / 2 + (top[0] - (x - w / 2)) * t + (R() - 0.5) * w * 0.08, base - h * Math.pow(t, 0.8) + (R() - 0.5) * h * 0.05]) }
+  L.push(top);
+  for (let i = 1; i < 7; i++) { const t = i / 7; Rt.push([top[0] + (x + w / 2 - top[0]) * t + (R() - 0.5) * w * 0.08, base - h + h * Math.pow(t, 1.2) + (R() - 0.5) * h * 0.05]) }
+  Rt.push([x + w / 2, base]);
+  out.push(`<path d="${P([...L, ...Rt])}" fill="${cl}" filter="url(#tear)"/>`);
+  out.push(`<path d="${P([top, ...Rt, [top[0] + w * 0.06, base]])}" fill="${cd}" opacity=".8"/>`);
+  for (let k = 1; k <= 3; k++) out.push(`<path d="M${top[0] - w * 0.05 * k},${top[1] + h * 0.18 * k} q${w * 0.06},${h * 0.05} ${w * 0.1},${h * 0.12}" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="3"/>`);
+  return top;
+}
+// 樹：松（平頂雲狀樹冠）、圓樹、紅楓、粉花
+function pine(x, y, sc) {
+  out.push(`<path d="M${x},${y} C${x + 10 * sc},${y - 60 * sc} ${x - 20 * sc},${y - 100 * sc} ${x + 6 * sc},${y - 150 * sc}" stroke="#3a2a20" stroke-width="${9 * sc}" fill="none" filter="url(#cut)"/>`);
+  [[-34, -85, 50, 15], [26, -115, 44, 13], [-14, -150, 38, 12], [22, -62, 38, 12]].forEach(([dx, dy, w, h]) => {
+    const cx = x + dx * sc, cy = y + dy * sc;
+    out.push(`<ellipse cx="${cx}" cy="${cy}" rx="${w * sc}" ry="${h * sc}" fill="#2c4636" filter="url(#cut)"/><ellipse cx="${cx + 4 * sc}" cy="${cy - 5 * sc}" rx="${w * 0.7 * sc}" ry="${h * 0.55 * sc}" fill="#46664f"/>`);
+  });
+}
+function roundTree(x, y, sc, c1, c2) {
+  out.push(`<rect x="${x - 3 * sc}" y="${y - 30 * sc}" width="${6 * sc}" height="${30 * sc}" fill="#3a2a20"/>`);
+  [[0, -50, 30], [-22, -36, 22], [22, -36, 22]].forEach(([dx, dy, r]) => out.push(`<circle cx="${x + dx * sc}" cy="${y + dy * sc}" r="${r * sc}" fill="${c1}" filter="url(#cut)"/>`));
+  out.push(`<circle cx="${x - 6 * sc}" cy="${y - 58 * sc}" r="${14 * sc}" fill="${c2}"/>`);
+}
+function maple(x, y, r, c) {
+  for (let i = 0; i < 7; i++) { const a = i / 7 * Math.PI * 2; out.push(`<circle cx="${x + Math.cos(a) * r * 0.6}" cy="${y + Math.sin(a) * r * 0.45}" r="${r * 0.5}" fill="${c}" filter="url(#cut)"/>`) }
+  out.push(`<circle cx="${x - r * 0.15}" cy="${y - r * 0.2}" r="${r * 0.35}" fill="#f08a56" opacity=".8"/>`);
+}
+const blossom = (x, y, r) => maple(x, y, r, '#e99aa0');
+function pagoda(x, y, sc) {
+  out.push(`<rect x="${x - 26 * sc}" y="${y - 40 * sc}" width="${52 * sc}" height="${40 * sc}" fill="#f2e8d6" filter="url(#cut)"/>`);
+  out.push(`<path d="${P([[x - 50 * sc, y - 36 * sc], [x - 30 * sc, y - 58 * sc], [x + 30 * sc, y - 58 * sc], [x + 50 * sc, y - 36 * sc], [x + 40 * sc, y - 42 * sc], [x - 40 * sc, y - 42 * sc]])}" fill="#2c3b45" filter="url(#cut)"/>`);
+  out.push(`<rect x="${x - 16 * sc}" y="${y - 86 * sc}" width="${32 * sc}" height="${30 * sc}" fill="#f2e8d6" filter="url(#cut)"/>`);
+  out.push(`<path d="${P([[x - 36 * sc, y - 82 * sc], [x - 18 * sc, y - 100 * sc], [x + 18 * sc, y - 100 * sc], [x + 36 * sc, y - 82 * sc], [x + 26 * sc, y - 88 * sc], [x - 26 * sc, y - 88 * sc]])}" fill="#2c3b45" filter="url(#cut)"/>`);
+  out.push(`<rect x="${x - 6 * sc}" y="${y - 24 * sc}" width="${12 * sc}" height="${24 * sc}" fill="#b8312a"/>`);
+}
+
+function island(x, y, w, h) {
+  out.push(`<path d="${P([[x - w / 2, y + h], [x - w * 0.42, y + h * 0.2], [x - w * 0.25, y], [x + w * 0.2, y + h * 0.05], [x + w * 0.45, y + h * 0.35], [x + w / 2, y + h]])}" fill="#5a4538" filter="url(#tear)"/>`);
+  out.push(`<path d="${P([[x + w * 0.05, y + h * 0.02], [x + w * 0.2, y + h * 0.05], [x + w * 0.45, y + h * 0.35], [x + w / 2, y + h], [x + w * 0.1, y + h]])}" fill="#3e2f27" opacity=".7"/>`);
+}
+
+function card(x, y, w, h, rot = 0, fill = '#fbf5e8') { out.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${fill}" transform="rotate(${rot},${x + w / 2},${y + h / 2})" filter="url(#cut)"/>`) }
+function text(x, y, s, size, c = '#1e2b33', anchor = 'start', weight = 700) { out.push(`<text x="${x}" y="${y}" font-family="${FONT}" font-size="${size}" font-weight="${weight}" fill="${c}" text-anchor="${anchor}">${s}</text>`) }
+
+// ── 〈呼吸階梯〉：吸 4 長出一階、吐 6 走上一階；8 口氣從深夜書桌走上雲端、推開門 ──
+const lerp = (a, b, t) => a + (b - a) * t;
+const mix = (c1, c2, t) => '#' + [0, 2, 4].map(k => Math.round(lerp(parseInt(c1.substr(1 + k, 2), 16), parseInt(c2.substr(1 + k, 2), 16), t)).toString(16).padStart(2, '0')).join('');
+function sky(top, bot) { out.push(`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${top}"/><stop offset="1" stop-color="${bot}"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#sky)"/>`) }
+function stars(n, seed) { let s = seed; const R = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < n; i++) { const x = R() * W, y = R() * 520, r = 2 + R() * 4;
+    out.push(`<path d="M${x},${y - r * 2} L${x + r * .6},${y - r * .6} L${x + r * 2},${y} L${x + r * .6},${y + r * .6} L${x},${y + r * 2} L${x - r * .6},${y + r * .6} L${x - r * 2},${y} L${x - r * .6},${y - r * .6} Z" fill="#f6e7b8" opacity="${.5 + R() * .5}"/>`) } }
+// 一階紙階梯：頂面（亮）＋立面（暗）＋右側（最暗），x,y＝頂面中心，w 寬、d 深、h 高
+function step(x, y, w, d, h, c = ['#f7ecd2', '#e2c992', '#c9a466'], glow = 0) {
+  const tl = [x - w / 2, y], tr = [x + w / 2, y], br = [x + w / 2 + d * .5, y - d * .35], bl = [x - w / 2 + d * .5, y - d * .35];
+  out.push(`<g filter="url(#cut)"><path d="${P([tl, tr, [tr[0], tr[1] + h], [tl[0], tl[1] + h]])}" fill="${c[1]}"/>
+    <path d="${P([tr, br, [br[0], br[1] + h], [tr[0], tr[1] + h]])}" fill="${c[2]}"/>
+    <path d="${P([tl, tr, br, bl])}" fill="${c[0]}"/></g>`);
+  if (glow) out.push(`<path d="${P([tl, tr, br, bl])}" fill="#fff6d8" opacity="${glow}"/>`);
+}
+// 一串往右上的階梯（每階越上面越小＝越遠）；回傳每階頂面中心
+function stairs(x0, y0, n, dx, dy, w0, k = .93, from = 0, c) {
+  const pts = []; let x = x0, y = y0, w = w0;
+  for (let i = 0; i < n; i++) { pts.push([x, y, w]); x += dx * (w / w0); y -= dy * (w / w0); w *= k }
+  for (let i = pts.length - 1; i >= from; i--) { const [x, y, w] = pts[i]; step(x, y, w, w * .32, w * .16, c) }
+  return pts;
+}
+function octo(x, y, sc, opt) {   // y＝腳底
+  const g = awaluz7({ x: 0, y: 0, s: 1, f: 0, lively: .6, ...opt });
+  out.push(`<g transform="translate(${x},${y - 316 * sc}) scale(${sc})" style="filter:drop-shadow(5px 10px 7px rgba(8,20,30,.45))">${g}</g>`);
+}
+function hud(isIn, k, n, sec) {
+  card(60, 50, 470, 110); text(90, 98, '呼吸階梯', 40); text(90, 140, `第 ${n} / 8 階`, 26, '#5a4e44', 'start', 500);
+  out.push(`<circle cx="1800" cy="120" r="78" fill="#fbf5e8" filter="url(#cut)"/><circle cx="1800" cy="120" r="64" fill="none" stroke="#e7dccb" stroke-width="12"/>`);
+  const ring = []; for (let i = 0; i <= 60; i++) { const a = -Math.PI / 2 + i / 60 * Math.PI * 2 * k; ring.push([1800 + Math.cos(a) * 64, 120 + Math.sin(a) * 64]) }
+  out.push(`<path d="${P(ring, false)}" fill="none" stroke="${isIn ? '#3f8fb0' : '#e8643a'}" stroke-width="12" stroke-linecap="round"/>`);
+  text(1800, 122, isIn ? '吸' : '吐', 50, '#1e2b33', 'middle'); text(1800, 166, sec, 30, '#5a4e44', 'middle', 500);
+  card(480, 970, 960, 76, 0, '#1e3442');
+  text(960, 1020, isIn ? '▶ 吸氣 4 秒：下一階慢慢長出來' : '▶ 吐氣 6 秒：走上一階，身後的雲變輕', 34, '#fbf0d8', 'middle');
+}
+// 書桌場景（shot 0、1）
+function desk(lit) {
+  sky('#141c33', '#27335a'); stars(40, 7);
+  // 窗：紙框、月亮
+  out.push(`<rect x="1240" y="110" width="420" height="330" rx="8" fill="#1d2a4c" filter="url(#cut)"/><circle cx="1520" cy="210" r="46" fill="#f3e3b0" filter="url(#cut)"/><circle cx="1540" cy="198" r="40" fill="#1d2a4c"/>`);
+  out.push(`<path d="M1240,275 L1660,275 M1450,110 L1450,440" stroke="#5b4636" stroke-width="14"/><rect x="1240" y="110" width="420" height="330" rx="8" fill="none" stroke="#5b4636" stroke-width="16"/>`);
+  // 書桌
+  out.push(`<path d="M0,800 L1920,800 L1920,1080 L0,1080 Z" fill="#6b4a33" filter="url(#tear)"/><path d="M0,800 L1920,800 L1920,830 L0,830 Z" fill="#8a6244"/>`);
+  // 檯燈
+  out.push(`<g filter="url(#cut)"><ellipse cx="300" cy="800" rx="90" ry="18" fill="#2f3a40"/><path d="M300,795 L340,560 L420,520" stroke="#2f3a40" stroke-width="14" fill="none"/><path d="M380,470 L520,520 L470,600 Z" fill="#d9a441"/></g>`);
+  out.push(`<path d="M470,600 L520,520 L760,800 L380,800 Z" fill="#f6d58a" opacity=".18"/>`);
+  // 文件堆、馬克杯
+  [[1500, 790, '#efe6d2'], [1510, 772, '#e3d6bb'], [1495, 754, '#f4ecdc']].forEach(([x, y, c]) => out.push(`<rect x="${x - 110}" y="${y - 16}" width="220" height="18" fill="${c}" filter="url(#cut)"/>`));
+  out.push(`<g filter="url(#cut)"><rect x="1660" y="700" width="70" height="90" rx="8" fill="#c8553d"/><path d="M1730,720 q30,20 0,45" stroke="#c8553d" stroke-width="12" fill="none"/></g>`);
+  // 桌上螢幕（有腳架）＋鍵盤；螢幕裡是桌布
+  out.push(`<g filter="url(#cut)"><rect x="620" y="380" width="560" height="320" rx="14" fill="#2b3036"/>
+    <rect x="878" y="700" width="44" height="74" fill="#3a4047"/><path d="M800,800 L1000,800 L972,772 L828,772 Z" fill="#3a4047"/>
+    <rect x="690" y="788" width="420" height="16" rx="4" fill="#4a5058"/></g>`);
+  const g = lit ? 1 : .62;   // 桌布亮度
+  const sh = (c) => { const n = parseInt(c.slice(1), 16); const f = v => Math.round(v * g).toString(16).padStart(2, '0'); return '#' + f(n >> 16) + f((n >> 8) & 255) + f(n & 255) };
+  out.push(`<defs><linearGradient id="wp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sh('#9fd3e6')}"/><stop offset="1" stop-color="${sh('#f6dcae')}"/></linearGradient><clipPath id="scr"><rect x="644" y="404" width="512" height="272" rx="6"/></clipPath></defs>`);
+  out.push(`<g clip-path="url(#scr)"><rect x="644" y="404" width="512" height="272" fill="url(#wp)"/>
+    <circle cx="1040" cy="480" r="34" fill="${sh('#fbe7b8')}"/>
+    <path d="M644,600 Q760,520 880,585 T1156,560 L1156,676 L644,676 Z" fill="${sh('#7fae9a')}"/>
+    <path d="M644,640 Q800,590 960,632 T1156,620 L1156,676 L644,676 Z" fill="${sh('#5d8f7c')}"/>
+    <rect x="644" y="652" width="512" height="24" fill="#1f2a33" opacity=".55"/>
+    ${[0, 1, 2, 3, 4].map(i => `<rect x="${846 + i * 22}" y="657" width="14" height="14" rx="3" fill="${['#f3c969', '#e8836b', '#8ccfe0', '#b5d98a', '#f4f0e6'][i]}" opacity="${.7 * g + .2}"/>`).join('')}
+    ${[0, 1, 2].map(i => `<rect x="662" y="${420 + i * 40}" width="26" height="26" rx="5" fill="#f4f0e6" opacity="${.55 * g}"/>`).join('')}</g>`);
+  out.push(`<rect x="644" y="404" width="512" height="272" rx="6" fill="url(#light)" opacity=".35"/>`);
+  out.push(`<ellipse cx="900" cy="560" rx="420" ry="260" fill="#cfeee6" opacity="${lit ? .16 : .08}"/>`);
+}
+
+if (SHOT === 0) {
+  desk(false);
+  // 螢幕裡：一階小小的紙階梯探出頭
+  step(900, 650, 130, 40, 22);
+  // Awaluz7 累趴在筆電旁（坐、閉眼吐氣）
+  octo(1340, 805, .36, { state: 'rest', pose: 'sit', fill: .3 });
+  out.push(`<rect width="${W}" height="${H}" filter="url(#fiber)" style="mix-blend-mode:multiply" opacity=".45"/><rect width="${W}" height="${H}" fill="url(#light)"/>`);
+  card(430, 120, 1060, 230, -1);
+  text(960, 215, '工作壓力大到喘不過氣？', 74, '#1e2b33', 'middle', 800);
+  text(960, 292, '減壓呼吸 吸4吐6・8 口氣走上雲端', 40, '#b8312a', 'middle');
+}
+if (SHOT === 1) {
+  desk(true);
+  // 第一階從螢幕長出來，往上的下一階半透明（正在長）
+  const pts = stairs(900, 660, 1, 230, 150, 300, .86);
+  // 下一階：正在長出來（半透明＋虛線外框）
+  out.push(`<g opacity=".55">`); step(1130, 520, 258, 82, 41); out.push(`</g>`);
+  out.push(`<path d="${P([[1001,520],[1259,520],[1300,491],[1042,491]])}" fill="none" stroke="#fff4cf" stroke-width="4" stroke-dasharray="10 8"/>`);
+  pts.push([1130, 520, 258]);
+  out.push(`<rect width="${W}" height="${H}" filter="url(#fiber)" style="mix-blend-mode:multiply" opacity=".45"/><rect width="${W}" height="${H}" fill="url(#light)"/>`);
+  for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2; out.push(`<circle cx="${pts[1][0] + Math.cos(a) * 170}" cy="${pts[1][1] - 20 + Math.sin(a) * 50}" r="${4 + (i % 3) * 2}" fill="#fff4cf" opacity=".9"/>`) }
+  octo(900, 672, .34, { state: 'in', pose: 'stretch', fill: .8 });
+  hud(true, .6, 1, 2);
+}
+if (SHOT === 2) {
+  // 黎明：紫→桃；遠山；雲海在下面；階梯從雲裡往右上
+  sky('#4b4f86', '#f3b48c');
+  out.push(`<circle cx="1500" cy="560" r="120" fill="#f8d79a" filter="url(#cut)"/><circle cx="1500" cy="560" r="80" fill="#fbe7b8"/>`);
+  [[260, 640, 520, 300, '#7b77a6'], [700, 650, 460, 220, '#8f88b0'], [1720, 640, 560, 280, '#7b77a6']].forEach(([x, b, w, h, c]) =>
+    out.push(`<path d="${P([[x - w / 2, b], [x - w * .12, b - h * .85], [x, b - h], [x + w * .15, b - h * .8], [x + w / 2, b]])}" fill="${c}" filter="url(#tear)"/>`));
+  for (let r = 0; r < 4; r++) for (let i = 0; i < 7; i++) cloudPuff(-60 + i * 320 + (r % 2) * 150, 700 + r * 110, 1.3 + r * .25, r < 2 ? '#e9d6e0' : '#f6ece6', '#c9a9b8');
+  const pts = stairs(520, 1000, 9, 210, 120, 330, .9, 0);
+  for (let r = 0; r < 2; r++) for (let i = 0; i < 6; i++) cloudPuff(40 + i * 380 + r * 160, 1010 + r * 60, 1.6, '#fbf3ee', '#d9c1c8');   // 前景雲蓋住最下面幾階
+  out.push(`<rect width="${W}" height="${H}" filter="url(#fiber)" style="mix-blend-mode:multiply" opacity=".4"/><rect width="${W}" height="${H}" fill="url(#light)"/>`);
+  const p = pts[3];
+  octo(p[0], p[1] + 10, .3 * p[2] / 330 * 1.25, { state: 'out', pose: 'push', fill: .4 });
+  hud(false, .45, 4, 3);
+}
+if (SHOT === 3) {
+  // 雲端：亮藍天＋金光，門在最上面打開
+  sky('#7fc0e3', '#fdf1d3');
+  for (let i = 0; i < 14; i++) { const a = -Math.PI / 2 + (i - 6.5) * .16; out.push(`<path d="${P([[1240, 330], [1240 + Math.cos(a - .04) * 1400, 330 + Math.sin(a - .04) * 1400], [1240 + Math.cos(a + .04) * 1400, 330 + Math.sin(a + .04) * 1400]])}" fill="#fff6d8" opacity=".35"/>`) }
+  for (let r = 0; r < 3; r++) for (let i = 0; i < 7; i++) cloudPuff(-80 + i * 320 + (r % 2) * 160, 760 + r * 120, 1.4 + r * .25, '#ffffff', '#c7dbe6');
+  const pts = stairs(380, 1010, 7, 150, 80, 300, .9);   // 最後一階剛好接到門前平台
+  // 平台＋門（拱形紙門，打開往外推）
+  out.push(`<g transform="translate(0,45)">`);
+  out.push(`<g filter="url(#cut)"><path d="M1060,560 L1440,560 L1490,600 L1100,600 Z" fill="#f7ecd2"/><path d="M1060,560 L1100,600 L1100,640 L1060,600 Z" fill="#c9a466"/><path d="M1100,600 L1490,600 L1490,640 L1100,640 Z" fill="#e2c992"/></g>`);
+  out.push(`<g filter="url(#cut)"><path d="M1160,560 L1160,300 Q1240,220 1320,300 L1320,560 Z" fill="#8a5a3c"/></g>`);
+  out.push(`<path d="M1175,560 L1175,305 Q1240,240 1305,305 L1305,560 Z" fill="#9fd3ee"/><path d="M1175,560 L1175,305 Q1240,240 1305,305 L1305,560 Z" fill="#fff7dc" opacity=".55"/>`);
+  out.push(`<g filter="url(#cut)"><path d="M1305,560 L1305,305 L1390,330 L1390,585 Z" fill="#b97a52"/><circle cx="1372" cy="450" r="7" fill="#f3d27a"/></g>`);
+  card(1185, 245, 110, 40, 0, '#1e3442'); text(1240, 274, '休息', 26, '#fbf0d8', 'middle');
+  out.push(`</g>`);
+  out.push(`<rect width="${W}" height="${H}" filter="url(#fiber)" style="mix-blend-mode:multiply" opacity=".35"/><rect width="${W}" height="${H}" fill="url(#light)"/>`);
+  octo(1240, 607, .26, { state: 'happy', pose: 'wave', fill: .3 });
+  card(160, 200, 760, 220, 1.5);
+  text(540, 300, '8 口氣，走上雲端', 66, '#b8312a', 'middle', 800);
+  text(540, 370, '推開門，今天先到這裡', 36, '#1e2b33', 'middle');
+}
+document.getElementById('S').innerHTML = `<defs>${DEFS}</defs>` + out.join('\n');
+window.ready = true;
+
+</script>
+</body></html>

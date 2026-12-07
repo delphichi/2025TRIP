@@ -1,0 +1,67 @@
+1
+00:00:00,400 --> 00:00:08,800
+¿Tenso todo el día?
+
+2
+00:00:03,300 --> 00:00:08,800
+Respiración coherente: 5 y 5
+
+3
+00:00:06,300 --> 00:00:08,800
+¿Aguantas un minuto completo?
+
+4
+00:00:09,000 --> 00:00:14,000
+Inhala, recoge la luz
+
+5
+00:00:14,000 --> 00:00:19,000
+Exhala, deja que se expanda
+
+6
+00:00:19,000 --> 00:00:24,000
+Inhala, recoge la luz
+
+7
+00:00:24,000 --> 00:00:29,000
+Exhala, deja que se expanda
+
+8
+00:00:29,000 --> 00:00:34,000
+Inhala, recoge la luz
+
+9
+00:00:34,000 --> 00:00:39,000
+Exhala, deja que se expanda
+
+10
+00:00:39,000 --> 00:00:44,000
+Inhala, recoge la luz
+
+11
+00:00:44,000 --> 00:00:49,000
+Exhala, deja que se expanda
+
+12
+00:00:49,000 --> 00:00:54,000
+Inhala, recoge la luz
+
+13
+00:00:54,000 --> 00:00:59,000
+Exhala, deja que se expanda
+
+14
+00:00:59,000 --> 00:01:04,000
+Inhala, recoge la luz
+
+15
+00:01:04,000 --> 00:01:09,000
+Exhala… un minuto completo
+
+16
+00:01:09,300 --> 00:01:13,800
+Regálate un minuto. Respira bien.
+
+17
+00:01:13,900 --> 00:01:18,600
+¿Cuándo necesitas más este minuto?

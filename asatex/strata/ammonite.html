@@ -1,0 +1,53 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- 材質畫風〈菊石〉：拓印——宣紙蓋在化石上，用墨包拍：凸起的地方吃墨變黑、凹下去的地方留白；墨包拍不均勻會有斑駁，石板邊緣毛毛的。
+     做法：化石高度圖 → 墨量＝高度×墨包斑駁×石板範圍；宣紙纖維＋紅色印章。 -->
+<style>html,body{margin:0;background:#111}canvas{display:block}</style>
+<script src="../品牌/角色標準/awaluz7.js"></script><script src="matlib.js"></script>
+</head><body><canvas id="c" width="1080" height="1080"></canvas>
+<script>
+const out = document.getElementById('c').getContext('2d'), R = rng(41), N = noise(17);
+// ---- 化石高度圖
+const hm = mk(), h = hm.getContext('2d');
+h.fillStyle = gray(0); h.fillRect(0, 0, W, H);
+const slab = (g, grow = 0) => { g.beginPath(); for (let i = 0; i <= 60; i++) { const t = i / 60 * 6.283, r = 1 + .08 * Math.sin(t * 3 + 1) + .05 * Math.sin(t * 7); const x = 470 + Math.cos(t) * (390 + grow) * r, y = 610 + Math.sin(t) * (300 + grow) * r; i ? g.lineTo(x, y) : g.moveTo(x, y); } g.closePath(); };
+h.fillStyle = gray(150); slab(h); h.fill();
+// 菊石：對數螺線，外側有肋（凸）
+const CX = 470, CY = 600, B = Math.log(2.4) / 6.283, RM = 230;
+const rA = t => RM * Math.exp(B * (t - 3 * 6.283));
+for (let i = 0; i < 3 * 360; i++) { const t = i / 360 * 6.283, r = rA(t), w = r - r / 2.4; const x = CX + Math.cos(t) * (r - w / 2), y = CY + Math.sin(t) * (r - w / 2) * .95;
+  h.fillStyle = gray(205); h.beginPath(); h.arc(x, y, w * .48, 0, 6.283); h.fill(); }
+for (let i = 0; i < 3 * 360; i += 9) { const t = i / 360 * 6.283, r = rA(t), r0 = r / 2.4;   // 肋：每 9 度一條
+  h.strokeStyle = gray(245); h.lineWidth = Math.max(2, r * .045); h.beginPath(); h.moveTo(CX + Math.cos(t) * (r0 + 3), CY + Math.sin(t) * (r0 + 3) * .95);
+  h.quadraticCurveTo(CX + Math.cos(t + .12) * (r0 + r) / 2, CY + Math.sin(t + .12) * (r0 + r) / 2 * .95, CX + Math.cos(t + .05) * (r - 3), CY + Math.sin(t + .05) * (r - 3) * .95); h.stroke(); }
+for (let i = 0; i < 3 * 360; i += 2) { const t = i / 360 * 6.283, r = rA(t); h.fillStyle = gray(120); h.beginPath(); h.arc(CX + Math.cos(t) * r, CY + Math.sin(t) * r * .95, Math.max(1.5, r * .02), 0, 6.283); h.fill(); }   // 圈與圈之間的縫（凹）
+// 旁邊兩個小貝殼
+[[760, 820, 40], [250, 830, 30]].forEach(([x, y, r]) => { h.fillStyle = gray(200); h.beginPath(); h.moveTo(x - r, y + r * .4); h.quadraticCurveTo(x, y - r * 1.2, x + r, y + r * .4); h.closePath(); h.fill(); for (let k = -3; k <= 3; k++) { h.strokeStyle = gray(130); h.lineWidth = 3; h.beginPath(); h.moveTo(x, y + r * .35); h.lineTo(x + k * r * .27, y - r * .6 + Math.abs(k) * r * .14); h.stroke(); } });
+// 石板裂縫（凹）
+h.strokeStyle = gray(60); h.lineWidth = 4; h.beginPath(); h.moveTo(120, 520); h.lineTo(230, 560); h.lineTo(260, 640); h.lineTo(330, 700); h.stroke();
+const A = blurOf(hm, 1.5), Bb = blurOf(hm, 8);
+const slabM = mk(); { const g = slabM.getContext('2d'); g.fillStyle = '#fff'; slab(g); g.fill(); }
+const SM = blurOf(slabM, 6);
+// ---- 宣紙＋墨
+const img = out.createImageData(W, H), d = img.data;
+for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+  const i = (y * W + x) * 4, fib = N.fbm(x * .03, y * .006), fib2 = N.vn(x * .4, y * .08);
+  const paper = [244, 238, 224].map(v => v - fib * 16 - fib2 * 6);
+  const m = SM[i] / 255;
+  const hh = A[i] / 255, relief = Math.max(0, hh - Bb[i] / 255 * .55);            // 突出的地方
+  const dab = .55 + .45 * N.fbm(x * .012 + 3, y * .012);                           // 墨包斑駁
+  const edgeFuzz = m > .02 && m < .98 ? (N.vn(x * .3, y * .3) > m ? 0 : 1) : (m >= .98 ? 1 : 0);
+  let ink = Math.min(1, (.35 + relief * 2.6) * dab) * edgeFuzz * (.92 + .08 * fib2);
+  if (hh < .5 && m > .5) ink *= .25;                                                 // 凹縫留白
+  const inkCol = [28, 28, 32];
+  for (let k = 0; k < 3; k++) d[i + k] = paper[k] * (1 - ink) + inkCol[k] * ink;
+  d[i + 3] = 255;
+}
+out.putImageData(img, 0, 0);
+// ---- 紅色印章
+out.save(); out.translate(905, 300); out.rotate(-.04); out.fillStyle = '#c0322b'; out.fillRect(-55, -55, 110, 110);
+out.fillStyle = '#f4eee0'; out.font = '700 44px "Songti TC",serif'; out.textAlign = 'center'; out.fillText('頭足', 0, -6); out.fillText('之祖', 0, 42);
+const s2 = out.getImageData(850, 245, 110, 110); for (let i = 0; i < s2.data.length; i += 4) if (Math.random() < .08) { s2.data[i] = 244; s2.data[i + 1] = 238; s2.data[i + 2] = 224; } out.putImageData(s2, 850, 245); out.restore();
+card(out, { title: '菊石', sub1: '約 6600 萬年前', sub2: '跟恐龍一起消失', titleCol: '#1c1c20', subCol: '#2c2c30', ty: 200,
+  cap1: '章魚的遠房親戚，一樣是頭足類', cap2: '畫法：拓印——凸起吃墨，凹下留白', foot: '海底往下挖' });
+awaluz(out, { state: 'shock', x: 880, y: 960, sc: .26, shadowCol: 'rgba(30,30,30,.3)' }).then(() => document.title = 'done');
+</script></body></html>

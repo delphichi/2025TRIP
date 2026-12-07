@@ -1,0 +1,27 @@
+{
+  "name": "explainer-video-project",
+  "private": true,
+  "version": "0.2.0",
+  "description": "中文科普与网页产品演示",
+  "scripts": {
+    "setup": "node setup-runtime.cjs",
+    "pack": "node pack-project.cjs",
+    "status": "node artifact-state.cjs",
+    "doctor": "node doctor.cjs",
+    "check": "node prepare-text.cjs && node check-text.cjs && node run.cjs check",
+    "render": "node prepare-text.cjs && node check-text.cjs && node run.cjs render --quality looks --workers 2 --output output.mp4",
+    "verify": "node verify.cjs output.mp4",
+    "text": "node prepare-text.cjs"
+  },
+  "dependencies": {
+    "@ffmpeg-installer/ffmpeg": "1.1.0",
+    "@ffprobe-installer/ffprobe": "2.1.2",
+    "gsap": "3.14.2",
+    "hyperframes": "0.8.181",
+    "puppeteer-core": "25.15.0",
+    "opencc-js": "1.4.2"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

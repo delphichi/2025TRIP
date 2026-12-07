@@ -1,0 +1,43 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- 畫風〈洞裡的火〉：一團火光照亮的岩層——暗紅褐的層理、離火越近越亮越橘、遠處沉進黑暗；火前的東西變成剪影、邊緣一圈橘光。
+     內容換成我們的：海底的火＝熱泉（黑煙囪噴出高溫的水，口部發著橘光）。 -->
+<style>html,body{margin:0;background:#111}canvas{display:block}</style>
+<script src="../品牌/角色標準/awaluz7.js"></script><script src="matlib.js"></script>
+</head><body><canvas id="c" width="1080" height="1080"></canvas>
+<script>
+const c = document.getElementById('c').getContext('2d'), R = rng(71), N = noise(26);
+const FX = 430, FY = 560;   // 光源（熱泉口）
+// 岩壁：層理＋照度隨距離衰減
+const img = c.createImageData(W, H), d = img.data;
+for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+  const i = (y * W + x) * 4, n = N.fbm(x * .006, y * .006);
+  const strata = Math.sin((y + 40 * N.fbm(x * .003, y * .002) * 3) * .06) * .5 + .5, crack = Math.pow(N.vn(x * .02, y * .08), 8);
+  const dist = Math.hypot(x - FX, (y - FY) * 1.2), light = Math.exp(-dist / 330) * 1.4 + .03;
+  const rock = [120, 52, 30].map((v, k) => v * (.55 + .3 * strata + .3 * n) * (1 - crack * .6));
+  const warm = [1.6, 1.0, .55];
+  for (let k = 0; k < 3; k++) d[i + k] = Math.min(255, rock[k] * light * warm[k]);
+  d[i + 3] = 255;
+}
+c.putImageData(img, 0, 0);
+// 黑煙囪：一根長柱（剪影＋橘色邊光）
+const chim = () => { c.beginPath(); c.moveTo(FX - 70, 1080); c.bezierCurveTo(FX - 60, 800, FX - 40, 700, FX - 22, FY + 10); c.lineTo(FX + 22, FY + 10); c.bezierCurveTo(FX + 40, 700, FX + 70, 800, FX + 80, 1080); c.closePath(); };
+c.save(); c.shadowColor = 'rgba(255,130,40,.9)'; c.shadowBlur = 30; c.fillStyle = '#140a06'; chim(); c.fill(); c.restore();
+for (let k = 0; k < 9; k++) { c.fillStyle = 'rgba(255,120,40,.25)'; c.beginPath(); c.ellipse(FX + R.rr(-30, 30), R.rr(700, 1000), R.rr(6, 18), 3, 0, 0, 6.283); c.fill(); }
+// 噴出的熱水（黑煙＋口部橘光）
+for (let i = 0; i < 60; i++) { const t = i / 60, y = FY - t * 420, x = FX + Math.sin(t * 6) * 30 * t + R.rr(-8, 8), r = 18 + t * 70; c.fillStyle = `rgba(20,12,10,${.10 * (1 - t)})`; c.beginPath(); c.arc(x, y, r, 0, 6.283); c.fill(); }
+{ const g = c.createRadialGradient(FX, FY, 5, FX, FY, 160); g.addColorStop(0, 'rgba(255,240,180,1)'); g.addColorStop(.15, 'rgba(255,170,60,.9)'); g.addColorStop(.5, 'rgba(230,80,20,.35)'); g.addColorStop(1, 'rgba(200,50,10,0)'); c.save(); c.globalCompositeOperation = 'screen'; c.fillStyle = g; c.beginPath(); c.arc(FX, FY, 160, 0, 6.283); c.fill(); c.restore(); }
+for (let i = 0; i < 30; i++) { const t = R(), x = FX + R.rr(-24, 24) * (1 + t * 2), y = FY - t * 160; c.fillStyle = `rgba(255,${180 + R() * 60},90,${.7 * (1 - t)})`; c.beginPath(); c.arc(x, y, R.rr(1.5, 4), 0, 6.283); c.fill(); }   // 火星
+// 熱泉旁的生物剪影：管蟲（白管紅頭）
+for (let k = 0; k < 12; k++) { const x = FX + 110 + k * 18 + R.rr(-6, 6), h = R.rr(60, 140); c.strokeStyle = 'rgba(30,15,10,1)'; c.lineWidth = 7; c.beginPath(); c.moveTo(x, 1080 - 120); c.quadraticCurveTo(x - 6, 1080 - 120 - h * .5, x + R.rr(-8, 8), 1080 - 120 - h); c.stroke(); c.fillStyle = 'rgba(230,70,50,.9)'; c.beginPath(); c.arc(x, 1080 - 120 - h, 6, 0, 6.283); c.fill(); }
+c.fillStyle = '#0d0605'; c.beginPath(); c.moveTo(0, H); for (let x = 0; x <= W; x += 8) c.lineTo(x, 960 + 16 * Math.sin(x * .01) + 8 * Math.sin(x * .05)); c.lineTo(W, H); c.fill();
+// 直排標題（右邊，火光色）
+c.fillStyle = 'rgba(255,150,70,.92)'; c.font = '700 110px "Songti TC",serif'; c.textAlign = 'center';
+['海', '底', '的', '火'].forEach((t, i) => c.fillText(t, 960, 170 + i * 118));
+c.font = '500 30px "Songti TC",serif'; c.textAlign = 'left'; c.fillStyle = 'rgba(255,190,130,.85)'; c.fillText('熱泉・黑煙囪', 60, 100);
+c.textAlign = 'left'; c.font = '400 24px "Songti TC",serif'; c.fillStyle = 'rgba(255,190,130,.75)';
+c.fillText('有科學家認為，最早的生命可能從這樣的熱泉開始', 60, 1010); c.fillText('畫法：一團光照亮岩壁，越遠越沉進黑暗', 60, 1046);
+// Awaluz7（原本 2D）：面向火、背後暗；火那一側（左）照橘
+awaluz(c, { state: 'in', x: 700, y: 965, sc: .27, tint: 'rgba(255,140,50,.6)', side: 'left', shadowDx: 26, shadowCol: 'rgba(0,0,0,.6)' }).then(() => {
+  // 背光一側壓暗
+  document.title = 'done'; });
+</script></body></html>

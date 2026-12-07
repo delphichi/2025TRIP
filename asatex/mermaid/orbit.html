@@ -1,0 +1,44 @@
+<!doctype html>
+<!-- 〈美人魚〉shot4 鏡頭 180° 繞圈（2026-11-28）：window.setFrame(t)、window.TOTAL
+     人物＝「立體骨架＋卡通向量畫法」：頭／胸／臀＝球、軀幹＝一層層橫切面、手腳＝3D 關節管子；每格依鏡頭角度投影成 2D 輪廓，
+     再用 mermaid_lib.js 同一套平塗＋陰影帶＋亮邊上色 → 任何角度都是同一個人、同一個畫風。
+     背景＝世界座標的海岸線／浪／沙／太陽／椰子樹，鏡頭轉多少就投影多少（不是貼一張圖平移）。 -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<script src="../品牌/角色標準/awaluz7.js"></script>
+<script src="mermaid_lib.js"></script>
+<script src="fig3d.js"></script>
+<script>
+const TOTAL = 5.2, T_A = .6, T_B = 4.6;            // 0.6 秒停在正面 → 4 秒轉 180° → 停在背面
+
+/* ───────── 一格 ───────── */
+let AW = null;
+async function setup() { AW = await aw7Img({ state: 'shock', pose: 'sit', f: 3, fill: .6 }); }
+window.setFrame = async (t) => {
+  const u = ease((t - T_A) / (T_B - T_A)); TH = u * Math.PI; CX = 1140 + (960 - 1140) * Math.sin(u * Math.PI / 2);
+  seed = 7; X.setTransform(1, 0, 0, 1, 0, 0); X.globalAlpha = 1; X.filter = 'none'; X.clearRect(0, 0, W, H);
+  world(X); palms(X, false); shadow(X);
+  // Awaluz7 坐在她左前方的沙上
+  const ap = P([-2.6, 8, 1.1]), ah = 2.5 * ap[3], aBehind = ap[2] < 0;
+  const drawAw = () => placeAw(X, AW, ap[0], ap[1] + ah * .08, ah, { shadowY: 1 });
+  if (aBehind) drawAw();
+  X.drawImage(drawFigure3D(), 0, 0);
+  if (!aBehind) drawAw();
+  palms(X, true);
+  birds(X, [[300 - TH * 500, 230, 16], [360 - TH * 500, 205, 11], [1350 - TH * 500, 160, 13]]);
+  post(X, { grade: 'rgba(255,170,100,.18)', bloom: .25 });
+};
+window.TOTAL = TOTAL;
+// ?sheet=1：白底轉身設定表（正面→3/4→側→3/4 背→背→另一側→另一側 3/4）
+async function drawSheet() {
+  X.fillStyle = '#ffffff'; X.fillRect(0, 0, W, H);
+  const angs = [0, .785, 1.571, 2.356, 3.142, -1.571, -.785];
+  angs.forEach((a, i) => {
+    TH = a; CX = 160 + i * 266;
+    const c = [Math.sin(a), 0, Math.cos(a)], rgt = [Math.cos(a), 0, -Math.sin(a)]; SUN3 = norm([c[0] * .7 - rgt[0] * .6, -.5, c[2] * .7 - rgt[2] * .6]);
+    X.save(); X.fillStyle = 'rgba(0,0,0,.08)'; X.beginPath(); X.ellipse(CX, 1002, 90, 14, 0, 0, 7); X.fill(); X.restore();
+    X.drawImage(drawFigure3D(), 0, 0);
+  });
+}
+(async () => { await setup(); const t = +(Q.get('t') || 0); if (SHEET) await drawSheet(); else await window.setFrame(t); window.ready = true; })();
+</script></body></html>

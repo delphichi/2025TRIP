@@ -1,0 +1,135 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Awaluz7 搭郵輪 · 船內</title>
+<style>html,body{margin:0;background:#222}canvas{display:block}#ov{position:absolute;left:0;top:0}</style>
+<script type="importmap">{"imports":{"three":"../park/vendor/three.module.js"}}</script>
+<script src="../品牌/角色標準/awaluz7.js"></script><script src="../品牌/角色標準/family.js"></script><script src="hud.js"></script>
+</head><body><canvas id="c"></canvas><canvas id="ov" width="1920" height="1080"></canvas>
+<script type="module">
+// FeelFul：Awaluz7 搭郵輪・船內分鏡（2026-12-04）。?v=corridor|casino|restaurant。low-poly 同畫風；窗外＝手繪冰景背板（尖脊雪山＋青藍冰山）
+import * as T from 'three';
+const W = 1920, H = 1080, view = new URLSearchParams(location.search).get('v') || 'corridor';
+let sd = 5; const R = () => (sd = (sd * 16807) % 2147483647) / 2147483647, rr = (a, b) => a + (b - a) * R();
+const rd = new T.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true, preserveDrawingBuffer: true });
+rd.setSize(W, H, false); rd.shadowMap.enabled = true; rd.shadowMap.type = T.PCFSoftShadowMap; rd.toneMapping = T.ACESFilmicToneMapping; rd.toneMappingExposure = 1.1; rd.outputColorSpace = T.SRGBColorSpace;
+const S = new T.Scene();
+const cvTex = (w, h, draw, rx = 1, ry = 1) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(rx, ry); t.anisotropy = 8; return t; };
+const M = (c, o = {}) => new T.MeshStandardMaterial({ color: c, roughness: 0.7, flatShading: true, ...o });
+const add = (geo, m, x = 0, y = 0, z = 0, p = S) => { const e = new T.Mesh(geo, m); e.position.set(x, y, z); e.castShadow = e.receiveShadow = true; p.add(e); return e; };
+const box = (w, h, d, m, x, y, z, p) => add(new T.BoxGeometry(w, h, d), m, x, y + h / 2, z, p);
+// 窗外冰景背板（手繪）
+const ICE = cvTex(4096, 1024, (g, w, h) => { let s2 = 3; const r2 = () => (s2 = (s2 * 16807) % 2147483647) / 2147483647;
+  const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#6fb0de'); gr.addColorStop(0.55, '#c3e2f3'); gr.addColorStop(0.62, '#e9f4f8'); gr.addColorStop(0.63, '#2b8aa6'); gr.addColorStop(1, '#1f6f8a'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+  const hz = h * 0.625;
+  for (let layer = 0; layer < 2; layer++) for (let x = -100; x < w; x += 300 + r2() * 260) { const pw = 380 + r2() * 420, ph = (layer ? 330 : 230) + r2() * 160, px = x + pw / 2, top = hz - ph;
+    const pts = [[x, hz]]; const nPk = 3 + (r2() * 3 | 0); for (let k = 1; k <= nPk; k++) pts.push([x + pw * k / (nPk + 1) + (r2() - 0.5) * 40, top + (k === Math.ceil(nPk / 2) ? 0 : 50 + r2() * 110)]); pts.push([x + pw, hz]);
+    g.fillStyle = layer ? '#8ea9be' : '#5f7f99'; g.globalAlpha = layer ? 0.55 : 1; g.beginPath(); pts.forEach(([a, b], i) => i ? g.lineTo(a, b) : g.moveTo(a, b)); g.fill();
+    g.save(); g.beginPath(); pts.forEach(([a, b], i) => i ? g.lineTo(a, b) : g.moveTo(a, b)); g.clip(); const sl = top + 70 + r2() * 60;
+    g.fillStyle = layer ? '#eef4f8' : '#ffffff'; g.beginPath(); g.moveTo(x - 10, top - 20); g.lineTo(x + pw + 10, top - 20); for (let xx = x + pw; xx >= x; xx -= 34) g.lineTo(xx, sl + (r2() - 0.3) * 60); g.fill();
+    g.fillStyle = 'rgba(120,150,175,.35)'; for (let k = 1; k < pts.length - 1; k++) { const [a2, b2] = pts[k]; g.beginPath(); g.moveTo(a2, b2); g.lineTo(a2 + 90, hz); g.lineTo(a2 + 200, hz); g.fill(); } g.restore(); g.globalAlpha = 1; }
+  for (let i = 0; i < 9; i++) { const x = r2() * w, bw = 80 + r2() * 160, bh = 60 + r2() * 120; g.fillStyle = '#7fd3e6'; g.beginPath(); g.moveTo(x, hz + 6); g.lineTo(x + bw * 0.15, hz - bh * 0.7); g.lineTo(x + bw * 0.35, hz - bh); g.lineTo(x + bw * 0.6, hz - bh * 0.6); g.lineTo(x + bw * 0.8, hz - bh * 0.85); g.lineTo(x + bw, hz + 6); g.fill();
+    g.fillStyle = '#3fa9c9'; g.beginPath(); g.moveTo(x + bw * 0.35, hz - bh); g.lineTo(x + bw * 0.6, hz - bh * 0.6); g.lineTo(x + bw * 0.55, hz + 6); g.lineTo(x + bw * 0.3, hz + 6); g.fill(); g.fillStyle = '#ffffff'; g.fillRect(x + bw * 0.12, hz - bh * 0.72, bw * 0.3, 6); }
+  g.fillStyle = 'rgba(255,255,255,.6)'; for (let i = 0; i < 60; i++) { g.beginPath(); g.ellipse(r2() * w, hz + 30 + r2() * 300, 20 + r2() * 50, 5 + r2() * 8, 0, 0, 7); g.fill(); } });
+ICE.wrapS = T.ClampToEdgeWrapping;
+S.background = new T.Color(0x86bde2);
+const backdrop = (w, h, x, y, z, ry = 0) => { const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ map: ICE, toneMapped: false })); m.position.set(x, y, z); m.rotation.y = ry; S.add(m); };
+// 角色
+const svgT = (inner, vb = '-480 -420 960 1000') => new Promise((ok) => { const im = new Image(); im.onload = () => { const c = document.createElement('canvas'); c.width = 1152; c.height = 1200; c.getContext('2d').drawImage(im, 0, 0, 1152, 1200); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; ok(t); };
+  im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="1152" height="1200" viewBox="${vb}">${inner}</svg>`); });
+const SQ = '-547 -560 1094 1140', shade = cvTex(64, 64, (g) => { const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(0,0,0,.45)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); });
+const CH = []; const actor = async (inner, sq, x, y, z, h) => { const t = await svgT(inner, sq ? SQ : undefined), s2 = sq ? 1.14 : 1;
+  const m = new T.Mesh(new T.PlaneGeometry(h * 0.96 * s2, h * s2), new T.MeshBasicMaterial({ map: t, transparent: true, alphaTest: 0.08, toneMapped: false })); m.position.set(x, y + h * (sq ? 0.35 : 0.28), z); S.add(m); CH.push(m);
+  const sh = new T.Mesh(new T.PlaneGeometry(h * 0.75, h * 0.3).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({ map: shade, transparent: true, depthWrite: false })); sh.position.set(x, y + 0.01, z); S.add(sh); return m; };
+const A7 = (o) => window.awaluz7({ x: 0, y: 0, s: 1, f: 6, fill: 0.6, lively: 1, ...o }), FM = (o) => window.aw7family({ x: 0, y: 0, s: 1, f: 6, fill: 0.6, lively: 1, ...o });
+const cam = new T.PerspectiveCamera(48, W / H, 0.05, 400); let hud = {};
+S.add(new T.HemisphereLight(0xfff4e6, 0x5a4a3a, 0.9));
+const lamp = (x, y, z, col = 0xffd8a0, I = 6, d = 9) => { const l = new T.PointLight(col, I, d, 1.6); l.position.set(x, y, z); S.add(l); return l; };
+
+if (view === 'corridor') {
+  // DECK 6 客房走道：左邊一排客房門、右邊是落地景觀窗（散步長廊）
+  const L = 46, Wd = 3.4, Ht = 2.9;
+  const carpet = cvTex(256, 256, (g, w, h) => { g.fillStyle = '#1f3d6b'; g.fillRect(0, 0, w, h); g.strokeStyle = '#d9b45a'; g.lineWidth = 6; for (let k = 0; k < 3; k++) { g.beginPath(); for (let x = 0; x <= w; x += 8) g.lineTo(x, 60 + k * 70 + Math.sin(x / w * Math.PI * 4) * 14); g.stroke(); }
+    g.fillStyle = '#c9415b'; g.fillRect(0, 0, 18, h); g.fillRect(w - 18, 0, 18, h); }, 1, L / 3);
+  add(new T.PlaneGeometry(Wd, L).rotateX(-Math.PI / 2), new T.MeshStandardMaterial({ map: carpet, roughness: 0.95 }), 0, 0, -L / 2 + 4);
+  add(new T.PlaneGeometry(Wd, L).rotateX(Math.PI / 2), M(0xf4ede1, { flatShading: false }), 0, Ht, -L / 2 + 4);
+  // 左牆＋門
+  add(new T.PlaneGeometry(L, Ht).rotateY(Math.PI / 2), M(0xf2e6d0, { flatShading: false }), -Wd / 2, Ht / 2, -L / 2 + 4);
+  box(0.05, 0.12, L, M(0xb98a5a), -Wd / 2 + 0.03, 0, -L / 2 + 4); box(0.05, 0.12, L, M(0xb98a5a), -Wd / 2 + 0.03, 1.05, -L / 2 + 4);
+  for (let i = 0; i < 12; i++) { const z = 2 - i * 3.6, n = 6012 + i * 2;
+    box(0.06, 2.15, 1.05, M(0x9a6a43, { roughness: 0.5 }), -Wd / 2 + 0.03, 0, z); add(new T.SphereGeometry(0.05, 8, 6), M(0xe6c068, { metalness: 0.8, roughness: 0.3 }), -Wd / 2 + 0.1, 1.05, z + 0.38);
+    const nt = cvTex(128, 64, (g) => { g.fillStyle = '#e6c068'; g.fillRect(0, 0, 128, 64); g.fillStyle = '#3a2a1a'; g.font = '900 40px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(n), 64, 34); });
+    const np = new T.Mesh(new T.PlaneGeometry(0.3, 0.15), new T.MeshBasicMaterial({ map: nt })); np.position.set(-Wd / 2 + 0.07, 1.65, z - 0.75); np.rotation.y = Math.PI / 2; S.add(np);
+    add(new T.CylinderGeometry(0.09, 0.12, 0.22, 8), M(0xfff0c0, { emissive: 0xffd890, emissiveIntensity: 1.2 }), -Wd / 2 + 0.12, 2.05, z - 1.7);
+    if (i < 6) lamp(-0.8, 2.3, z - 1.7, 0xffd8a0, 3, 6); }
+  // 右邊：落地窗＋窗框＋外面冰景
+  for (let i = 0; i < 14; i++) box(0.12, Ht, 0.14, M(0xffffff), Wd / 2, 0, 3 - i * 3.4);
+  box(0.12, 0.5, L, M(0xf4ede1), Wd / 2, 0, -L / 2 + 4); box(0.3, 0.06, L, M(0xb98a5a), Wd / 2 - 0.1, 0.92, -L / 2 + 4);
+  backdrop(140, 35, 40, 6, -20, -Math.PI / 2);
+  const sunL = new T.DirectionalLight(0xe8f4ff, 1.6); sunL.position.set(20, 8, -6); sunL.castShadow = true; Object.assign(sunL.shadow.camera, { left: -10, right: 10, top: 10, bottom: -10 }); S.add(sunL);
+  await actor(A7({ state: 'happy', pose: 'idle' }), false, 0.15, 0, -1.4, 1.0);
+  await actor(FM({ who: 'scallop', state: 'happy' }), false, -0.9, 0, -9.5, 0.55);
+  cam.position.set(0.55, 1.05, 1.6); cam.lookAt(-0.1, 0.95, -10);
+  hud = { deck: 6, place: '客房走道', placeEn: 'Cabin corridor', zh: '跟著小章魚，一步一拍往前走', en: 'Follow the little octopus, one step per beat' };
+} else if (view === 'casino') {
+  // DECK 7 賭場：拉霸機、輪盤、紙牌桌；籌碼都是貝殼（不出現錢）
+  S.background = new T.Color(0x1b0d18);
+  const carpet = cvTex(256, 256, (g, w, h) => { g.fillStyle = '#6a1530'; g.fillRect(0, 0, w, h); for (let k = 0; k < 40; k++) { g.fillStyle = ['#e6b84d', '#2a7a7a', '#a3264a'][k % 3]; g.beginPath(); g.arc(R() * w, R() * h, 6 + R() * 10, 0, 7); g.fill(); } }, 8, 8);
+  add(new T.PlaneGeometry(40, 40).rotateX(-Math.PI / 2), new T.MeshStandardMaterial({ map: carpet, roughness: 0.95 }), 0, 0, 0);
+  add(new T.PlaneGeometry(40, 40).rotateX(Math.PI / 2), M(0x2a1426), 0, 4.2, 0);
+  for (const [x, z, ry] of [[0, -9, 0], [-9, 0, Math.PI / 2], [9, 0, -Math.PI / 2]]) { const w2 = add(new T.PlaneGeometry(20, 4.2), M(0x3a1a30), x, 2.1, z); w2.rotation.y = ry; }
+  // 天花板金色吊燈
+  for (const [x, z] of [[-3, -3], [3, -3], [0, -6.5], [-5, -7], [5, -7]]) { const g2 = new T.Group(); g2.position.set(x, 3.6, z); S.add(g2); add(new T.CylinderGeometry(0.02, 0.02, 0.6), M(0xd4af37), 0, 0.3, 0, g2);
+    for (let k = 0; k < 8; k++) { const a = k / 8 * 6.28; add(new T.SphereGeometry(0.09, 8, 6), M(0xfff1c0, { emissive: 0xffd27a, emissiveIntensity: 2 }), Math.cos(a) * 0.45, -0.05, Math.sin(a) * 0.45, g2); }
+    add(new T.TorusGeometry(0.45, 0.03, 6, 24).rotateX(Math.PI / 2), M(0xd4af37, { metalness: 0.8, roughness: 0.3 }), 0, 0, 0, g2); lamp(x, 3.2, z, 0xffcf8a, 5, 8); }
+  // 霓虹招牌
+  const neon = cvTex(1024, 256, (g, w, h) => { g.fillStyle = '#1b0d18'; g.fillRect(0, 0, w, h); g.font = '900 150px "Avenir Next",sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.shadowColor = '#ff5fa2'; g.shadowBlur = 40; g.fillStyle = '#ffd1e6'; g.fillText('LUCKY SHELL', w / 2, h / 2 + 8); });
+  const nm = new T.Mesh(new T.PlaneGeometry(5.6, 1.4), new T.MeshBasicMaterial({ map: neon, toneMapped: false })); nm.position.set(0, 3.1, -8.95); S.add(nm);
+  // 拉霸機
+  const reel = (seed) => cvTex(256, 128, (g, w, h) => { g.fillStyle = '#fffaf0'; g.fillRect(0, 0, w, h); const sym = ['🐚', '⭐', '🐙', '🦀', '🐠']; g.font = '72px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; for (let k = 0; k < 3; k++) { g.fillText(seed < 0 ? '🐙' : sym[(seed + k * 2) % 5], w * (k + 0.5) / 3, h / 2 + 4); g.fillStyle = '#ddd'; if (k) g.fillRect(w * k / 3 - 2, 0, 4, h); } });
+  const slot = (x, z, ry, seed, col) => { const g2 = new T.Group(); g2.position.set(x, 0, z); g2.rotation.y = ry; S.add(g2);
+    box(1.0, 1.0, 0.8, M(col, { roughness: 0.4 }), 0, 0, 0, g2); box(1.0, 0.95, 0.55, M(col, { roughness: 0.4 }), 0, 1.0, -0.12, g2);
+    const sc = new T.Mesh(new T.PlaneGeometry(0.78, 0.4), new T.MeshBasicMaterial({ map: reel(seed), toneMapped: false })); sc.position.set(0, 1.45, 0.16); g2.add(sc);
+    const top = add(new T.CylinderGeometry(0.5, 0.5, 0.95, 16, 1, false, 0, Math.PI), M(0xfff1c0, { emissive: col, emissiveIntensity: 0.9 }), 0, 2.0, -0.12, g2); top.rotation.set(Math.PI / 2, 0, Math.PI / 2); top.scale.set(1, 1, 0.5);
+    add(new T.CylinderGeometry(0.03, 0.03, 0.6), M(0xcccccc, { metalness: 0.9, roughness: 0.2 }), 0.56, 1.5, 0.1, g2); add(new T.SphereGeometry(0.09, 10, 8), M(0xe0263a), 0.56, 1.82, 0.1, g2);
+    for (let k = 0; k < 3; k++) add(new T.CylinderGeometry(0.06, 0.06, 0.02, 12), M(0xffffff), -0.25 + k * 0.12, 1.0 + 0.012, 0.3, g2); return g2; };
+  [[-6.5, -6.2, 0.5, 0xd94a3a], [-5.3, -6.9, 0.35, 0x3a8ad9], [-4.1, -7.4, 0.2, 0xe0a830], [-2.9, -7.7, 0.08, 0x8b4ad9]].forEach(([x, z, ry, c], i) => slot(x, z, ry, i, c));
+  slot(-1.0, -4.4, 0.2, -1, 0xff5fa2);   // Awaluz7 這台轉出三隻章魚
+  // 輪盤桌
+  { const g2 = new T.Group(); g2.position.set(3.6, 0, -4.8); S.add(g2); add(new T.CylinderGeometry(1.6, 1.4, 0.9, 24), M(0x5a2a14), 0, 0.45, 0, g2); add(new T.CylinderGeometry(1.5, 1.5, 0.06, 24), M(0x1f7a4a), 0, 0.93, 0, g2);
+    const wh = cvTex(256, 256, (g) => { for (let k = 0; k < 18; k++) { g.fillStyle = k % 2 ? '#c0283a' : '#1a1a1a'; if (k === 0) g.fillStyle = '#1f9a5a'; g.beginPath(); g.moveTo(128, 128); g.arc(128, 128, 124, k / 18 * 6.28, (k + 1) / 18 * 6.28); g.fill(); } g.fillStyle = '#d4af37'; g.beginPath(); g.arc(128, 128, 50, 0, 7); g.fill(); });
+    const w2 = new T.Mesh(new T.CircleGeometry(0.75, 36).rotateX(-Math.PI / 2), new T.MeshStandardMaterial({ map: wh, roughness: 0.4 })); w2.position.set(0, 0.97, 0); g2.add(w2); add(new T.TorusGeometry(0.78, 0.06, 6, 30).rotateX(Math.PI / 2), M(0x7a4a24), 0, 0.98, 0, g2);
+    for (let k = 0; k < 9; k++) add(new T.CylinderGeometry(0.08, 0.08, 0.03 * (1 + k % 3), 12), M([0xffd2a8, 0xffffff, 0xff9ec4][k % 3]), -1.0 + (k % 3) * 0.2, 0.97, 0.5 + (k / 3 | 0) * 0.2, g2); }
+  await actor(FM({ who: 'calmar', state: 'happy' }), true, 3.6, 0, -6.6, 1.35);
+  await actor(FM({ who: 'sereno', state: 'happy' }), true, 5.1, 0, -4.0, 1.15);
+  await actor(A7({ state: 'happy', pose: 'jump' }), false, -0.95, 0, -3.55, 1.15);
+  // 貝殼噴出來
+  for (let k = 0; k < 14; k++) { const s = add(new T.SphereGeometry(0.07, 6, 4), M([0xffd2a8, 0xffffff, 0xff9ec4][k % 3]), -1.0 + rr(-0.5, 0.5), rr(1.6, 2.6), -4.1 + rr(-0.2, 0.3)); s.scale.y = 0.5; }
+  cam.position.set(1.4, 1.45, 2.2); cam.fov = 52; cam.updateProjectionMatrix(); cam.lookAt(1.0, 1.25, -5);
+  hud = { deck: 7, place: '幸運貝殼賭場', placeEn: 'Lucky Shell casino', zh: '吸氣，拉下拉桿｜吐氣，轉出三隻章魚！', en: 'Breathe in, pull — breathe out, three octopuses!' };
+} else if (view === 'restaurant') {
+  // DECK 9 景觀餐廳：整面落地窗看冰山、圓桌白桌巾、自助吧
+  
+  const floor = cvTex(256, 256, (g, w, h) => { for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) { g.fillStyle = (i + j) % 2 ? '#e9dcc4' : '#d6c3a2'; g.fillRect(i * 32, j * 32, 32, 32); } }, 10, 10);
+  add(new T.PlaneGeometry(30, 30).rotateX(-Math.PI / 2), new T.MeshStandardMaterial({ map: floor, roughness: 0.6 }), 0, 0, 0);
+  add(new T.PlaneGeometry(30, 30).rotateX(Math.PI / 2), M(0xf7f1e6, { flatShading: false }), 0, 3.6, 0);
+  backdrop(120, 30, 0, 5, -40);
+  for (let i = -6; i <= 6; i++) box(0.16, 3.6, 0.16, M(0xffffff), i * 2.4, 0, -7); box(30, 0.35, 0.3, M(0xffffff), 0, 0, -7); box(30, 0.3, 0.3, M(0xffffff), 0, 3.3, -7);
+  const sunL = new T.DirectionalLight(0xfff2dc, 2.2); sunL.position.set(-6, 9, -20); sunL.castShadow = true; Object.assign(sunL.shadow.camera, { left: -12, right: 12, top: 12, bottom: -12, far: 60 }); S.add(sunL);
+  const table = (x, z, r = 0.75) => { add(new T.CylinderGeometry(r, r, 0.05, 20), M(0xffffff, { flatShading: false }), x, 0.76, z); add(new T.CylinderGeometry(r + 0.02, r * 0.9, 0.3, 20, 1, true), M(0xf7f7f7, { side: T.DoubleSide }), x, 0.62, z); add(new T.CylinderGeometry(0.06, 0.25, 0.6, 8), M(0x8a6a4c), x, 0.3, z);
+    add(new T.CylinderGeometry(0.03, 0.04, 0.18, 8), M(0xbfe3f2, { transparent: true, opacity: 0.7 }), x + 0.2, 0.87, z - 0.1); add(new T.SphereGeometry(0.06, 8, 6), M(0xff6b8a), x - 0.15, 0.85, z + 0.1);
+    for (let k = 0; k < 3; k++) { const a = k / 3 * 6.28 + 0.5; const c = add(new T.BoxGeometry(0.42, 0.06, 0.42), M(0xb07a52), x + Math.cos(a) * (r + 0.35), 0.45, z + Math.sin(a) * (r + 0.35)); } };
+  table(-1.2, -5.3); table(2.4, -5.0); table(5.6, -5.4); table(-4.6, -5.0); table(3.8, -2.4); table(-3.5, -2.0);
+  // 熱湯＋蛋糕在 Awaluz7 桌上
+  add(new T.CylinderGeometry(0.16, 0.1, 0.1, 14), M(0xffffff), -1.0, 0.83, -4.95); add(new T.CircleGeometry(0.14, 14).rotateX(-Math.PI / 2), M(0xe6923a), -1.0, 0.885, -4.95);
+  for (let k = 0; k < 3; k++) { const st = add(new T.SphereGeometry(0.06 + k * 0.02, 6, 4), new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.45 - k * 0.1 }), -1.0 + Math.sin(k) * 0.04, 0.98 + k * 0.12, -4.95); }
+  // 自助吧
+  box(4.6, 0.9, 0.8, M(0x9a6a43), 7.6, 0, -1.2); box(4.8, 0.06, 0.95, M(0xf2f2f2), 7.6, 0.9, -1.2);
+  for (let k = 0; k < 5; k++) add(new T.SphereGeometry(0.2, 10, 6, 0, 6.29, 0, 1.6), M(0xd9dde0, { metalness: 0.8, roughness: 0.25 }), 5.9 + k * 0.85, 0.97, -1.2);
+  for (const [x, z] of [[-2, -3], [3, -3], [0, -1]]) { add(new T.SphereGeometry(0.35, 12, 8), M(0xfff5dc, { emissive: 0xffd890, emissiveIntensity: 0.8 }), x, 3.1, z); lamp(x, 2.8, z, 0xffdcae, 4, 7); }
+  await actor(A7({ state: 'happy', pose: 'sit' }), false, -2.15, 0.45, -4.85, 0.95);
+  await actor(FM({ who: 'aire', state: 'happy' }), true, -0.1, 0, -4.2, 1.05);
+  await actor(FM({ who: 'calmar', state: 'happy' }), true, 7.4, 0, -2.0, 1.35);
+  cam.position.set(-0.2, 1.3, 0.2); cam.lookAt(-1.4, 1.1, -5.5);
+  hud = { deck: 9, place: '冰河景觀餐廳', placeEn: 'Glacier view restaurant', zh: '吸氣，熱湯香｜吐氣，看冰山慢慢漂過', en: 'Breathe in the warm soup — breathe out, icebergs drift by' };
+}
+for (const m of CH) m.lookAt(cam.position.x, m.position.y, cam.position.z);
+rd.render(S, cam); window.cruiseHud(document.getElementById('ov').getContext('2d'), hud); window.done = true;
+</script></body></html>

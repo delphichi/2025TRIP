@@ -1,0 +1,292 @@
+{
+ "T": {
+  "B0": 5,
+  "BR": 10,
+  "NL": 5,
+  "NB": 2,
+  "TW": 105,
+  "RS": 105,
+  "CA": 109,
+  "TOTAL": 112.5
+ },
+ "phases": [
+  {
+   "k": 0,
+   "j": 0,
+   "io": 0,
+   "t0": 5,
+   "t1": 9,
+   "cap": "In 4 · Listen to the café",
+   "thanks": []
+  },
+  {
+   "k": 0,
+   "j": 0,
+   "io": 1,
+   "t0": 9,
+   "t1": 15,
+   "cap": "Out 6 · Thank the customer",
+   "thanks": [
+    "Thank you, customer"
+   ]
+  },
+  {
+   "k": 0,
+   "j": 1,
+   "io": 0,
+   "t0": 15,
+   "t1": 19,
+   "cap": "In 4 · Listen to the café",
+   "thanks": []
+  },
+  {
+   "k": 0,
+   "j": 1,
+   "io": 1,
+   "t0": 19,
+   "t1": 25,
+   "cap": "Out 6 · Thank the customer",
+   "thanks": [
+    "Thank you, customer"
+   ]
+  },
+  {
+   "k": 1,
+   "j": 0,
+   "io": 0,
+   "t0": 25,
+   "t1": 29,
+   "cap": "In 4 · Make a coffee with care",
+   "thanks": []
+  },
+  {
+   "k": 1,
+   "j": 0,
+   "io": 1,
+   "t0": 29,
+   "t1": 35,
+   "cap": "Out 6 · Thank it, hand it over",
+   "thanks": [
+    "Thank you, coffee"
+   ]
+  },
+  {
+   "k": 1,
+   "j": 1,
+   "io": 0,
+   "t0": 35,
+   "t1": 39,
+   "cap": "In 4 · Make a coffee with care",
+   "thanks": []
+  },
+  {
+   "k": 1,
+   "j": 1,
+   "io": 1,
+   "t0": 39,
+   "t1": 45,
+   "cap": "Out 6 · Thank it, hand it over",
+   "thanks": [
+    "Thank you, coffee"
+   ]
+  },
+  {
+   "k": 2,
+   "j": 0,
+   "io": 0,
+   "t0": 45,
+   "t1": 49,
+   "cap": "In 4 · See the rush",
+   "thanks": []
+  },
+  {
+   "k": 2,
+   "j": 0,
+   "io": 1,
+   "t0": 49,
+   "t1": 55,
+   "cap": "Out 6 · Thank the rush",
+   "thanks": [
+    "Thank you, rush"
+   ]
+  },
+  {
+   "k": 2,
+   "j": 1,
+   "io": 0,
+   "t0": 55,
+   "t1": 59,
+   "cap": "In 4 · See the quiet",
+   "thanks": []
+  },
+  {
+   "k": 2,
+   "j": 1,
+   "io": 1,
+   "t0": 59,
+   "t1": 65,
+   "cap": "Out 6 · Thank the quiet",
+   "thanks": [
+    "Thank you, quiet"
+   ]
+  },
+  {
+   "k": 3,
+   "j": 0,
+   "io": 0,
+   "t0": 65,
+   "t1": 69,
+   "cap": "In 4 · Wipe the counter",
+   "thanks": []
+  },
+  {
+   "k": 3,
+   "j": 0,
+   "io": 1,
+   "t0": 69,
+   "t1": 75,
+   "cap": "Out 6 · Thank every partner",
+   "thanks": [
+    "Thank you, partners"
+   ]
+  },
+  {
+   "k": 3,
+   "j": 1,
+   "io": 0,
+   "t0": 75,
+   "t1": 79,
+   "cap": "In 4 · Prep for tomorrow",
+   "thanks": []
+  },
+  {
+   "k": 3,
+   "j": 1,
+   "io": 1,
+   "t0": 79,
+   "t1": 85,
+   "cap": "Out 6 · Thank every partner",
+   "thanks": [
+    "Thank you, partners"
+   ]
+  },
+  {
+   "k": 4,
+   "j": 0,
+   "io": 0,
+   "t0": 85,
+   "t1": 89,
+   "cap": "In 4 · Sip some water",
+   "thanks": []
+  },
+  {
+   "k": 4,
+   "j": 0,
+   "io": 1,
+   "t0": 89,
+   "t1": 95,
+   "cap": "Out 6 · Thank yourself",
+   "thanks": [
+    "Thank you, me"
+   ]
+  },
+  {
+   "k": 4,
+   "j": 1,
+   "io": 0,
+   "t0": 95,
+   "t1": 99,
+   "cap": "In 4 · Flip the sign",
+   "thanks": []
+  },
+  {
+   "k": 4,
+   "j": 1,
+   "io": 1,
+   "t0": 99,
+   "t1": 105,
+   "cap": "Out 6 · Thank it all, and how it came together",
+   "thanks": [
+    "Thank you, everything",
+    "Thank you, how it all came together"
+   ]
+  }
+ ],
+ "bell": [
+  5.3,
+  15.3,
+  35.4,
+  45.3
+ ],
+ "grinder": [
+  6.2,
+  16.2
+ ],
+ "chat": [
+  7,
+  17
+ ],
+ "lights": 9,
+ "steam": [
+  25.5,
+  35.5
+ ],
+ "cupLand": [
+  31.5,
+  41.5
+ ],
+ "rushCups": [
+  45.3,
+  45.8,
+  46.3,
+  46.8,
+  47.3
+ ],
+ "tickets": [
+  45.5,
+  46.1,
+  46.7,
+  47.3
+ ],
+ "leave": 55.5,
+ "wipe": [
+  65.2,
+  69
+ ],
+ "box": [
+  75.5,
+  76.5
+ ],
+ "section": [
+  69,
+  79
+ ],
+ "sip": 86.6,
+ "flip": 96,
+ "sunset": 99,
+ "cards": [
+  11.2,
+  21.2,
+  31.2,
+  41.2,
+  51.2,
+  61.2,
+  71.2,
+  81.2,
+  91.2,
+  101.2
+ ],
+ "thanks": [
+  9.8,
+  19.8,
+  29.8,
+  39.8,
+  49.8,
+  59.8,
+  69.8,
+  79.8,
+  89.8,
+  99.8,
+  101.2
+ ]
+}

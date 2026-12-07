@@ -1,0 +1,306 @@
+{
+  "id": "skate03",
+  "series": {
+    "zh": "呼吸滑板",
+    "en": "Breathing Skate",
+    "es": "Skate respirando"
+  },
+  "ep": 3,
+  "name": {
+    "zh": "碗池擺盪 Rio",
+    "en": "Rio Bowl Swing",
+    "es": "Bowl en Río"
+  },
+  "tech": "box-4-4-4-4",
+  "voices": {
+    "zh": {
+      "sys": "a71c7dc48a9f4dc3b69df54f63769d63",
+      "awa": "e855dc04a51f48549b484e41c4d4d4cc"
+    },
+    "en": {
+      "sys": "say:Daniel",
+      "awa": "a325095a7cc049cebf39b1de9464fc73"
+    }
+  },
+  "versions": {
+    "long": {
+      "w": 1920,
+      "h": 1080,
+      "intro": 15,
+      "end": 9,
+      "steps": [
+        [
+          "in",
+          4
+        ],
+        [
+          "hold",
+          4
+        ],
+        [
+          "out",
+          4
+        ],
+        [
+          "hold",
+          4
+        ]
+      ],
+      "rounds": 10,
+      "note": "方塊呼吸；台詞全用 at 絕對秒；時間軸在 skate03course.ts"
+    }
+  },
+  "banners": [],
+  "labels": {},
+  "lines": [
+    {
+      "v": "long",
+      "id": "o1",
+      "who": "awa",
+      "at": 0.8,
+      "zh": "里約！今天滑碗池！",
+      "en": "Rio de Janeiro! Today: the bowl!",
+      "es": "¡Río de Janeiro! ¡Hoy toca el bowl!",
+      "tag": "[excited] ",
+      "zh_say": "里約！今天滑碗池！"
+    },
+    {
+      "v": "long",
+      "id": "o2",
+      "who": "sys",
+      "at": 4.3,
+      "zh": "方塊呼吸，四拍一樣長：平台吸氣，站上邊緣停，衝下去吐氣，到對面再停。",
+      "en": "Box breathing. Four equal beats. Breathe in on the deck, hold on the edge, breathe out as you drop, hold on the far side.",
+      "es": "Respiración cuadrada. Cuatro tiempos iguales. Inhala arriba, aguanta en el borde, exhala al bajar, aguanta al otro lado.",
+      "tag": "[calm] "
+    },
+    {
+      "v": "long",
+      "id": "o3",
+      "who": "awa",
+      "at": 12.0,
+      "zh": "像畫一個方塊，一邊四秒。",
+      "en": "Draw a box. Four a side.",
+      "es": "Como dibujar un cuadrado. Cuatro segundos por lado.",
+      "tag": "[soft] ",
+      "zh_say": "像畫一個方塊，一邊四秒。"
+    },
+    {
+      "v": "long",
+      "id": "a1i",
+      "who": "sys",
+      "at": 15.15,
+      "zh": "吸氣 4 秒。",
+      "en": "Breathe in, four.",
+      "es": "Inhala, cuatro.",
+      "tag": "[calm] ",
+      "zh_say": "吸氣四秒。"
+    },
+    {
+      "v": "long",
+      "id": "a1h",
+      "who": "sys",
+      "at": 19.15,
+      "zh": "站上邊緣，停 4 秒。",
+      "en": "On the edge. Hold, four.",
+      "es": "En el borde. Aguanta, cuatro.",
+      "tag": "[calm] ",
+      "zh_say": "站上邊緣，停四秒。"
+    },
+    {
+      "v": "long",
+      "id": "a1o",
+      "who": "sys",
+      "at": 23.15,
+      "zh": "衝下去，吐氣 4 秒。",
+      "en": "Drop in. Breathe out, four.",
+      "es": "Baja. Exhala, cuatro.",
+      "tag": "[calm] ",
+      "zh_say": "衝下去，吐氣四秒。"
+    },
+    {
+      "v": "long",
+      "id": "a1h2",
+      "who": "sys",
+      "at": 27.15,
+      "zh": "到對面，停住。",
+      "en": "Far side. Hold.",
+      "es": "Al otro lado. Aguanta.",
+      "tag": "[calm] "
+    },
+    {
+      "v": "long",
+      "id": "a2i",
+      "who": "awa",
+      "at": 31.15,
+      "zh": "這個碗好深！",
+      "en": "This bowl is so deep!",
+      "es": "¡Este bowl es muy hondo!",
+      "tag": "[excited] "
+    },
+    {
+      "v": "long",
+      "id": "a2h",
+      "who": "sys",
+      "at": 35.15,
+      "zh": "停住……板子卡在邊緣。",
+      "en": "Hold… tail on the edge.",
+      "es": "Aguanta… la cola en el borde.",
+      "tag": "[calm] "
+    },
+    {
+      "v": "long",
+      "id": "a2o",
+      "who": "awa",
+      "at": 39.15,
+      "zh": "擺過去了！",
+      "en": "Here I go!",
+      "es": "¡Allá voy!",
+      "tag": "[excited] "
+    },
+    {
+      "v": "long",
+      "id": "a3o",
+      "who": "sys",
+      "at": 55.15,
+      "zh": "吐氣，讓身體跟著擺。",
+      "en": "Breathe out. Let your body swing.",
+      "es": "Exhala. Deja que tu cuerpo se balancee.",
+      "tag": "[calm] "
+    },
+    {
+      "v": "long",
+      "id": "b1i",
+      "who": "sys",
+      "at": 79.15,
+      "zh": "第二段，金色午後。一樣四拍。",
+      "en": "Stage two. Golden afternoon. Same four beats.",
+      "es": "Tarde dorada. Los mismos cuatro tiempos. Ya lo tienes.",
+      "tag": "[calm] ",
+      "zh_say": "第二段，金色午後。一樣四拍。"
+    },
+    {
+      "v": "long",
+      "id": "b1h",
+      "who": "awa",
+      "at": 83.15,
+      "zh": "停在邊緣，好穩……",
+      "en": "Steady on the edge…",
+      "es": "Firme en el borde…",
+      "tag": "[soft] "
+    },
+    {
+      "v": "long",
+      "id": "b2h2",
+      "who": "sys",
+      "at": 107.15,
+      "zh": "停氣時，肩膀放鬆。",
+      "en": "While you hold, drop your shoulders.",
+      "es": "Mientras aguantas, relaja los hombros.",
+      "tag": "[calm] "
+    },
+    {
+      "v": "long",
+      "id": "b3o",
+      "who": "awa",
+      "at": 119.15,
+      "zh": "吸、停、吐、停……越來越順。",
+      "en": "In, hold, out, hold… smoother every time.",
+      "es": "Inhala, aguanta, exhala, aguanta… cada vez mejor.",
+      "tag": "[soft] "
+    },
+    {
+      "v": "long",
+      "id": "c1i",
+      "who": "sys",
+      "at": 127.15,
+      "zh": "最後三個方塊，麵包山夕陽。",
+      "en": "Last three boxes. Sunset over Sugarloaf.",
+      "es": "Últimos tres cuadrados. Atardecer en el Pan de Azúcar.",
+      "tag": "[calm] ",
+      "zh_say": "最後三個方塊，麵包山夕陽。"
+    },
+    {
+      "v": "long",
+      "id": "c1h",
+      "who": "awa",
+      "at": 131.15,
+      "zh": "看！山上的纜車往上爬了！",
+      "en": "Look! The cable car is climbing!",
+      "es": "¡Mira! ¡El teleférico sube!",
+      "tag": "[excited] "
+    },
+    {
+      "v": "long",
+      "id": "c1h2",
+      "who": "sys",
+      "at": 139.15,
+      "zh": "不舒服就跳過停氣，照常呼吸。",
+      "en": "If holding feels hard, skip it. Just breathe.",
+      "es": "Si aguantar cuesta, sáltalo. Solo respira.",
+      "tag": "[calm] "
+    },
+    {
+      "v": "long",
+      "id": "c2o",
+      "who": "awa",
+      "at": 151.15,
+      "zh": "心跳慢下來了……",
+      "en": "My heart is slowing down…",
+      "es": "Mi corazón va más lento…",
+      "tag": "[soft] "
+    },
+    {
+      "v": "long",
+      "id": "c3i",
+      "who": "sys",
+      "at": 159.15,
+      "zh": "最後一個方塊。",
+      "en": "Last box.",
+      "es": "Último cuadrado.",
+      "tag": "[calm] "
+    },
+    {
+      "v": "long",
+      "id": "c3o",
+      "who": "awa",
+      "at": 167.15,
+      "zh": "全部吐完……",
+      "en": "All the way out…",
+      "es": "Suéltalo todo…",
+      "tag": "[soft] "
+    },
+    {
+      "v": "long",
+      "id": "e1",
+      "who": "sys",
+      "at": 175.3,
+      "zh": "10 個方塊，完成。",
+      "en": "Ten boxes. Complete.",
+      "es": "Diez cuadrados. Completado.",
+      "tag": "[calm] ",
+      "zh_say": "十個方塊，完成。"
+    },
+    {
+      "v": "long",
+      "id": "e2",
+      "who": "awa",
+      "at": 178.0,
+      "zh": "節奏呼吸，放鬆情緒！下個月見！",
+      "en": "Breathe in rhythm, relax your mind! See you next month!",
+      "es": "¡Respira con ritmo, relaja la mente! ¡Nos vemos el próximo mes!",
+      "tag": "[excited] "
+    }
+  ],
+  "meta": {},
+  "titles": {
+    "en": "Box Breathing Exercise 4-4-4-4 for Anxiety 🛹 Skate a Bowl in Rio with a Tiny Octopus",
+    "zh": "3 分鐘方塊呼吸 4-4-4-4｜緩解焦慮 🛹 跟小章魚在里約熱內盧滑碗池 · 呼吸電玩 FeelFul",
+    "es": "Respiración cuadrada 4-4-4-4 para la ansiedad 🛹 Skate en un bowl de Río con un pulpito · FeelFul"
+  },
+  "desc": {
+    "zh": "🫁 這是教「方塊呼吸」的電玩影片。方塊呼吸＝吸 4、停 4、吐 4、停 4，四邊一樣長，常用來穩住焦慮和緊張。\n\n小章魚 Awaluz7 在里約熱內盧的海邊碗池來回擺盪：平台上吸氣 → 站上碗池邊緣停住 → 衝下碗池吐氣 → 停在對面邊緣。右上角的小點會沿著方塊走，跟著它就對了。\n\n0:00 開場：方塊呼吸四步\n0:15 第 1 段 晨光碗池\n1:19 第 2 段 金色午後\n2:07 第 3 段 麵包山夕陽\n2:55 10 個方塊完成\n\n⚠ 停氣時不舒服就跳過，照常呼吸就好。\n※ 本影片幫助放鬆，不是醫療。\n\n👉 訂閱 FeelFul，深呼吸，用遊戲學習：https://www.youtube.com/@FeelFul?sub_confirmation=1\n\n#方塊呼吸 #呼吸練習 #焦慮 #滑板 #里約熱內盧 #FeelFul",
+    "en": "🫁 A box breathing exercise you play like a video game. Box breathing = inhale 4, hold 4, exhale 4, hold 4 — four equal sides, a classic way to calm anxiety and nerves.\n\nAwaluz7 the tiny octopus swings through a skate bowl by the beach in Rio de Janeiro: inhale on the deck → hold on the edge → exhale as you drop in → hold on the far edge. Follow the dot around the box in the top-right corner.\n\n0:00 Intro: the four steps of box breathing\n0:15 Stage 1 Morning Bowl\n1:19 Stage 2 Golden Afternoon\n2:07 Stage 3 Sugarloaf Sunset\n2:55 10 boxes complete\n\n⚠ If holding feels uncomfortable, skip it and breathe normally.\n※ For relaxation only, not medical advice.\n\n👉 Subscribe to FeelFul — breathe deep, learn through play: https://www.youtube.com/@FeelFul?sub_confirmation=1\n\n#boxbreathing #breathingexercise #anxietyrelief #skateboarding #RioDeJaneiro #FeelFul",
+    "es": "🫁 Respiración cuadrada que se juega como un videojuego: inhala 4, retén 4, exhala 4, retén 4. Cuatro lados iguales, un método clásico para calmar la ansiedad.\n\nEl pulpito Awaluz7 se balancea en un bowl junto al mar en Río de Janeiro: inhala arriba → retén en el borde → exhala al bajar → retén en el borde de enfrente. Sigue el punto que recorre el cuadrado arriba a la derecha.\n\n0:00 Intro: los cuatro pasos\n0:15 Etapa 1 Bowl de la mañana\n1:19 Etapa 2 Tarde dorada\n2:07 Etapa 3 Atardecer en el Pan de Azúcar\n2:55 10 cuadrados completos\n\n⚠ Si retener te incomoda, sáltalo y respira normal.\n※ Solo para relajarse, no es consejo médico.\n\n👉 Suscríbete a FeelFul: https://www.youtube.com/@FeelFul?sub_confirmation=1\n\n#respiracioncuadrada #respiracion #ansiedad #skate #RioDeJaneiro #FeelFul"
+  }
+}

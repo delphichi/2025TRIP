@@ -1,0 +1,44 @@
+1
+00:00:00,800 --> 00:00:02,430
+CHECKPOINT REACHED!
+
+2
+00:00:03,200 --> 00:00:07,190
+How much HP is left? I think I'm down to one feather...
+
+3
+00:00:07,600 --> 00:00:11,650
+Mission complete. Entering safe zone.
+
+4
+00:00:11,400 --> 00:00:13,770
+It stopped chasing? So I can rest now?
+
+5
+00:00:13,500 --> 00:00:16,820
+Yes. There's no countdown here.
+
+6
+00:00:40,600 --> 00:00:43,440
+So heroes can hit pause too?
+
+7
+00:00:43,200 --> 00:00:47,120
+Of course. Rest up, then start the next round.
+
+8
+00:00:46,900 --> 00:00:48,300
+GAME SAVED
+
+9
+00:00:47,400 --> 00:00:54,900
+Breathe deep, learn through play | Come back and save here anytime.
+
+10
+00:00:55,300 --> 00:00:57,600
+🎁 SECRET ENDING unlocked
+
+11
+00:00:57,600 --> 00:01:00,000
+...wanna play together?
+

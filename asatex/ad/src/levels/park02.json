@@ -1,0 +1,739 @@
+{
+ "id": "park02",
+ "series": {
+  "zh": "章魚樂園",
+  "en": "Octopus Park",
+  "es": "Parque Pulpo"
+ },
+ "ep": 2,
+ "name": {
+  "zh": "摩天輪",
+  "en": "Ferris Wheel",
+  "es": "Noria"
+ },
+ "tech": "55",
+ "voices": {
+  "zh": {
+   "sys": "a71c7dc48a9f4dc3b69df54f63769d63",
+   "awa": "e855dc04a51f48549b484e41c4d4d4cc"
+  },
+  "en": {
+   "sys": "say:Daniel",
+   "awa": "a325095a7cc049cebf39b1de9464fc73"
+  }
+ },
+ "versions": {
+  "long": {
+   "w": 1920,
+   "h": 1080,
+   "intro": 165,
+   "end": 81,
+   "steps": [
+    [
+     "in",
+     5
+    ],
+    [
+     "out",
+     5
+    ]
+   ],
+   "rounds": 24,
+   "trips": [
+    165,
+    275,
+    385
+   ],
+   "rest": 30,
+   "total": 546,
+   "note": "共振 5-5；三趟各 8 口（165/275/385 起），趟間休息 30 秒；台詞 at 絕對秒；大綱 park/park02-大綱.md；背景音樂 park/park_music.py"
+  }
+ },
+ "banners": [],
+ "labels": {},
+ "meta": {},
+ "lines": [
+  {
+   "v": "long",
+   "id": "o1",
+   "who": "awa",
+   "at": 14.5,
+   "zh": "腦袋一直轉圈圈，停不下來？",
+   "en": "Your mind keeps spinning in circles and won't stop?",
+   "es": "¿Tu mente da vueltas y vueltas y no para?",
+   "tag": "[soft] ",
+   "sec": "開場"
+  },
+  {
+   "v": "long",
+   "id": "o2",
+   "who": "awa",
+   "at": 19.6,
+   "zh": "那我們去坐一個，本來就在轉圈的。",
+   "en": "Then let's ride something that's supposed to spin.",
+   "es": "Entonces subamos a algo que gira de verdad.",
+   "tag": "[excited] ",
+   "sec": "開場"
+  },
+  {
+   "v": "long",
+   "id": "w1",
+   "who": "awa",
+   "at": 31.0,
+   "zh": "昨天的雲霄飛車，蓋章了！",
+   "en": "Yesterday's roller coaster: stamped!",
+   "es": "¡La montaña rusa de ayer: sellada!",
+   "tag": "[excited] ",
+   "sec": "走進園區"
+  },
+  {
+   "v": "long",
+   "id": "w2",
+   "who": "sys",
+   "at": 39.0,
+   "zh": "任務：把 24 個念頭，送上夜空。",
+   "en": "Mission: send 24 thoughts up into the night sky.",
+   "es": "Misión: envía 24 pensamientos al cielo nocturno.",
+   "tag": "[calm] ",
+   "sec": "走進園區",
+   "zh_say": "任務：把 二十四 個念頭，送上夜空。"
+  },
+  {
+   "v": "long",
+   "id": "w3",
+   "who": "sys",
+   "at": 45.5,
+   "zh": "你在這裡。",
+   "en": "You are here.",
+   "es": "Estás aquí.",
+   "tag": "[calm] ",
+   "sec": "走進園區"
+  },
+  {
+   "v": "long",
+   "id": "w4",
+   "who": "awa",
+   "at": 52.0,
+   "zh": "這些泡泡，跟了我一整天。",
+   "en": "These bubbles have followed me all day.",
+   "es": "Estas burbujas me siguen todo el día.",
+   "tag": "[soft] ",
+   "sec": "走進園區"
+  },
+  {
+   "v": "long",
+   "id": "w5",
+   "who": "awa",
+   "at": 58.5,
+   "zh": "明天的報告、那句話是不是說錯了、信還沒回……",
+   "en": "Tomorrow's report. Did I say the wrong thing? That email I never answered...",
+   "es": "El informe de mañana. ¿Dije algo mal? Ese correo sin responder...",
+   "tag": "[soft] ",
+   "sec": "走進園區"
+  },
+  {
+   "v": "long",
+   "id": "w6",
+   "who": "awa",
+   "at": 74.0,
+   "zh": "就是它！摩天輪！",
+   "en": "There it is! The Ferris wheel!",
+   "es": "¡Ahí está! ¡La noria!",
+   "tag": "[excited] ",
+   "sec": "走進園區"
+  },
+  {
+   "v": "long",
+   "id": "r1",
+   "who": "awa",
+   "at": 91.0,
+   "zh": "我知道，叫它們停下來就好！",
+   "en": "I know. I'll just tell them to stop!",
+   "es": "¡Ya sé! ¡Les digo que paren y listo!",
+   "tag": "[excited] ",
+   "sec": "第一次亂坐"
+  },
+  {
+   "v": "long",
+   "id": "r2",
+   "who": "awa",
+   "at": 96.5,
+   "zh": "停！不要想！",
+   "en": "Stop! Don't think!",
+   "es": "¡Alto! ¡No pienses!",
+   "tag": "[shouting] ",
+   "sec": "第一次亂坐"
+  },
+  {
+   "v": "long",
+   "id": "r3",
+   "who": "awa",
+   "at": 101.5,
+   "zh": "停——！不准想！",
+   "en": "STOP! No thinking!",
+   "es": "¡ALTO! ¡Prohibido pensar!",
+   "tag": "[shouting] ",
+   "sec": "第一次亂坐"
+  },
+  {
+   "v": "long",
+   "id": "r4",
+   "who": "sys",
+   "at": 107.0,
+   "zh": "念頭加 3。轉速：變快。",
+   "en": "Thoughts: plus three. Spin speed: rising.",
+   "es": "Pensamientos: más tres. Velocidad: subiendo.",
+   "tag": "[calm] ",
+   "sec": "第一次亂坐"
+  },
+  {
+   "v": "long",
+   "id": "r5",
+   "who": "awa",
+   "at": 113.5,
+   "zh": "怎麼越來越多……",
+   "en": "Why are there more and more...",
+   "es": "¿Por qué hay cada vez más...?",
+   "tag": "[soft] ",
+   "sec": "第一次亂坐"
+  },
+  {
+   "v": "long",
+   "id": "r6",
+   "who": "awa",
+   "at": 119.5,
+   "zh": "看得出來，我哪裡做錯了嗎？",
+   "en": "Can you tell what I did wrong?",
+   "es": "¿Ves qué hice mal?",
+   "tag": "[soft] ",
+   "sec": "第一次亂坐"
+  },
+  {
+   "v": "long",
+   "id": "r7",
+   "who": "awa",
+   "at": 126.5,
+   "zh": "我越叫它停，它轉得越快。",
+   "en": "The more I tell them to stop, the faster they spin.",
+   "es": "Cuanto más les digo que paren, más rápido giran.",
+   "tag": "[soft] ",
+   "sec": "第一次亂坐"
+  },
+  {
+   "v": "long",
+   "id": "l1",
+   "who": "sys",
+   "at": 135.5,
+   "zh": "共振呼吸 5-5：光往上爬，吸氣 5 秒；光往下走，吐氣 5 秒。",
+   "en": "Resonance breathing, five-five. As the light climbs, breathe in for five. As it comes down, breathe out for five.",
+   "es": "Respiración de resonancia, cinco-cinco. Cuando la luz sube, inhala cinco. Cuando baja, exhala cinco.",
+   "tag": "[calm] ",
+   "sec": "學 5-5",
+   "zh_say": "共振呼吸 五五：光往上爬，吸氣 五 秒；光往下走，吐氣 五 秒。"
+  },
+  {
+   "v": "long",
+   "id": "l2",
+   "who": "awa",
+   "at": 147.5,
+   "zh": "不用憋氣，吸完就吐，像盪鞦韆。",
+   "en": "No holding. In, then out, like a swing.",
+   "es": "Sin aguantar. Inhala y exhala, como en un columpio.",
+   "tag": "[soft] ",
+   "sec": "學 5-5",
+   "zh_say": "不用憋氣，吸完就吐，像蕩邱千。"
+  },
+  {
+   "v": "long",
+   "id": "l3",
+   "who": "awa",
+   "at": 152.5,
+   "zh": "不用叫念頭停，跟著摩天輪的速度就好。",
+   "en": "You don't have to stop the thoughts. Just match the wheel's pace.",
+   "es": "No hay que parar los pensamientos. Solo sigue el ritmo de la noria.",
+   "tag": "[soft] ",
+   "sec": "學 5-5"
+  },
+  {
+   "v": "long",
+   "id": "l4",
+   "who": "sys",
+   "at": 159.0,
+   "zh": "頭暈就自然呼吸。第一趟，出發。",
+   "en": "Feeling dizzy? Breathe normally. Ride one, here we go.",
+   "es": "¿Mareo? Respira normal. Primera vuelta, vamos.",
+   "tag": "[calm] ",
+   "sec": "學 5-5"
+  },
+  {
+   "v": "long",
+   "id": "b1i",
+   "who": "sys",
+   "at": 165.15,
+   "zh": "光往上，吸氣 5 秒。",
+   "en": "Light goes up. Breathe in, five.",
+   "es": "La luz sube. Inhala, cinco.",
+   "tag": "[calm] ",
+   "sec": "第一趟",
+   "zh_say": "光往上，吸氣 五 秒。"
+  },
+  {
+   "v": "long",
+   "id": "b1o",
+   "who": "sys",
+   "at": 170.15,
+   "zh": "光往下，吐氣 5 秒。",
+   "en": "Light comes down. Breathe out, five.",
+   "es": "La luz baja. Exhala, cinco.",
+   "tag": "[calm] ",
+   "sec": "第一趟",
+   "zh_say": "光往下，吐氣 五 秒。"
+  },
+  {
+   "v": "long",
+   "id": "b2i",
+   "who": "sys",
+   "at": 175.15,
+   "zh": "光往上，吸氣 5 秒。",
+   "en": "Light goes up. Breathe in, five.",
+   "es": "La luz sube. Inhala, cinco.",
+   "tag": "[calm] ",
+   "sec": "第一趟",
+   "zh_say": "光往上，吸氣 五 秒。"
+  },
+  {
+   "v": "long",
+   "id": "b2o",
+   "who": "sys",
+   "at": 180.15,
+   "zh": "光往下，吐氣 5 秒。",
+   "en": "Light comes down. Breathe out, five.",
+   "es": "La luz baja. Exhala, cinco.",
+   "tag": "[calm] ",
+   "sec": "第一趟",
+   "zh_say": "光往下，吐氣 五 秒。"
+  },
+  {
+   "v": "long",
+   "id": "b3i",
+   "who": "sys",
+   "at": 185.15,
+   "zh": "吸——",
+   "en": "Breathe in.",
+   "es": "Inhala.",
+   "tag": "[calm] ",
+   "sec": "第一趟"
+  },
+  {
+   "v": "long",
+   "id": "b3o",
+   "who": "sys",
+   "at": 190.15,
+   "zh": "吐——",
+   "en": "Breathe out.",
+   "es": "Exhala.",
+   "tag": "[calm] ",
+   "sec": "第一趟"
+  },
+  {
+   "v": "long",
+   "id": "c1",
+   "who": "awa",
+   "at": 191.3,
+   "zh": "你看，念頭變成星星了。",
+   "en": "Look, the thought turned into a star.",
+   "es": "Mira, el pensamiento se volvió estrella.",
+   "tag": "[soft] ",
+   "sec": "第一趟"
+  },
+  {
+   "v": "long",
+   "id": "b4i",
+   "who": "sys",
+   "at": 195.15,
+   "zh": "吸——",
+   "en": "Breathe in.",
+   "es": "Inhala.",
+   "tag": "[calm] ",
+   "sec": "第一趟"
+  },
+  {
+   "v": "long",
+   "id": "b4o",
+   "who": "sys",
+   "at": 200.15,
+   "zh": "吐——",
+   "en": "Breathe out.",
+   "es": "Exhala.",
+   "tag": "[calm] ",
+   "sec": "第一趟"
+  },
+  {
+   "v": "long",
+   "id": "c2",
+   "who": "awa",
+   "at": 222.0,
+   "zh": "黃昏的風，好舒服。",
+   "en": "The evening breeze feels so nice.",
+   "es": "Qué rica la brisa de la tarde.",
+   "tag": "[soft] ",
+   "sec": "第一趟"
+  },
+  {
+   "v": "long",
+   "id": "c3",
+   "who": "sys",
+   "at": 245.3,
+   "zh": "第一趟完成，8 顆星。",
+   "en": "Ride one done. Eight stars.",
+   "es": "Primera vuelta lista. Ocho estrellas.",
+   "tag": "[calm] ",
+   "sec": "休息",
+   "zh_say": "第一趟完成，八 顆星。"
+  },
+  {
+   "v": "long",
+   "id": "c4",
+   "who": "awa",
+   "at": 253.0,
+   "zh": "休息一下，正常呼吸就好。",
+   "en": "Take a break. Breathe normally.",
+   "es": "Descansa. Respira normal.",
+   "tag": "[soft] ",
+   "sec": "休息"
+  },
+  {
+   "v": "long",
+   "id": "d1",
+   "who": "sys",
+   "at": 275.15,
+   "zh": "第二趟，吸氣——",
+   "en": "Ride two. Breathe in.",
+   "es": "Segunda vuelta. Inhala.",
+   "tag": "[calm] ",
+   "sec": "第二趟"
+  },
+  {
+   "v": "long",
+   "id": "d2",
+   "who": "sys",
+   "at": 280.15,
+   "zh": "吐氣——",
+   "en": "Breathe out.",
+   "es": "Exhala.",
+   "tag": "[calm] ",
+   "sec": "第二趟"
+  },
+  {
+   "v": "long",
+   "id": "d3",
+   "who": "awa",
+   "at": 295.4,
+   "zh": "咦？停了？卡在最上面？",
+   "en": "Huh? It stopped? Stuck at the top?",
+   "es": "¿Eh? ¿Se paró? ¿Atascada arriba?",
+   "tag": "[surprised] ",
+   "sec": "第二趟・反轉"
+  },
+  {
+   "v": "long",
+   "id": "d4",
+   "who": "awa",
+   "at": 300.5,
+   "zh": "萬一……明天搞砸了怎麼辦……",
+   "en": "What if... I mess up tomorrow...",
+   "es": "¿Y si... mañana lo arruino...?",
+   "tag": "[anxious] ",
+   "sec": "第二趟・反轉"
+  },
+  {
+   "v": "long",
+   "id": "d5",
+   "who": "sys",
+   "at": 305.2,
+   "zh": "摩天輪停了，呼吸不用停。",
+   "en": "The wheel stopped. Your breathing doesn't have to.",
+   "es": "La noria se detuvo. Tu respiración, no.",
+   "tag": "[calm] ",
+   "sec": "第二趟・反轉"
+  },
+  {
+   "v": "long",
+   "id": "d6",
+   "who": "sys",
+   "at": 310.2,
+   "zh": "跟著光，吐氣 5 秒。",
+   "en": "Follow the light. Breathe out, five.",
+   "es": "Sigue la luz. Exhala, cinco.",
+   "tag": "[calm] ",
+   "sec": "第二趟・反轉",
+   "zh_say": "跟著光，吐氣 五 秒。"
+  },
+  {
+   "v": "long",
+   "id": "d7",
+   "who": "sys",
+   "at": 315.2,
+   "zh": "吸氣 5 秒。",
+   "en": "Breathe in, five.",
+   "es": "Inhala, cinco.",
+   "tag": "[calm] ",
+   "sec": "第二趟・反轉",
+   "zh_say": "吸氣 五 秒。"
+  },
+  {
+   "v": "long",
+   "id": "d8",
+   "who": "sys",
+   "at": 320.2,
+   "zh": "吐氣 5 秒。",
+   "en": "Breathe out, five.",
+   "es": "Exhala, cinco.",
+   "tag": "[calm] ",
+   "sec": "第二趟・反轉",
+   "zh_say": "吐氣 五 秒。"
+  },
+  {
+   "v": "long",
+   "id": "d9",
+   "who": "awa",
+   "at": 332.0,
+   "zh": "它變小了……",
+   "en": "It's getting smaller...",
+   "es": "Se está haciendo pequeña...",
+   "tag": "[soft] ",
+   "sec": "第二趟・反轉"
+  },
+  {
+   "v": "long",
+   "id": "d10",
+   "who": "awa",
+   "at": 341.6,
+   "zh": "飛上去了！最亮的那顆！",
+   "en": "It flew up! The brightest one!",
+   "es": "¡Subió! ¡La más brillante!",
+   "tag": "[excited] ",
+   "sec": "第二趟・反轉"
+  },
+  {
+   "v": "long",
+   "id": "d11",
+   "who": "awa",
+   "at": 349.0,
+   "zh": "原來要慢下來的，不是摩天輪，是我。",
+   "en": "So it wasn't the wheel that needed to slow down. It was me.",
+   "es": "No era la noria la que tenía que ir lento. Era yo.",
+   "tag": "[soft] ",
+   "sec": "第二趟・反轉"
+  },
+  {
+   "v": "long",
+   "id": "d12",
+   "who": "sys",
+   "at": 355.3,
+   "zh": "第二趟完成，16 顆星。",
+   "en": "Ride two done. Sixteen stars.",
+   "es": "Segunda vuelta lista. Dieciséis estrellas.",
+   "tag": "[calm] ",
+   "sec": "休息",
+   "zh_say": "第二趟完成，十六 顆星。"
+  },
+  {
+   "v": "long",
+   "id": "d13",
+   "who": "awa",
+   "at": 363.0,
+   "zh": "從最上面看，整個樂園都亮了。",
+   "en": "From up here, the whole park is lit.",
+   "es": "Desde aquí arriba, todo el parque brilla.",
+   "tag": "[soft] ",
+   "sec": "休息"
+  },
+  {
+   "v": "long",
+   "id": "e1",
+   "who": "sys",
+   "at": 385.15,
+   "zh": "最後一趟，吸氣——",
+   "en": "Last ride. Breathe in.",
+   "es": "Última vuelta. Inhala.",
+   "tag": "[calm] ",
+   "sec": "第三趟"
+  },
+  {
+   "v": "long",
+   "id": "e2",
+   "who": "sys",
+   "at": 390.15,
+   "zh": "吐氣——",
+   "en": "Breathe out.",
+   "es": "Exhala.",
+   "tag": "[calm] ",
+   "sec": "第三趟"
+  },
+  {
+   "v": "long",
+   "id": "e3",
+   "who": "awa",
+   "at": 411.5,
+   "zh": "好安靜……念頭都飛走了。",
+   "en": "So quiet... the thoughts have all floated away.",
+   "es": "Qué calma... los pensamientos se fueron volando.",
+   "tag": "[soft] ",
+   "sec": "第三趟"
+  },
+  {
+   "v": "long",
+   "id": "e4",
+   "who": "awa",
+   "at": 431.8,
+   "zh": "哈啊……好睏。",
+   "en": "Yawn... so sleepy.",
+   "es": "Aaah... qué sueño.",
+   "tag": "[yawning] ",
+   "sec": "第三趟"
+  },
+  {
+   "v": "long",
+   "id": "e5",
+   "who": "sys",
+   "at": 455.15,
+   "zh": "最後一口，慢慢來。",
+   "en": "Last breath. Take it slow.",
+   "es": "Última respiración. Despacio.",
+   "tag": "[calm] ",
+   "sec": "第三趟"
+  },
+  {
+   "v": "long",
+   "id": "e6",
+   "who": "sys",
+   "at": 465.3,
+   "zh": "星座完成：章魚座。",
+   "en": "Constellation complete: the Octopus.",
+   "es": "Constelación completa: el Pulpo.",
+   "tag": "[calm] ",
+   "sec": "第三趟"
+  },
+  {
+   "v": "long",
+   "id": "e7",
+   "who": "awa",
+   "at": 469.0,
+   "zh": "那是……我耶。",
+   "en": "That's... me.",
+   "es": "Esa... soy yo.",
+   "tag": "[giggle] ",
+   "sec": "第三趟"
+  },
+  {
+   "v": "long",
+   "id": "t1",
+   "who": "awa",
+   "at": 476.0,
+   "zh": "最後，陪我去一個地方。",
+   "en": "One more place. Come with me.",
+   "es": "Un lugar más. Ven conmigo.",
+   "tag": "[soft] ",
+   "sec": "潮池"
+  },
+  {
+   "v": "long",
+   "id": "t2",
+   "who": "awa",
+   "at": 487.0,
+   "zh": "海龜一直繞圈圈，睡不著。",
+   "en": "The turtle keeps swimming in circles. It can't sleep.",
+   "es": "La tortuga nada en círculos. No puede dormir.",
+   "tag": "[soft] ",
+   "sec": "潮池"
+  },
+  {
+   "v": "long",
+   "id": "t3",
+   "who": "sys",
+   "at": 493.0,
+   "zh": "餵牠的時候，慢慢吐氣。",
+   "en": "As you feed it, breathe out slowly.",
+   "es": "Al darle de comer, exhala despacio.",
+   "tag": "[calm] ",
+   "sec": "潮池"
+  },
+  {
+   "v": "long",
+   "id": "t4",
+   "who": "awa",
+   "at": 507.0,
+   "zh": "停下來了……睡著了。",
+   "en": "It stopped... it's asleep.",
+   "es": "Se detuvo... se durmió.",
+   "tag": "[whisper] ",
+   "sec": "潮池"
+  },
+  {
+   "v": "long",
+   "id": "t5",
+   "who": "awa",
+   "at": 512.0,
+   "zh": "念頭不用趕走，呼吸慢下來，它就會自己飄走。",
+   "en": "You don't have to chase thoughts away. Slow your breathing, and they float off on their own.",
+   "es": "No hay que echar los pensamientos. Respira lento y se van solos.",
+   "tag": "[soft] ",
+   "sec": "潮池・宏大回報"
+  },
+  {
+   "v": "long",
+   "id": "t6",
+   "who": "sys",
+   "at": 521.0,
+   "zh": "存檔完成。",
+   "en": "Checkpoint saved.",
+   "es": "Progreso guardado.",
+   "tag": "[calm] ",
+   "sec": "片尾"
+  },
+  {
+   "v": "long",
+   "id": "t7",
+   "who": "awa",
+   "at": 524.5,
+   "zh": "今晚，你讓轉圈圈的念頭飄走了。",
+   "en": "Tonight, you let the spinning thoughts float away.",
+   "es": "Esta noche dejaste ir los pensamientos que daban vueltas.",
+   "tag": "[soft] ",
+   "sec": "片尾"
+  },
+  {
+   "v": "long",
+   "id": "t8",
+   "who": "awa",
+   "at": 529.5,
+   "zh": "可是有些時候，不是想太多，是心跳好快，整個人慌掉。",
+   "en": "But sometimes it's not overthinking. Your heart races, and you panic.",
+   "es": "Pero a veces no es pensar de más. El corazón se acelera y entras en pánico.",
+   "tag": "[soft] ",
+   "sec": "片尾"
+  },
+  {
+   "v": "long",
+   "id": "t9",
+   "who": "awa",
+   "at": 537.5,
+   "zh": "明天，我們去坐海馬旋轉木馬。",
+   "en": "Tomorrow, we ride the seahorse carousel.",
+   "es": "Mañana subimos al carrusel de caballitos de mar.",
+   "tag": "[soft] ",
+   "sec": "片尾"
+  }
+ ],
+ "titles": {
+  "zh": "9 分鐘共振呼吸 5-5｜想太多 腦袋停不下來 🎡 跟小章魚坐夜晚摩天輪 · 呼吸電玩 FeelFul 章魚樂園 EP2",
+  "en": "Resonance Breathing 5-5 for Overthinking 🎡 Ferris Wheel with a Tiny Octopus | Octopus Park EP2",
+  "es": "Respiración 5-5 para pensar de más 🎡 Noria nocturna con un pulpito | Parque Pulpo EP2 · FeelFul"
+ },
+ "desc": {
+  "zh": "🫁 這是教「共振呼吸 5-5」的電玩影片。吸 5 秒、吐 5 秒，不用憋氣，一分鐘大約 6 口氣，是很多人用來讓身體放鬆的節奏。\n\n睡前一直想同一件事，越叫自己別想，越停不下來？小章魚 Awaluz7 頭上繞著一圈念頭泡泡，帶你坐章魚樂園的摩天輪：一道光繞著輪子跑，往上爬吸 5 秒、往下走吐 5 秒。每吐完一口，就有一個念頭飄上夜空變成星星。24 口氣之後，星星連成一個星座。\n\n0:00 開場：念頭轉圈圈\n0:30 走進園區（集章地圖）\n1:31 第一次亂坐：越叫它停，轉越快\n2:15 共振呼吸 5-5 怎麼做\n2:45 第一趟（黃昏）\n4:05 休息\n4:35 第二趟：卡在最高點\n5:55 休息：從最上面看樂園\n6:25 第三趟（深夜）\n7:45 章魚座完成\n7:56 潮池餵海龜\n8:41 存檔・下一集\n\n※ 頭暈就回到自然呼吸；本影片幫助放鬆，不是醫療。\n\n👉 訂閱 FeelFul，深呼吸，用遊戲學習：https://www.youtube.com/@FeelFul?sub_confirmation=1\n\n#共振呼吸 #呼吸練習 #想太多 #助眠 #放鬆 #摩天輪 #章魚樂園 #FeelFul",
+  "en": "🫁 A resonance breathing exercise you play like a video game. Breathe in for 5 seconds, out for 5, no holding — about 6 breaths a minute, a rhythm many people use to settle their body.\n\nCan't stop thinking about the same thing at night? The more you tell yourself to stop, the faster it spins. Awaluz7 the tiny octopus has a ring of worry bubbles circling her head, and takes you up the Octopus Park Ferris wheel: a light travels around the wheel — breathe in as it climbs, out as it comes down. Every breath out sends one thought into the night sky as a star. After 24 breaths, the stars join into a constellation.\n\n0:00 Intro: thoughts spinning in circles\n0:30 Walking in (stamp map)\n1:31 First try: the more I fight, the faster they spin\n2:15 How to do 5-5 resonance breathing\n2:45 Ride 1 (dusk)\n4:05 Rest\n4:35 Ride 2: stuck at the top\n5:55 Rest: the view from the top\n6:25 Ride 3 (night)\n7:45 The Octopus constellation\n7:56 Feeding the sea turtle\n8:41 Checkpoint & next episode\n\n※ If you feel dizzy, go back to normal breathing. For relaxation only, not medical advice.\n\n👉 Subscribe to FeelFul — breathe deep, learn through play: https://www.youtube.com/@FeelFul?sub_confirmation=1\n\n#resonancebreathing #breathingexercise #overthinking #sleep #relax #ferriswheel #FeelFul",
+  "es": "🫁 Un ejercicio de respiración de resonancia que se juega como un videojuego. Inhala 5 segundos, exhala 5, sin aguantar: unas 6 respiraciones por minuto.\n\n¿No puedes dejar de pensar en lo mismo por la noche? Awaluz7, el pulpito, te lleva a la noria del Parque Pulpo: una luz recorre la rueda — inhala cuando sube, exhala cuando baja. Cada exhalación manda un pensamiento al cielo como una estrella. Después de 24 respiraciones, las estrellas forman una constelación.\n\n0:00 Intro: pensamientos dando vueltas\n0:30 Entrada (mapa de sellos)\n1:31 Primer intento: cuanto más peleo, más giran\n2:15 Cómo hacer la respiración 5-5\n2:45 Vuelta 1 (atardecer)\n4:05 Descanso\n4:35 Vuelta 2: atascada arriba\n5:55 Descanso: la vista desde arriba\n6:25 Vuelta 3 (noche)\n7:45 La constelación del Pulpo\n7:56 Alimentar a la tortuga\n8:41 Guardado y próximo episodio\n\n※ Si te mareas, vuelve a respirar normal. Solo para relajarse, no es consejo médico.\n\n👉 Suscríbete a FeelFul: https://www.youtube.com/@FeelFul?sub_confirmation=1\n\n#respiracion #pensardemas #dormir #relajacion #FeelFul"
+ }
+}

@@ -1,0 +1,57 @@
+1
+00:00:00,100 --> 00:00:02,450
+An octopus is actually a water gun: it pulls water in, then jets it out through a little tube.
+
+2
+00:00:02,500 --> 00:00:04,450
+Breathe in 3: fill up and aim. Breathe out: the longer you exhale, the steadier — lock on!
+
+3
+00:00:04,500 --> 00:00:07,450
+Target 1: breathe in 3, fill up and aim
+
+4
+00:00:07,500 --> 00:00:10,500
+Breathe out 3 seconds, steady…
+
+5
+00:00:10,800 --> 00:00:13,750
+Target 2: breathe in 3, fill up and aim
+
+6
+00:00:13,800 --> 00:00:17,800
+Breathe out 4 seconds, steady…
+
+7
+00:00:18,100 --> 00:00:21,050
+Target 3: breathe in 3, fill up and aim
+
+8
+00:00:21,100 --> 00:00:25,100
+Breathe out 4 seconds, steady…
+
+9
+00:00:25,400 --> 00:00:28,350
+Target 4: breathe in 3, fill up and aim
+
+10
+00:00:28,400 --> 00:00:33,400
+Breathe out 5 seconds, steady…
+
+11
+00:00:33,700 --> 00:00:36,650
+Target 5: breathe in 3, fill up and aim
+
+12
+00:00:36,700 --> 00:00:42,700
+Breathe out 6 seconds, steady…
+
+13
+00:00:43,000 --> 00:00:45,450
+All 5 hit!
+
+14
+00:00:45,500 --> 00:00:48,500
+How many did you hit? Tell me in the comments.
+Give yourself one minute to breathe.
+

@@ -1,0 +1,81 @@
+<!doctype html><meta charset="utf-8">
+<!-- 珊瑚鋼琴猜歌 EP01（2026-12-03 用戶設計：Awaluz7 彈彩色珊瑚鋼琴，一色一音；第一回合挑戰＝倒著彈、第二回合體驗＝順著彈；
+     選項 🅰 給愛麗絲 🅱 少女的祈禱；標題「孩子考不好，先別罵｜陪他猜一首歌 🎵你猜得出來嗎？」）
+     曲：Beethoven《Für Elise》開頭句（1810，公有領域）。逐格 setFrame(i)；?t=秒 看單格 -->
+<style>body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#06263f}svg{position:fixed;inset:0}</style>
+<script src="../品牌/角色標準/awaluz7.js"></script>
+<svg id="sv" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script>
+const FPS=30,F="'PingFang TC','Noto Sans TC',sans-serif",PINK='#ff86b6',PINKD='#d9789f';
+// 珊瑚琴鍵（由低到高）：名字、顏色、頻率、是否升記號
+const KEYS=[['Do','#ff5a5f',261.63],['Mi','#ffd93d',329.63],['Sol#','#38c6f4',415.30,1],['La','#5b7cfa',440],['Si','#b07cf7',493.88],['Do','#ff5a5f',523.25],['Re','#ff9f43',587.33],['Re#','#ff9f43',622.25,1],['Mi','#ffd93d',659.26]];
+const K=(n)=>({C4:0,E4:1,Gs4:2,A4:3,B4:4,C5:5,D5:6,Ds5:7,E5:8})[n];
+// 《給愛麗絲》開頭句：音、十六分音符數
+const PH1=[['E5',1],['Ds5',1],['E5',1],['Ds5',1],['E5',1],['B4',1],['D5',1],['C5',1],['A4',2]];
+const PH2=[['C4',1],['E4',1],['A4',1],['B4',2],['E4',1],['Gs4',1],['B4',1],['C5',2]];
+const FWD=[...PH1,...PH2];
+// 時間軸
+const HOOK=3,INTRO=6.5,IN=4;
+const R1_IN=INTRO,R1_P=R1_IN+IN,U1=.3;            // 第一回合：倒著彈，較快
+const REV=[...FWD].reverse();
+let tt=R1_P;const SEQ=[];REV.forEach(([n,d])=>{SEQ.push({k:K(n),t:tt,d:d*U1,r:1});tt+=d*U1});const R1_END=tt+.6,GUESS=R1_END,GUESS_END=GUESS+5;
+const U2=.6,R2A_IN=GUESS_END,R2A_P=R2A_IN+IN;tt=R2A_P;PH1.forEach(([n,d])=>{SEQ.push({k:K(n),t:tt,d:d*U2,r:2});tt+=d*U2});const R2A_END=tt+.5;
+const R2B_IN=R2A_END,R2B_P=R2B_IN+IN;tt=R2B_P;PH2.forEach(([n,d])=>{SEQ.push({k:K(n),t:tt,d:d*U2,r:2});tt+=d*U2});const R2B_END=tt+.6;
+const REVEAL=R2B_END,CALM=REVEAL+4,OUT=CALM+4.5,TOTAL=OUT+5;
+window.TL={FPS,TOTAL,R1_IN,R1_P,R1_END,GUESS,R2A_IN,R2A_P,R2B_IN,R2B_P,REVEAL,CALM,OUT};
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ez=u=>{u=cl(u);return u*u*(3-2*u)},mix=(a,b,u)=>a+(b-a)*u,bk=u=>{u=cl(u);const c=1.9;return 1+(c+1)*Math.pow(u-1,3)+c*Math.pow(u-1,2)},R=v=>Math.round(v*10)/10;
+const tx=(s,x,y,z,c='#fff',w=900,a='middle',o=1)=>`<text x="${x}" y="${y}" font-family="${F}" font-size="${z}" font-weight="${w}" fill="${c}" text-anchor="${a}" opacity="${R(o)}">${s}</text>`;
+const st=(s,x,y,z,c='#fff',o=1)=>`<text x="${x}" y="${y}" font-family="${F}" font-size="${z}" font-weight="900" text-anchor="middle" fill="${c}" stroke="rgba(4,20,40,.9)" stroke-width="${R(z*.17)}" paint-order="stroke" stroke-linejoin="round" opacity="${R(o)}">${s}</text>`;
+const card=(x,y,w,h,a,b,ca='#fff',cb='#fff',k=1)=>`<g transform="translate(${x},${y}) scale(${R(k*100)/100})"><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="56" fill="rgba(4,24,48,.88)" stroke="#fff" stroke-width="6"/>${tx(a,0,-18,86,ca)}${b?tx(b,0,78,56,cb,800):''}</g>`;
+const BASE=1520,kx=i=>120+i*105,kh=i=>250+i*48;
+function coral(i,glow,press){const[nm,col,,sh]=KEYS[i],x=kx(i),h=kh(i)*(1-.04*press),top=BASE-h;let s='';
+  if(glow>0)s+=`<ellipse cx="${x}" cy="${R(top+20)}" rx="80" ry="90" fill="${col}" opacity="${R(.5*glow)}"/>`;
+  const sw=34,br=(dx,dy,y0)=>`<path d="M${x},${R(y0)} Q${R(x+dx*.6)},${R(y0-dy*.3)} ${R(x+dx)},${R(y0-dy)}" stroke="${col}" stroke-width="${sw*.6}" stroke-linecap="round" fill="none"/><circle cx="${R(x+dx)}" cy="${R(y0-dy)}" r="${sw*.42}" fill="${col}"/>`;
+  s+=`<path d="M${x},${BASE} L${x},${R(top)}" stroke="${col}" stroke-width="${sw}" stroke-linecap="round"/>`;
+  s+=br(-38,70,BASE-h*.45)+br(36,90,BASE-h*.62)+br(-30,60,BASE-h*.8);
+  if(sh)for(let y=top+10;y<BASE-10;y+=36)s+=`<path d="M${x-sw/2+3},${R(y+14)} L${x+sw/2-3},${R(y)}" stroke="#fff" stroke-width="8" opacity=".85" stroke-linecap="round"/>`;
+  s+=`<circle cx="${x}" cy="${R(top)}" r="${R(30+6*glow)}" fill="${col}" stroke="#fff" stroke-width="${glow>0?7:4}"/>`;
+  s+=`<rect x="${x-46}" y="${BASE+26}" width="92" height="54" rx="20" fill="rgba(4,24,48,.65)"/>`+tx(nm,x,BASE+66,nm.length>2?32:38,col,900);
+  return s}
+function scene(t){let s=`<defs><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d6a8c"/><stop offset=".55" stop-color="#0a3f63"/><stop offset="1" stop-color="#06263f"/></linearGradient><linearGradient id="ray" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bff6ff" stop-opacity=".35"/><stop offset="1" stop-color="#bff6ff" stop-opacity="0"/></linearGradient></defs><rect width="1080" height="1920" fill="url(#sea)"/>`;
+  for(let i=0;i<5;i++){const x=120+i*220+Math.sin(t*.3+i)*40;s+=`<path d="M${R(x-40)},0 L${R(x+40)},0 L${R(x+160)},1300 L${R(x-60)},1300Z" fill="url(#ray)" opacity="${R(.5+.3*Math.sin(t*.7+i*2))}"/>`}
+  for(let i=0;i<40;i++){const x=(i*137.1+Math.sin(t*.5+i)*20)%1080,y=1600-((i*211+t*25)%1600);s+=`<circle cx="${R(x)}" cy="${R(y)}" r="${2+i%3}" fill="#dff" opacity=".35"/>`}
+  // 遠處小魚
+  for(let i=0;i<4;i++){const x=((t*40+i*300)%1400)-160,y=300+i*90+Math.sin(t+i)*14;s+=`<path d="M${R(x)},${R(y)} q22,-14 44,0 q-22,14 -44,0 M${R(x)},${R(y)} l-16,-10 l0,20z" fill="#0b4f73" opacity=".8"/>`}
+  // 沙地＋石頭
+  s+=`<path d="M0,${BASE+10} Q270,${BASE-20} 540,${BASE+4} T1080,${BASE} L1080,1920 L0,1920Z" fill="#e8d6a8"/><path d="M0,${BASE+10} Q270,${BASE-20} 540,${BASE+4} T1080,${BASE}" stroke="#cdb880" stroke-width="8" fill="none"/>`;
+  s+=`<ellipse cx="80" cy="${BASE+120}" rx="70" ry="30" fill="#c5b08a"/><ellipse cx="1000" cy="${BASE+150}" rx="90" ry="34" fill="#c5b08a"/>`;
+  // 目前在彈哪個音
+  let cur=null;for(const n of SEQ){if(t>=n.t&&t<n.t+Math.max(n.d,.25))cur=n}
+  for(let i=0;i<KEYS.length;i++){let g=0,p=0;for(const n of SEQ)if(n.k===i&&t>=n.t){const a=t-n.t;if(a<.9){g=Math.max(g,1-a/.9);p=Math.max(p,a<.12?1:0)}}s+=coral(i,g,p)}
+  // 泡泡（每個音冒一串，往上飄，顏色＝那個音）
+  for(const n of SEQ){const a=t-n.t;if(a<0||a>3.2)continue;const x=kx(n.k),top=BASE-kh(n.k),col=KEYS[n.k][1];for(let q=0;q<3;q++){const b=a-q*.12;if(b<0)continue;s+=`<circle cx="${R(x+Math.sin(b*3+q*2)*14+(q-1)*12)}" cy="${R(top-40-b*170)}" r="${R(8+q*3+b*2)}" fill="none" stroke="${col}" stroke-width="4" opacity="${R(.9*(1-b/3.2))}"/>`}}
+  // Awaluz7（坐在琴上方）
+  const ox=540,oy=600,sc=.42;let pose='idle',state='happy',fill=.45,inh=0;
+  for(const[a,b]of[[R1_IN,R1_P],[R2A_IN,R2A_P],[R2B_IN,R2B_P]])if(t>=a&&t<b){inh=(t-a)/IN}
+  if(inh>0){pose=window.aw7Tween('idle','stretch',ez(inh));state='in';fill=.3+.6*ez(inh)}
+  else if(cur){state='out';fill=.6}
+  if(t>=CALM&&t<OUT){state='out';fill=mix(.9,.2,ez((t-CALM)/4))}
+  const bob=Math.sin(t*1.6)*8;
+  // 彈琴的觸手：從身體伸到被彈的珊瑚頂端
+  if(cur){const tx2=kx(cur.k),ty=BASE-kh(cur.k)-26,a=cl((t-cur.t)/.1),sx=ox+(tx2>ox?40:-40),sy=oy+150+bob,ex=mix(sx,tx2,ez(a)),ey=mix(sy+60,ty,ez(a)),mx=(sx+ex)/2+(tx2>ox?60:-60),my=Math.min(sy,ey)-20;
+    s+=`<path d="M${R(sx)},${R(sy)} Q${R(mx)},${R(my)} ${R(ex)},${R(ey)}" stroke="${PINKD}" stroke-width="30" stroke-linecap="round" fill="none"/><path d="M${R(sx)},${R(sy)} Q${R(mx)},${R(my)} ${R(ex)},${R(ey)}" stroke="${PINK}" stroke-width="22" stroke-linecap="round" fill="none"/>`;
+    for(let q=1;q<5;q++){const u=q/5,px=(1-u)*(1-u)*sx+2*u*(1-u)*mx+u*u*ex,py=(1-u)*(1-u)*sy+2*u*(1-u)*my+u*u*ey;s+=`<circle cx="${R(px)}" cy="${R(py+6)}" r="5" fill="#ffeef7"/>`}}
+  s+=window.awaluz7({state,pose,x:ox,y:R(oy+bob),s:sc,f:Math.round(t*FPS),fill,lively:1});
+  return{s,cur}}
+// 事件（給配樂用）
+window.EV=SEQ.map(n=>[+n.t.toFixed(3),'note',KEYS[n.k][2],+n.d.toFixed(3),n.r]);
+[[R1_IN],[R2A_IN],[R2B_IN]].forEach(([a])=>EV.push([+a.toFixed(3),'in',IN]));EV.push([+GUESS.toFixed(3),'guess',0]);EV.push([+REVEAL.toFixed(3),'reveal',0]);EV.push([+CALM.toFixed(3),'out',4]);EV.push([.3,'pop',0]);
+window.setFrame=i=>{const t=i/FPS,{s,cur}=scene(t);let h=s;
+  if(t<HOOK)h+=card(540,245,860,290,'孩子考不好？','先別罵','#ff8a80','#fff',bk((t-.15)/.4));
+  else if(t<INTRO)h+=card(540,245,900,290,'陪他猜一首歌','倒著彈，你猜得出來嗎？','#ffd93d','#fff',bk((t-HOOK-.1)/.4));
+  const lab=(a,b,c)=>{h+=`<rect x="190" y="80" width="700" height="96" rx="48" fill="rgba(4,24,48,.75)"/>`+tx(a,540,145,48,c,900)};
+  if(t>=R1_IN&&t<GUESS){lab('第 1 回合 · 倒著彈','','#ff8a80');h+=t<R1_P?st('吸 4　觸手抬起',540,1760,72,'#9ff0c8'):st('仔細聽…',540,1760,72,'#fff')}
+  if(t>=GUESS&&t<GUESS_END){const k=bk((t-GUESS)/.4);h+=`<g transform="translate(540,255) scale(${R(k*100)/100})"><rect x="-460" y="-210" width="920" height="420" rx="60" fill="rgba(4,24,48,.92)" stroke="#fff" stroke-width="6"/>${tx('猜得出來嗎？',0,-110,70,'#ffd93d')}${tx('🅰 給愛麗絲',0,0,66,'#fff')}${tx('🅱 少女的祈禱',0,90,66,'#fff')}${tx('⏸ 按暫停，一起猜！',0,175,46,'#9ff0c8',800)}</g>`}
+  if(t>=R2A_IN&&t<REVEAL){const two=t>=R2B_IN;lab(`第 2 回合 · 順著彈 · 第 ${two?2:1}／2 口`,'','#9ff0c8');const inh=two?t<R2B_P:t<R2A_P;h+=inh?st('吸 4　觸手抬起',540,1760,72,'#9ff0c8'):st('吐氣　跟著音慢慢吐',540,1760,66,'#fff')}
+  if(t>=REVEAL&&t<CALM)h+=card(540,250,880,300,'答案：🅰 給愛麗絲','貝多芬 · 1810','#ffd93d','#cfeeff',bk((t-REVEAL)/.4));
+  if(t>=CALM&&t<OUT)h+=card(540,1720,860,260,'猜完了','一起吐一口長氣～','#9ff0c8','#fff',bk((t-CALM)/.4));
+  if(t>=OUT){const o=ez((t-OUT)/.5);h+=`<g opacity="${R(o)}"><rect width="1080" height="1920" fill="rgba(4,24,48,.9)"/><image href="../品牌/logo-simple-color-whitevisor.svg" x="430" y="140" width="220" height="220"/>`+st('孩子考不好時',540,540,84,'#ffd93d')+st('你都怎麼陪他？',540,650,84,'#ffd93d')+tx('給自己一分鐘，好好呼吸。',540,1360,52,'#cfeeff',800)+tx('留言：你猜對了嗎？',540,1450,62)+tx('訂閱 FeelFul',540,1690,58,'#ffd93d')+tx('深呼吸，用遊戲學習',540,1765,40,'#cfeeff',700)+'</g>'}
+  document.getElementById('sv').innerHTML=h};
+window.READY=1;const q=new URLSearchParams(location.search).get('t');if(q!=null)setFrame(Math.round(+q*FPS));
+</script>

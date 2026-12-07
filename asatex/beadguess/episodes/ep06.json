@@ -1,0 +1,74 @@
+{
+ "ep": 6,
+ "slug": "snowman",
+ "answer": [
+  "雪人",
+  "A snowman",
+  "Un muñeco de nieve"
+ ],
+ "pattern": "ep06_snowman.txt",
+ "table": "#2f5d8a",
+ "board": "#d4dde3",
+ "peg": "#eef2f5",
+ "colors": {
+  "O": "#f08a1c",
+  "R": "#d9302c",
+  "K": "#1b1b1b",
+  "H": "#fbf6ee"
+ },
+ "order": [
+  "O",
+  "R",
+  "K",
+  "H"
+ ],
+ "names": {
+  "O": [
+   "橘色",
+   "orange",
+   "naranja"
+  ],
+  "R": [
+   "紅色",
+   "red",
+   "rojo"
+  ],
+  "K": [
+   "黑色",
+   "black",
+   "negro"
+  ],
+  "H": [
+   "白色",
+   "white",
+   "blanco"
+  ]
+ },
+ "hints": [
+  [
+   "一小條橘色……？",
+   "A tiny orange bit…?",
+   "¿Un trocito naranja…?"
+  ],
+  [
+   "一條紅色……",
+   "A red stripe…",
+   "Una franja roja…"
+  ],
+  [
+   "黑色的帽子？",
+   "A black hat?",
+   "¿Un sombrero negro?"
+  ],
+  [
+   "最後一口，揭曉！",
+   "Last one — reveal!",
+   "¡Última: revelación!"
+  ]
+ ],
+ "titles": {
+  "zh": "專注呼吸｜吸4吐6・猜猜我拼什麼？3D 拼豆猜圖 EP6 ⛄ 🐙 FeelFul",
+  "en": "Focus Breathing | 4-6 — Guess the Bead Picture! 3D Perler Puzzle EP6 ⛄ 🐙 FeelFul",
+  "es": "Respiración para concentrarse | 4-6: ¡Adivina el dibujo de cuentas! EP6 ⛄ 🐙 FeelFul"
+ }
+}

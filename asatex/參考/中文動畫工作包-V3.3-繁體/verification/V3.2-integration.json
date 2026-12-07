@@ -1,0 +1,34 @@
+{
+  "pass": true,
+  "installedSkill": true,
+  "freshNpmCi": true,
+  "renderedSeconds": 1.5,
+  "size": [
+    1920,
+    1080
+  ],
+  "fps": "30/1",
+  "displayCaption": "效率约80% 温度−20.5℃",
+  "sourceCaption": "效率约80%，温度−20.5℃。",
+  "sourcePreserved": true,
+  "srtMatchesVideoCaption": true,
+  "audioTested": false,
+  "renderResult": {
+    "duration": 1.5,
+    "frames": 45,
+    "size": [
+      1920,
+      1080
+    ],
+    "fps": "30/1",
+    "audio": false,
+    "errors": [],
+    "timelineDuration": 1.5,
+    "repeatSeekIdentical": true,
+    "subjectiveListening": false,
+    "imagesLoaded": true,
+    "repeatSeekStateIdentical": true,
+    "pass": true,
+    "warnings": []
+  }
+}

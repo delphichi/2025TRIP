@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><title>彩色貝殼溜滑梯 2.5D 分鏡</title>
+<style>
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#9fe0f0;font-family:'PingFang TC',sans-serif}
+canvas,svg{display:block;position:absolute;left:0;top:0}
+</style></head>
+<body>
+<svg id="v" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../品牌/角色標準/awaluz7.js"></script>
+<script type="module">
+// 運動呼吸 EP05〈彩色貝殼溜滑梯〉2.5D 分鏡 v2（2026-11-20；參考飲料罐跑酷只借玩法，外觀全部原創）。上一版（轉盤）備份 shell25d.html.bak-轉盤版。
+// 用戶定：Awaluz7 面向觀眾；★v3 整條跑道都是溜滑梯（上一版備份 shell25d.html.bak-拱門滑梯v2）；撞到同色貝殼 +1 變大；★彩色珊瑚拱門：從底下穿過去就變拱門的顏色；★最後跑道變溜滑梯；★貝殼最後堆高（塔多高＝分數）。
+// 呼吸：直道 吸 4 小跑收貝殼／彎道 吐 6 往那側側彎（左右以觀眾看到的為準）／穿過珊瑚拱門 吸 4 雙手畫大圓／溜滑梯 吐 6 雙手舉高／終點 吐 8 把貝殼一顆顆吐出來疊高。
+// 換色＝在這一頁用 SVG 色相濾鏡包住 awaluz7（不改共用檔）。?shot=0..10（★第 3 座粉紫色拱門＝變回原來的顏色，用戶 11/20）
+import * as THREE from '../park/vendor/three.module.js';
+const W = 1080, H = 1920, QS = new URLSearchParams(location.search), SHOT = +(QS.get('shot') || 0);
+const fr = x => x - Math.floor(x), R = i => fr(Math.sin(i * 12.9898 + 4.1) * 43758.5453);
+const lerp = (a, b, u) => a + (b - a) * u, clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const nz = (a, b) => Math.sin(a * 1.3 + b * .7) * .5 + Math.sin(a * 2.9 - b * 1.7) * .25 + Math.sin(a * .37 + b * 2.3) * .35;
+const V3 = THREE.Vector3;
+let out = ''; const add = s => out += s;
+
+const COL = { pink: [0xff8fb8, '#ff8fb8', 0, '粉紅'], gold: [0xffc23a, '#ffc23a', 78, '金色'], aqua: [0x3fd6e0, '#3fd6e0', 205, '水藍'], purple: [0xb58bff, '#b58bff', 300, '紫色'], orig: [0xe89ae0, '#e89ae0', 0, '原來的顏色'] };
+const KEYS = ['pink', 'gold', 'aqua', 'purple'];   // 路上隨機的貝殼顏色（orig＝第 3 座拱門後變回 Awaluz7 原本的粉紫色）
+// 路線 [x, z, 高度]：平的跑道左彎右拐 → 最後爬上滑梯台 → 溜滑梯彎彎往下 → 底部堆塔區
+// ★整條都是溜滑梯（用戶 11/20：何不全部跑道都變溜滑梯）：從高台一路往下，左彎右拐、中間有陡坡，最後大陡坡衝進底部
+const P_ = [[0, 8, 14], [0, -12, 13], [-1, -16, 12.6], [-5, -19, 12.2], [-12, -20, 11.8], [-16, -23, 11.4], [-17, -28, 11], [-17, -32, 10.6], [-17, -40, 8.2], [-15, -44, 7.9], [-10, -46, 7.7], [-2, -46, 7.5], [2, -49, 7.3], [3, -54, 7], [3, -66, 6.2], [2, -70, 6], [-3, -72, 5.8], [-9, -73, 5.6], [-12, -77, 5.3], [-12, -82, 5],
+  [-12, -86, 4], [-10.5, -90, 2.4], [-7.5, -93, 1.2], [-7.5, -98, .5], [-10.5, -102, .2], [-12, -106, 0], [-12, -116, 0]];
+const C = new THREE.CatmullRomCurve3(P_.map(([x, z, y]) => new V3(x, y, z)), false, 'centripetal'), TW = 3.0;
+const near = (x, z) => { let best = 0, bd = 1e9; for (let i = 0; i <= 1500; i++) { const p = C.getPointAt(i / 1500), d = (p.x - x) ** 2 + (p.z - z) ** 2; if (d < bd) { bd = d; best = i / 1500; } } return best; };
+const ARCH = [{ u: near(-17, -29.5), col: 'gold' }, { u: near(3, -59), col: 'aqua' }, { u: near(-12, -79.5), col: 'orig' }];
+const US0 = 0, US1 = near(-12, -106.5), TOWER = new V3(-12, 0, -111);
+const colorAt = u => u < ARCH[0].u ? 'pink' : u < ARCH[1].u ? 'gold' : u < ARCH[2].u ? 'aqua' : 'orig';
+
+const SH = {
+  0: { kind: 'intro', u: .005, n: 0 },
+  1: { u: near(0, -5), ph: 'in', move: 'reach', n: 12, cap: ['吸 4 秒 · 雙手往上伸直', '溜下去 · 撞到粉紅貝殼 +1 · 越吃越大'] },
+  2: { u: near(-8, -19.6), ph: 'out', move: 'L', n: 21, cap: ['吐 6 秒 · 左彎', '身體往左靠過去 · 慢慢側彎'] },
+  3: { u: ARCH[0].u - .0015, ph: 'in', move: 'circle', n: 27, arch: 0, cap: ['吸 4 秒 · 穿過金色珊瑚拱門', '雙手畫大圓 · 一穿過去就變金色'] },
+  4: { u: near(-17, -36.5), ph: 'out', move: 'drop', n: 35, cap: ['吐 6 秒 · 陡坡！', '微微蹲低 · 現在收金色的'] },
+  5: { u: near(-6, -46), ph: 'out', move: 'R', n: 42, cap: ['吐 6 秒 · 右彎', '換邊 · 往右側彎'] },
+  6: { u: ARCH[1].u - .0015, ph: 'in', move: 'circle', n: 49, arch: 1, cap: ['吸 4 秒 · 水藍色珊瑚拱門', '雙手畫大圓 · 變成水藍色'] },
+  7: { u: ARCH[2].u - .0015, ph: 'in', move: 'circle', n: 57, arch: 2, cap: ['吸 4 秒 · 第 3 座粉紫色拱門', '雙手畫大圓 · 變回原來的顏色'] },
+  8: { kind: 'slide', u: near(-9.2, -91.5), ph: 'out', move: 'slide', n: 63, cap: ['吐 6 秒 · 最後大陡坡！', '雙手舉高 · 咻——衝到底'] },
+  9: { kind: 'tower', ph: 'out', move: 'push', n: 63, cap: ['吐 8 秒 · 把貝殼吐出來堆高！', '一顆一顆疊上去 · 你的塔有多高？'] },
+  10: { kind: 'card' },
+}[SHOT];
+const CUR = SH.u !== undefined ? colorAt(SH.u + (SH.arch !== undefined ? .003 : 0)) : 'orig';
+
+// ═════ 3D ═════
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(W, H); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.1; renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; document.body.prepend(renderer.domElement);
+const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(55, W / H, .1, 600);
+const tex = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; };
+const M = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: .8, ...o });
+const scr = v => { const p = v.clone().project(camera); return [(p.x + 1) / 2 * W, (1 - p.y) / 2 * H]; };
+const cast = m => { m.castShadow = m.receiveShadow = true; return m; };
+scene.background = tex(4, 512, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#6ab8f0'); gr.addColorStop(.32, '#bfe6ff'); gr.addColorStop(.44, '#ffe0c0'); gr.addColorStop(.5, '#ffd0a8'); gr.addColorStop(1, '#ffd0a8'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+scene.fog = new THREE.Fog(0xffe4d0, 60, 200);
+scene.add(new THREE.HemisphereLight(0xeaf8ff, 0x7fd0d0, 1.35));
+const sun = new THREE.DirectionalLight(0xfff0d8, 2.3); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -30, right: 30, top: 30, bottom: -30, near: 1, far: 140 }); scene.add(sun); scene.add(sun.target);
+{ const water = tex(512, 512, (g, w, h) => { g.fillStyle = '#4fd0d8'; g.fillRect(0, 0, w, h); g.strokeStyle = 'rgba(255,255,255,.35)'; g.lineWidth = 3; for (let i = 0; i < 80; i++) { const x = R(i) * w, y = R(i + 5) * h, r = 20 + 30 * R(i + 9); g.beginPath(); g.arc(x, y, r, Math.PI * 1.1, Math.PI * 1.9); g.stroke(); } });
+  water.wrapS = water.wrapT = THREE.RepeatWrapping; water.repeat.set(24, 24);
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), M(0xffffff, { map: water, roughness: .25, metalness: .1 })); m.rotation.x = -Math.PI / 2; m.position.set(0, -.55, -60); m.receiveShadow = true; scene.add(m);
+  for (let i = 0; i < 40; i++) { const s = new THREE.Mesh(new THREE.CircleGeometry(3 + 6 * R(i), 20), new THREE.MeshBasicMaterial({ color: 0xbff0e0, transparent: true, opacity: .45 })); s.rotation.x = -Math.PI / 2; s.position.set((R(i + 2) - .5) * 90, -.5, 10 - R(i + 4) * 140); scene.add(s); } }
+for (let i = 0; i < 18; i++) { const s = 2 + 4 * R(i), x = (i % 2 ? 1 : -1) * (16 + 30 * R(i + 1)), z = 10 - 140 * R(i + 3), g = new THREE.Group();
+  const geo = new THREE.DodecahedronGeometry(1, 1), P = geo.attributes.position; for (let j = 0; j < P.count; j++) { const v = new V3(P.getX(j), P.getY(j), P.getZ(j)); v.multiplyScalar(1 + .2 * nz(v.x * 2 + i, v.z * 2)); P.setXYZ(j, v.x, Math.max(v.y, -.4), v.z); } geo.computeVertexNormals();
+  const rock = cast(new THREE.Mesh(geo, M(0xc8b49a, { flatShading: true }))); rock.scale.set(s * 1.3, s * .8, s); g.add(rock);
+  const top = new THREE.Mesh(new THREE.SphereGeometry(s * .9, 10, 6, 0, 6.3, 0, 1.2), M(0x7fd07a, { flatShading: true })); top.scale.y = .5; top.position.y = s * .55; g.add(top);
+  g.position.set(x, -.4, z); scene.add(g); }
+// 跑道：白沙條紋；溜滑梯段＝藍白條紋＋高邊牆＋水光
+{ const N = Math.round(C.getLength() * 3), pos = [], col = [], idx = [];
+  const push = (v, c) => { pos.push(v.x, v.y, v.z); col.push(c.r, c.g, c.b); };
+  for (let i = 0; i <= N; i++) { const u = i / N, p = C.getPointAt(u), t = C.getTangentAt(u), n = new V3(-t.z, 0, t.x).normalize(), sl = u < US1 ? 1 : 0, st = Math.floor(u * C.getLength() / 1.4) % 2;
+    const c = new THREE.Color(sl ? (st ? 0x6fd8ff : 0xffffff) : (st ? 0xfff6ea : 0xffe6dc)), cS = new THREE.Color(sl ? 0x3a9fe0 : 0x9fe8f0), cU = new THREE.Color(sl ? 0x2a7ac0 : 0xe8c8a8), wall = sl ? .9 : .12;
+    const Lp = p.clone().addScaledVector(n, -TW / 2), Rr = p.clone().addScaledVector(n, TW / 2);
+    push(Lp, c); push(Rr, c); push(Lp.clone().add(new V3(0, wall, 0)).addScaledVector(n, -.25), cS); push(Rr.clone().add(new V3(0, wall, 0)).addScaledVector(n, .25), cS); push(Lp.clone().add(new V3(0, -.6, 0)), cU); push(Rr.clone().add(new V3(0, -.6, 0)), cU); }
+  for (let i = 0; i < N; i++) { const a = i * 6, b = a + 6; const q = (p0, p1) => idx.push(a + p0, b + p0, a + p1, b + p0, b + p1, a + p1); q(0, 1); q(2, 0); q(1, 3); q(4, 2); q(3, 5); q(5, 4); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.setIndex(idx); g.computeVertexNormals();
+  scene.add(cast(new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .55, side: THREE.DoubleSide, flatShading: true }))));
+  // 高起來的地方有支柱
+  for (let u = 0; u < US1; u += .01) { const p = C.getPointAt(u); if (p.y < .5) continue; const hh = p.y + .5, post = new THREE.Mesh(new THREE.CylinderGeometry(.16, .22, hh, 8), M(0xfff0e0)); post.position.set(p.x, p.y - .6 - hh / 2 + .5, p.z); scene.add(post); } }
+// 扇貝
+function shellGeo() { const g = new THREE.CircleGeometry(.36, 28, 0, Math.PI), P = g.attributes.position;
+  for (let i = 0; i < P.count; i++) { const x = P.getX(i), y = P.getY(i), r = Math.hypot(x, y), a = Math.atan2(y, x), k = 1 + .07 * Math.abs(Math.sin(a * 7)) * (r / .36); P.setXYZ(i, x * k, y * k, -.18 * (r / .36) ** 2 + .03 * Math.cos(a * 14) * (r / .36)); }
+  g.computeVertexNormals(); return g; }
+const SG = shellGeo();
+function shell(p, key, rot = 0, sc = 1, tilt = -.35) { const g = new THREE.Group(); g.add(cast(new THREE.Mesh(SG, M(COL[key][0], { roughness: .35, side: THREE.DoubleSide, emissive: COL[key][0], emissiveIntensity: .15 }))));
+  const hinge = new THREE.Mesh(new THREE.BoxGeometry(.2, .1, .08), M(COL[key][0])); hinge.position.y = -.02; g.add(hinge);
+  g.position.copy(p); g.rotation.set(tilt, rot, 0); g.scale.setScalar(sc); scene.add(g); return g; }
+const SHELLS = [];
+{ const len = C.getLength(); for (let s = 5; s < near(-12, -84) * len; s += 1.7) { const u = s / len; if (ARCH.some(t => Math.abs(u - t.u) * len < 2.4)) continue; const p = C.getPointAt(u), t = C.getTangentAt(u), n = new V3(-t.z, 0, t.x).normalize(), cur = colorAt(u);
+  for (let l = -1; l <= 1; l++) { if (R(s * 3 + l) < .25) continue; const key = R(s * 7 + l * 3) < .62 ? cur : KEYS[Math.floor(R(s * 11 + l) * 4)]; SHELLS.push({ u, key, pos: p.clone().addScaledVector(n, l * .9).add(new V3(0, .42, 0)) }); } } }
+if (SH.kind !== 'tower') for (const q of SHELLS) { const passed = q.u < (SH.u ?? 0) + .004; if (passed && q.key === colorAt(q.u)) continue; const p = q.pos.clone(); if (passed) { const t = C.getTangentAt(q.u), n = new V3(-t.z, 0, t.x).normalize(); p.addScaledVector(n, (R(q.u * 99) < .5 ? -1 : 1) * .5); } shell(p, q.key, (R(q.u * 50) - .5) * .6); }
+// ★彩色珊瑚拱門：兩邊珊瑚枝＋上面一圈拱，顏色＝穿過去會變成的顏色
+function coralArch(a) { const p = C.getPointAt(a.u), t = C.getTangentAt(a.u), g = new THREE.Group(), c = COL[a.col][0], mat = M(c, { roughness: .6, emissive: c, emissiveIntensity: .25, flatShading: true });
+  const arch = cast(new THREE.Mesh(new THREE.TorusGeometry(2.3, .38, 10, 36, Math.PI), mat)); g.add(arch);
+  // 拱上長出小珊瑚枝、珊瑚球
+  for (let i = 0; i < 22; i++) { const ang = i / 21 * Math.PI, bx = Math.cos(ang) * 2.3, by = Math.sin(ang) * 2.3; const len = .4 + .6 * R(i + 3), br = cast(new THREE.Mesh(new THREE.CylinderGeometry(.05, .1, len, 6), mat));
+    const dir = new V3(Math.cos(ang), Math.sin(ang), (R(i) - .5) * .6).normalize(); br.position.set(bx + dir.x * len / 2, by + dir.y * len / 2, dir.z * len / 2); br.quaternion.setFromUnitVectors(new V3(0, 1, 0), dir); g.add(br);
+    if (i % 3 === 0) { const b = new THREE.Mesh(new THREE.SphereGeometry(.16, 10, 8), M(0xffffff, { emissive: 0xffffff, emissiveIntensity: .4 })); b.position.set(bx + dir.x * len, by + dir.y * len, dir.z * len); g.add(b); } }
+  for (const s of [-1, 1]) for (let j = 0; j < 4; j++) { const h = .8 + .9 * R(j + s * 5), br = cast(new THREE.Mesh(new THREE.CylinderGeometry(.08, .16, h, 7), mat)); br.position.set(s * (2.6 + .3 * j), h / 2, (R(j) - .5) * .8); br.rotation.z = s * (.2 + .2 * R(j)); g.add(br); }
+  g.position.copy(p); g.rotation.y = Math.atan2(t.x, t.z); scene.add(g); }
+ARCH.forEach(coralArch);
+// 溜滑梯頂的入口牌：白框藍頂
+{ const p = C.getPointAt(0), g = new THREE.Group(); const deck = cast(new THREE.Mesh(new THREE.BoxGeometry(4.6, .5, 4.6), M(0xfff0e0))); deck.position.y = -.25; g.add(deck);
+  for (const [sx, sz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) { const leg = cast(new THREE.Mesh(new THREE.CylinderGeometry(.22, .28, p.y + .6, 10), M(0x3a9fe0))); leg.position.set(sx * 2, -p.y / 2 - .5, sz * 2); g.add(leg); }
+  for (const s of [-1, 1]) { const rail = cast(new THREE.Mesh(new THREE.BoxGeometry(.15, 1, 4.4), M(0xff8fb8))); rail.position.set(s * 2.25, .5, 0); g.add(rail); }
+  const roof = cast(new THREE.Mesh(new THREE.ConeGeometry(3.4, 1.6, 4), M(0xff8fb8, { flatShading: true }))); roof.position.y = 4; roof.rotation.y = Math.PI / 4; g.add(roof);
+  for (const [sx, sz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) { const pp = cast(new THREE.Mesh(new THREE.CylinderGeometry(.1, .1, 3.3, 8), M(0xffffff))); pp.position.set(sx * 2, 1.6, sz * 2); g.add(pp); }
+  g.position.set(p.x, p.y, p.z + 1.5); scene.add(g); }
+// 底部堆塔區：沙灘圓台＋刻度尺
+{ const plat = cast(new THREE.Mesh(new THREE.CylinderGeometry(4.5, 4.8, .5, 32), M(0xfff0d8))); plat.position.set(TOWER.x, -.25, TOWER.z); scene.add(plat);
+  const pole = cast(new THREE.Mesh(new THREE.BoxGeometry(.3, 9, .3), M(0xffffff))); pole.position.set(TOWER.x + 2.2, 4.5, TOWER.z); scene.add(pole);
+  for (let i = 1; i <= 8; i++) { const m = new THREE.Mesh(new THREE.BoxGeometry(.6, .08, .32), M(i % 2 ? 0xff7aa8 : 0x3a9fe0)); m.position.set(TOWER.x + 2.2, i, TOWER.z); scene.add(m); } }
+const STACK = 63, STACK_H = .13;
+if (SH.kind === 'tower') { for (let i = 0; i < STACK; i++) { const a = i * 2.4, r = .55 + .15 * R(i); shell(new V3(TOWER.x + Math.cos(a) * r * .5, .12 + i * STACK_H, TOWER.z + Math.sin(a) * r * .5), ['pink', 'pink', 'gold', 'gold', 'aqua', 'aqua', 'orig'][Math.floor(i / 9)] ?? 'orig', a, 1.15, -1.2); }
+  for (let i = 0; i < 4; i++) { const u = (i + 1) / 5; shell(new V3(lerp(TOWER.x - .4, TOWER.x, u), lerp(1.2, STACK * STACK_H + .6, u) + 1.2 * Math.sin(Math.PI * u), lerp(TOWER.z + 3.6, TOWER.z, u)), 'orig', R(i) * 6, 1.1); } }
+
+// ── 章魚與鏡頭 ──
+let O = new V3(), SCALE = 1 + (SH.n || 0) * .012;
+if (SH.u !== undefined) { O = C.getPointAt(SH.u).add(new V3(0, .8, 0)); const t = C.getTangentAt(Math.min(SH.u, .999)); if (SH.move === 'L' || SH.move === 'R') O.addScaledVector(new V3(-t.z, 0, t.x).normalize(), SH.move === 'L' ? .35 : -.35); }
+if (SH.kind === 'tower') { O = new V3(TOWER.x - 1.2, .8, TOWER.z + 2.4); SCALE = 1.05; camera.position.set(TOWER.x + 2.4, 4.2, TOWER.z + 15.5); camera.lookAt(TOWER.x - .4, 2.6, TOWER.z); }
+else if (SH.kind === 'intro') { camera.position.copy(O).add(new V3(2.4, 1.8, 7.5)); camera.lookAt(O.clone().add(new V3(-.6, 3.2, -6))); }
+else if (SH.u !== undefined) { const Ln = C.getLength(), behind = C.getPointAt(Math.max(0, SH.u - 7 / Ln)), ahead = C.getPointAt(Math.min(1, SH.u + 5 / Ln)); camera.position.set(behind.x, Math.max(behind.y, O.y - .8) + 4.6, behind.z); camera.lookAt(O.clone().lerp(ahead, .45).add(new V3(0, .2, 0))); }
+if (SH.kind !== 'card') { sun.position.copy(O).add(new V3(-20, 40, -30)); sun.target.position.copy(O); renderer.render(scene, camera); } else renderer.domElement.style.display = 'none';
+
+// ═════ 2D ═════
+const hueF = key => `<filter id="hue-${key}" color-interpolation-filters="sRGB"><feColorMatrix type="hueRotate" values="${COL[key][2]}"/></filter>`;
+add(`<defs>${Object.keys(COL).map(hueF).join('')}<linearGradient id="cb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fb8d8"/><stop offset="1" stop-color="#3a2a7a"/></linearGradient></defs>`);
+const shellIcon = (x, y, r, fill) => { let d = `M${x},${y + r * .55} `; for (let i = 0; i <= 14; i++) { const a = Math.PI + i * Math.PI / 14, rr = r * (1 + .08 * Math.abs(Math.sin(i * Math.PI / 2))); d += `L${(x + Math.cos(a) * rr).toFixed(1)},${(y + r * .2 + Math.sin(a) * rr).toFixed(1)} `; } d += 'Z';
+  return `<path d="${d}" fill="${fill}" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>${[-.6, -.3, 0, .3, .6].map(k => `<line x1="${x}" y1="${y + r * .55}" x2="${x + k * r}" y2="${y + r * .2 - r * .8 * Math.cos(k)}" stroke="#fff" stroke-width="2" opacity=".8"/>`).join('')}`; };
+function world2d() {
+  if (SH.move === 'L' || SH.move === 'R') { const sg = SH.move === 'R' ? -1 : 1, p = C.getPointAt(SH.u + .03).add(new V3(0, 2, 0)), [x, y] = scr(p), k = 26 / p.distanceTo(camera.position);
+    add(`<g transform="translate(${x} ${y}) scale(${k})"><rect x="-70" y="-50" width="140" height="100" rx="26" fill="#ffffff"/><path d="M${sg * 26},-30 L${-sg * 18},0 L${sg * 26},30" stroke="#ff5a8a" stroke-width="20" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`); }
+  if (SH.kind === 'tower') for (let i = 1; i <= 8; i++) { const [x, y] = scr(new V3(TOWER.x + 2.6, i, TOWER.z)); add(`<text x="${x}" y="${y + 10}" font-size="30" font-weight="900" fill="#fff" style="paint-order:stroke" stroke="#2b5a7a" stroke-width="6">${i} m</text>`); }
+  if (SH.kind === 'card') return;
+  const [fx, fy] = scr(O), ppu = fy - scr(O.clone().add(new V3(0, 1, 0)))[1], s7 = ppu / 147 * .3 * SCALE;
+  const [hx, hy] = scr(O.clone().add(new V3(0, -.78, 0)));
+  add(`<ellipse cx="${hx}" cy="${hy + 4}" rx="${120 * s7 / .42}" ry="${22 * s7 / .42}" fill="#2a6a7a" opacity=".3"/>`);
+  if (SH.u !== undefined && SH.kind !== 'intro') for (let i = 0; i < 10; i++) add(`<circle cx="${hx + (R(i + 30) - .5) * 220}" cy="${hy + 4 + R(i + 40) * 40}" r="${4 + 8 * R(i + 50)}" fill="#e8fbff" stroke="#fff" stroke-width="2" opacity="${.8 - i * .05}"/>`); // 滑梯水花
+  if (SH.move === 'circle') { const c = COL[CUR][1]; for (let i = 0; i < 16; i++) { const a = i / 16 * 6.28, r = (300 + 60 * R(i)) * s7 / .42; add(`<circle cx="${fx + Math.cos(a) * r}" cy="${fy - 60 + Math.sin(a) * r * .8}" r="${8 + 8 * R(i)}" fill="${i % 2 ? c : '#fff'}" opacity=".9"/>`); }
+    add(`<g transform="translate(${fx} ${Math.max(410, fy - 470 * s7 / .42)})"><rect x="${CUR === 'orig' ? -190 : -150}" y="-50" width="${CUR === 'orig' ? 380 : 300}" height="76" rx="38" fill="${c}" stroke="#fff" stroke-width="5"/><text y="2" text-anchor="middle" font-size="40" font-weight="900" fill="#fff">${CUR === 'orig' ? '變回原來的顏色！' : `變成${COL[CUR][3]}！`}</text></g>`); }
+  if (SH.move === 'slide') { for (let i = 0; i < 12; i++) { const x = fx - 330 + i * 60 + 20 * R(i); add(`<line x1="${x}" y1="${fy - 320 - 100 * R(i)}" x2="${x}" y2="${fy + 60 - 60 * R(i)}" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".55"/>`); }
+    for (let i = 0; i < 14; i++) add(`<circle cx="${hx + (R(i + 30) - .5) * 260}" cy="${hy + 10 + R(i + 40) * 60}" r="${5 + 9 * R(i + 50)}" fill="#e8fbff" stroke="#fff" stroke-width="2" opacity=".85"/>`); }
+  if (SH.move === 'reach' && SH.n) for (let i = 0; i < 3; i++) add(`<text x="${fx + 120 + i * 30}" y="${fy - 300 - i * 70}" font-size="${46 - i * 6}" font-weight="900" fill="#fff" opacity="${1 - i * .25}" style="paint-order:stroke" stroke="${COL[CUR][1]}" stroke-width="8">+1</text>`);
+  if (SH.kind === 'tower') for (let i = 0; i < 10; i++) { const a = -1.2 - .4 * R(i), r = 60 + 160 * R(i + 4); add(`<circle cx="${fx + 40 + Math.cos(a) * -r * .3}" cy="${fy - 120 + Math.sin(a) * r}" r="${5 + 8 * R(i + 6)}" fill="#e8fbff" stroke="#fff" stroke-width="3" opacity="${.9 - r / 300}"/>`); }
+  const lean = SH.move === 'L' ? -14 : SH.move === 'R' ? 14 : 0;
+  const RUN = { a0: [44, 10, 26, 4, 36, 22], curl: [210, 120, 190, 110, 200, 150], len: [.95, 1.05, .9, 1.05, .95, 1], dy: -10, sq: 1, rot: 0 };
+  const CIRCLE = { a0: [150, 120, 30, 30, 120, 150], curl: [80, 70, 160, 160, 70, 80], len: [1.15, 1.1, 1, 1, 1.1, 1.15], dy: -20, sq: 1.03, rot: 0 };
+  const SLIDE = { a0: [165, 150, 60, 60, 150, 165], curl: [60, 50, 120, 120, 50, 60], len: [1.2, 1.15, 1, 1, 1.15, 1.2], dy: 10, sq: .96, rot: 0 };
+  const PUSH = { a0: [70, 50, 16, 16, 50, 70], curl: [150, 140, 180, 180, 140, 150], len: [1, 1, 1, 1, 1, 1], dy: -6, sq: .97, rot: 0 };
+  const REACH = { ...SLIDE, a0: [170, 160, 40, 40, 160, 170], dy: 0 }; const pose = SH.kind === 'intro' ? 'wave' : SH.move === 'circle' ? CIRCLE : SH.move === 'slide' ? SLIDE : SH.move === 'reach' ? REACH : SH.move === 'drop' ? aw7Tween('crouch', SLIDE, .3) : SH.move === 'push' ? PUSH : { ...SLIDE, a0: [120, 100, 40, 40, 100, 120], rot: lean * .8 };
+  const st = SH.kind === 'tower' ? 'out' : SH.move === 'slide' ? 'happy' : SH.ph === 'in' ? 'in' : SH.ph === 'out' ? 'out' : 'happy', fill = SH.kind === 'tower' ? .15 : SH.ph === 'in' ? 1 : .55;
+  add(`<g filter="url(#hue-${CUR})"><g transform="rotate(${lean} ${hx} ${hy})">` + awaluz7({ state: st, view: 'front', x: hx, y: hy - 335 * s7, s: s7, f: 12, fill, pose }) + '</g></g>');
+}
+function stick(pose, x, y, col, k = 1) {
+  const J = {
+    run: { h: [6, -168], legs: [[[0, -58], [36, -52], [30, -4]], [[0, -58], [-6, -10], [-2, 40], [22, 40]]], arms: [[[0, -132], [22, -104], [40, -126]], [[0, -132], [-20, -100], [-12, -78]]], body: [[0, -142], [0, -58]] },
+    L: { h: [-44, -158], legs: [[[0, -58], [-16, -8], [-20, 40], [-2, 40]], [[0, -58], [18, -8], [22, 40], [44, 40]]], arms: [[[-24, -128], [-2, -176], [-52, -214]], [[-24, -128], [-44, -96], [-44, -64]]], body: [[-30, -136], [0, -58]] },
+    circle: { h: [0, -168], legs: [[[0, -58], [-14, -8], [-16, 40], [6, 40]], [[0, -58], [14, -8], [16, 40], [38, 40]]], arms: [[[0, -132], [-40, -170], [-20, -214]], [[0, -132], [40, -170], [20, -214]]], body: [[0, -142], [0, -58]] },
+    reach: { h: [0, -172], legs: [[[0, -58], [-12, -8], [-14, 40], [8, 40]], [[0, -58], [12, -8], [14, 40], [36, 40]]], arms: [[[0, -136], [-10, -190], [-14, -244]], [[0, -136], [10, -190], [14, -244]]], body: [[0, -146], [0, -58]] },
+    drop: { h: [10, -136], legs: [[[0, -42], [30, -20], [10, 40], [32, 40]], [[0, -42], [26, -14], [4, 40], [26, 40]]], arms: [[[4, -106], [44, -104], [84, -108]], [[4, -106], [42, -96], [80, -98]]], body: [[4, -116], [0, -42]] },
+    slide: { h: [0, -168], legs: [[[0, -58], [-14, -8], [-16, 40], [6, 40]], [[0, -58], [14, -8], [16, 40], [38, 40]]], arms: [[[0, -132], [-30, -180], [-46, -226]], [[0, -132], [30, -180], [46, -226]]], body: [[0, -142], [0, -58]] },
+    push: { h: [8, -168], legs: [[[0, -58], [-14, -8], [-16, 40], [6, 40]], [[0, -58], [14, -8], [16, 40], [38, 40]]], arms: [[[2, -132], [40, -128], [80, -132]], [[2, -132], [42, -120], [82, -122]]], body: [[2, -142], [0, -58]] },
+  };
+  J.R = { h: [44, -158], legs: J.L.legs.map(l => l.map(([a, b]) => [-a, b])), arms: J.L.arms.map(l => l.map(([a, b]) => [-a, b])), body: J.L.body.map(([a, b]) => [-a, b]) };
+  const j = J[pose], P = ([a, b]) => `${x + a * k},${y + b * k}`, pl = pts => `<polyline points="${pts.map(P).join(' ')}"/>`;
+  let extra = ''; if (pose === 'circle') extra = `<circle cx="${x}" cy="${y - 170 * k}" r="${70 * k}" fill="none" stroke="${col}" stroke-width="${5 * k}" stroke-dasharray="${10 * k} ${8 * k}" opacity=".6"/>`;
+  if (pose === 'push') extra = [0, 1, 2].map(i => `<path d="M${x + (100 + i * 22) * k},${y - (150 - i * 6) * k} q${10 * k},${12 * k} 0,${24 * k}" stroke="${col}" stroke-width="${5 * k}" fill="none" opacity="${.7 - i * .2}"/>`).join('');
+  return `<g stroke="${col}" stroke-width="${12 * k}" stroke-linecap="round" stroke-linejoin="round" fill="none">${pl(j.body)}${j.legs.map(pl).join('')}${j.arms.map(pl).join('')}</g><circle cx="${x + j.h[0] * k}" cy="${y + j.h[1] * k}" r="${22 * k}" fill="${col}"/>${extra}`;
+}
+const MV = { reach: ['#5fb8ff', 'reach', '雙手往上伸 · 吸'], drop: ['#ff9a5c', 'drop', '微蹲 · 吐'], run: ['#5fb8ff', 'run', '原地小跑 · 吸'], L: ['#ff9a5c', 'L', '往左側彎 · 吐'], R: ['#ff9a5c', 'R', '往右側彎 · 吐'], circle: ['#5fb8ff', 'circle', '雙手畫大圓 · 吸'], slide: ['#ff9a5c', 'slide', '雙手舉高 · 吐'], push: ['#ff9a5c', 'push', '慢慢吐 · 一顆一顆'] };
+function hud() {
+  const t = (x, y, s, fs, c = '#2b2150', w = 900) => `<text x="${x}" y="${y}" text-anchor="middle" font-size="${fs}" font-weight="${w}" fill="${c}">${s}</text>`;
+  add(`<rect x="40" y="64" width="300" height="64" rx="32" fill="#ffffff" opacity=".9"/>${t(190, 108, '運動呼吸 · 貝殼', 32)}`);
+  if (SH.kind === 'intro' || SH.kind === 'card') return;
+  const c = COL[CUR][1], n = SH.kind === 'tower' ? 41 : SH.n;
+  add(`<rect x="300" y="150" width="480" height="190" rx="40" fill="rgba(20,60,90,.38)"/>${shellIcon(400, 250, 52, c)}<text x="468" y="280" font-size="96" font-weight="900" fill="#fff" style="paint-order:stroke" stroke="rgba(20,40,80,.5)" stroke-width="10">${SH.kind === 'tower' ? '63' : n}</text>
+    <text x="690" y="214" text-anchor="middle" font-size="26" font-weight="800" fill="#fff4d8">${SH.kind === 'tower' ? '塔高' : '現在收'}</text>${SH.kind === 'tower' ? `<text x="700" y="278" text-anchor="middle" font-size="44" font-weight="900" fill="#fff">8.2 m</text>` : `<circle cx="690" cy="262" r="30" fill="${c}" stroke="#fff" stroke-width="5"/>`}`);
+  const pr = SH.kind === 'tower' ? 1 : SH.u / US1 * .95;
+  add(`<rect x="350" y="304" width="380" height="14" rx="7" fill="rgba(255,255,255,.35)"/><rect x="350" y="304" width="${380 * pr}" height="14" rx="7" fill="${c}"/>`);
+  const [col, pose, lab] = MV[SH.move];
+  add(`<rect x="110" y="1600" width="860" height="200" rx="40" fill="#ffffff" opacity=".94"/>${t(540, 1680, SH.cap[0], SH.cap[0].length > 13 ? 50 : 56, SH.ph === 'in' ? '#2b62a8' : '#c25a1e')}${t(540, 1732, SH.cap[1], 30, '#6b6190', 700)}
+    <rect x="200" y="1760" width="680" height="16" rx="8" fill="#e6e2f2"/><rect x="200" y="1760" width="${680 * .55}" height="16" rx="8" fill="${col}"/>
+    <rect x="806" y="1270" width="234" height="292" rx="34" fill="#ffffff" opacity=".9"/>${stick(pose, 916, 1462, col, .8)}${t(923, 1542, lab, 28)}`);
+}
+function intro() {
+  add(`<rect x="50" y="300" width="980" height="730" rx="48" fill="#ffffff" opacity=".95"/>
+    <text x="540" y="395" text-anchor="middle" font-size="36" font-weight="700" fill="#6b6190" letter-spacing="8">運動呼吸 · EP05</text>
+    <text x="540" y="505" text-anchor="middle" font-size="104" font-weight="900" fill="#2b2150">彩色貝殼溜滑梯</text>
+    <text x="540" y="568" text-anchor="middle" font-size="30" font-weight="700" fill="#6b6190">整條都是溜滑梯 · 吃同色貝殼變大 · 穿過 3 座拱門換顏色 · 吐出來堆高</text>
+    ${stick('reach', 140, 780, '#5fb8ff', .5)}${stick('L', 335, 780, '#ff9a5c', .58)}${stick('circle', 540, 780, '#5fb8ff', .54)}${stick('drop', 745, 780, '#ff9a5c', .6)}${stick('push', 935, 780, '#ff9a5c', .54)}
+    ${[[140, '直道 吸 4', '雙手往上伸', '#5fb8ff'], [335, '彎道 吐 6', '往那側側彎', '#ff9a5c'], [540, '拱門 吸 4', '雙手畫大圓', '#5fb8ff'], [745, '陡坡 吐 6', '微微蹲低', '#ff9a5c'], [935, '終點 吐 8', '吐出來堆高', '#ff9a5c']].map(([x, a, b, c]) => `<text x="${x}" y="850" text-anchor="middle" font-size="28" font-weight="900" fill="${c}">${a}</text><text x="${x}" y="886" text-anchor="middle" font-size="24" font-weight="700" fill="${c}">${b}</text>`).join('')}
+    <g>${['pink', 'gold', 'aqua', 'orig'].map((k, i) => shellIcon(390 + i * 100, 940, 30, COL[k][1])).join('')}</g>
+    <text x="540" y="1005" text-anchor="middle" font-size="25" font-weight="700" fill="#8a80a8">左右跟著畫面方向做 · 別的顏色撞到只會被推開 · 全程不憋氣</text>`);
+}
+function card() {
+  add(`<rect width="1080" height="1920" fill="url(#cb)"/><image href="../品牌/logo-simple-color-whitevisor.svg" x="260" y="420" width="560" height="560"/>
+    <text x="540" y="1100" text-anchor="middle" font-size="96" font-weight="900" fill="#fff">FeelFul</text>
+    <text x="540" y="1180" text-anchor="middle" font-size="44" font-weight="700" fill="#d8f6ff">深呼吸，用遊戲學習</text>
+    <text x="540" y="1250" text-anchor="middle" font-size="34" font-weight="700" fill="#aee6ff">運動呼吸 · 彩色貝殼溜滑梯</text>
+    <rect x="160" y="1420" width="760" height="130" rx="40" fill="#ffffff" opacity=".94"/>
+    <text x="540" y="1505" text-anchor="middle" font-size="46" font-weight="900" fill="#2b2150">你的貝殼塔有多高？留言告訴我</text>`);
+}
+if (SH.kind === 'card') card(); else { world2d(); hud(); if (SH.kind === 'intro') intro(); }
+document.getElementById('v').innerHTML = out;
+const img = document.querySelector('image');
+await (img ? new Promise(r => { const t = new Image(); t.onload = t.onerror = r; t.src = img.getAttribute('href'); }) : Promise.resolve());
+setTimeout(() => window.ready = true, 200);
+</script>
+</body></html>

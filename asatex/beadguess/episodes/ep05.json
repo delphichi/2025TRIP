@@ -1,0 +1,74 @@
+{
+ "ep": 5,
+ "slug": "tree",
+ "answer": [
+  "聖誕樹",
+  "A Christmas tree",
+  "Un árbol de Navidad"
+ ],
+ "pattern": "ep05_tree.txt",
+ "table": "#1f3f5c",
+ "board": "#d4dde3",
+ "peg": "#eef2f5",
+ "colors": {
+  "R": "#d9302c",
+  "Y": "#f7cf3a",
+  "B": "#7a4a2a",
+  "G": "#3fa34d"
+ },
+ "order": [
+  "R",
+  "Y",
+  "B",
+  "G"
+ ],
+ "names": {
+  "R": [
+   "紅色",
+   "red",
+   "rojo"
+  ],
+  "Y": [
+   "黃色",
+   "yellow",
+   "amarillo"
+  ],
+  "B": [
+   "咖啡色",
+   "brown",
+   "marrón"
+  ],
+  "G": [
+   "綠色",
+   "green",
+   "verde"
+  ]
+ },
+ "hints": [
+  [
+   "零零散散的紅點……",
+   "Scattered red dots…",
+   "Puntos rojos sueltos…"
+  ],
+  [
+   "頂上一點黃……",
+   "A yellow dot on top…",
+   "Un punto amarillo arriba…"
+  ],
+  [
+   "底下一塊咖啡色……",
+   "Brown at the bottom…",
+   "Marrón abajo…"
+  ],
+  [
+   "最後一口，揭曉！",
+   "Last one — reveal!",
+   "¡Última: revelación!"
+  ]
+ ],
+ "titles": {
+  "zh": "專注呼吸｜吸4吐6・猜猜我拼什麼？3D 拼豆猜圖 EP5 🎄 🐙 FeelFul",
+  "en": "Focus Breathing | 4-6 — Guess the Bead Picture! 3D Perler Puzzle EP5 🎄 🐙 FeelFul",
+  "es": "Respiración para concentrarse | 4-6: ¡Adivina el dibujo de cuentas! EP5 🎄 🐙 FeelFul"
+ }
+}

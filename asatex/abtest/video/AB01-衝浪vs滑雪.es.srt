@@ -1,0 +1,61 @@
+1
+00:00:00,100 --> 00:00:02,950
+¿Surf o esquí? Prueba las dos respiraciones y elige.
+
+2
+00:00:03,000 --> 00:00:04,450
+Primero, siente tu corazón. Recuerda qué tan rápido late.
+
+3
+00:00:04,500 --> 00:00:06,450
+A, surf: inhala 4, exhala 4. B, esquí: inhala 4, exhala 8. ¿Cuál te calma más?
+
+4
+00:00:06,500 --> 00:00:10,450
+Surf · respiración 1
+Inhala 4, rema hacia la ola
+
+5
+00:00:10,500 --> 00:00:14,450
+Exhala 4, baja con la ola
+
+6
+00:00:14,500 --> 00:00:18,450
+Surf · respiración 2
+Inhala 4, rema hacia la ola
+
+7
+00:00:18,500 --> 00:00:22,450
+Exhala 4, baja con la ola
+
+8
+00:00:22,500 --> 00:00:23,950
+Cambia a B, esquí: exhala más largo, cuenta hasta 8.
+
+9
+00:00:24,000 --> 00:00:27,950
+Esquí · respiración 1
+Inhala 4, ponte alto
+
+10
+00:00:28,000 --> 00:00:35,950
+Exhala 8, agáchate y desliza
+
+11
+00:00:36,000 --> 00:00:39,950
+Esquí · respiración 2
+Inhala 4, ponte alto
+
+12
+00:00:40,000 --> 00:00:47,950
+Exhala 8, agáchate y desliza
+
+13
+00:00:48,000 --> 00:00:51,450
+Siente tu corazón otra vez. ¿Cuál te calmó más?
+
+14
+00:00:51,500 --> 00:00:56,000
+¡Comenta A o B!
+Date un minuto para respirar.
+

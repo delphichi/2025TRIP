@@ -1,0 +1,106 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- 親子呼吸小招 EP01〈吹泡泡〉分鏡（2026-11-28）?shot=1..7，9:16
+     給誰：被「小孩靜不下來」困擾的爸媽（觀眾 35–44 男、25–34 女）；爸媽自己滑到時小孩不在旁邊 → 看完要帶走一招今晚能用
+     物理世界的道理：吹太快泡泡會破、慢慢吹才會變大 → 小孩自己吹一次就學會慢慢吐氣
+     角色：Awaluz7（小孩）＋家族 Sereno6（大人，暫定）；字卡放在上中段（避開 Shorts 下方與右側介面） -->
+<style>html,body{margin:0;background:#000}svg{display:block}</style>
+<script src="../品牌/角色標準/awaluz7.js"></script>
+<script src="../品牌/角色標準/family.js"></script>
+</head><body>
+<svg id="S" xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script>
+const W = 1080, H = 1920, SHOT = +(new URLSearchParams(location.search).get('shot') || 1);
+let seed = 5; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647; const rr = (a, b) => a + (b - a) * rnd();
+const FONT = 'PingFang TC, Hiragino Sans, sans-serif';
+const out = [];
+const DEFS = `
+<radialGradient id="bub" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".55" stop-color="#e8f6ff" stop-opacity=".08"/><stop offset=".85" stop-color="#c8b6ff" stop-opacity=".18"/><stop offset="1" stop-color="#9fe3ff" stop-opacity=".45"/></radialGradient>
+<linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9ad5"/><stop offset=".35" stop-color="#ffe27a"/><stop offset=".65" stop-color="#7ef0d0"/><stop offset="1" stop-color="#8fa8ff"/></linearGradient>
+<radialGradient id="lamp" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe2a8" stop-opacity=".7"/><stop offset="1" stop-color="#ffe2a8" stop-opacity="0"/></radialGradient>
+<filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#2a1a30" flood-opacity=".28"/></filter>`;
+
+function room(dim = 0) {   // 晚上的客廳：暖牆、窗外月亮、立燈、沙發、地毯、時鐘
+  out.push(`<rect width="${W}" height="${H}" fill="#f3dfc6"/><rect y="1260" width="${W}" height="660" fill="#c99a72"/>`);
+  out.push(`<rect x="90" y="260" width="380" height="460" rx="20" fill="#2c3a66"/><circle cx="350" cy="380" r="56" fill="#fff4cc"/><circle cx="330" cy="370" r="56" fill="#2c3a66"/>`);
+  for (let i = 0; i < 12; i++) out.push(`<circle cx="${rr(110, 450)}" cy="${rr(290, 690)}" r="${rr(2, 4)}" fill="#fff"/>`);
+  out.push(`<rect x="80" y="250" width="400" height="480" rx="24" fill="none" stroke="#fffaf0" stroke-width="18"/><rect x="272" y="250" width="14" height="480" fill="#fffaf0"/>`);
+  out.push(`<circle cx="860" cy="560" r="330" fill="url(#lamp)"/><rect x="852" y="560" width="14" height="760" fill="#6b4a36"/><path d="M760,560 L960,560 L910,430 L810,430 Z" fill="#ffd27a"/>`);
+  out.push(`<circle cx="700" cy="320" r="62" fill="#fffaf0" stroke="#6b4a36" stroke-width="8"/><path d="M700,320 L700,282 M700,320 L728,334" stroke="#2b2420" stroke-width="7" stroke-linecap="round"/><text x="700" y="420" text-anchor="middle" font-family="${FONT}" font-size="34" fill="#6b4a36">21:30</text>`);
+  out.push(`<rect x="40" y="980" width="1000" height="300" rx="70" fill="#7c9ec4" filter="url(#sh)"/><rect x="70" y="900" width="940" height="190" rx="60" fill="#8fb1d6"/><rect x="40" y="1210" width="1000" height="40" rx="18" fill="#5f7fa6"/>`);
+  out.push(`<ellipse cx="540" cy="1600" rx="520" ry="200" fill="#e7b98f"/><ellipse cx="540" cy="1600" rx="440" ry="160" fill="none" stroke="#f3cfa6" stroke-width="14" stroke-dasharray="30 20"/>`);
+  if (dim) out.push(`<rect width="${W}" height="${H}" fill="#1a1030" opacity="${dim}"/>`);
+}
+function bubble(x, y, r, o = 1) { out.push(`<g opacity="${o}"><circle cx="${x}" cy="${y}" r="${r}" fill="url(#bub)"/><circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="url(#rim)" stroke-width="${Math.max(2, r * .05)}"/><ellipse cx="${x - r * .38}" cy="${y - r * .42}" rx="${r * .2}" ry="${r * .1}" fill="#fff" opacity=".85" transform="rotate(-35,${x - r * .38},${y - r * .42})"/></g>`); }
+function pop(x, y, r) { for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2; out.push(`<path d="M${x + Math.cos(a) * r * .6},${y + Math.sin(a) * r * .6} L${x + Math.cos(a) * r * 1.1},${y + Math.sin(a) * r * 1.1}" stroke="#7ec8ff" stroke-width="4" stroke-linecap="round"/>`); } }
+function wand(x, y, rot, r = 46) { out.push(`<g transform="translate(${x},${y}) rotate(${rot})"><rect x="-6" y="0" width="12" height="190" rx="6" fill="#ff7aa8"/><circle cx="0" cy="-${r}" r="${r}" fill="none" stroke="#ff7aa8" stroke-width="12"/><circle cx="0" cy="-${r}" r="${r - 8}" fill="#e8f6ff" opacity=".35"/></g>`); }
+function bottle(x, y) { out.push(`<g transform="translate(${x},${y})" filter="url(#sh)"><rect x="-38" y="-110" width="76" height="130" rx="18" fill="#9fe3ff" opacity=".85"/><rect x="-26" y="-136" width="52" height="30" rx="8" fill="#ff7aa8"/><rect x="-38" y="-60" width="76" height="40" fill="#fffaf0" opacity=".8"/><text x="0" y="-32" text-anchor="middle" font-family="${FONT}" font-size="22" font-weight="700" fill="#2b5a7a">泡泡水</text></g>`); }
+const kid = (x, y, s, o = {}) => out.push(`<g transform="translate(${x},${y}) scale(${s})" filter="url(#sh)">${awaluz7({ state: 'in', pose: 'idle', x: 0, y: 0, s: 1, f: 0, fill: .6, ...o })}</g>`);
+const adult = (x, y, s, o = {}) => out.push(`<g transform="translate(${x},${y - s * 120}) scale(${s * 1.4})" filter="url(#sh)">${aw7family({ who: 'sereno', x: 0, y: 0, s: 1, fill: .5, state: 'ready', f: 0, ...o })}</g>`);
+function caption(y, big, small, col = '#2b2420') {   // 上中段的大字卡
+  const w = Math.max(big.length * 84 + 120, small ? small.length * 44 + 100 : 0, 560), x = (W - w) / 2, h = small ? 230 : 150;
+  out.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="36" fill="#fffaf0" opacity=".94" filter="url(#sh)"/>
+    <text x="${W / 2}" y="${y + (small ? 105 : 100)}" text-anchor="middle" font-family="${FONT}" font-size="76" font-weight="800" fill="${col}">${big}</text>
+    ${small ? `<text x="${W / 2}" y="${y + 180}" text-anchor="middle" font-family="${FONT}" font-size="44" font-weight="600" fill="#6b5a50">${small}</text>` : ''}`);
+}
+function tag(x, y, t, col = '#ff7aa8') { out.push(`<g transform="rotate(-6,${x},${y})"><rect x="${x - 30}" y="${y - 50}" width="${t.length * 52 + 60}" height="80" rx="40" fill="${col}"/><text x="${x + t.length * 26}" y="${y + 6}" text-anchor="middle" font-family="${FONT}" font-size="46" font-weight="800" fill="#fff">${t}</text></g>`); }
+
+const SHOTS = {
+  1() {   // 0–3 秒：鉤子
+    room();
+    kid(560, 860, .62, { state: 'shock', pose: 'jump', fill: .9 });
+    for (let i = 0; i < 4; i++) out.push(`<path d="M${420 + i * 90},${1060} q20,40 0,80" stroke="#6b4a36" stroke-width="8" fill="none" stroke-linecap="round" opacity=".5"/>`);   // 彈跳線
+    adult(860, 1380, .5, { state: 'out', fill: .2 });
+    out.push(`<text x="960" y="1160" font-family="${FONT}" font-size="60" fill="#6b5a50">…</text>`);
+    caption(230, '睡前小孩一直跳？', '叫他冷靜也沒用');
+  },
+  2() {   // 3–7 秒：一招
+    room();
+    adult(330, 1330, .62, { state: 'ready', fill: .5 }); bottle(560, 1470); wand(620, 1330, 18);
+    kid(780, 1220, .5, { state: 'in', pose: 'idle', fill: .4 });
+    out.push(`<text x="860" y="960" font-family="${FONT}" font-size="90" font-weight="800" fill="#ff7aa8">?</text>`);
+    caption(230, '不要叫他冷靜', '跟他比賽吹泡泡');
+  },
+  3() {   // 7–11 秒：吹太快 → 破
+    room();
+    kid(420, 1150, .62, { state: 'out', pose: 'push', fill: .1 }); wand(640, 1130, 70, 40);
+    for (let i = 0; i < 9; i++) { const x = rr(720, 1000), y = rr(900, 1250), r = rr(14, 30); i % 3 ? bubble(x, y, r, .9) : pop(x, y, r); }
+    out.push(`<text x="820" y="880" font-family="${FONT}" font-size="64" font-weight="800" fill="#7ec8ff">啵！啵！</text>`);
+    tag(130, 1480, '吹太快');
+    caption(230, '吹太快：泡泡破掉', '小孩自己就看懂了');
+  },
+  4() {   // 11–15 秒：先吸氣 4 秒
+    room();
+    kid(430, 1120, .7, { state: 'in', pose: 'stretch', fill: 1 }); wand(680, 1150, 55, 40);
+    adult(860, 1400, .45, { state: 'in', fill: 1 });
+    tag(130, 1520, '吸 · 1 2 3 4', '#5a9ee0');
+    caption(230, '先吸氣 4 秒', '肚子鼓起來');
+  },
+  5() {   // 15–21 秒：慢慢吐氣 6 秒 → 泡泡又多又大
+    room();
+    kid(320, 1180, .6, { state: 'out', pose: 'idle', fill: .3 }); wand(520, 1170, 60, 44);
+    bubble(780, 900, 210); bubble(620, 640, 130, .9); bubble(900, 560, 95, .9); bubble(560, 1040, 70, .85); bubble(950, 1230, 80, .85); bubble(470, 800, 55, .8);
+    for (let k = 0; k < 4; k++) out.push(`<path d="M${600 + k * 40},${1040 + k * 6} q20,-6 40,0" stroke="#9fe3ff" stroke-width="4" fill="none" opacity="${.6 - k * .1}"/>`);
+    tag(130, 1520, '吐 · 慢慢 1…6', '#2fb7b0');
+    caption(230, '慢慢吐氣', '泡泡吹得又多又大');
+  },
+  6() {   // 21–26 秒：大人先慢下來
+    room(.12);
+    adult(380, 1330, .58, { state: 'out', fill: .2 }); wand(560, 1210, 40, 40);
+    kid(760, 1300, .5, { state: 'out', pose: 'sit', fill: .2 }); wand(900, 1220, 20, 34);
+    bubble(560, 860, 150); bubble(840, 760, 110); bubble(700, 560, 60, .8);
+    caption(230, '你先慢慢吹', '孩子會跟著你慢下來');
+  },
+  7() {   // 26–30 秒：今晚試三次＋留言
+    room(.2);
+    bubble(300, 700, 120, .9); bubble(780, 620, 180, .9); bubble(560, 980, 70, .8);
+    kid(540, 1250, .5, { state: 'rest', pose: 'sit', fill: .3 }); adult(840, 1350, .45, { state: 'out', fill: .2 });
+    caption(220, '今晚試三次就好', '留言：孩子幾歲？最大的泡泡多大？');
+    out.push(`<text x="540" y="1700" text-anchor="middle" font-family="${FONT}" font-size="34" fill="#fffaf0">泡泡水不要喝 · 吹完洗手</text>`);
+  },
+};
+(SHOTS[SHOT] || SHOTS[1])();
+document.getElementById('S').innerHTML = `<defs>${DEFS}</defs>` + out.join('\n');
+window.ready = true;
+</script>
+</body></html>

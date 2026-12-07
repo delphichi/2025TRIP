@@ -1,0 +1,84 @@
+1
+00:00:00,300 --> 00:00:04,900
+Respiración en movimiento EP05 Tobogán de conchas · Recta: inhala 4 · Curvas: exhala 6 · Arcos: inhala 4, círculos · Bajadas: exhala 6 · Final: exhala 8 y apila · Sin aguantar el aire
+
+2
+00:00:05,000 --> 00:00:09,000
+Inhala 4 · Brazos arriba
+
+3
+00:00:09,000 --> 00:00:15,000
+Exhala 6 · Curva izquierda · inclínate
+
+4
+00:00:15,000 --> 00:00:19,000
+Inhala 4 · Brazos arriba
+
+5
+00:00:19,000 --> 00:00:25,000
+Exhala 6 · Curva derecha · inclínate
+
+6
+00:00:25,000 --> 00:00:29,000
+Inhala 4 · Arco de coral · círculos con los brazos
+
+7
+00:00:29,000 --> 00:00:35,000
+Exhala 6 · Bajada · media sentadilla
+
+8
+00:00:35,000 --> 00:00:39,000
+Inhala 4 · Brazos arriba
+
+9
+00:00:39,000 --> 00:00:45,000
+Exhala 6 · Curva derecha · inclínate
+
+10
+00:00:45,000 --> 00:00:49,000
+Inhala 4 · Brazos arriba
+
+11
+00:00:49,000 --> 00:00:55,000
+Exhala 6 · Curva izquierda · inclínate
+
+12
+00:00:55,000 --> 00:00:59,000
+Inhala 4 · Arco de coral · círculos con los brazos
+
+13
+00:00:59,000 --> 00:01:05,000
+Exhala 6 · Curva izquierda · inclínate
+
+14
+00:01:05,000 --> 00:01:09,000
+Inhala 4 · Brazos arriba
+
+15
+00:01:09,000 --> 00:01:15,000
+Exhala 6 · Curva derecha · inclínate
+
+16
+00:01:15,000 --> 00:01:19,000
+Inhala 4 · Arco de coral · círculos con los brazos
+
+17
+00:01:19,000 --> 00:01:25,000
+Exhala 6 · Última bajada · brazos arriba
+
+18
+00:01:25,000 --> 00:01:29,000
+Inhala 4 · Inhala profundo
+
+19
+00:01:29,000 --> 00:01:37,000
+Exhala 8 · Exhala lento · apila las conchas
+
+20
+00:01:37,400 --> 00:01:41,000
+¡90 conchas · torre de 9.0 m!
+
+21
+00:01:41,000 --> 00:01:44,500
+FeelFul · Respira, juega y aprende · ¿Qué tan alta fue tu torre?
+

@@ -1,0 +1,134 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- 海底往下挖 ②／8〈青瓷〉（2026-12-01）：畫風從材質長出來——整張畫是一片刻花青瓷。
+     做法：先畫「刻花高度圖」（凸＝浮雕、凹＝刻紋），再模擬釉：凹處釉積得厚→綠變深、凸處釉薄→淡而透白；
+     光從右上（高光＋暗面）；最後加開片（釉面細裂紋）。Awaluz7 用原本 2D，只受青瓷反光照一點綠。
+     題材：約 700 年前（1323 年左右）從中國開往日本、沉在韓國新安外海的商船，載的多是龍泉窯青瓷；龍泉的雙魚洗＝盤心兩條浮雕魚。 -->
+<style>html,body{margin:0;background:#222}canvas{display:block}</style>
+<script src="../品牌/角色標準/awaluz7.js"></script>
+</head><body><canvas id="c" width="1080" height="1080"></canvas>
+<script>
+const W = 1080, H = 1080, out = document.getElementById('c').getContext('2d');
+let seed = 23; const R = () => (seed = (seed * 16807) % 2147483647) / 2147483647, rr = (a, b) => a + (b - a) * R();
+const mk = () => { const cv = document.createElement('canvas'); cv.width = W; cv.height = H; return cv; };
+
+// ================= 1. 刻花高度圖（灰階：亮＝高）=================
+const hm = mk(), h = hm.getContext('2d');
+const g = (v) => `rgb(${v},${v},${v})`;
+h.fillStyle = g(128); h.fillRect(0, 0, W, H);
+const SEA = 640;                                    // 水／沉積層分界
+// 海水紋（青海波）：一排排同心半圓刻進去（凹）
+for (let row = 0; row * 34 < SEA + 40; row++) for (let col = -1; col * 68 < W + 70; col++) {
+  const cx = col * 68 + (row % 2) * 34, cy = 210 + row * 34;
+  if (cy < 220) continue;
+  for (let k = 0; k < 4; k++) { h.strokeStyle = g(k % 2 ? 150 : 88); h.lineWidth = 6; h.beginPath(); h.arc(cx, cy, 34 - k * 8, Math.PI, 0); h.stroke(); }
+}
+// 上方留一片平滑釉面放標題
+h.fillStyle = g(128); h.fillRect(0, 0, W, 212);
+// 沉積層：三條起伏的台階（越往下越低）
+const layerY = (k, x) => SEA + k * 90 + 10 * Math.sin(x * .009 + k * 2) + 5 * Math.sin(x * .031 + k);
+for (let k = 0; k < 5; k++) { h.fillStyle = g(150 - k * 12); h.beginPath(); h.moveTo(0, H); for (let x = 0; x <= W; x += 8) h.lineTo(x, layerY(k, x)); h.lineTo(W, H); h.fill(); }
+// 沉積層裡的細點（壓印的小坑）
+for (let i = 0; i < 900; i++) { const x = rr(0, W), y = rr(SEA + 20, H); h.fillStyle = g(100); h.beginPath(); h.arc(x, y, rr(1.5, 4), 0, 6.283); h.fill(); }
+
+// 雙魚洗：半埋在沉積層的大盤（透視橢圓）
+const DX = 470, DY = 650, DR = 300, DK = .5;
+h.save();
+h.fillStyle = g(205); h.beginPath(); h.ellipse(DX, DY, DR, DR * DK, 0, 0, 6.283); h.fill();            // 外緣（高）
+// 口沿蓮瓣：一圈凸起的花瓣
+for (let i = 0; i < 28; i++) { const a = i / 28 * 6.283, a2 = (i + .5) / 28 * 6.283;
+  h.fillStyle = g(225); h.beginPath(); h.moveTo(DX + Math.cos(a) * DR * .80, DY + Math.sin(a) * DR * DK * .80);
+  h.quadraticCurveTo(DX + Math.cos(a2) * DR * 1.0, DY + Math.sin(a2) * DR * DK * 1.0, DX + Math.cos(a + 6.283 / 28) * DR * .80, DY + Math.sin(a + 6.283 / 28) * DR * DK * .80); h.closePath(); h.fill(); }
+h.fillStyle = g(112); h.beginPath(); h.ellipse(DX, DY + 6, DR * .74, DR * DK * .74, 0, 0, 6.283); h.fill();   // 盤心（低）
+h.strokeStyle = g(92); h.lineWidth = 6; h.beginPath(); h.ellipse(DX, DY + 8, DR * .56, DR * DK * .56, 0, 0, 6.283); h.stroke();   // 盤心刻圈
+// 兩條浮雕魚（頭尾相對）
+function fish(x, y, s, flip) {
+  h.save(); h.translate(x, y); h.scale(flip ? -s : s, s * DK * 1.15);
+  h.fillStyle = g(190); h.beginPath(); h.ellipse(0, 0, 70, 26, 0, 0, 6.283); h.fill();
+  h.beginPath(); h.moveTo(58, 0); h.lineTo(102, -26); h.quadraticCurveTo(92, 0, 102, 26); h.closePath(); h.fill();      // 尾
+  h.beginPath(); h.moveTo(-10, -22); h.quadraticCurveTo(10, -48, 34, -20); h.closePath(); h.fill();                       // 背鰭
+  h.strokeStyle = g(150); h.lineWidth = 3;
+  for (let i = 0; i < 4; i++) for (let j = -1; j <= 1; j++) { h.beginPath(); h.arc(-20 + i * 18, j * 12, 9, -1.2, 1.2); h.stroke(); }   // 魚鱗（刻）
+  h.beginPath(); h.arc(-40, -6, 7, 0, 6.283); h.fillStyle = g(120); h.fill();                                                // 眼（刻）
+  h.restore();
+}
+fish(DX - 40, DY - 28, 1.15, false); fish(DX + 40, DY + 40, 1.15, true);
+h.restore();
+// 沉積物蓋住盤子下緣（盤子埋了一半）
+h.fillStyle = g(140); h.beginPath(); h.moveTo(0, H); for (let x = 0; x <= W; x += 8) h.lineTo(x, DY + 96 + 14 * Math.sin(x * .012) + 8 * Math.sin(x * .05)); h.lineTo(W, H); h.fill();
+for (let k = 1; k < 4; k++) { h.fillStyle = g(140 - k * 12); h.beginPath(); h.moveTo(0, H); for (let x = 0; x <= W; x += 8) h.lineTo(x, DY + 96 + k * 95 + 9 * Math.sin(x * .01 + k * 2)); h.lineTo(W, H); h.fill(); }
+// 碎片（散在沙上，凸起）
+for (const [x, y, r, a] of [[850, 790, 42, .3], [930, 880, 26, 1.2], [140, 820, 34, 2], [230, 930, 20, .8], [780, 960, 18, 2.6]]) {
+  h.fillStyle = g(200); h.beginPath(); h.moveTo(x + Math.cos(a) * r, y + Math.sin(a) * r * .6);
+  for (let i = 1; i < 5; i++) { const t = a + i * 1.25 + rr(-.3, .3), q = r * rr(.6, 1.1); h.lineTo(x + Math.cos(t) * q, y + Math.sin(t) * q * .6); } h.closePath(); h.fill(); }
+// 泡泡（浮雕小圓）
+for (const [x, y, r] of [[840, 520, 16], [870, 460, 10], [858, 410, 7], [820, 360, 5]]) { h.fillStyle = g(180); h.beginPath(); h.arc(x, y, r, 0, 6.283); h.fill(); }
+
+// 圓潤化：兩種模糊疊（刀口有點銳、整體又圓）
+const hs = mk(), hb = mk();
+hs.getContext('2d').filter = 'blur(2.2px)'; hs.getContext('2d').drawImage(hm, 0, 0);
+hb.getContext('2d').filter = 'blur(14px)'; hb.getContext('2d').drawImage(hm, 0, 0);
+const A = hs.getContext('2d').getImageData(0, 0, W, H).data, B = hb.getContext('2d').getImageData(0, 0, W, H).data;
+
+// ================= 2. 釉：厚處深綠、薄處淡、光從右上 =================
+const img = out.createImageData(W, H), d = img.data;
+const LX = .55, LY = -.55, LZ = .63;                   // 光（畫面右上）
+const thin = [214, 230, 214], mid = [150, 192, 166], deep = [52, 104, 86];
+for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) {
+  const i = (y * W + x) * 4;
+  const hx = (A[i + 4] - A[i - 4]) / 255, hy = (A[i + W * 4] - A[i - W * 4]) / 255;
+  let nx = -hx * 7, ny = -hy * 7, nz = 1; const l = Math.hypot(nx, ny, nz); nx /= l; ny /= l; nz /= l;
+  const cav = (B[i] - A[i]) / 255;                     // >0＝凹處（釉積厚）
+  const t = Math.min(1, Math.max(0, .40 + cav * 6.5 - (A[i] - 128) / 255 * 1.1));
+  const base = t < .5 ? thin.map((v, k) => v + (mid[k] - v) * t * 2) : mid.map((v, k) => v + (deep[k] - v) * (t - .5) * 2);
+  const dif = Math.max(0, nx * LX + ny * LY + nz * LZ);
+  const hxv = LX, hyv = LY, hzv = LZ + 1, hl = Math.hypot(hxv, hyv, hzv);
+  const sp = Math.pow(Math.max(0, (nx * hxv + ny * hyv + nz * hzv) / hl), 60) * 1.1;
+  const sh = .78 + .32 * dif;
+  for (let k = 0; k < 3; k++) d[i + k] = Math.min(255, base[k] * sh + sp * 255 * .85 + 6);
+  d[i + 3] = 255;
+}
+out.putImageData(img, 0, 0);
+// 整體光暈：右上亮、左下暗（釉的深度感）
+{ const gr = out.createRadialGradient(820, 180, 50, 600, 540, 900); gr.addColorStop(0, 'rgba(255,255,245,.20)'); gr.addColorStop(1, 'rgba(30,60,50,.22)');
+  out.fillStyle = gr; out.fillRect(0, 0, W, H); }
+
+// ================= 3. 開片：釉面細裂紋（深色＋淡金兩種）=================
+function crack(x, y, a, len, w, col, depth) {
+  out.strokeStyle = col; out.lineWidth = w; out.beginPath(); out.moveTo(x, y);
+  for (let s = 0; s < len; s += 6) { a += rr(-.12, .12); x += Math.cos(a) * 6; y += Math.sin(a) * 6; out.lineTo(x, y);
+    if (depth < 2 && R() < .05) { out.stroke(); crack(x, y, a + (R() < .5 ? 1 : -1) * rr(.8, 1.6), len * .5, w * .8, col, depth + 1); out.strokeStyle = col; out.lineWidth = w; out.beginPath(); out.moveTo(x, y); } }
+  out.stroke();
+}
+for (let i = 0; i < 45; i++) crack(rr(0, W), rr(0, H), rr(0, 6.283), rr(120, 300), 1, 'rgba(50,70,60,.22)', 0);
+for (let i = 0; i < 70; i++) crack(rr(0, W), rr(0, H), rr(0, 6.283), rr(50, 130), .7, 'rgba(200,180,120,.20)', 1);
+
+// ================= 4. 文字：像用釉下彩寫上去 =================
+out.textBaseline = 'alphabetic';
+out.fillStyle = 'rgba(255,255,250,.55)'; out.font = '600 150px "Songti TC","STSong",serif'; out.fillText('青瓷', 62, 172);
+out.fillStyle = '#3b6a57'; out.fillText('青瓷', 60, 170);
+out.font = '500 34px "Songti TC","STSong",serif'; out.fillStyle = '#3b6a57';
+out.fillText('約 700 年前', 380, 112); out.font = '400 26px "Songti TC","STSong",serif';
+out.fillText('沉船裡的龍泉窯', 380, 156);
+out.textAlign = 'right'; out.font = '400 24px "Songti TC","STSong",serif'; out.fillStyle = 'rgba(40,80,65,.85)';
+out.fillText('從中國開往日本的商船，沉在韓國新安外海', W - 50, 1010);
+out.fillText('盤心兩條浮雕魚——釉積在刻紋裡，綠就變深', W - 50, 1046);
+out.textAlign = 'left'; out.font = '600 26px "PingFang TC",sans-serif'; out.fillStyle = 'rgba(40,80,65,.8)'; out.fillText('海底往下挖  ② / 8', 50, 1046);
+
+// ================= 5. Awaluz7（原本 2D）蹲在盤邊，青瓷反光 =================
+const gsv = awaluz7({ state: 'shock', x: 0, y: 0, s: 1, f: 0, lively: .6 });
+const tmp = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); tmp.style.position = 'absolute'; tmp.innerHTML = gsv; document.body.appendChild(tmp); const bb = tmp.getBBox(); tmp.remove();
+const pad = 20, vw = bb.width + pad * 2, vh = bb.height + pad * 2, im = new Image();
+im.onload = () => {
+  const sc = .32, dw = vw * sc, dh = vh * sc, fx = 860, fy = 770, ox = fx - dw / 2, oy = fy - dh;
+  out.save(); out.filter = 'blur(6px)'; out.fillStyle = 'rgba(40,80,60,.4)'; out.beginPath(); out.ellipse(fx - 18, fy + 2, dw * .42, 12, 0, 0, 6.283); out.fill(); out.restore();   // 腳下影子（偏左下）
+  out.drawImage(im, ox, oy, dw, dh);
+  // 青瓷反光：左側一點綠（盤子在她左邊）
+  const lay = document.createElement('canvas'); lay.width = W; lay.height = H; const l = lay.getContext('2d');
+  l.drawImage(im, ox, oy, dw, dh); l.globalCompositeOperation = 'source-in';
+  const gg = l.createLinearGradient(ox, 0, ox + dw * .6, 0); gg.addColorStop(0, 'rgba(150,215,180,.45)'); gg.addColorStop(1, 'rgba(150,215,180,0)');
+  l.fillStyle = gg; l.fillRect(0, 0, W, H);
+  out.save(); out.globalCompositeOperation = 'screen'; out.drawImage(lay, 0, 0); out.restore();
+  document.title = 'done';
+};
+im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${bb.x - pad} ${bb.y - pad} ${vw} ${vh}" width="${vw}" height="${vh}">${gsv}</svg>`);
+</script></body></html>

@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><title>章魚漫遊 EP01 影片</title>
+<style>html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#000}canvas{display:block}</style></head>
+<body>
+<script src="../品牌/角色標準/awaluz7.js"></script>
+<script type="module">
+// 章魚漫遊 EP01 瓦爾帕萊索（走路冥想，一步一拍 92 BPM，吸 4 步吐 6 步）逐格渲染頁。
+// window.renderFrame(t) → { zh, en } 兩張 JPEG（同一個 3D 畫面，疊不同語言字幕）。?t=秒 可直接看單格。
+import * as THREE from '../park/vendor/three.module.js';
+const W = 1920, H = 1080;
+export const BPM = 92, BEAT = 60 / BPM, INTRO_B = 12, OUTRO_B = 14;
+const SECS = [{ id: 1, n: 4 }, { id: 2, n: 8 }, { id: 3, n: 6 }, { id: 4, n: 10 }, { id: 5, n: 8 }, { id: 6, n: 4 }];
+const NB = SECS.reduce((a, s) => a + s.n, 0), TOTAL_B = INTRO_B + NB * 10 + OUTRO_B;
+window.TOTAL = TOTAL_B * BEAT;
+const CAP = [
+  ['吸氣走 4 步，吐氣走 6 步', 'Inhale 4 steps, exhale 6 steps'], ['腳跟先落地，跟著鼓點', 'Heel first, step with the beat'], ['感覺石板路在腳下', 'Feel the stones under your feet'], ['不用快，跟著拍子就好', 'No rush, just follow the beat'],
+  ['鋼琴樓梯到了', 'Here come the piano stairs'], ['每一階，一個音', 'One step, one note'], ['吸氣，往上爬 4 個音', 'Inhale, climb 4 notes'], ['吐氣，往下走 6 個音', 'Exhale, walk down 6 notes'],
+  ['聽自己的腳步在彈琴', 'Hear your steps play the piano'], ['喘的話，步子小一點', 'Out of breath? Take smaller steps'], ['呼吸慢一點也沒關係', "It's okay to breathe slower"], ['最後幾階，慢慢吐完', 'Last steps, breathe all the way out'],
+  ['坐上纜車，腳休息', 'Hop on the cable car, rest your feet'], ['呼吸繼續，跟著喀啦聲', 'Keep breathing with the click-clack'], ['吸氣，看海越來越寬', 'Inhale, watch the sea grow wider'], ['吐氣，肩膀放下來', 'Exhale, drop your shoulders'], ['纜車慢慢往上爬', 'The car climbs slowly'], ['到站了，準備下車', 'Almost there, get ready to step out'],
+  ['歡樂山的壁畫巷', 'The mural lanes of Cerro Alegre'], ['每吐一口，找一個顏色', 'Each exhale, find one color'], ['吐——找到紅色', 'Exhale — find something red'], ['吐——找到黃色', 'Exhale — find something yellow'], ['社區的狗跟上來了', 'A neighborhood dog joins you'],
+  ['吐——找到藍色', 'Exhale — find something blue'], ['衣服在風裡晃', 'Laundry sways in the breeze'], ['吐——找到綠色', 'Exhale — find something green'], ['吐——找到粉紅色', 'Exhale — find something pink'], ['巷子盡頭是觀景台', 'The lane ends at a lookout'],
+  ['坐下來，只聽聲音', 'Sit down, just listen'], ['吐——聽，海鷗在叫', 'Exhale — hear the seagulls'], ['吐——聽，遠方的船', 'Exhale — hear the distant ship'], ['吸氣，海風進來', 'Inhale, the sea breeze comes in'],
+  ['吐氣，聲音慢慢變遠', 'Exhale, sounds drift away'], ['什麼都不用做', 'Nothing to do'], ['只有呼吸和拍子', 'Just breath and beat'], ['太陽快下山了', 'The sun is setting'],
+  ['每吐一口，山上亮燈', 'Each exhale lights up the hill'], ['吐——又亮一片', 'Exhale — more lights'], ['吐——整座山城亮起來', 'Exhale — the whole hill glows'], ['走了 400 步，回到自己', '400 steps, back to yourself'],
+];
+const PLACE = { 1: ['Valparaíso · 港口廣場', 'Valparaíso · Port Square'], 2: ['鋼琴樓梯', 'The Piano Stairs'], 3: ['纜車 Ascensor', 'Ascensor · Cable Car'], 4: ['Cerro Alegre · 壁畫巷', 'Cerro Alegre · Mural Lanes'], 5: ['Mirador · 觀景台', 'Mirador · Lookout'], 6: ['黃昏的山城', 'Dusk on the Hills'] };
+window.CAP = CAP; window.SECS = SECS; window.timing = { BPM, BEAT, INTRO_B, OUTRO_B, TOTAL_B };
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(W, H); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+const out = document.createElement('canvas'); out.width = W; out.height = H; const ox = out.getContext('2d'); document.body.appendChild(out);
+const camera = new THREE.PerspectiveCamera(50, W / H, 0.05, 600);
+let scene, seed, hemi, sun, lit, DUSK;
+const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const tex = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
+const IRON = tex(256, 256, (g, w, h) => { for (let x = 0; x < w; x += 8) { const gr = g.createLinearGradient(x, 0, x + 8, 0); gr.addColorStop(0, '#d8d8d8'); gr.addColorStop(.5, '#ffffff'); gr.addColorStop(1, '#bcbcbc'); g.fillStyle = gr; g.fillRect(x, 0, 8, h); } });
+IRON.wrapS = IRON.wrapT = THREE.RepeatWrapping; IRON.repeat.set(3, 1);
+const mat = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.8, flatShading: true, ...o });
+const ironMat = c => new THREE.MeshStandardMaterial({ color: c, roughness: 0.75, map: IRON });
+const sh = m => { m.castShadow = true; m.receiveShadow = true; return m; };
+const P = (m, p) => { (p || scene).add(m); return m; };
+const box = (w, h, d, c, x, y, z, p) => { const m = sh(new THREE.Mesh(new THREE.BoxGeometry(w, h, d), typeof c === 'object' ? c : mat(c))); m.position.set(x, y, z); return P(m, p); };
+const cyl = (rt, rb, h, c, x, y, z, seg = 12, p) => { const m = sh(new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, seg), typeof c === 'object' ? c : mat(c))); m.position.set(x, y, z); return P(m, p); };
+const ball = (r, c, x, y, z, p) => { const m = sh(new THREE.Mesh(new THREE.IcosahedronGeometry(r, 1), typeof c === 'object' ? c : mat(c))); m.position.set(x, y, z); return P(m, p); };
+function rod(a, b, r, c, cast = true, p) { const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b); const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, A.distanceTo(B), 6), typeof c === 'object' ? c : mat(c)); m.castShadow = cast; m.position.copy(A).add(B).multiplyScalar(0.5); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), B.clone().sub(A).normalize()); (p || scene).add(m); return m; }
+function sag(a, b, droop, r, c) { const n = 10; for (let i = 0; i < n; i++) { const p = k => { const t = k / n; return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t - droop * 4 * t * (1 - t), a[2] + (b[2] - a[2]) * t]; }; rod(p(i), p(i + 1), r, c, false); } }
+const sky = stops => { scene.background = tex(4, 512, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); stops.forEach(([o, c]) => gr.addColorStop(o, c)); g.fillStyle = gr; g.fillRect(0, 0, w, h); }); };
+const PAL = [0xff6b6b, 0xffd166, 0x4ecdc4, 0x9b8cff, 0xff9f6e, 0x7fc8ff, 0xf78fb3, 0x6fbf73, 0xe9e2d0, 0x3d6fb6, 0xc2483d];
+const pick = () => PAL[Math.floor(rnd() * PAL.length)];
+const MURAL = [0, 1, 2, 3, 4, 5].map(k => { seed = 100 + k; return tex(512, 384, (g, w, h) => {
+  const bgs = ['#2f6fb6', '#ffcf4a', '#ff7a59', '#4ecdc4', '#7b5cd6']; g.fillStyle = bgs[k % 5]; g.fillRect(0, 0, w, h);
+  if (k % 4 === 0) { g.fillStyle = '#ffd23f'; for (let i = 0; i < 16; i++) { g.save(); g.translate(w / 2, h / 2); g.rotate(i * Math.PI / 8); g.beginPath(); g.moveTo(-18, -110); g.lineTo(0, -175); g.lineTo(18, -110); g.fill(); g.restore(); }
+    g.beginPath(); g.arc(w / 2, h / 2, 105, 0, 7); g.fill(); g.fillStyle = '#2b2150'; g.beginPath(); g.arc(w / 2 - 38, h / 2 - 15, 12, 0, 7); g.arc(w / 2 + 38, h / 2 - 15, 12, 0, 7); g.fill(); g.lineWidth = 10; g.strokeStyle = '#2b2150'; g.beginPath(); g.arc(w / 2, h / 2 + 15, 45, 0.2, Math.PI - 0.2); g.stroke(); }
+  else if (k % 4 === 1) { for (let r = 0; r < 6; r++) { g.strokeStyle = ['#ffffff', '#9fe3ff', '#1f4f8f'][r % 3]; g.lineWidth = 22; g.beginPath(); for (let x = -20; x <= w + 20; x += 8) g.lineTo(x, 60 + r * 55 + Math.sin(x / 40 + r) * 18); g.stroke(); } }
+  else if (k % 4 === 2) { g.fillStyle = '#ff5d73'; g.beginPath(); g.ellipse(w / 2 - 20, h / 2, 170, 95, 0, 0, 7); g.fill(); g.beginPath(); g.moveTo(w / 2 + 130, h / 2); g.lineTo(w / 2 + 230, h / 2 - 90); g.lineTo(w / 2 + 230, h / 2 + 90); g.fill();
+    g.fillStyle = '#ffd23f'; for (let i = 0; i < 12; i++) { g.beginPath(); g.arc(w / 2 - 110 + (i % 4) * 55, h / 2 - 45 + Math.floor(i / 4) * 45, 16, 0, 7); g.fill(); } g.fillStyle = '#fff'; g.beginPath(); g.arc(w / 2 - 140, h / 2 - 20, 22, 0, 7); g.fill(); g.fillStyle = '#2b2150'; g.beginPath(); g.arc(w / 2 - 136, h / 2 - 20, 10, 0, 7); g.fill(); }
+  else { for (let q = 0; q < 7; q++) { const cx = 60 + rnd() * (w - 120), cy = 60 + rnd() * (h - 120), R = 30 + rnd() * 40, col = ['#ff5d73', '#ffd23f', '#ffffff', '#ff9f6e'][q % 4];
+    g.fillStyle = col; for (let i = 0; i < 6; i++) { g.beginPath(); g.ellipse(cx + Math.cos(i) * R * .8, cy + Math.sin(i) * R * .8, R * .55, R * .35, i, 0, 7); g.fill(); } g.fillStyle = '#2b2150'; g.beginPath(); g.arc(cx, cy, R * .3, 0, 7); g.fill(); } }
+}); });
+const muralPlane = (kind, w, h, x, y, z, ry) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({ map: MURAL[kind % MURAL.length], roughness: 0.9 })); m.position.set(x, y, z); m.rotation.y = ry; m.receiveShadow = true; scene.add(m); return m; };
+let LITM, DARKM;
+function house(x, y, z, w, h, d, face, c = pick(), win = 0xffffff) {
+  box(w, h, d, ironMat(c), x, y + h / 2, z);
+  const roof = box(w + 0.3, 0.14, d + 0.3, 0x8f979f, x, y + h + 0.07, z); if (face !== 0) roof.rotation.z = -face * 0.12; else roof.rotation.x = 0.12;
+  const rows = Math.max(1, Math.floor(h / 1.3)), cols = Math.max(1, Math.floor((face === 0 ? w : d) / 1.2));
+  for (let r = 0; r < rows; r++) for (let k = 0; k < cols; k++) {
+    const t = (k + 0.5) / cols - 0.5, wy = y + 0.9 + r * (h - 0.6) / rows; const glow = DUSK && rnd() < 0.7;
+    const b = face === 0 ? box(0.42, 0.6, 0.06, glow ? DARKM : mat(win), x + t * w, wy, z + d / 2 + 0.02) : box(0.06, 0.6, 0.42, glow ? DARKM : mat(win), x + face * (w / 2 + 0.02), wy, z + t * d);
+    b.castShadow = false; if (glow) lit.push(b);
+  }
+}
+function hillside(cx, cz, width, rows, baseY, step = 1.5) {
+  for (let r = 0; r < rows; r++) for (let x = -width / 2; x < width / 2; x += 1.3 + rnd() * 0.9) { const hh = 1.2 + rnd() * 1.6, ww = 1.1 + rnd() * 0.8; house(cx + x, baseY + r * step, cz - r * 2.2, ww, hh, 1.6, 0); }
+  const g = new THREE.Mesh(new THREE.PlaneGeometry(width + 20, rows * 2.6 + 10), mat(0x8d7a5c)); g.rotation.x = -Math.PI / 2 + Math.atan(step / 2.2); g.position.set(cx, baseY + rows * step / 2 - 1, cz - rows * 1.1); g.receiveShadow = true; scene.add(g);
+}
+const sea = (y, z, c = 0x2f8fc4) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(800, 400), mat(c, { roughness: 0.25, metalness: 0.1, flatShading: false })); m.rotation.x = -Math.PI / 2; m.position.set(0, y, z); scene.add(m); };
+function ship(x, y, z, s = 1, c = 0xc2483d) { const g = new THREE.Group(); scene.add(g); box(6 * s, 1 * s, 1.6 * s, c, 0, 0.5 * s, 0, g); box(1.6 * s, 1 * s, 1.3 * s, 0xffffff, 1.8 * s, 1.5 * s, 0, g); for (let i = 0; i < 4; i++) box(0.9 * s, 0.7 * s, 1.2 * s, PAL[(i * 3) % PAL.length], -2.2 * s + i * 0.95 * s, 1.35 * s, 0, g); g.position.set(x, y, z); return g; }
+function crane(x, y, z, s = 1) { const c = 0xd9534f; rod([x - s, y, z], [x - s, y + 6 * s, z], 0.12 * s, c); rod([x + s, y, z], [x + s, y + 6 * s, z], 0.12 * s, c); rod([x - 3 * s, y + 6 * s, z], [x + 4 * s, y + 6 * s, z], 0.14 * s, c); }
+function gull(s = 0.5, c = 0xffffff) { const g = new THREE.Group(); const m = mat(c); const wl = new THREE.Mesh(new THREE.BoxGeometry(s, 0.03, 0.12), m), wr = wl.clone(); wl.position.x = -s / 2; wr.position.x = s / 2; const pl = new THREE.Group(), pr = new THREE.Group(); pl.add(wl); pr.add(wr); g.add(pl, pr, new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.08, 0.3), m)); g.userData = { pl, pr }; scene.add(g); return g; }
+function pelican(x, y, z, ry = 0) { const g = new THREE.Group(); const m = o => { g.add(o); return o; };
+  const body = m(new THREE.Mesh(new THREE.IcosahedronGeometry(0.28, 1), mat(0x8a8f99))); body.scale.set(1.4, 0.9, 0.9);
+  const neck = m(new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.09, 0.4, 6), mat(0xe8e4dc))); neck.position.set(0.25, 0.3, 0);
+  const head = m(new THREE.Mesh(new THREE.IcosahedronGeometry(0.11, 1), mat(0xf2efe8))); head.position.set(0.28, 0.52, 0);
+  const bill = m(new THREE.Mesh(new THREE.ConeGeometry(0.06, 0.5, 6), mat(0xe8b04a))); bill.rotation.z = -Math.PI / 2 - 0.4; bill.position.set(0.5, 0.42, 0);
+  g.children.forEach(sh); g.position.set(x, y, z); g.rotation.y = ry; scene.add(g); return g; }
+function dog(c = 0xc99a5b) { const g = new THREE.Group(); const add = (geo, cc, px, py, pz) => { const o = sh(new THREE.Mesh(geo, mat(cc))); o.position.set(px, py, pz); g.add(o); return o; };
+  add(new THREE.BoxGeometry(0.7, 0.32, 0.3), c, 0, 0.42, 0); const legs = [];
+  for (const [a, b] of [[-0.25, -0.1], [-0.25, 0.1], [0.25, -0.1], [0.25, 0.1]]) legs.push(add(new THREE.BoxGeometry(0.09, 0.3, 0.09), c, a, 0.15, b));
+  add(new THREE.BoxGeometry(0.3, 0.28, 0.28), c, 0.45, 0.65, 0); add(new THREE.BoxGeometry(0.16, 0.12, 0.18), 0x7a5a3a, 0.62, 0.6, 0);
+  add(new THREE.BoxGeometry(0.08, 0.16, 0.1), 0x7a5a3a, 0.4, 0.84, -0.1); add(new THREE.BoxGeometry(0.08, 0.16, 0.1), 0x7a5a3a, 0.4, 0.84, 0.1);
+  const tail = add(new THREE.BoxGeometry(0.3, 0.06, 0.06), c, -0.45, 0.6, 0); tail.rotation.z = 0.7; add(new THREE.BoxGeometry(0.06, 0.1, 0.32), 0x3d6fb6, 0.33, 0.6, 0);
+  g.userData = { legs, tail }; scene.add(g); return g; }
+const clothes = [];
+function laundry(a, b) { sag(a, b, 0.25, 0.012, 0x444444); const n = 7; for (let i = 1; i < n; i++) { const t = i / n, x = a[0] + (b[0] - a[0]) * t, y = a[1] + (b[1] - a[1]) * t - 0.25 * 4 * t * (1 - t), z = a[2] + (b[2] - a[2]) * t; const cl = box(0.36, 0.5 + rnd() * 0.2, 0.03, pick(), x, y - 0.3, z); cl.rotation.y = -Math.atan2(b[2] - a[2], b[0] - a[0]); cl.userData.ph = rnd() * 6; clothes.push(cl); } }
+function lamp(x, y, z) { cyl(0.05, 0.07, 2.6, 0x23302a, x, y + 1.3, z); ball(0.16, DUSK ? mat(0xffe2a0, { emissive: 0xffc060, emissiveIntensity: 2 }) : 0xfff3c4, x, y + 2.7, z); if (DUSK) { const pl = new THREE.PointLight(0xffc070, 6, 9); pl.position.set(x, y + 2.5, z); scene.add(pl); } }
+function wires(z0, z1, y, x = 3.2) { sag([-x, y, z0], [x, y + 0.3, z1], 0.5, 0.012, 0x222222); sag([-x, y + 0.4, z0 - 1], [x, y + 0.2, z1 - 2], 0.6, 0.012, 0x222222); }
+function lights() {
+  hemi = new THREE.HemisphereLight(0xffffff, 0x9a8f7a, 1.25); scene.add(hemi);
+  sun = new THREE.DirectionalLight(0xfff0d8, 2.4); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+  Object.assign(sun.shadow.camera, { left: -14, right: 14, top: 14, bottom: -14, near: 1, far: 120 }); sun.shadow.bias = -0.0004; scene.add(sun); scene.add(sun.target);
+}
+const SUNOFF = new THREE.Vector3(-16, 24, 10);
+// ── 每段的場景（build 回傳 update(本段第幾步 s, 本段秒數 u, 全域狀態)）──
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+const ease = s => Math.floor(s) + (f => f * f * (3 - 2 * f))(Math.min(1, (s % 1) / 0.55));   // 每拍：前半拍邁步、後半拍站穩
+const RISE = 0.26, RUN = 0.55, STEP = 0.32;
+const BUILD = {
+  1() { sky([[0, '#6fb7ee'], [1, '#eaf6ff']]); scene.fog = new THREE.Fog(0xe4f1fb, 50, 160);
+    const g = new THREE.Mesh(new THREE.PlaneGeometry(80, 60), mat(0xcdbfa6)); g.rotation.x = -Math.PI / 2; g.position.z = -10; g.receiveShadow = true; scene.add(g);
+    for (let i = -8; i <= 8; i++) for (let j = 0; j < 22; j++) if ((i + j) % 2 === 0) box(1, 0.02, 1, 0xbcae94, i, 0.01, 2 - j);
+    hillside(0, -30, 70, 9, 0, 1.6);
+    const r0 = [5, 0, -18], r1 = [5, 14.4, -37.8]; rod(r0, r1, 0.1, 0x444444); rod([6, 0, -18], [6, 14.4, -37.8], 0.1, 0x444444);
+    const car = box(1.6, 1.4, 2.0, 0xc2483d, 5.5, 6.2, -26.5); car.rotation.x = 0.63;
+    box(4, 3.2, 3, ironMat(0xe9e2d0), 5.5, 1.6, -16.5); box(4.3, 0.2, 3.3, 0x8f979f, 5.5, 3.3, -16.5);
+    for (const z of [-2, -8, -14]) { lamp(-3, 0, z); lamp(3, 0, z - 3); }
+    for (const x of [-6, -9]) { cyl(0.15, 0.2, 3.6, 0x8a6a4f, x, 1.8, -3); for (let k = 0; k < 6; k++) { const f = box(1.6, 0.05, 0.35, 0x4f8f4a, x + Math.cos(k) * 0.7, 3.6, -3 + Math.sin(k) * 0.7); f.rotation.y = k; f.rotation.z = 0.4; } }
+    const birds = [0, 1, 2, 3].map(() => gull(0.6, 0x666677));
+    return (s, u) => { const f = V(0, 0.12, 1 - ease(s) * STEP);
+      birds.forEach((b, i) => { b.position.set(-12 + ((u * 1.2 + i * 6) % 26), 12 + i * 0.8, -22 - i * 2); const fl = Math.sin(u * 7 + i) * 0.5; b.userData.pl.rotation.z = fl; b.userData.pr.rotation.z = -fl; });
+      return { foot: f, cam: f.clone().add(V(0.5, 0.95, 3.4)), look: f.clone().add(V(0, 2.6, -18)), view: 'back', walk: true }; };
+  },
+  2() { sky([[0, '#7fc2f2'], [1, '#e8f5ff']]); scene.fog = new THREE.Fog(0xe6f2fb, 30, 90);
+    const NS = 90, Y = i => i * RISE;
+    const white = mat(0xfafafa), black = mat(0x1a1a22), tread = mat(0xd9cbb5), seam = mat(0x777777);
+    for (let i = 0; i < NS; i++) { const z = -1 - i * RUN; box(3.2, RISE, RUN, tread, 0, Y(i) + RISE / 2 - RISE, z - RUN / 2); box(3.2, RISE, 0.04, white, 0, Y(i) - RISE / 2, z + 0.01);
+      for (let k = 0; k < 14; k++) { const kx = -1.6 + (k + 0.5) * 3.2 / 14; const s1 = box(0.012, RISE, 0.045, seam, kx, Y(i) - RISE / 2, z + 0.012); s1.castShadow = false; if ([0, 1, 3, 4, 5, 7, 8, 10, 11, 12].includes(k)) box(0.12, RISE * 0.62, 0.05, black, kx + 3.2 / 28, Y(i) - RISE / 2 + RISE * 0.19, z + 0.02).castShadow = false; } }
+    const slopeY = z => Math.max(0, (-1 - z) / RUN * RISE);
+    for (const s of [-1, 1]) for (let i = 0; i < 22; i++) { const z = -1 - i * 2.4, y0 = slopeY(z) - 0.6, h = 3 + rnd() * 2.5; house(s * 3.3, y0, z - 1.2, 3, h, 2.3, -s); }
+    for (let k = 0; k < 8; k++) { const z = -3.2 - k * 6, s = k % 2 ? 1 : -1; muralPlane(k, 2.3, 1.7, s * 1.78, slopeY(z) + 1.7, z, -s * Math.PI / 2); }
+    for (let k = 0; k < 8; k++) wires(-2 - k * 6.5, -5 - k * 6.5, slopeY(-3 - k * 6.5) + 4.8);
+    rod([1.55, 0.9, -1.3], [1.55, Y(NS - 1) + 0.9, -1.3 - (NS - 1) * RUN], 0.03, 0x333333);
+    for (let i = 0; i < NS; i += 4) cyl(0.03, 0.03, 0.9, 0x333333, 1.55, Y(i) + 0.45, -1.3 - i * RUN);
+    return (s) => { const e = ease(s), i = e + 1.5; const f = V(-0.2, Y(Math.floor(e) + 1) + 0.02 + (e % 1) * RISE, -1 - i * RUN);
+      return { foot: f, cam: f.clone().add(V(0.45, 0.42, 2.3)), look: f.clone().add(V(0, 1.6, -6)), view: 'back', walk: true }; };
+  },
+  3() { sky([[0, '#86c6f0'], [0.6, '#dff1ff'], [1, '#f7f1e6']]); scene.fog = new THREE.Fog(0xe9f2f7, 40, 220);
+    sea(-14, -140); const ships = [[-20, -70, 1.6], [12, -95, 2.2], [40, -80, 1.4]].map(([x, z, s]) => ship(x, -14, z, s, pick()));
+    crane(-35, -14, -55, 1.6); crane(-26, -14, -55, 1.6); hillside(30, -40, 40, 6, -14, 1.5); hillside(-40, -30, 30, 5, -14, 1.5);
+    const ang = 0.42, L = 16, dir = V(0, Math.sin(ang), -Math.cos(ang)).multiplyScalar(-1);   // 往後上方爬（相機在前面看車廂＋海）
+    const sl = new THREE.Mesh(new THREE.PlaneGeometry(6, 60), mat(0x8d7a5c)); sl.rotation.x = -Math.PI / 2 - ang; sl.position.set(0, -0.6 + 8 * Math.sin(ang), 8 * Math.cos(ang) - 2); sl.receiveShadow = true; scene.add(sl);
+    const C = new THREE.Group(); scene.add(C); const add = (w, h, d, c, x, y, z) => box(w, h, d, c, x, y, z, C);
+    add(2.4, 0.15, 2.0, 0x6b3a2a, 0, 0, 0); add(2.4, 0.15, 2.0, 0x9b2f28, 0, 1.9, 0);
+    for (const x of [-1.15, 1.15]) for (const z of [-0.95, 0.95]) add(0.1, 1.9, 0.1, 0xc2483d, x, 0.95, z);
+    add(2.4, 0.7, 0.08, 0xc2483d, 0, 0.4, -0.97); add(0.08, 0.7, 2.0, 0xc2483d, -1.18, 0.4, 0); add(0.08, 0.7, 2.0, 0xc2483d, 1.18, 0.4, 0);
+    add(1.6, 0.35, 0.5, 0x7a4a2a, 0.2, 0.3, -0.6); add(0.9, 0.5, 0.06, 0xfff4d6, 0, 2.2, 0.95);
+    C.rotation.x = 0; const birds = [0, 1, 2, 3, 4].map(() => gull(0.6)); const pel = pelican(-4.5, 3.2, -10, 0.5);
+    return (s, u, D) => { const k = Math.min(1, u / D) * L; const off = dir.clone().multiplyScalar(-k).add(V(0, 0, 0)); off.set(0, Math.sin(ang) * k, Math.cos(ang) * k * 0.0 - k * 0.15);
+      C.position.copy(off); C.position.y += Math.sin(u * 9.4) * 0.008;
+      ships.forEach((g, i) => g.position.x += 0.004 * (i + 1));
+      birds.forEach((b, i) => { b.position.set(-10 + ((u * 1.5 + i * 5) % 24), 5 + i * 0.7 + off.y * 0.5, -26 - i * 3); const fl = Math.sin(u * 6 + i * 2) * 0.55; b.userData.pl.rotation.z = fl; b.userData.pr.rotation.z = -fl; });
+      const f = C.position.clone().add(V(0.2, 0.47, -0.55));
+      return { foot: f, cam: C.position.clone().add(V(0.4, 1.3, 3.6)), look: C.position.clone().add(V(0, 0.7 - k * 0.04, -2)), view: 'front', pose: 'sit', walk: false }; };
+  },
+  4() { sky([[0, '#79bdf0'], [1, '#eef8ff']]); scene.fog = new THREE.Fog(0xe8f3fb, 25, 80);
+    const g = new THREE.Mesh(new THREE.PlaneGeometry(10, 80), mat(0xb8a68a)); g.rotation.x = -Math.PI / 2; g.position.z = -20; g.receiveShadow = true; scene.add(g);
+    const stones = [0xc9b89a, 0xa89676, 0xbfae94].map(c => mat(c)); for (let i = 0; i < 160; i++) box(0.5 + rnd() * 0.4, 0.04, 0.4 + rnd() * 0.3, stones[i % 3], (rnd() - 0.5) * 3, 0.02, 6 - rnd() * 44).castShadow = false;
+    for (const s of [-1, 1]) for (let i = 0; i < 14; i++) { const z = 8 - i * 3.6, h = 3.5 + rnd() * 3; house(s * 3.2, 0, z, 3, h, 3.4, -s); }
+    for (let k = 0; k < 9; k++) { const z = 3 - k * 4.4, s = k % 2 ? 1 : -1; muralPlane(k + 2, 3.2, 2.4, s * 1.68, 1.8 + (k % 3) * 0.2, z, -s * Math.PI / 2); }
+    for (let k = 0; k < 5; k++) laundry([-1.7, 3.6 + (k % 2) * 0.6, -3 - k * 7], [1.7, 3.9 + (k % 2) * 0.3, -3.2 - k * 7]);
+    for (let k = 0; k < 4; k++) wires(-6 - k * 9, -8 - k * 9, 6.5);
+    for (let i = 0; i < 12; i++) { const z = 5 - i * 3.3, x = i % 2 ? 1.4 : -1.4; cyl(0.15, 0.12, 0.25, 0xc96a3a, x, 0.13, z); ball(0.2, 0x5fa35a, x, 0.4, z); }
+    const D = dog(); const Z0 = -30;
+    return (s, u) => { const e = ease(s); const f = V(-0.25 + Math.sin(e * 0.5) * 0.08, 0.05, Z0 + e * STEP);
+      const dogOn = s > 40; D.visible = dogOn; const dz = f.z - 0.3 + (dogOn ? 0 : -50); D.position.set(0.85, 0, dz); D.rotation.y = -Math.PI / 2;
+      const ph = s * Math.PI; D.userData.legs.forEach((l, i) => l.rotation.z = Math.sin(ph * 2 + (i % 2) * Math.PI) * 0.4); D.userData.tail.rotation.z = 0.7 + Math.sin(u * 12) * 0.3; D.position.y = Math.abs(Math.sin(ph)) * 0.02;
+      clothes.forEach(c => c.rotation.x = 0.15 + Math.sin(u * 2.2 + c.userData.ph) * 0.18);
+      return { foot: f, cam: f.clone().add(V(0.35, 0.75, 2.9)), look: f.clone().add(V(-0.2, 0.75, -5)), view: 'front', walk: true }; };
+  },
+  5() { sky([[0, '#f1a35f'], [0.45, '#ffd7a0'], [1, '#fff3df']]); scene.fog = new THREE.Fog(0xffe2bf, 60, 260); sun.color.set(0xffc58a); SUNOFF.set(-30, 10, -40); hemi.intensity = 1.0;
+    sea(-22, -160, 0x3b84b8); const ships = [[-30, -90, 2.4], [5, -120, 3], [35, -70, 2]].map(([x, z, s]) => ship(x, -22, z, s, pick()));
+    for (let i = 0; i < 4; i++) crane(-50 + i * 7, -22, -45, 2);
+    hillside(-48, -20, 40, 7, -22, 2.3); hillside(46, -24, 44, 7, -22, 2.3);
+    box(14, 0.3, 5, 0xb9a58c, 0, -0.15, 0);
+    for (let i = -6; i <= 6; i++) cyl(0.04, 0.04, 1, 0x333333, i, 0.5, -2.4); rod([-6.5, 1, -2.4], [6.5, 1, -2.4], 0.05, 0x333333); rod([-6.5, 0.55, -2.4], [6.5, 0.55, -2.4], 0.03, 0x333333);
+    box(2.2, 0.08, 0.5, 0x7a4a2a, 0, 0.48, -1.2); for (const x of [-0.95, 0.95]) box(0.08, 0.48, 0.5, 0x333333, x, 0.24, -1.2);
+    lamp(-3.5, 0, -2.0); const pel = pelican(3.4, 1.05, -2.4, -0.3);
+    const gulls = [0, 1, 2, 3, 4, 5].map(() => gull(0.9));
+    return (s, u, Dur) => { const k = Math.min(1, u / Dur);
+      gulls.forEach((b, i) => { const a = u * 0.25 + i * 1.05; b.position.set(Math.cos(a) * (14 + i * 3) - 4, 6 + Math.sin(u * 0.5 + i) * 1.5 + i, -30 + Math.sin(a) * 10 - i * 4); b.rotation.y = -a; const fl = Math.sin(u * 5 + i * 2) * 0.5; b.userData.pl.rotation.z = fl; b.userData.pr.rotation.z = -fl; });
+      ships.forEach((g, i) => g.position.x += 0.006 * (i % 2 ? 1 : -1)); pel.rotation.y = -0.3 + Math.sin(u * 0.7) * 0.25;
+      const f = V(-0.3, 0.5, -1.2);
+      return { foot: f, cam: V(0, 2.3 - k * 0.35, 3.0 - k * 0.7), look: V(0, -9, -40), view: 'back', pose: 'sit', walk: false, front: true }; };
+  },
+  6() { DUSK = true; LITM = mat(0xffd08a, { emissive: 0xffb050, emissiveIntensity: 1.4 }); DARKM = mat(0x4a4a5a);
+    sky([[0, '#1b2350'], [0.55, '#6b4f8f'], [0.85, '#f08a6a'], [1, '#ffc58a']]); scene.fog = new THREE.Fog(0x4a3d6b, 70, 260);
+    sun.intensity = 0.25; sun.color.set(0xff9a70); hemi.intensity = 0.45; hemi.color.set(0x8a8fd0); renderer.toneMappingExposure = 1.1;
+    sea(-22, -160, 0x22406a); ship(0, -22, -110, 3, 0xc2483d);
+    hillside(-40, -30, 60, 9, -22, 2.2); hillside(40, -34, 60, 9, -22, 2.2);
+    box(14, 0.3, 5, 0x9a8a72, 0, -0.15, 0);
+    for (let i = -6; i <= 6; i++) cyl(0.04, 0.04, 1, 0x222222, i, 0.5, -2.4); rod([-6.5, 1, -2.4], [6.5, 1, -2.4], 0.05, 0x222222);
+    lamp(-3.2, 0, -1.8); lamp(3.6, 0, -1.8);
+    for (let i = lit.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [lit[i], lit[j]] = [lit[j], lit[i]]; }
+    return (s, u, Dur, G) => { const k = Math.min(1, u / Dur);
+      const on = Math.round(lit.length * Math.min(1, G.lightsOn)); lit.forEach((b, i) => b.material = i < on ? LITM : DARKM);
+      const f = V(0.2, 0.05, -1.4);
+      return { foot: f, cam: V(0, 2.2 + k * 0.6, 2.8 + k * 1.5), look: V(0, -9, -40), view: 'back', walk: false, front: false }; };
+  },
+};
+let cur = 0, upd;
+function build(id) {
+  scene = new THREE.Scene(); seed = 7 + id; lit = []; DUSK = false; clothes.length = 0; renderer.toneMappingExposure = 1; SUNOFF.set(-16, 24, 10);
+  lights(); upd = BUILD[id](); cur = id;
+  sprite = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: spriteTex, transparent: true, alphaTest: 0.05, toneMapped: false })); scene.add(sprite);
+}
+// ── 章魚紙片：每格重畫 SVG 到同一張畫布 ──
+const sc = document.createElement('canvas'); sc.width = 700; sc.height = 760; const sx = sc.getContext('2d');
+const spriteTex = new THREE.CanvasTexture(sc); spriteTex.colorSpace = THREE.SRGBColorSpace; let sprite;
+const loadImg = src => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = src; });
+async function drawOcto(opt) { const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-350 -330 700 760" width="700" height="760">${window.awaluz7(opt)}</svg>`;
+  const img = await loadImg('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg)); sx.clearRect(0, 0, 700, 760); sx.drawImage(img, 0, 0); spriteTex.needsUpdate = true; }
+// ── 片尾 logo ──
+const LOGO = await loadImg('../品牌/logo-simple-color-whitevisor.svg');
+// ── 字幕／HUD ──
+function rr(x, y, w, h, r) { ox.beginPath(); ox.roundRect(x, y, w, h, r); }
+function hud(lang, G) {
+  const L = lang === 'zh' ? 0 : 1, F = "'PingFang TC','Helvetica Neue',sans-serif";
+  ox.save(); ox.shadowColor = 'rgba(0,0,0,.45)'; ox.shadowBlur = 12; ox.fillStyle = '#fff';
+  if (G.placeA > 0) { ox.globalAlpha = G.placeA; ox.font = `900 40px ${F}`; ox.textAlign = 'left'; ox.fillText(PLACE[G.sec][L], 56, 84); ox.globalAlpha = 1; }
+  if (G.k >= 0) {
+    ox.textAlign = 'right'; ox.font = `900 44px ${F}`; ox.fillText(L ? `Breath ${G.k + 1} / ${NB}` : `第 ${G.k + 1} 口 / ${NB}`, 1864, 88);
+    // 步數燈：吸 4 圓、吐 6 菱形
+    ox.shadowBlur = 8; for (let i = 0; i < 10; i++) { const x = 1864 - (9 - i) * 46 - (i < 4 ? 26 : 0), y = 140, on = i <= G.b, cur = i === G.b, r = cur ? 17 : 14;
+      ox.fillStyle = on ? (i < 4 ? '#9ee7ff' : '#ffd08a') : 'rgba(255,255,255,.35)'; ox.beginPath();
+      if (i < 4) ox.arc(x, y, r, 0, 7); else { ox.moveTo(x, y - r); ox.lineTo(x + r, y); ox.lineTo(x, y + r); ox.lineTo(x - r, y); ox.closePath(); } ox.fill(); }
+    ox.font = `800 32px ${F}`; ox.fillStyle = G.b < 4 ? '#bff0ff' : '#ffe2b0';
+    ox.fillText(G.b < 4 ? (L ? `Inhale · step ${G.b + 1}` : `吸氣 · 第 ${G.b + 1} 步`) : (L ? `Exhale · step ${G.b - 3}` : `吐氣 · 第 ${G.b - 3} 步`), 1864, 204);
+  }
+  ox.restore();
+  const cap = G.cap ? G.cap[L] : null;
+  if (cap && G.capA > 0) { ox.save(); ox.globalAlpha = G.capA; ox.font = `900 ${L ? 50 : 56}px ${F}`; const w = ox.measureText(cap).width + 80;
+    ox.fillStyle = 'rgba(255,255,255,.93)'; rr(960 - w / 2, 930, w, 92, 30); ox.fill(); ox.fillStyle = '#2b2150'; ox.textAlign = 'center'; ox.textBaseline = 'middle'; ox.fillText(cap, 960, 978); ox.restore(); }
+  if (G.title > 0) { ox.save(); ox.globalAlpha = G.title; ox.fillStyle = 'rgba(30,20,60,.35)'; ox.fillRect(0, 0, W, H); ox.textAlign = 'center'; ox.fillStyle = '#fff'; ox.shadowColor = 'rgba(0,0,0,.5)'; ox.shadowBlur = 18;
+    ox.font = `900 ${L ? 110 : 130}px ${F}`; ox.fillText(L ? 'Walking Meditation' : '走路冥想', 960, 380);
+    ox.font = `800 56px ${F}`; ox.fillStyle = '#ffe2b0'; ox.fillText(L ? 'Inhale 4 steps · Exhale 6 steps' : '吸氣走 4 步 · 吐氣走 6 步', 960, 500);
+    ox.font = `700 44px ${F}`; ox.fillStyle = '#fff'; ox.fillText(L ? 'One step, one beat — stroll Valparaíso with a tiny octopus' : '一步一拍，跟章魚散步瓦爾帕萊索', 960, 590);
+    // 示範步數燈跟著拍子亮
+    for (let i = 0; i < 10; i++) { const x = 960 - 4.5 * 60 + i * 60 + (i >= 4 ? 30 : 0), y = 690, on = i <= G.demo; ox.fillStyle = on ? (i < 4 ? '#9ee7ff' : '#ffd08a') : 'rgba(255,255,255,.35)'; ox.beginPath();
+      if (i < 4) ox.arc(x, y, 18, 0, 7); else { ox.moveTo(x, y - 18); ox.lineTo(x + 18, y); ox.lineTo(x, y + 18); ox.lineTo(x - 18, y); ox.closePath(); } ox.fill(); }
+    ox.restore(); }
+  if (G.end > 0) { ox.save(); ox.globalAlpha = G.end; ox.fillStyle = 'rgba(20,16,50,.72)'; ox.fillRect(0, 0, W, H); const lw = 420, lh = lw * LOGO.height / LOGO.width; ox.drawImage(LOGO, 960 - lw / 2, 230, lw, lh);
+    ox.textAlign = 'center'; ox.fillStyle = '#fff'; ox.font = `900 64px ${F}`; ox.fillText(L ? '400 steps, back to yourself' : '走了 400 步，回到自己', 960, 300 + lh + 60);
+    ox.font = `700 40px ${F}`; ox.fillStyle = '#ffe2b0'; ox.fillText(L ? 'Next stop: another city' : '下一站，換一座城市散步', 960, 300 + lh + 140); ox.restore(); }
+  if (G.fade > 0) { ox.fillStyle = `rgba(255,255,255,${G.fade})`; ox.fillRect(0, 0, W, H); }
+}
+// ── 時間軸 ──
+function state(t) {
+  const gb = t / BEAT; const G = { sec: 1, k: -1, b: -1, cap: null, capA: 0, placeA: 0, title: 0, end: 0, fade: 0, demo: -1, lightsOn: 0 };
+  let secStartB = INTRO_B, idx = 0;
+  if (gb < INTRO_B) { G.sec = 1; G.title = Math.min(1, gb / 1.5) * Math.min(1, (INTRO_B - gb) / 1.2); G.demo = Math.floor(gb) - 1; G.local = gb; G.secB = 0; G.dur = INTRO_B; G.stepS = 0; return G; }
+  for (; idx < SECS.length; idx++) { const L = SECS[idx].n * 10; if (gb < secStartB + L || idx === SECS.length - 1) break; secStartB += L; }
+  const S = SECS[idx]; G.sec = S.id; const kb = gb - INTRO_B; const k = Math.min(NB - 1, Math.floor(kb / 10)); G.k = kb < NB * 10 ? k : -1; G.b = Math.floor(kb - k * 10);
+  const local = gb - secStartB; G.local = local; G.dur = S.n * 10; G.stepS = Math.max(0, local);
+  if (G.k >= 0) { G.cap = CAP[k]; const lb = kb - k * 10; G.capA = Math.min(1, lb / 0.4, (10 - lb) / 0.4); }
+  G.placeA = Math.min(1, local / 1.0) * Math.min(1, Math.max(0, (8 - local) / 1.5));
+  // 段落交界：前一段最後 0.6 拍淡到白，新段前 0.6 拍淡回來
+  const toEnd = secStartB + S.n * 10 - gb; if (idx < SECS.length - 1 && toEnd < 0.6) G.fade = 1 - toEnd / 0.6; if (idx > 0 && local < 0.6) G.fade = 1 - local / 0.6;
+  if (S.id === 6) { const ex = []; for (let q = 0; q < S.n; q++) { const lb = local - q * 10; ex.push(Math.max(0, Math.min(6, lb - 4))); } G.lightsOn = 0.15 + 0.85 * ex.reduce((a, v) => a + v, 0) / (S.n * 6); }
+  const outB = gb - (INTRO_B + NB * 10); if (outB > 0) { G.end = Math.min(1, outB / 2.5); G.lightsOn = 1; G.k = -1; G.capA = 0; }
+  return G;
+}
+window.renderFrame = async (t) => {
+  const G = state(t); if (cur !== G.sec) build(G.sec);
+  const u = G.local * BEAT, D = G.dur * BEAT;
+  const r = upd(G.stepS, u, D, G);
+  // 章魚：吸氣伸展、吐氣冒泡；走路時每拍一個小彈跳
+  const ph = G.k >= 0 ? G.b + ((t / BEAT) % 1) : 0, inh = G.k >= 0 && G.b < 4;
+  let poseObj = r.pose || 'idle';
+  if (!r.pose) poseObj = window.aw7Tween('idle', 'stretch', inh ? Math.min(1, ph / 4) * 0.6 : 0.6 * Math.max(0, 1 - (ph - 4) / 2));
+  const state_ = r.pose === 'sit' ? (inh ? 'in' : 'rest') : (G.k < 0 ? (r.view === 'front' ? 'happy' : 'rest') : inh ? 'in' : 'out');
+  await drawOcto({ view: r.view, state: state_, pose: poseObj, f: t * 30, lively: r.walk ? 1.5 : 1.1, fill: inh ? 0.5 + 0.4 * Math.min(1, ph / 4) : 0.4 });
+  const Hh = r.pose === 'sit' ? 0.72 : 0.78, bob = r.walk ? Math.abs(Math.sin(Math.PI * (t / BEAT))) * 0.04 : 0;
+  camera.position.copy(r.cam); camera.lookAt(r.look); camera.updateMatrixWorld();
+  sprite.scale.set(Hh * 700 / 760, Hh, 1); const up = V(0, 1, 0).applyQuaternion(camera.quaternion);
+  sprite.position.copy(r.foot).add(up.multiplyScalar(Hh / 2 + bob)); sprite.quaternion.copy(camera.quaternion);
+  if (r.walk) sprite.rotateZ(Math.sin(Math.PI * (t / BEAT)) * 0.05);
+  sprite.material.depthTest = !r.front; sprite.renderOrder = r.front ? 999 : 0;
+  sun.position.copy(r.foot).add(SUNOFF); sun.target.position.copy(r.foot);
+  renderer.render(scene, camera);
+  const res = {};
+  for (const lang of ['zh', 'en']) { ox.drawImage(renderer.domElement, 0, 0); hud(lang, G); res[lang] = out.toDataURL('image/jpeg', 0.9); }
+  return res;
+};
+// 讓章魚元件的補間可以從外面用
+window.awaluz7Tween = window.aw7Tween;
+const q = new URLSearchParams(location.search);
+if (q.has('t')) { await window.renderFrame(+q.get('t')); document.title = 'done'; }
+window.ready = true;
+</script></body></html>

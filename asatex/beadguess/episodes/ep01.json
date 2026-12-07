@@ -1,0 +1,17 @@
+{
+ "ep": 1, "slug": "koi", "answer": ["錦鯉", "A koi", "Una carpa koi"],
+ "order": ["K", "D", "G", "H", "O", "W"],
+ "names": {"K": ["黑色", "black", "negro"], "D": ["深綠", "dark green", "verde oscuro"], "G": ["草綠", "leaf green", "verde hoja"],
+           "H": ["白色", "white", "blanco"], "O": ["橘色", "orange", "naranja"], "W": ["水色", "aqua", "aguamarina"]},
+ "hints": [
+  ["只有兩顆？", "Only two?", "¿Solo dos?"],
+  ["一圈一圈的邊……", "Curvy outlines…", "Bordes curvos…"],
+  ["是池塘？還是草地？", "A pond? A lawn?", "¿Un estanque? ¿Un césped?"],
+  ["白色碎片，彎彎的……", "White pieces, curving…", "Trozos blancos, curvos…"],
+  ["猜到了嗎？", "Got it yet?", "¿Ya lo tienes?"],
+  ["全部填滿……", "Fill it all in…", "Llénalo todo…"]
+ ],
+ "titles": {"zh": "專注呼吸｜吸4吐6・猜猜我拼什麼？3D 拼豆猜圖 EP1 🐙 FeelFul",
+            "en": "Focus Breathing | 4-6 — Guess the Bead Picture! 3D Perler Puzzle EP1 🐙 FeelFul",
+            "es": "Respiración para concentrarse | 4-6: ¡Adivina el dibujo de cuentas! EP1 🐙 FeelFul"}
+}

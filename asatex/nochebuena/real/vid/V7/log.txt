@@ -1,0 +1,9 @@
+模型：kling-v3-pro ／ 接口：image-to-video（fal-ai/kling-video/v3/pro/image-to-video）
+參考圖：nano-banana-2-20261014-1435.png
+參數：{"prompt": "Side tracking shot following the young man as he runs along the sidewalk at dusk, phone at his ear, loosened tie flying, determined. Streetlights and shop windows pass by. No text, no subtitles. Keep faces, hair and clothing exactly as in the first frame.", "duration": "3", "generate_audio": false, "image_url": "<data-uri 2119482 bytes>"}
+→ 送出佇列任務：fal-ai/kling-video/v3/pro/image-to-video
+   request_id = 01a13b82-063c-7d91-ae02-37c0e915f3a5
+   狀態：IN_PROGRESS
+   狀態：COMPLETED
+✅ 已儲存：/Volumes/Crucial X6/claudecode/2025TRIP/asatex/nochebuena/real/vid/V7/kling-v3-pro-20261014-1443.mp4
+{"saved": ["/Volumes/Crucial X6/claudecode/2025TRIP/asatex/nochebuena/real/vid/V7/kling-v3-pro-20261014-1443.mp4"]}

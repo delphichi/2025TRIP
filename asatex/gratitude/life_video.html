@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>感恩呼吸EP03影片</title>
+<style>
+  html, body { margin: 0; background: #1b1714; }
+  #wrap { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+  #wrap canvas, #wrap svg { position: absolute; left: 0; top: 0; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="bg" width="1080" height="1920"></canvas>
+  <svg id="oc" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <canvas id="fg" width="1080" height="1920"></canvas>
+  <svg id="top" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+</div>
+<!-- 感恩呼吸 EP03〈八十億分之一〉影片頁（2026-11-23）：window.setFrame(t)；?lang=en；?t=秒
+     分鏡＝life25d.html：0–7 秒 777 人生拉霸（城市輪 3.6 秒停、物種輪 4.4 秒停）→ 瓦爾帕萊索的章魚 Awaluz7 → 五段人生 × 2 口 × 吸4吐6 → 結尾 → 片尾（選下一集＋致謝 1in8b.life）。
+     數字：世界人口約 82 億（UN WPP 2024）、每秒約 4 個寶寶出生（年約 1.3 億）。window.EXPORT 給配樂／字幕。 -->
+<script>
+const FPS = 24, W = 1080, H = 1920;
+const SAFE = { top: 240, bottom: 420, right: 140 };
+const HAND = '"Hiragino Maru Gothic ProN", "Chalkboard SE", "PingFang TC", sans-serif';
+const CX = 470;
+</script>
+<script src="vendor/core.js"></script>
+<script src="vendor/cutpaper.js"></script>
+<script src="../品牌/角色標準/awaluz7.js"></script>
+<script src="../品牌/角色標準/family.js"></script>
+<script>
+"use strict";
+const V_Q = new URLSearchParams(location.search), V_EN = V_Q.get('lang') === 'en';
+const V_BG = document.getElementById('bg').getContext('2d'), V_FG = document.getElementById('fg').getContext('2d');
+const V_OC = document.getElementById('oc'), V_TOP = document.getElementById('top');
+
+/* ── 時間軸 ── */
+const T = { B0: 7, BR: 10, NL: 5, NB: 2, STOP1: 3.6, STOP2: 4.4, PULL: 0.4 };
+T.TW = T.B0 + T.NL * T.NB * T.BR; T.RS = T.TW; T.CA = T.RS + 4; T.TOTAL = T.CA + 3.5;   // 107 / 111 / 114.5
+window.TOTAL = T.TOTAL;
+const PH = [];
+for (let k = 0; k < T.NL; k++) for (let j = 0; j < T.NB; j++) { const t0 = T.B0 + (k * T.NB + j) * T.BR; PH.push({ k, j, io: 0, t0, t1: t0 + 4 }); PH.push({ k, j, io: 1, t0: t0 + 4, t1: t0 + 10 }); }
+const phaseAt = t => PH.find(p => t >= p.t0 && t < p.t1);
+const tIn = (k, j) => T.B0 + (k * T.NB + j) * T.BR, tOut = (k, j) => tIn(k, j) + 4;
+const OUTS = PH.filter(p => p.io), CELL_T = OUTS.map(p => p.t0 + 2.2);
+
+/* ── 文字 ── */
+const TXT = V_EN ? {
+  laws: ['① Resonance', '② Cause & Effect', '③ Yin & Yang', '④ All Is One', '⑤ Let Nature Lead'], stages: ['Birth', 'Childhood', 'Learning', 'Meeting', 'Now'],
+  cap: [[['In 4 · Hear the world’s heartbeat', 'Out 6 · Thank you for giving me life'], ['In 4 · Hear the world’s heartbeat', 'Out 6 · Thank you for giving me life']],
+        [['In 4 · The first one who held you', 'Out 6 · Thank you for caring for me'], ['In 4 · The first one who held you', 'Out 6 · Thank you for caring for me']],
+        [['In 4 · What you learned', 'Out 6 · Thank you, my teachers'], ['In 4 · Where you fell', 'Out 6 · Thank you, every fall']],
+        [['In 4 · The people you met', 'Out 6 · Thank you, everyone I met'], ['In 4 · The people you met', 'Out 6 · Thank you, everyone I met']],
+        [['In 4 · Hand on your heart', 'Out 6 · Thank you, me'], ['In 4 · Hand on your heart', 'Out 6 · Thank you, this moment, and how it all came together']]],
+  thanks: [[['Thank you for giving me life'], ['Thank you for giving me life']], [['Thank you for caring for me'], ['Thank you for caring for me']], [['Thank you, my teachers'], ['Thank you, every fall']],
+           [['Thank you, everyone I met'], ['Thank you, everyone I met']], [['Thank you, me'], ['Thank you, this moment', 'Thank you, how it all came together']]],
+  inW: 'In', outW: 'Out', slot: 'Life Slots', city: 'City', species: 'Species', ep: 'Gratitude Breathing EP03', title: '1 in 8 billion', youAre: 'This time, you are…', who: 'Awaluz7 the octopus · Valparaíso', odds: '1 / ~8.2 billion',
+  cities: ['Valparaíso', 'Iquique', 'Miami', 'Rio', 'Waikiki', 'Tahiti', 'Kyoto', 'Cape Town'],
+  births: 'About 4 babies are born every second', held: 'The first one who held you', learned: 'What you learned', fell: 'Where you fell', met: 'People you met', heart: 'Your heart', lights: '~8.2 billion lights', here: 'You are here', map: 'Life map',
+  done1: '10 breaths · 10 thank-yous', done2: 'Thank you, this life', cardB: 'Gratitude Breathing EP03 · 1 in 8 billion', ask: 'Who do you want to be next? Tell me below',
+  opts: ['Squid · Iquique', 'Reef squid · Miami', 'Little squid · Rio'], credit: 'Inspired by 1in8b.life · a 1-in-8-billion life sim', sub: 'In 4 · Out 6 · No breath holding',
+} : {
+  laws: ['① 波動共振', '② 因果循環', '③ 陰陽平衡', '④ 萬物一體', '⑤ 順應自然'], stages: ['出生', '童年', '學習', '相遇', '現在'],
+  cap: [[['吸 4 · 聽世界的心跳', '吐 6 · 謝謝生下我的人'], ['吸 4 · 聽世界的心跳', '吐 6 · 謝謝生下我的人']],
+        [['吸 4 · 想起第一個抱過你的人', '吐 6 · 謝謝照顧我的人'], ['吸 4 · 想起第一個抱過你的人', '吐 6 · 謝謝照顧我的人']],
+        [['吸 4 · 想起學會的事', '吐 6 · 謝謝教我的人'], ['吸 4 · 想起跌倒的時候', '吐 6 · 謝謝那些跌倒']],
+        [['吸 4 · 想起遇見的人', '吐 6 · 謝謝遇見的每一個人'], ['吸 4 · 想起遇見的人', '吐 6 · 謝謝遇見的每一個人']],
+        [['吸 4 · 摸摸自己的心口', '吐 6 · 謝謝自己'], ['吸 4 · 摸摸自己的心口', '吐 6 · 謝謝這一刻、謝謝因緣聚合']]],
+  thanks: [[['謝謝生下我的人'], ['謝謝生下我的人']], [['謝謝照顧我的人'], ['謝謝照顧我的人']], [['謝謝教我的人'], ['謝謝那些跌倒']], [['謝謝遇見的每一個人'], ['謝謝遇見的每一個人']], [['謝謝自己'], ['謝謝這一刻', '謝謝因緣聚合']]],
+  inW: '吸', outW: '吐', slot: '人生拉霸', city: '城市', species: '物種', ep: '感恩呼吸 EP03', title: '八十億分之一', youAre: '這一次，你是…', who: '瓦爾帕萊索的章魚 Awaluz7', odds: '1 / 約 82 億',
+  cities: ['瓦爾帕萊索', '伊基克', '邁阿密', '里約', '威基基', '大溪地', '京都', '開普敦'],
+  births: '世界上每秒約有 4 個寶寶出生', held: '第一個抱過你的人', learned: '學會的', fell: '跌倒的', met: '遇見的人', heart: '你的心口', lights: '約 82 億個光點', here: '你在這裡', map: '人生地圖',
+  done1: '10 口氣 · 10 句謝謝', done2: '這一生，謝謝', cardB: '感恩呼吸 EP03 · 八十億分之一', ask: '下一集，你想當誰？留言告訴我',
+  opts: ['伊基克的小烏賊', '邁阿密的軟絲', '里約的小卷'], credit: '靈感來自 1in8b.life · 80億分之1 人生模擬', sub: '吸 4 · 吐 6 · 全程不憋氣',
+};
+const SKY = [['#f8cfb0', '#f6dfc4'], ['#cfe2ee', '#e3eef4'], ['#bfe0f0', '#dcedf6'], ['#d9d2f0', '#e8e2f8'], ['#f4a878', '#f8c89a']];
+const SPECIES = ['octo', 'calmar', 'sereno', 'aire', 'scallop'];
+
+let V_oc = [], V_top = [];
+/* ── 共用 ── */
+function g_sun(x, y, r, c = '#f6cf55') { for (let i = 0; i < 12; i++) { const a = i / 12 * TAU + TT * 0.05; cut(capsulePts(x + Math.cos(a) * r * 1.15, y + Math.sin(a) * r * 1.15, x + Math.cos(a) * r * 1.55, y + Math.sin(a) * r * 1.55, r * 0.22), '#f3b84a', { key: 'ray' + i, sb: 5, sy: 3, tear: 0.6, grain: 0.4 }); } cut(ellipsePts(x, y, r, r, 0, 40), c, { key: 'sun', crayon: '#e9a93a', crAl: 0.35 }); }
+function g_moon(x, y, r, bg) { cut(ellipsePts(x, y, r, r, 0, 36), '#f6efc9', { key: 'moon' }); cut(ellipsePts(x + r * 0.45, y - r * 0.2, r * 0.85, r * 0.85, 0, 30), bg, { key: 'moonc', shadow: false, grain: 0.4, shade: false }); }
+function g_cloud(x, y, s, key) { cut(ellipsePts(x, y, 110 * s, 46 * s, 0, 24), '#fbf6ea', { key: key + 'a', sb: 8, grain: 0.4 }); cut(ellipsePts(x - 40 * s, y - 30 * s, 60 * s, 46 * s, 0, 20), '#fbf6ea', { key: key + 'b', shadow: false, grain: 0.4 }); cut(ellipsePts(x + 34 * s, y - 36 * s, 54 * s, 44 * s, 0, 20), '#fbf6ea', { key: key + 'c', shadow: false, grain: 0.4 }); }
+function g_stream(x0, y0, x1, y1, tl, key, n = 9) {
+  if (tl < 0.3 || tl > 5.7) return;
+  const a = clamp((tl - 0.3) / 0.5) * clamp((5.7 - tl) / 0.6), R = RNG('gs', key);
+  ctx.save(); ctx.shadowColor = 'rgba(255,230,120,0.95)'; ctx.shadowBlur = 18;
+  for (let i = 0; i < n; i++) { const u = mod(tl * 0.45 + i / n, 1); if (u > tl * 0.45 + 0.02) continue; const x = lerp(x0, x1, u) + Math.sin(u * 9 + R.f() * 6) * 24, y = lerp(y0, y1, u) - Math.sin(u * Math.PI) * 110; sparkle(x, y, (8 + 10 * Math.sin(u * Math.PI)) * a, '#fff3b0'); }
+  ctx.restore();
+}
+function g_thanks(str, x, y, s, size = 56, r = -0.04) {
+  if (s <= 0.01) return;
+  let sz = size; while (handW(str, sz) > 780 && sz > 26) sz -= 2;
+  const w = handW(str, sz); x = clamp(x, w / 2 + 70, W - SAFE.right - w / 2 - 20);
+  tag(str, x, y, sz, { rot: r, fill: '#fff8e6', s });
+  ctx.save(); ctx.shadowColor = 'rgba(255,200,90,0.9)'; ctx.shadowBlur = 20; sparkle(x + (w / 2 + 30) * s, y - sz * 0.7 * s, 16 * s, '#ffe27a'); ctx.restore();
+}
+function fitTag(str, x, y, size, maxW, o) { let sz = size; while (handW(str, sz) + sz * 0.9 > maxW && sz > 22) sz -= 2; tag(str, x, y, sz, o); }
+function centerText(str, y, size, maxW, color, o = {}) { let sz = size; while (handW(str, sz, o.weight) > maxW && sz > 20) sz -= 2; handText(str, 540 - handW(str, sz, o.weight) / 2, y, sz, color, { key: o.key ?? str, weight: o.weight }); }
+const V_cache = {};
+function cached(key, fn) {
+  if (!V_cache[key]) { const c = document.createElement('canvas'); c.width = W; c.height = H; const save = ctx, sb = B; ctx = c.getContext('2d'); B = 0; fn(); ctx = save; B = sb; V_cache[key] = c; }
+  ctx.drawImage(V_cache[key], 0, 0);
+}
+const V_off = document.createElement('canvas'); V_off.width = W; V_off.height = H;
+function octo(st, x, headY, s, extra = {}, top) { (top ? V_top : V_oc).push(`<g style="filter:drop-shadow(4px 10px 8px rgba(35,20,10,.35))">` + awaluz7({ state: st, x, y: headY, s, f: TT * 30, lively: 0.6, ...extra }) + '</g>'); }
+function fam(who, x, y, s, o = {}) { if (s <= 0.01) return; (o.top ? V_top : V_oc).push(`<g style="filter:drop-shadow(3px 8px 6px rgba(35,20,10,.3))"${o.op != null ? ` opacity="${o.op}"` : ''}>` + aw7family({ who, x, y, s, f: TT * 30, fill: o.fill ?? 0.5, state: o.state ?? 'ready', back: !!o.back, lively: 1 }) + '</g>'); }
+function heart(x, y, s, key, c = '#f37a9a') { if (s <= 0.01) return; cut([[x, y + 22 * s], [x - 26 * s, y - 2 * s], [x - 22 * s, y - 20 * s], [x - 8 * s, y - 22 * s], [x, y - 12 * s], [x + 8 * s, y - 22 * s], [x + 22 * s, y - 20 * s], [x + 26 * s, y - 2 * s]], c, { key, sb: 4, grain: false }); }
+
+/* ── 人生的光（逐段長成開花小樹）── */
+const LIFE_X = 640, LIFE_Y = 1130;
+function growAt(t) { let g = 0; OUTS.forEach((p, e) => { g += smooth(p.t0 + 0.6, p.t0 + 5.4, t); }); return g / 10; }
+function g_lifeLight(x, y, g, key, appear) {
+  if (appear <= 0.01) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(appear, appear); ctx.translate(-x, -y);
+  ctx.save(); ctx.shadowColor = 'rgba(255,236,150,1)'; ctx.shadowBlur = 40 + 30 * g;
+  if (g > 0.15) { const gg = clamp((g - 0.15) / 0.85), h = 30 + 160 * gg; ink([[x, y], [x + 4, y - h * 0.5], [x + Math.sin(TT * 1.3) * 3, y - h]], { w: 6 + 6 * gg, color: '#7a4a2e', key: key + 'tr', amt: 0.5 });
+    const nl = Math.round(gg * 8); for (let i = 0; i < nl; i++) { const a = -Math.PI / 2 + (i - nl / 2) * 0.5, Lr = 30 + 12 * (i % 3), px = x + Math.cos(a) * Lr, py = y - h + 10 + Math.sin(a) * Lr * 0.6; cut(rot(ellipsePts(px, py, 22, 11, 0, 12), px, py, a + Math.sin(TT * 1.5 + i) * 0.08), ['#7cbf6a', '#5aa05a', '#a9d98a'][i % 3], { key: key + 'lf' + i, sb: 4, grain: false }); }
+    const bl = clamp((g - 0.9) / 0.1); if (bl > 0) for (let i = 0; i < 6; i++) { const a = i / 6 * TAU, px = x + Math.cos(a) * 50, py = y - h + 6 + Math.sin(a) * 30; cut(ellipsePts(px, py, 13 * bl, 13 * bl, 0, 10), ['#f3a3bf', '#fff3b0', '#f6cf55'][i % 3], { key: key + 'fl' + i, sb: 3, grain: false }); }
+  }
+  const pulse = 1 + 0.06 * Math.sin(TT * 3);
+  cut(ellipsePts(x, y, (26 + 6 * g) * pulse, (26 + 6 * g) * pulse, 0, 24), '#fff6c8', { key: key + 'core', shadow: false, grain: false });
+  ctx.restore(); ctx.restore();
+  sparkle(x + 30 * appear, y - 30 * appear, 12 * appear, '#ffffff');
+}
+
+/* ── 瓦爾帕萊索 ── */
+const HOUSE_C = ['#f6cf55', '#4c6fb5', '#f3a3bf', '#5aa05a', '#ec7a4f', '#8c7ad8', '#3f9f9a', '#e0503c', '#a9d9c6'];
+const WINDOWS = (() => { const R = RNG('houses'), out = []; for (let row = 0; row < 6; row++) for (let i = 0; i < 6; i++) { const x = 470 + i * 110 + row * 34 + R.n(10), base = 1380 - row * 115 + (i * 18); if (base < 760 + (1000 - x) * 0.12) { continue; } const w = R.r(80, 104), h = R.r(70, 110); R.f(); for (let k = 0; k < 2; k++) out.push([x - w / 2 + 14 + k * (w / 2 - 4), base - h + 18]); } return out; })();
+function g_city(sunset) {
+  cut([[-40, 1080], [520, 1080], [520, 1500], [-40, 1500]], sunset ? '#5a6fb0' : '#4c8fc4', { key: 'sea', shadow: false, tear: 0, pat: pat.stripes('rgba(255,255,255,0.18)', 4, 40, 0), grain: 0.5 });
+  ink([[300, 1080], [300, 930], [420, 930]], { w: 8, color: '#d9a441', key: 'crane', amt: 0.4 }); ink([[410, 930], [410, 990]], { w: 3, color: PAL.ink, key: 'crw', amt: 0.2 });
+  cut([[340, 1500], [420, 1100], [600, 900], [800, 760], [1000, 700], [W + 40, 690], [W + 40, 1500]], '#8cc084', { key: 'hill', pat: pat.stripes('rgba(255,255,255,0.10)', 10, 34, -0.5) });
+  const R = RNG('houses');
+  for (let row = 0; row < 6; row++) for (let i = 0; i < 6; i++) {
+    const x = 470 + i * 110 + row * 34 + R.n(10), base = 1380 - row * 115 + (i * 18);
+    if (base < 760 + (1000 - x) * 0.12) continue;
+    const w = R.r(80, 104), h = R.r(70, 110), c = HOUSE_C[(row * 3 + i * 2) % HOUSE_C.length]; R.f();
+    cut(rect(x - w / 2, base - h, w, h, 3), c, { key: `h${row}_${i}`, sb: 6, grain: 0.5 });
+    cut([[x - w / 2 - 6, base - h + 2], [x + w / 2 + 6, base - h + 2], [x + w / 2 - 4, base - h - 22], [x - w / 2 + 4, base - h - 22]], '#8a5a3a', { key: `r${row}_${i}`, sb: 3, grain: false });
+    for (let k = 0; k < 2; k++) cut(rect(x - w / 2 + 14 + k * (w / 2 - 4), base - h + 18, 20, 24, 2), '#cfe2ee', { key: `w${row}_${i}_${k}`, shadow: false, grain: false });
+  }
+  ink([[370, 1440], [560, 1000]], { w: 8, color: '#4a4550', key: 'rail', amt: 0.3 });
+  cut(rect(560, 1270, 460, 40, 6), '#c08048', { key: 'terrace', sb: 8, pat: pat.grainWood('rgba(90,50,20,0.22)') });
+  for (let i = 0; i < 6; i++) cut(rect(580 + i * 80, 1210, 10, 64, 2), '#f3ead6', { key: 'rail' + i, sb: 2, grain: false });
+  cut(rect(570, 1204, 440, 12, 3), '#f3ead6', { key: 'railTop', sb: 3, grain: false });
+}
+function g_funi(t) { const u = 0.5 + 0.5 * Math.sin(t * 0.25), x = lerp(400, 530, u), y = lerp(1370, 1070, u); ctx.save(); ctx.translate(x, y); ctx.rotate(-0.4); cut(rect(-50, -40, 100, 70, 6), '#e0503c', { key: 'funi', sb: 5, grain: 0.4 }); cut(rect(-38, -28, 32, 26, 2), '#cfe2ee', { key: 'funiW1', shadow: false, grain: false }); cut(rect(6, -28, 32, 26, 2), '#cfe2ee', { key: 'funiW2', shadow: false, grain: false }); ctx.restore(); }
+function g_ship(t) { const x = 80 + mod(t * 6, 500) - 60; cut([[x, 1060], [x + 130, 1060], [x + 110, 1090], [x + 20, 1090]], '#e0503c', { key: 'ship', sb: 5, grain: false }); cut(rect(x + 40, 1010, 50, 50, 4), '#fbf6ea', { key: 'shipC', sb: 4, grain: false }); }
+function litWindows(t) {          // 窗戶一盞盞亮：① 吸氣時每秒約 4 盞＝每秒約 4 個寶寶出生；⑤ 吐氣／結尾傍晚點燈
+  const R = RNG('lit'), order = WINDOWS.map((w, i) => [R.f(), i]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+  let n = 0;
+  for (let j = 0; j < 2; j++) { const a = tIn(0, j), b = a + 4; if (t >= a && t < tIn(1, 0)) n = Math.max(n, Math.floor(clamp(t - a, 0, 4) * 4) + (j ? 16 : 0)); }
+  if (t >= tIn(1, 0) && t < tOut(4, 0)) n = 0;
+  if (t >= tOut(4, 0)) n = Math.min(WINDOWS.length, Math.floor((t - tOut(4, 0)) * 3));
+  ctx.save(); ctx.shadowColor = 'rgba(255,220,120,0.9)'; ctx.shadowBlur = 14;
+  for (let q = 0; q < Math.min(n, WINDOWS.length); q++) { const [x, y] = WINDOWS[order[q]]; cut(rect(x, y, 20, 24, 2), '#fff1a8', { key: 'lw' + q, shadow: false, grain: false }); }
+  ctx.restore();
+}
+function valpo(t, k) {
+  cached('sky' + k, () => { ctx.fillStyle = SKY[k][0]; ctx.fillRect(0, 0, W, H); const R0 = RNG('skyband'); for (let i = 0; i < 4; i++) cut(rect(-40, 330 + i * 150 + R0.n(20), W + 80, 70, 0), SKY[k][1], { key: 'band' + i, shadow: false, tear: 2.2, grain: 0.5, shade: false }); });
+  if (k === 2) {
+    const p = phaseAt(t) || PH[0], tl = t - p.t0, sx = 640 + (p.io ? 120 - 240 * smooth(0, 6, tl) : -120 + 240 * smooth(0, 4, tl));
+    cut([[sx, -40], [W + 40, -40], [W + 40, 1300], [sx - 210, 1300]], '#26315f', { key: 'night', shadow: false, tear: 2, grain: 0.4, shade: false });
+    const R = RNG('st'); for (let i = 0; i < 30; i++) { const x = R.r(460, 1060), y = R.r(300, 900); if (x > sx - y / 1300 * 210 + 30) sparkle(x, y, R.r(5, 10) * (0.6 + 0.4 * Math.sin(t * 2.5 + i)), '#fff6c8'); }
+    g_sun(190, 520, 66); if (880 > sx - 60) g_moon(880, 470, 60, '#26315f');
+  } else if (k === 4) { g_sun(260, lerp(600, 720, smooth(tIn(4, 0), T.RS + 4, t)), 96, '#f7a04a'); g_cloud(700 + mod(t * 5, 400) - 100, 500, 0.9, 'c1'); }
+  else { g_sun(k === 0 ? 300 : 820, k === 0 ? lerp(760, 600, smooth(T.B0, tIn(1, 0), t)) : 520, 74); g_cloud(240 + mod(t * 6, 1300) - 200, 470, 1, 'c1'); g_cloud(640 + mod(t * 4, 1300) - 300, 400, 0.7, 'c2'); }
+  g_ship(t);
+  cached('city' + (k === 4 ? 's' : ''), () => g_city(k === 4));
+  g_funi(t); litWindows(t);
+  if (k === 4) { ctx.save(); ctx.globalAlpha = 0.16; ctx.fillStyle = '#ff9a5c'; ctx.fillRect(0, 0, W, 1480); ctx.restore(); ctx.globalAlpha = 1; }
+}
+
+/* ── 人生地圖 ── */
+function lifeMap(t, cur) {
+  cached('mapF', () => cut(rect(30, 1500, 1020, 400, 12), '#26315f', { key: 'mapF', sb: 10 }));
+  for (let c = 0; c < 5; c++) {
+    const x = 60 + c * 196, s = TXT.stages[c]; let sz = 34; while (handW(s, sz) > 170) sz -= 2;
+    handText(s, x + 88 - handW(s, sz) / 2, 1560, sz, c === cur ? '#f6cf55' : '#d9e2f6', { key: 'ms' + c });
+    for (let r = 0; r < 2; r++) {
+      const i = c * 2 + r, lit = t >= CELL_T[i], y = 1590 + r * 140, ps = lit ? popS(CELL_T[i]) : 0;
+      cut(rect(x + 8, y, 160, 118, 10), '#3a4677', { key: 'cellD' + i, sb: 4, grain: 0.3 });
+      if (lit) { ctx.save(); ctx.translate(x + 88, y + 59); ctx.scale(0.7 + 0.3 * ps, 0.7 + 0.3 * ps); ctx.translate(-x - 88, -y - 59); ctx.shadowColor = 'rgba(255,220,120,0.9)'; ctx.shadowBlur = 22; cut(rect(x + 8, y, 160, 118, 10), ['#f8cfb0', '#cfe2ee', '#d6e8c4', '#e3d8f6', '#f7c38a'][c], { key: 'cell' + i, shadow: false, grain: 0.3 }); ctx.restore(); heart(x + 88, y + 62, 0.8 * ps, 'mh' + i, ['#ec7a4f', '#4c6fb5', '#5aa05a', '#8c7ad8', '#e0503c'][c]); if (t - CELL_T[i] < 1.2) sparkle(x + 140, y + 22, 12 * clamp(1.2 - (t - CELL_T[i])), '#ffffff'); }
+    }
+  }
+  handText(TXT.map, 540 - handW(TXT.map, 26) / 2, 1890, 26, '#aab4dc', { key: 'mt' });
+}
+
+/* ── 777 人生拉霸 ── */
+function reelPos(t, tStop, turns, N, target) { const D = turns * N + target, u = clamp((t - T.PULL) / (tStop - T.PULL)); return D * (1 - Math.pow(1 - u, 3)) + (u >= 1 ? 0 : 0); }
+function slot(t) {
+  cached('slotBG', () => {
+    ctx.fillStyle = '#2a1d3f'; ctx.fillRect(0, 0, W, H);
+    cut(rect(90, 330, 900, 1120, 60), '#c8564a', { key: 'body', sb: 18, sy: 10, pat: pat.stripes('rgba(255,255,255,0.08)', 10, 40, 0.3) });
+    cut(rect(150, 380, 780, 170, 30), '#f6cf55', { key: 'marquee', sb: 8, pat: pat.dots('rgba(255,255,255,0.35)', 5, 22) });
+    cut(rect(160, 620, 440, 500, 20), '#fbf6ea', { key: 'win0', sb: 10, grain: 0.4 }); cut(rect(620, 620, 300, 500, 20), '#fbf6ea', { key: 'win1', sb: 10, grain: 0.4 });
+    cut(rect(220, 1180, 640, 200, 24), '#26315f', { key: 'tray', sb: 6 });
+  });
+  const R = RNG('stars0'); for (let i = 0; i < 90; i++) { const tw = 0.5 + 0.5 * Math.sin(t * 2 + i * 1.7); sparkle(R.r(0, W), R.r(0, H), R.r(3, 8) * tw, 'rgba(255,246,200,0.8)'); }
+  cached('slotBody', () => { cut(rect(90, 330, 900, 1120, 60), '#c8564a', { key: 'body', sb: 18, sy: 10, pat: pat.stripes('rgba(255,255,255,0.08)', 10, 40, 0.3) }); cut(rect(150, 380, 780, 170, 30), '#f6cf55', { key: 'marquee', sb: 8, pat: pat.dots('rgba(255,255,255,0.35)', 5, 22) }); cut(rect(160, 620, 440, 500, 20), '#fbf6ea', { key: 'win0', sb: 10, grain: 0.4 }); cut(rect(620, 620, 300, 500, 20), '#fbf6ea', { key: 'win1', sb: 10, grain: 0.4 }); cut(rect(220, 1180, 640, 200, 24), '#26315f', { key: 'tray', sb: 6 }); });
+  centerText(TXT.slot, 495, 80, 700, '#c4542e', { weight: 700, key: 'mq' });
+  const landed = t >= T.STOP2, jp = smooth(T.STOP2, T.STOP2 + 0.3, t);
+  for (let i = 0; i < 26; i++) { const a = i / 26; const x = a < 0.5 ? lerp(120, 960, a * 2) : lerp(960, 120, (a - 0.5) * 2), y = a < 0.5 ? 350 : 1420; const on = landed ? Math.sin(t * 10 + i) > -0.6 : (i + Math.floor(t * 14)) % 4 === 0; if (on) { ctx.save(); ctx.shadowColor = 'rgba(255,230,120,1)'; ctx.shadowBlur = 20; } dot(x, y, 12, on ? '#fff1a8' : '#8a5a3a'); if (on) ctx.restore(); }
+  handText(TXT.city, 380 - handW(TXT.city, 34) / 2, 600, 34, '#fff6c8', { key: 'l1' }); handText(TXT.species, 770 - handW(TXT.species, 34) / 2, 600, 34, '#fff6c8', { key: 'l2' });
+  // 城市輪
+  const N1 = TXT.cities.length, p1 = reelPos(t, T.STOP1, 4, N1, 0), spin1 = t > T.PULL && t < T.STOP1;
+  ctx.save(); ctx.beginPath(); ctx.rect(160, 620, 440, 500); ctx.clip();
+  const base1 = Math.floor(p1);
+  for (let d = -3; d <= 3; d++) { const idx = mod(base1 + d, N1), y = 870 + (base1 + d - p1) * 150, near = Math.abs(base1 + d - p1) < 0.5, s = TXT.cities[idx]; let sz = near && !spin1 ? 58 : 44; while (handW(s, sz) > 400) sz -= 2; ctx.globalAlpha = spin1 ? 0.65 : 1; handText(s, 380 - handW(s, sz) / 2, y + 20, sz, near && !spin1 ? '#c4542e' : '#8a7a6a', { key: 'ct' + idx }); ctx.globalAlpha = 1; }
+  if (spin1) for (let i = 0; i < 8; i++) ink([[180 + i * 55, 640], [180 + i * 55, 1100]], { w: 3, color: 'rgba(138,122,106,0.25)', key: 'blur' + i, amt: 2 });
+  ctx.restore();
+  // 物種輪（SVG＋clipPath）
+  const N2 = SPECIES.length, p2 = reelPos(t, T.STOP2, 5, N2, 0), base2 = Math.floor(p2), spin2 = t > T.PULL && t < T.STOP2;
+  let g = '';
+  for (let d = -2; d <= 2; d++) { const idx = mod(base2 + d, N2), who = SPECIES[idx], y = 870 + (base2 + d - p2) * 220, near = Math.abs(base2 + d - p2) < 0.5, s = near && landed ? 0.26 + 0.02 * Math.sin(t * 6) : 0.18;
+    g += who === 'octo' ? awaluz7({ state: landed ? 'happy' : 'rest', x: 770, y: y - 20, s, f: t * 30, pose: landed ? 'wave' : 'idle' }) : aw7family({ who, x: 770, y: y - 20, s, f: t * 30 }); }
+  V_top.push(`<clipPath id="reel2"><rect x="620" y="620" width="300" height="500" rx="20"/></clipPath><g clip-path="url(#reel2)" opacity="${spin2 ? 0.8 : 1}">${g}</g>`);
+  ctx = V_FG;
+  ink([[150, 870], [930, 870]], { w: 4, color: 'rgba(196,84,46,0.6)', key: 'payline', amt: 0.4 });
+  const pull = smooth(0, T.PULL, t) * (1 - smooth(T.PULL + 0.2, T.PULL + 0.8, t));
+  ink([[990, 700], [1040, lerp(560, 900, pull)]], { w: 18, color: '#8a8590', key: 'lever', amt: 0.3 }); cut(ellipsePts(1040, lerp(560, 900, pull), 34, 34, 0, 20), '#e0503c', { key: 'knob', sb: 8 });
+  if (!landed) {
+    centerText('7  7  7', 1300, 60, 600, '#f6cf55', { weight: 700, key: 's7' });
+    tag(TXT.ep, 540, 270, 50, { rot: -0.02, fill: '#ffe2b8', s: popS(0.2) }); fitTag(TXT.title, 540, 1480, 64, 900, { rot: 0.02, fill: '#fff8e6', s: popS(0.5) });
+  } else {
+    ctx.save(); ctx.shadowColor = 'rgba(255,220,90,1)'; ctx.shadowBlur = 30; for (let i = 0; i < 16; i++) { const a = i / 16 * TAU + t * 0.4, rr = 1 + 0.08 * Math.sin(t * 5 + i); sparkle(540 + Math.cos(a) * 470 * rr, 870 + Math.sin(a) * 330 * rr, 18 * jp, '#ffe27a'); } ctx.restore();
+    ctx.save(); ctx.translate(540, 1260); ctx.scale(0.6 + 0.4 * popS(T.STOP2 + 0.1), 0.6 + 0.4 * popS(T.STOP2 + 0.1)); ctx.translate(-540, -1260); centerText('JACKPOT', 1260, 64, 600, '#f6cf55', { weight: 700, key: 'jp' }); ctx.restore();
+    centerText(TXT.odds, 1340, 48, 600, '#fff6c8', { key: 'odds' });
+    fitTag(TXT.youAre, 540, 270, 54, 800, { rot: -0.02, fill: '#fff8e6', s: popS(T.STOP2 + 0.6) });
+    fitTag(TXT.who, CX, H - SAFE.bottom - 40, 48, 860, { rot: 0.01, tape: false, fill: '#fff1d6', s: popS(T.STOP2 + 1.0) });
+    fitTag(TXT.sub, CX, H - SAFE.bottom + 50, 34, 760, { rot: -0.01, tape: false, s: popS(T.STOP2 + 1.4) });
+    // 轉場：光點飛向畫面中央，變成「你的光」
+    if (t > T.B0 - 0.8) { ctx.save(); ctx.globalAlpha = smooth(T.B0 - 0.8, T.B0, t); ctx.fillStyle = '#fff6e0'; ctx.fillRect(0, 0, W, H); ctx.restore(); ctx.globalAlpha = 1; }
+  }
+}
+
+/* ── 地球（④ 吐：拉遠）── */
+const LANDS = [[[300, 620], [470, 560], [520, 700], [430, 820], [320, 760]], [[380, 900], [470, 870], [500, 1060], [440, 1200], [390, 1080]], [[600, 560], [800, 540], [880, 700], [760, 760], [640, 700]], [[620, 800], [740, 790], [760, 980], [680, 1080], [620, 950]], [[820, 1000], [900, 980], [920, 1060], [840, 1080]]];
+const ME = [430, 1040], TARGETS = [[620, 640], [700, 900], [320, 700], [840, 1030], [760, 600], [500, 1180], [880, 820]];
+const GLIGHTS = (() => { const RL = RNG('lights'), pts = []; for (let i = 0; i < 260; i++) { const p = LANDS[i % 5], bb = bbox(p); pts.push([RL.r(bb.x0, bb.x1), RL.r(bb.y0, bb.y1), RL.r(1.5, 3.2)]); } return pts; })();
+function globe(t, g) {
+  cached('globe', () => { ctx.fillStyle = '#141c40'; ctx.fillRect(0, 0, W, H); const R = RNG('sky'); for (let i = 0; i < 120; i++) sparkle(R.r(0, W), R.r(0, 1480), R.r(2, 6), 'rgba(255,246,200,0.7)');
+    cut(ellipsePts(540, 900, 400, 400, 0, 64), '#26457a', { key: 'globe', sb: 30, shc: 'rgba(120,160,255,0.4)', pat: pat.stripes('rgba(255,255,255,0.05)', 6, 30, 0.3) });
+    ctx.save(); ctx.beginPath(); ctx.arc(540, 900, 400, 0, TAU); ctx.clip(); LANDS.forEach((P, i) => cut(P, '#3f7a5a', { key: 'land' + i, sb: 4, grain: 0.5 })); ctx.restore(); });
+  ctx.save(); ctx.beginPath(); ctx.arc(540, 900, 400, 0, TAU); ctx.clip();
+  GLIGHTS.forEach(([x, y, r], i) => dot(x, y, r * (0.7 + 0.3 * Math.sin(t * 3 + i)), 'rgba(255,236,160,0.9)'));
+  ctx.restore();
+  ctx.save(); ctx.shadowColor = 'rgba(255,240,170,0.95)'; ctx.shadowBlur = 16;
+  TARGETS.forEach((p, i) => { const f = clamp((g * TARGETS.length * 1.1 - i) / 1.4); if (f <= 0) return; const m = [(ME[0] + p[0]) / 2, Math.min(ME[1], p[1]) - 120]; ink([ME, m, p], { w: 3.5, color: 'rgba(255,236,160,0.95)', key: 'gl' + i, amt: 1, frac: f }); if (f >= 1) sparkle(p[0], p[1], 12 * (0.7 + 0.3 * Math.sin(t * 4 + i)), '#fff4c0'); });
+  ctx.restore();
+  ctx.save(); ctx.shadowColor = 'rgba(255,236,150,1)'; ctx.shadowBlur = 24; dot(ME[0], ME[1], 9 + 2 * Math.sin(t * 3), '#fff6c8'); ctx.restore();
+}
+
+/* ── HUD ── */
+function hud(t, p) {
+  const tl = t - p.t0, du = p.t1 - p.t0, inh = !p.io;
+  const lw = `${TXT.laws[p.k]} · ${TXT.stages[p.k]}`; let lsz = 48; while (handW(lw, lsz) > 620) lsz -= 2;
+  tag(lw, 80 + handW(lw, lsz) / 2 + 26, SAFE.top + 70, lsz, { rot: -0.035, s: Math.max(popS(tIn(p.k, 0) + 0.1), 0.01) });
+  const x = 860, y = SAFE.top + 110, r = 80, u = clamp(tl / du);
+  cut(ellipsePts(x, y, r, r, 0, 36), '#fbf6ea', { key: 'ring', sb: 10, grain: 0.5 });
+  ctx.lineCap = 'round'; ctx.lineWidth = 14; ctx.strokeStyle = 'rgba(42,29,24,0.12)'; ctx.beginPath(); ctx.arc(x, y, r - 20, 0, TAU); ctx.stroke();
+  ctx.strokeStyle = inh ? '#3f9f9a' : '#e9a93a'; ctx.beginPath(); ctx.arc(x, y, r - 20, -Math.PI / 2, -Math.PI / 2 + TAU * Math.max(0.001, u)); ctx.stroke();
+  const big = inh ? TXT.inW : TXT.outW, num = String(Math.max(1, Math.ceil(du - tl - 1e-6))), bs = V_EN ? 38 : 48;
+  handText(big, x - handW(big, bs) / 2, y + 4, bs, PAL.ink, { key: 'rb' }); handText(num, x - handW(num, 32) / 2, y + 44, 32, 'rgba(42,29,24,0.75)', { key: 'rn' });
+  const nb = `${p.j + 1}/2`; handText(nb, x - handW(nb, 26) / 2, y + r + 42, 26, 'rgba(42,29,24,0.6)', { key: 'nb' });
+  fitTag(TXT.cap[p.k][p.j][p.io], CX, H - SAFE.bottom - 40, 48, 860, { rot: 0.012, tape: false, fill: inh ? '#e3f3ee' : '#fff1d6', s: 0.85 + 0.15 * popS(p.t0) });
+}
+
+/* ── 一格 ── */
+const HX = 800, HEADY = 1100, S7 = 0.42;
+const POSE = [[['stretch', 'wave'], ['stretch', 'wave']], [['stretch', 'idle'], ['stretch', 'idle']], [['stretch', 'idle'], ['stretch', 'idle']], [['stretch', 'idle'], ['stretch', 'idle']], [['idle', 'stretch'], ['idle', 'stretch']]];
+function poseNow(t, p) { const cur = POSE[p.k][p.j][p.io], i = PH.indexOf(p), prev = i > 0 ? POSE[PH[i - 1].k][PH[i - 1].j][PH[i - 1].io] : 'wave'; return aw7Tween(prev, cur, (t - p.t0) / 0.7); }
+const LIGHT_T = tOut(0, 0) + 1.0;
+const FAM_T = { sereno: tIn(1, 0) + 0.4, calmar: tIn(3, 0) + 0.3, aire: tIn(3, 0) + 1.3, sereno2: tIn(3, 0) + 2.3 };
+function frame(t) {
+  TT = t; B = Math.floor(t * 12); F = Math.round(t * FPS); V_oc = []; V_top = [];
+  for (const c of [V_BG, V_FG]) { c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.clearRect(0, 0, W, H); }
+  ctx = V_BG;
+  if (t < T.B0) return slot(t);
+  if (t >= T.RS) { finale(t); if (t >= T.CA) card(t); return; }
+  const p = phaseAt(t), pi = PH.indexOf(p), k = p.k, tl = t - p.t0, inh = !p.io;
+  valpo(t, k);
+  let mix = 0;
+  if (k === 3 && p.io) mix = smooth(0, 1.0, tl);
+  if (inh && pi > 0 && PH[pi - 1].k === 3 && PH[pi - 1].io) mix = 1 - smooth(0, 0.9, tl);
+  let ox = HX, oy = HEADY + Math.sin(t * 1.6) * 5, s7 = S7;
+  // 家人
+  if (mix < 0.5) {
+    if (k === 1) fam('sereno', 500, 1110 + Math.sin(t * 1.3) * 4, 0.3 * popS(FAM_T.sereno), { state: inh ? 'in' : 'out' });
+    if (k === 3 && !p.io) {
+      const climb = (t0, x0, y0, x1, y1) => { const u = smooth(t0, t0 + 1.6, t); return [lerp(x0, x1, u), lerp(y0, y1, u) - Math.abs(Math.sin(u * Math.PI * 3)) * 16 * (1 - u)]; };
+      if (t >= FAM_T.calmar) { const [x, y] = climb(FAM_T.calmar, 380, 1420, 560, 1150); fam('calmar', x, y, 0.24, { state: 'in' }); }
+      if (t >= FAM_T.aire) { const [x, y] = climb(FAM_T.aire, 330, 1460, 430, 1260); fam('aire', x, y, 0.22, { state: 'in' }); }
+      if (t >= FAM_T.sereno2) { const [x, y] = climb(FAM_T.sereno2, 1100, 1300, 980, 1150); fam('sereno', x, y, 0.22, { state: 'in' }); }
+    }
+  }
+  if (mix > 0) {
+    const g = k === 3 && p.io ? (p.j ? 0.55 + 0.45 * smooth(0.6, 5.4, tl) : 0.55 * smooth(0.6, 5.4, tl)) : 1;
+    const save = ctx; ctx = V_off.getContext('2d'); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, W, H); globe(t, g); ctx = save;
+    ctx.globalAlpha = mix; ctx.drawImage(V_off, 0, 0); ctx.globalAlpha = 1;
+    ox = lerp(ox, ME[0], mix); oy = lerp(oy, ME[1] - 70, mix); s7 = lerp(S7, 0.12, mix);
+    if (mix > 0.5) { const op = (mix - 0.5) * 2; fam('calmar', 620, 600, 0.09, { state: 'out', op, top: true }); fam('sereno', 840, 990, 0.09, { state: 'out', op, top: true }); fam('aire', 320, 660, 0.09, { state: 'out', op, top: true }); }
+  }
+  const st = inh ? 'in' : 'out', fill = inh ? 0.3 + 0.65 * smooth(0, 4, tl) : 0.95 - 0.7 * smooth(0, 6, tl);
+  octo(st, ox, oy, s7, { pose: poseNow(t, p), fill }, mix > 0.5);
+  ctx = V_FG;
+  const fa = 1 - mix;
+  if (fa > 0.5) {
+    // 人生的光
+    const lx = lerp(LIFE_X, LIFE_X, 0), appear = t >= LIGHT_T ? popS(LIGHT_T) : 0;
+    g_lifeLight(lx, LIFE_Y, growAt(t), 'life', appear);
+    props(t, p, k, tl, inh, ox, oy);
+  }
+  if (mix > 0.6 && k === 3 && p.io) { tag(TXT.lights, 540, 380, 44, { rot: -0.02, s: popS(p.t0 + 0.9) }); tag(TXT.here, 300, 1100, 40, { rot: 0.03, fill: '#fff8e6', s: popS(p.t0 + 1.4) }); }
+  thanksFG(t, p, k, tl, inh, ox, oy, s7, mix);
+  lifeMap(t, k); hud(t, p);
+}
+function props(t, p, k, tl, inh, ox, oy) {
+  if (k === 0 && inh) {
+    const beat = mod(tl, 0.85) / 0.85, hb = 1.4 + 0.35 * Math.exp(-beat * 6);
+    for (let i = 0; i < 3; i++) { const u = mod(tl / 0.85 + i / 3, 1); ink(arcPts(700, 980, 60 + u * 260, 0, TAU, 40), { w: 4, color: `rgba(236,122,79,${0.5 * (1 - u)})`, key: 'beat' + i, amt: 1 }); }
+    heart(700, 980, hb, 'hb', '#ec7a4f');
+    fitTag(TXT.births, 420, 700, 44, 760, { rot: -0.02, fill: '#fff8e6', s: popS(p.t0 + 0.4) * smooth(4, 3.6, tl) });
+  }
+  if (k === 1 && inh) { heart(500, 900 - tl * 6, popS(p.t0 + 0.8), 'hug'); fitTag(TXT.held, 420, 760, 44, 700, { rot: -0.03, s: popS(p.t0 + 0.6) * smooth(4, 3.6, tl) }); }
+  if (k === 2) {
+    cut(rect(120, 760, 260, 180, 10), '#3d5a4a', { key: 'board', sb: 8 });
+    const wr = p.j === 0 && inh ? clamp(tl / 3) : 1; handText('A B C', 150, 840, 50, '#f3ead6', { key: 'abc', frac: wr }); handText('1+1=2', 150, 910, 40, '#f6cf55', { key: 'math', frac: clamp(wr * 2 - 1) });
+    books(260, 1150, 0.7, 'bk');
+    const fall = smooth(tIn(2, 1) + 0.3, tIn(2, 1) + 1.8, t), ky = lerp(680, 1240, fall), ka = lerp(0.4, 2.2, fall), kx = lerp(830, 1010, fall);
+    if (p.j === 0 || p.io || true) { cut(rot([[kx, ky - 60], [kx + 60, ky], [kx, ky + 60], [kx - 60, ky]], kx, ky, ka), '#f3a3bf', { key: 'kite', sb: 6, grain: false }); if (fall < 0.05) ink([[kx, ky + 60], [kx + 30, ky + 140], [kx - 10, ky + 220], [kx + 20, ky + 300]].map(([x, y]) => [x, Math.min(y, 1260)]), { w: 3, color: PAL.ink, key: 'ks', amt: 0.8 }); }
+    if (t > tIn(2, 1) + 1.8) cut(rot(rect(940, 1180, 90, 34, 14), 985, 1197, -0.4), '#f3d6b0', { key: 'band', sb: 4, pat: pat.dots('rgba(200,140,90,0.4)', 2.5, 10) });
+    if (inh) { if (p.j === 0) tag(TXT.learned, 250, 700, 40, { rot: -0.04, fill: '#ffe2b8', s: popS(p.t0 + 0.4) }); else tag(TXT.fell, 840, 560, 40, { rot: 0.04, fill: '#d9e2f6', s: popS(p.t0 + 0.4) }); }
+  }
+  if (k === 3 && inh) { if (t > FAM_T.calmar + 1.6) heart(560, 990 - (t - FAM_T.calmar) * 4, 0.8, 'm1'); if (t > FAM_T.aire + 1.6) heart(430, 1110 - (t - FAM_T.aire) * 4, 0.7, 'm2'); if (t > FAM_T.sereno2 + 1.6) heart(980, 1000, 0.7, 'm3'); fitTag(TXT.met, 400, 760, 44, 600, { rot: -0.03, s: popS(p.t0 + 0.5) * smooth(4, 3.6, tl) }); }
+  if (k === 4 && inh) { const hb = 0.8 + 0.15 * Math.sin(tl * 5); heart(ox - 10, oy + 130, hb * popS(p.t0 + 0.5), 'self'); fitTag(TXT.heart, 420, 760, 44, 600, { rot: -0.03, s: popS(p.t0 + 0.6) * smooth(4, 3.6, tl) }); }
+  if (k === 4 && p.io) { const R = RNG('tw'); ctx.save(); ctx.shadowColor = 'rgba(255,236,150,1)'; ctx.shadowBlur = 14; for (let i = 0; i < 60; i++) { const a = 0.5 + 0.5 * Math.sin(t * 2.2 + i * 1.3); sparkle(R.r(20, 1060), R.r(260, 1080), R.r(4, 9) * a * smooth(0.5, 2, tl), '#fff6c8'); } ctx.restore(); }
+}
+function thanksFG(t, p, k, tl, inh, ox, oy, s7, mix) {
+  if (!p.io) return;
+  const sx = ox - 30 * (s7 / S7), sy = oy + 40 * (s7 / S7), pi = PH.indexOf(p);
+  const TG = [[LIFE_X, LIFE_Y - 20], [520, 1000], [[250, 860], [860, 1000]], [620, 640], [[ox, oy - 160], [300, 640]]][k];
+  const tg = Array.isArray(TG[0]) ? TG[p.j] : TG;
+  if (k !== 3) g_stream(sx, sy, tg[0], tg[1], tl, 's' + pi); else g_stream(ME[0], ME[1] - 40, 620, 640, tl, 's' + pi, 6);
+  const fade = smooth(6, 5.6, tl);
+  if (k === 4 && p.j === 1) { TXT.thanks[4][1].forEach((s, ii) => g_thanks(s, [760, 360][ii], [600, 880][ii], popS(p.t0 + 0.8 + ii * 1.4) * fade, 50, ii ? 0.02 : 0.04)); return; }
+  const POS = [[380, 760], [380, 760], [[280, 680], [760, 520]], [560, 1360], [300, 720]][k];
+  const pos = Array.isArray(POS[0]) ? POS[p.j] : POS;
+  g_thanks(TXT.thanks[k][p.j][0], pos[0], pos[1], popS(p.t0 + 0.8) * fade, k === 3 ? 54 : 52, p.j ? 0.03 : -0.04);
+}
+function finale(t) {
+  const tl = t - T.RS;
+  valpo(t, 4);
+  octo('happy', HX, HEADY + Math.sin(t * 2.4) * 8 - 14 * Math.abs(Math.sin(t * 3)), S7, { pose: aw7Tween('stretch', 'wave', tl / 0.6), fill: 0.6 });
+  fam('sereno', 500, 1110, 0.26, { state: 'out' }); fam('calmar', 980, 1150, 0.22, { state: 'out' });
+  ctx = V_FG; g_lifeLight(LIFE_X, LIFE_Y, 1, 'life', 1);
+  const R = RNG('tw'); ctx.save(); ctx.shadowColor = 'rgba(255,236,150,1)'; ctx.shadowBlur = 14; for (let i = 0; i < 60; i++) sparkle(R.r(20, 1060), R.r(260, 1080), R.r(4, 9) * (0.5 + 0.5 * Math.sin(t * 2.2 + i * 1.3)), '#fff6c8'); ctx.restore();
+  lifeMap(t, -1);
+  if (t < T.CA) { fitTag(TXT.done1, 540, 520, V_EN ? 64 : 76, 900, { rot: -0.03, fill: '#fff8e6', s: popS(T.RS + 0.2) }); fitTag(TXT.done2, 540, 680, 62, 800, { rot: 0.02, s: popS(T.RS + 0.7) }); }
+}
+function card(t) {
+  V_oc = []; ctx = V_FG; const s = popS(T.CA);
+  ctx.save(); ctx.translate(540, 850); ctx.scale(s, s); ctx.translate(-540, -850);
+  cut(rect(110, 300, 860, 1100, 30), 'rgba(38,49,95,0.96)', { key: 'cardbg', tear: 2 }); ctx.restore();
+  const a = clamp((t - T.CA - 0.2) / 0.4);
+  V_top = [`<image href="../品牌/logo-simple-color-whitevisor.svg" x="390" y="330" width="300" height="300" opacity="${a}"/>`];
+  ctx.globalAlpha = a;
+  centerText('FeelFul', 700, 80, 600, '#fff', { weight: 700, key: 'ff' });
+  centerText(TXT.cardB, 760, 34, 760, '#aee6ff', { key: 'c2' });
+  ctx.globalAlpha = 1;
+  fitTag(TXT.ask, 540, 840, 44, 820, { rot: -0.02, fill: '#fff8e6', s: popS(T.CA + 0.4) });
+  [['calmar', 270], ['sereno', 540], ['aire', 810]].forEach(([who, x], i) => {
+    const sc = popS(T.CA + 0.7 + i * 0.25); if (sc < 0.01) return;
+    ctx.save(); ctx.translate(x, 1110); ctx.scale(sc, sc); ctx.translate(-x, -1110);
+    cut(rect(x - 120, 900, 240, 420, 20), ['#cfe2ee', '#e3d8f6', '#d6f0d8'][i], { key: 'opt' + i, sb: 8 });
+    handText(['A', 'B', 'C'][i], x - handW('A', 44, 700) / 2, 950, 44, '#c4542e', { weight: 700, key: 'oa' + i });
+    const s2 = TXT.opts[i]; let sz = 30; while (handW(s2, sz) > 220) sz -= 2; handText(s2, x - handW(s2, sz) / 2, 1290, sz, PAL.ink, { key: 'os' + i });
+    ctx.restore();
+    fam(who, x, 1060 + Math.sin(t * 2 + i) * 4, 0.22 * sc, { top: true, state: 'ready' });
+  });
+  ctx.globalAlpha = a; centerText(TXT.credit, 1375, 30, 820, '#aab4dc', { key: 'credit' }); ctx.globalAlpha = 1;
+}
+
+/* ── 給配樂／字幕 ── */
+window.EXPORT = {
+  T, phases: PH.map(p => ({ k: p.k, j: p.j, io: p.io, t0: p.t0, t1: p.t1, cap: TXT.cap[p.k][p.j][p.io], thanks: p.io ? TXT.thanks[p.k][p.j] : [] })),
+  lever: 0.1, stop1: T.STOP1, stop2: T.STOP2, jackpot: T.STOP2 + 0.1, whiteout: T.B0 - 0.8,
+  heartbeat: [0, 1].flatMap(j => Array.from({ length: 5 }, (_, i) => tIn(0, j) + i * 0.85)).filter(x => x < tOut(0, 1)),
+  births: [0, 1].flatMap(j => Array.from({ length: 16 }, (_, i) => tIn(0, j) + 0.125 + i * 0.25)),
+  light: LIGHT_T, sereno: FAM_T.sereno, chalk: tIn(2, 0) + 0.2, kite: tIn(2, 1) + 0.3, band: tIn(2, 1) + 1.8,
+  family: [FAM_T.calmar, FAM_T.aire, FAM_T.sereno2], section: [0, 1].map(j => tOut(3, j)), selfHeart: [0, 1].map(j => tIn(4, j) + 0.5), dusk: tOut(4, 0),
+  cells: CELL_T, thanks: PH.filter(p => p.io).flatMap(p => (p.k === 4 && p.j === 1 ? [0.8, 2.2] : [0.8]).map(d => p.t0 + d)),
+};
+window.setFrame = async function (t) {
+  frame(t);
+  V_OC.innerHTML = V_oc.join(''); V_TOP.innerHTML = V_top.join('');
+  await new Promise(r => requestAnimationFrame(() => r()));
+};
+(async () => {
+  await document.fonts.ready;
+  await new Promise(r => { const im = new Image(); im.onload = im.onerror = r; im.src = '../品牌/logo-simple-color-whitevisor.svg'; });
+  await window.setFrame(+(V_Q.get('t') || 0));
+  window.ready = true;
+})();
+</script>
+</body>
+</html>

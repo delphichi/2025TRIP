@@ -1,0 +1,60 @@
+1
+00:00:00,300 --> 00:00:10,300
+Toma un lápiz. Dibujemos una flor
+
+2
+00:00:10,500 --> 00:00:14,500
+Inhala: aparece el contorno
+
+3
+00:00:14,500 --> 00:00:20,500
+Exhala: recorre los cinco pétalos
+
+4
+00:00:20,500 --> 00:00:24,500
+Inhala: pétalo 1, líneas | espirales
+
+5
+00:00:24,500 --> 00:00:30,500
+Exhala: camina y crecen los patrones
+
+6
+00:00:30,500 --> 00:00:34,500
+Inhala: pétalo 2, burbujas | nervios
+
+7
+00:00:34,500 --> 00:00:40,500
+Exhala: camina y crecen los patrones
+
+8
+00:00:40,500 --> 00:00:44,500
+Inhala: pétalo 3, olas | cuadros
+
+9
+00:00:44,500 --> 00:00:50,500
+Exhala: camina y crecen los patrones
+
+10
+00:00:50,500 --> 00:00:54,500
+Inhala: pétalo 4, escamas | zigzags
+
+11
+00:00:54,500 --> 00:01:00,500
+Exhala: camina y crecen los patrones
+
+12
+00:01:00,500 --> 00:01:04,500
+Inhala: pétalo 5, nervios | burbujas
+
+13
+00:01:04,500 --> 00:01:10,500
+Exhala: camina y crecen los patrones
+
+14
+00:01:10,500 --> 00:01:14,500
+Sombrea. Muéstranos tus patrones ✍️
+
+15
+00:01:14,500 --> 00:01:18,000
+Otro dibujo la próxima vez
+

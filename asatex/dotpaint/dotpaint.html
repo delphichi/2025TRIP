@@ -1,0 +1,122 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- 點點畫法試畫（2026-11-30）：仿畫法不仿畫面。技法＝海綿圓點蓋印樹冠＋乾刷樹幹＋水粉底＋落葉點；
+     原創畫面＝秋天銀杏小路，Awaluz7 一步一步往前走（漫遊系列可用），不畫抱樹 -->
+<style>html,body{margin:0;background:#222}canvas{display:block}</style>
+<script src="../品牌/角色標準/awaluz7.js"></script>
+</head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+const W = 1080, H = 1920, c = document.getElementById('c').getContext('2d');
+let seed = 7; const R = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const hsl = (h, s, l, a = 1) => `hsla(${h},${s}%,${l}%,${a})`;
+
+// ---- 1. 水粉底：上淡藍霧、下暖奶油，刷痕橫向
+const g = c.createLinearGradient(0, 0, 0, H);
+g.addColorStop(0, '#cfdde0'); g.addColorStop(.45, '#f1e6cf'); g.addColorStop(1, '#f3d9b4');
+c.fillStyle = g; c.fillRect(0, 0, W, H);
+for (let i = 0; i < 900; i++) { // 大刷痕
+  const y = R() * H, x = R() * W, L = 120 + R() * 380, t = y / H;
+  c.strokeStyle = hsl(t < .45 ? 195 - t * 120 : 36, 30 + R() * 20, 78 + R() * 12, .10);
+  c.lineWidth = 14 + R() * 40; c.lineCap = 'round';
+  c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + L / 2, y + (R() - .5) * 20, x + L, y + (R() - .5) * 14); c.stroke();
+}
+
+// ---- 2. 一顆海綿圓點：不規則邊、一側較深、中間淡斑、乾掉的小白點
+function dot(x, y, r, h, s, l, a = 1) {
+  const n = 22, ph = R() * 6;
+  const path = () => { c.beginPath(); for (let i = 0; i <= n; i++) { const t = i / n * 6.283, rr = r * (1 + .07 * Math.sin(t * 3 + ph) + .05 * (R() - .5)); i ? c.lineTo(x + Math.cos(t) * rr, y + Math.sin(t) * rr) : c.moveTo(x + Math.cos(t) * rr, y + Math.sin(t) * rr) } c.closePath() };
+  c.save(); c.globalAlpha = a;
+  path(); c.fillStyle = hsl(h, s, l); c.fill();
+  c.clip();
+  // 右下較深（顏料積在邊）
+  const rg = c.createRadialGradient(x - r * .3, y - r * .3, r * .2, x, y, r * 1.1);
+  rg.addColorStop(0, hsl(h + 4, s, l + 9, .55)); rg.addColorStop(.7, hsl(h, s, l, 0)); rg.addColorStop(1, hsl(h - 6, s + 5, l - 14, .7));
+  c.fillStyle = rg; c.fillRect(x - r * 1.2, y - r * 1.2, r * 2.4, r * 2.4);
+  // 海綿紋：小斑點（亮／暗）
+  for (let i = 0; i < r * 1.6; i++) {
+    const a2 = R() * 6.283, d = Math.sqrt(R()) * r;
+    c.fillStyle = R() < .5 ? hsl(h + 6, s - 10, l + 16, .35) : hsl(h - 8, s, l - 12, .3);
+    c.beginPath(); c.arc(x + Math.cos(a2) * d, y + Math.sin(a2) * d, .8 + R() * r * .08, 0, 6.283); c.fill();
+  }
+  c.restore();
+}
+
+// ---- 3. 乾刷樹幹：很多細直筆，左亮右暗，底部長根
+function trunk(x, yb, yt, w, lean, fog = 0) {
+  const steps = 90;
+  for (let k = 0; k < w * 2.2; k++) {
+    const u = R(), hue = 22 + R() * 10, lt = 16 + (1 - u) * 22 + R() * 10;
+    c.strokeStyle = hsl(hue, 45 - fog * 30, lt + fog * 45, .6); c.lineWidth = 1 + R() * 2.2;
+    c.beginPath();
+    for (let i = 0; i <= steps; i++) {
+      const t = i / steps, ww = w * (1 - t * .45) * (t < .08 ? 1 + (.08 - t) * 9 : 1);
+      const cx = x + lean * t * t * 200 + Math.sin(t * 5 + x) * 6;
+      const px = cx + (u - .5) * ww + Math.sin(t * 40 + k) * .8, py = yb - (yb - yt) * t;
+      i ? c.lineTo(px, py) : c.moveTo(px, py);
+    }
+    c.stroke();
+  }
+}
+
+// ---- 4. 樹冠：圓點分布在橢圓裡，彼此留縫（看得到底色）
+const PAL = [[48, 88, 56], [42, 86, 52], [36, 82, 50], [54, 80, 60], [30, 75, 46]];
+function crown(cx, cy, rx, ry, rMax, count, fog = 0) {
+  const pts = [];
+  for (let tries = 0; tries < count * 30 && pts.length < count; tries++) {
+    const a = R() * 6.283, d = Math.sqrt(R()), x = cx + Math.cos(a) * rx * d, y = cy + Math.sin(a) * ry * d;
+    const r = rMax * (.45 + R() * .55) * (1 - d * .35);
+    if (pts.every(p => Math.hypot(p[0] - x, p[1] - y) > (p[2] + r) * .92)) pts.push([x, y, r]);
+  }
+  pts.sort((a, b) => a[1] - b[1]).forEach(p => { const P = PAL[(R() * PAL.length) | 0]; dot(p[0], p[1], p[2], P[0] + (R() - .5) * 6, P[1] - fog * 45, P[2] + (R() - .5) * 8 + fog * 22) });
+}
+
+// ---- 5. 小路：透視收在遠處
+const VX = 560, VY = 820;
+const pathL = y => VX - (y - VY) * .78 - 18, pathR = y => VX + (y - VY) * .72 + 18;
+c.fillStyle = '#ead7b0'; c.beginPath(); c.moveTo(pathL(VY), VY); c.lineTo(pathR(VY), VY); c.lineTo(pathR(H + 200), H + 200); c.lineTo(pathL(H + 200), H + 200); c.fill();
+for (let i = 0; i < 400; i++) { const y = VY + Math.pow(R(), .6) * (H - VY), x = pathL(y) + R() * (pathR(y) - pathL(y)); c.strokeStyle = hsl(34, 40, 76 + R() * 10, .25); c.lineWidth = 2 + (y - VY) * .02; c.beginPath(); c.moveTo(x, y); c.lineTo(x + 20 + (y - VY) * .08, y + (R() - .5) * 3); c.stroke() }
+
+// ---- 6. 樹：遠到近，兩側交錯；遠處淡（空氣透視＝混入霧色）
+const trees = [];
+for (let i = 0; i < 6; i++) {
+  const depth = i / 5, y = VY + 20 + Math.pow(depth, 1.7) * 1050, sc = .16 + Math.pow(depth, 2.2) * 1.9;
+  trees.push({ side: -1, y, sc, x: pathL(y) - 70 * sc - 40 * sc * R() }, { side: 1, y: y + 30 * sc, sc, x: pathR(y + 30 * sc) + 70 * sc + 40 * sc * R() });
+}
+trees.sort((a, b) => a.y - b.y);
+for (const t of trees) {
+  const s = t.sc, top = t.y - 640 * s;
+  const fog = Math.max(0, 1 - s / 1.1) * .8;   // 空氣透視：遠的淡、灰
+  trunk(t.x, t.y, top + 120 * s, 46 * s, t.side * .05, fog);
+  crown(t.x + t.side * -30 * s, top, 270 * s, 240 * s, 46 * s, 75, fog);
+}
+
+// ---- 7. 地上落葉點（近大遠小、路邊比較多）
+for (let i = 0; i < 520; i++) {
+  const y = VY + Math.pow(R(), .7) * (H - VY), k = (y - VY) / (H - VY);
+  const x = R() < .6 ? (R() < .5 ? pathL(y) + R() * 90 * (k + .2) : pathR(y) - R() * 90 * (k + .2)) : R() * W;
+  const P = PAL[(R() * PAL.length) | 0]; dot(x, y, (2 + k * 13) * (.6 + R() * .6), P[0], P[1], P[2] + 4);
+}
+
+// ---- 8. Awaluz7（原本 2D）走在路中間，背面霧光
+const gsv = awaluz7({ state: 'out', pose: 'stretch', x: 0, y: 0, s: 1, f: 0, fill: .3, lively: .6 });
+const tmp = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); tmp.style.position = 'absolute'; tmp.innerHTML = gsv; document.body.appendChild(tmp); const bb = tmp.getBBox(); tmp.remove();
+const pad = 30, vw = bb.width + pad * 2, vh = bb.height + pad * 2;
+const img = new Image();
+img.onload = () => {
+  const sc = .5, dw = vw * sc, dh = vh * sc, ox = 560 - dw / 2, oy = 1560 - dh;
+  c.fillStyle = 'rgba(120,80,40,.18)'; c.beginPath(); c.ellipse(560, 1552, dw * .42, 16, 0, 0, 6.283); c.fill();
+  c.drawImage(img, ox, oy, dw, dh);
+  // 吐氣：從章魚往上飄的三顆小黃點（一口氣落一片葉）
+  [[720, oy + 20, 10], [770, oy - 50, 8], [805, oy - 130, 6]].forEach(([x, y, r]) => dot(x, y, r, 46, 88, 60, .9));
+  // 空中飄落的葉點
+  for (let i = 0; i < 40; i++) { const P = PAL[(R() * PAL.length) | 0]; dot(R() * W, 300 + R() * 1200, 4 + R() * 7, P[0], P[1], P[2] + 6, .9) }
+  // 紙紋
+  const id = c.getImageData(0, 0, W, H), d = id.data;
+  for (let i = 0; i < d.length; i += 4) { const n = (R() - .5) * 14; d[i] += n; d[i + 1] += n; d[i + 2] += n }
+  c.putImageData(id, 0, 0);
+  // 標題
+  c.fillStyle = '#5b4a36'; c.font = '600 84px "Noto Serif TC","Songti TC",serif'; c.fillText('慢慢走', 96, 250);
+  c.fillStyle = '#b8862e'; c.font = 'italic 40px Georgia,serif'; c.fillText('one breath, one leaf', 100, 312);
+  document.title = 'done';
+};
+img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${bb.x - pad} ${bb.y - pad} ${vw} ${vh}" width="${vw}" height="${vh}">${gsv}</svg>`);
+</script></body></html>

@@ -1,0 +1,47 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- 畫風〈繩紋陶〉＝陶片拓本：白宣紙上一塊塊黑色陶片拓印，裡面是繩子壓出的斜紋；直排標題、紅色小印章。
+     內容換成我們的：漁網和繩子壓出的紋（陶土還軟時壓上去），陶片拼出一條魚。 -->
+<style>html,body{margin:0;background:#111}canvas{display:block}</style>
+<script src="../品牌/角色標準/awaluz7.js"></script><script src="matlib.js"></script>
+</head><body><canvas id="c" width="1080" height="1080"></canvas>
+<script>
+const c = document.getElementById('c').getContext('2d'), R = rng(29), N = noise(14);
+// 宣紙
+const img = c.createImageData(W, H), d = img.data;
+for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = (y * W + x) * 4, f = N.fbm(x * .03, y * .008), f2 = N.vn(x * .5, y * .1); const v = [246, 242, 232].map(q => q - f * 14 - f2 * 5); d[i] = v[0]; d[i + 1] = v[1]; d[i + 2] = v[2]; d[i + 3] = 255; }
+c.putImageData(img, 0, 0);
+// 一塊陶片：不規則多邊形；紋：'cord' 斜繩紋、'net' 網格；拓印＝黑墨裡留白的凹紋
+function sherd(cx, cy, r, rot, kind) {
+  const pts = []; const n = 7; for (let i = 0; i < n; i++) { const t = i / n * 6.283 + R.rr(-.25, .25); pts.push([cx + Math.cos(t + rot) * r * R.rr(.7, 1.15), cy + Math.sin(t + rot) * r * R.rr(.6, 1)]); }
+  const path = () => { c.beginPath(); pts.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y)); c.closePath(); };
+  c.save(); path(); c.clip();
+  // 墨（墨包拍的斑駁）
+  const x0 = cx - r * 1.3, y0 = cy - r * 1.3, s = r * 2.6, id = c.getImageData(x0 | 0, y0 | 0, s | 0, s | 0), q = id.data;
+  for (let yy = 0; yy < (s | 0); yy++) for (let xx = 0; xx < (s | 0); xx++) {
+    const X = x0 + xx, Y = y0 + yy, k = (yy * (s | 0) + xx) * 4; let groove = 0;
+    if (kind === 'cord') { const u = (X * Math.cos(rot + .9) + Y * Math.sin(rot + .9)); groove = Math.pow(Math.abs(Math.sin(u * .45 + N.vn(X * .05, Y * .05) * 2)), 6) > .35 ? 1 : 0; if (Math.abs(Math.sin(u * .45 * .14)) > .97) groove = 1; }
+    else { const u = X * Math.cos(rot) + Y * Math.sin(rot), v = -X * Math.sin(rot) + Y * Math.cos(rot); const gx = Math.abs(((u % 34) + 34) % 34 - 17), gy = Math.abs(((v % 34) + 34) % 34 - 17); groove = (gx < 3 || gy < 3) ? 1 : 0; if (Math.hypot(((u % 34) + 34) % 34 - 0, ((v % 34) + 34) % 34 - 0) < 6) groove = 1; }
+    const dab = .7 + .3 * N.fbm(X * .02, Y * .02), ink = groove ? .08 : .92 * dab;
+    q[k] = q[k] * (1 - ink) + 22 * ink; q[k + 1] = q[k + 1] * (1 - ink) + 22 * ink; q[k + 2] = q[k + 2] * (1 - ink) + 26 * ink;
+  }
+  c.putImageData(id, x0 | 0, y0 | 0); c.restore();
+  // 邊緣毛邊
+  c.strokeStyle = 'rgba(22,22,26,.6)'; c.lineWidth = 2; path(); c.stroke();
+}
+// 陶片拼出一條魚（身體三片＋尾＋頭），右邊散落幾片
+sherd(420, 560, 130, .2, 'net'); sherd(600, 560, 110, -.4, 'cord'); sherd(270, 560, 90, .8, 'cord');
+sherd(760, 520, 80, 1.6, 'net'); sherd(790, 610, 70, 2.4, 'cord');   // 尾
+sherd(180, 720, 50, .3, 'cord'); sherd(300, 790, 40, 1.1, 'net'); sherd(640, 790, 56, 2, 'cord');
+// 魚眼（用白圈拓出來）
+c.fillStyle = '#f4f0e6'; c.beginPath(); c.arc(250, 540, 16, 0, 6.283); c.fill(); c.fillStyle = '#1a1a1e'; c.beginPath(); c.arc(250, 540, 7, 0, 6.283); c.fill();
+// 直排標題＋小字
+c.fillStyle = '#1a1a1e'; c.font = '700 104px "Songti TC",serif'; c.textAlign = 'center';
+['繩', '與', '網'].forEach((t, i) => c.fillText(t, 950, 170 + i * 112));
+c.font = '400 26px "Songti TC",serif'; ['陶', '土', '還', '軟', '的', '時', '候'].forEach((t, i) => c.fillText(t, 860, 120 + i * 32));
+// 紅印章
+c.save(); c.translate(950, 520); c.rotate(.03); c.fillStyle = '#b8322a'; c.fillRect(-36, -50, 72, 100); c.fillStyle = '#f4f0e6'; c.font = '700 30px "Songti TC",serif'; c.fillText('往', 0, -14); c.fillText('下挖', 0, 30); c.restore();
+c.textAlign = 'left'; c.font = '400 24px "Songti TC",serif'; c.fillStyle = '#2a2a2e';
+c.fillText('把繩子、漁網壓進還軟的陶土，燒好就留下紋路', 60, 990); c.fillText('畫法：陶片拓本——凸起吃墨，壓痕留白', 60, 1030);
+c.font = '600 22px "PingFang TC",sans-serif'; c.fillText('海底往下挖', 60, 120);
+awaluz(c, { state: 'in', x: 640, y: 900, sc: .24, shadowCol: 'rgba(20,20,20,.25)' }).then(() => document.title = 'done');
+</script></body></html>

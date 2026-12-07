@@ -1,0 +1,80 @@
+1
+00:00:00,000 --> 00:00:01,200
+Toca el costado del visor · Encógete al Modo Micro
+
+2
+00:00:03,400 --> 00:00:05,000
+Modo Micro activado · Misión: 5 fragmentos de sol · sube a la superficie
+
+3
+00:00:05,000 --> 00:00:09,000
+Inhala 4 · Llena el manto · deslízate entre las algas
+
+4
+00:00:09,000 --> 00:00:11,000
+Sostén 2 · Fija el objetivo · el fragmento entre las hojas
+
+5
+00:00:11,000 --> 00:00:17,000
+Exhala 6 · ¡Propulsión hacia arriba!
+
+6
+00:00:17,000 --> 00:00:21,000
+Inhala 4 · Inhala otra vez · mira hacia arriba
+
+7
+00:00:21,000 --> 00:00:23,000
+Sostén 2 · Fija el objetivo · el siguiente fragmento
+
+8
+00:00:23,000 --> 00:00:29,000
+Exhala 6 · ¡Propulsión por el camino de algas!
+
+9
+00:00:29,000 --> 00:00:33,000
+Inhala 4 · Gira mientras inhalas · las algas están muy juntas
+
+10
+00:00:33,000 --> 00:00:35,000
+Sostén 2 · Fija el objetivo · detrás de la curva
+
+11
+00:00:35,000 --> 00:00:41,000
+Exhala 6 · ¡Rodéalas!
+
+12
+00:00:41,000 --> 00:00:45,000
+Inhala 4 · La luz es cada vez más fuerte · llénate bien
+
+13
+00:00:45,000 --> 00:00:47,000
+Sostén 2 · Fija el objetivo · el fragmento de arriba
+
+14
+00:00:47,000 --> 00:00:53,000
+Exhala 6 · ¡Propulsión! Ya casi
+
+15
+00:00:53,000 --> 00:00:57,000
+Inhala 4 · El techo de algas está justo arriba
+
+16
+00:00:57,000 --> 00:00:59,000
+Sostén 2 · Fija el objetivo · el fragmento en la abertura
+
+17
+00:00:59,000 --> 00:01:05,000
+Exhala 6 · Exhala despacio · pasa por la abertura
+
+18
+00:01:05,000 --> 00:01:07,500
+¡Llegaste a la superficie! 5 respiraciones · 5 fragmentos
+
+19
+00:01:08,100 --> 00:01:11,500
+Modo Micro desactivado · Tamaño normal · tomando el sol
+
+20
+00:01:11,500 --> 00:01:14,000
+FeelFul · Respira, juega y aprende
+

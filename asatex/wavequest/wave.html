@@ -1,0 +1,293 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- 〈浪之試煉〉剪紙浪潮闖關（2026-11-26 分鏡試作）
+     世界＝厚卡紙剪紙風（papercraft/compare.html 的濾鏡）；Awaluz7＝原本 2D（品牌/角色標準/awaluz7.js，不紙化，畫在紙紋上層）
+     呼吸綁動作：吸 4＝浪升起、蹲低蓄力／停 2＝站在浪頂瞄準／吐 6＝起跳滑翔到下一個浪頭
+     ?shot=0 開場 1 吸氣蓄力 2 吐氣起跳 3 過關
+     構圖是自己的（浪形參考北齋〈神奈川沖浪裏〉＝公有領域），不照描用戶給的參考圖 -->
+<style>html,body{margin:0;background:#000}svg{display:block}</style>
+<script src="../品牌/角色標準/awaluz7.js"></script>
+</head><body>
+<svg id="S" xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080"></svg>
+<script>
+const W = 1920, H = 1080;
+const SHOT = +(new URLSearchParams(location.search).get('shot') || 0);
+let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647; const rr = (a, b) => a + (b - a) * rnd();
+const FONT = 'Hiragino Maru Gothic ProN, PingFang TC, sans-serif';
+
+const DEFS = `
+<filter id="cut" x="-20%" y="-20%" width="140%" height="160%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="3" result="n"/>
+  <feDisplacementMap in="SourceGraphic" in2="n" scale="3" result="g"/>
+  <feOffset in="g" dx="5" dy="8" result="o"/><feGaussianBlur in="o" stdDeviation="3" result="ob"/>
+  <feColorMatrix in="ob" type="matrix" values="0 0 0 0 .05  0 0 0 0 .07  0 0 0 0 .1  0 0 0 .55 0" result="sh"/>
+  <feMerge><feMergeNode in="sh"/><feMergeNode in="g"/></feMerge>
+</filter>
+<filter id="tear" x="-5%" y="-20%" width="110%" height="150%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="9" result="n"/>
+  <feDisplacementMap in="SourceGraphic" in2="n" scale="8" result="g"/>
+  <feOffset in="g" dx="0" dy="-7" result="up"/>
+  <feFlood flood-color="#f7efdf"/><feComposite in2="up" operator="in" result="core0"/>
+  <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="21" result="n2"/>
+  <feDisplacementMap in="core0" in2="n2" scale="7" result="core"/>
+  <feOffset in="core" dx="4" dy="-2" result="o"/><feGaussianBlur in="o" stdDeviation="4" result="ob"/>
+  <feColorMatrix in="ob" type="matrix" values="0 0 0 0 .04  0 0 0 0 .06  0 0 0 0 .09  0 0 0 .6 0" result="sh"/>
+  <feMerge><feMergeNode in="sh"/><feMergeNode in="core"/><feMergeNode in="g"/></feMerge>
+</filter>
+<filter id="fiber" x="0" y="0" width="100%" height="100%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="2" result="a"/>
+  <feTurbulence type="fractalNoise" baseFrequency="0.02 0.12" numOctaves="2" seed="8" result="b"/>
+  <feComposite in="a" in2="b" operator="arithmetic" k2="0.8" k3="0.3" result="m"/>
+  <feColorMatrix in="m" type="matrix" values="0 0 0 0 .45  0 0 0 0 .38  0 0 0 0 .3  -1.4 0 0 0 .78"/>
+</filter>
+<radialGradient id="light" cx="0.62" cy="0.3" r="0.9"><stop offset="0" stop-color="#fff3d6" stop-opacity=".18"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#06121c" stop-opacity=".35"/></radialGradient>`;
+
+const out = [];
+const P = (pts, close = true) => 'M' + pts.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' L') + (close ? ' Z' : '');
+
+// ── 每一格的鏡頭位置（橫向捲軸：近的層移得多、遠的層移得少）──
+const CAM = [0, 260, 520, 1500][SHOT];
+
+// ── 天空：米色卡紙 ──
+out.push(`<rect width="${W}" height="${H}" fill="#eadcc0"/>`);
+
+// ── 紅日：同心圓一層層 ──
+const sunX = 1330 - CAM * 0.08 + (SHOT === 3 ? 120 : 0), sunY = SHOT === 3 ? 300 : 330;
+[[300, '#b8312a'], [262, '#f3e6cc'], [250, '#d6452e'], [205, '#e8643a'], [160, '#f08a42'], [112, '#f6ae55'], [64, '#fad077']].forEach(([r, c]) =>
+  out.push(`<circle cx="${sunX}" cy="${sunY}" r="${r}" fill="${c}" filter="url(#cut)"/>`));
+
+// ── 雲帶：日式長條雲（兩端捲） ──
+function cloudBand(x, y, w, h, c) {
+  const pts = []; const r = h / 2;
+  for (let a = Math.PI / 2; a <= Math.PI * 1.5; a += 0.2) pts.push([x + r + Math.cos(a) * r, y + r + Math.sin(a) * r]);
+  for (let i = 0; i <= 10; i++) { const xx = x + r + (w - 2 * r) * i / 10; pts.push([xx, y - (i % 2 ? 6 : 0)]) }
+  for (let a = -Math.PI / 2; a <= Math.PI / 2; a += 0.2) pts.push([x + w - r + Math.cos(a) * r, y + r + Math.sin(a) * r]);
+  out.push(`<path d="${P(pts)}" fill="${c}" filter="url(#cut)"/>`);
+  out.push(`<path d="M${x + r * 0.9},${y + r} q${r * 0.5},-${r * 0.7} ${r},0" fill="none" stroke="#c9b48f" stroke-width="4" opacity=".7"/>`);
+}
+const cs = CAM * 0.12;
+// ════ v2（用戶：原圖有雲有山有浪有樹，你都省了）════
+// 日式雲團：一團團圓弧＋平底，裡面捲刻線
+function cloudPuff(x, y, sc, c, line) {
+  const bumps = [[-90, 10, 42], [-45, -18, 56], [10, -30, 64], [66, -12, 52], [110, 12, 38], [-20, 20, 48], [50, 22, 46]];
+  out.push(`<g filter="url(#cut)">${bumps.map(([a, b, r]) => `<circle cx="${x + a * sc}" cy="${y + b * sc}" r="${r * sc}" fill="${c}"/>`).join('')}<rect x="${x - 125 * sc}" y="${y + 8 * sc}" width="${250 * sc}" height="${44 * sc}" rx="${22 * sc}" fill="${c}"/></g>`);
+  bumps.slice(1, 5).forEach(([a, b, r]) => {
+    const R = r * sc * 0.5;
+    out.push(`<path d="M${x + a * sc - R},${y + b * sc + R * 0.2} a${R},${R} 0 1 1 ${R * 1.1},${R * 0.7} a${R * 0.5},${R * 0.5} 0 1 1 ${-R * 0.5},${-R * 0.5}" fill="none" stroke="${line}" stroke-width="${2.5 * sc + 1}" opacity=".6"/>`);
+  });
+}
+// 陡峭的山：左坡亮、右坡暗，山脊鋸齒；回傳山頂座標
+function crag(x, base, w, h, cl, cd, sv) {
+  let sd = sv; const R = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+  const top = [x + w * 0.08 * (R() - 0.5), base - h], L = [[x - w / 2, base]], Rt = [];
+  for (let i = 1; i < 7; i++) { const t = i / 7; L.push([x - w / 2 + (top[0] - (x - w / 2)) * t + (R() - 0.5) * w * 0.08, base - h * Math.pow(t, 0.8) + (R() - 0.5) * h * 0.05]) }
+  L.push(top);
+  for (let i = 1; i < 7; i++) { const t = i / 7; Rt.push([top[0] + (x + w / 2 - top[0]) * t + (R() - 0.5) * w * 0.08, base - h + h * Math.pow(t, 1.2) + (R() - 0.5) * h * 0.05]) }
+  Rt.push([x + w / 2, base]);
+  out.push(`<path d="${P([...L, ...Rt])}" fill="${cl}" filter="url(#tear)"/>`);
+  out.push(`<path d="${P([top, ...Rt, [top[0] + w * 0.06, base]])}" fill="${cd}" opacity=".8"/>`);
+  for (let k = 1; k <= 3; k++) out.push(`<path d="M${top[0] - w * 0.05 * k},${top[1] + h * 0.18 * k} q${w * 0.06},${h * 0.05} ${w * 0.1},${h * 0.12}" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="3"/>`);
+  return top;
+}
+// 樹：松（平頂雲狀樹冠）、圓樹、紅楓、粉花
+function pine(x, y, sc) {
+  out.push(`<path d="M${x},${y} C${x + 10 * sc},${y - 60 * sc} ${x - 20 * sc},${y - 100 * sc} ${x + 6 * sc},${y - 150 * sc}" stroke="#3a2a20" stroke-width="${9 * sc}" fill="none" filter="url(#cut)"/>`);
+  [[-34, -85, 50, 15], [26, -115, 44, 13], [-14, -150, 38, 12], [22, -62, 38, 12]].forEach(([dx, dy, w, h]) => {
+    const cx = x + dx * sc, cy = y + dy * sc;
+    out.push(`<ellipse cx="${cx}" cy="${cy}" rx="${w * sc}" ry="${h * sc}" fill="#2c4636" filter="url(#cut)"/><ellipse cx="${cx + 4 * sc}" cy="${cy - 5 * sc}" rx="${w * 0.7 * sc}" ry="${h * 0.55 * sc}" fill="#46664f"/>`);
+  });
+}
+function roundTree(x, y, sc, c1, c2) {
+  out.push(`<rect x="${x - 3 * sc}" y="${y - 30 * sc}" width="${6 * sc}" height="${30 * sc}" fill="#3a2a20"/>`);
+  [[0, -50, 30], [-22, -36, 22], [22, -36, 22]].forEach(([dx, dy, r]) => out.push(`<circle cx="${x + dx * sc}" cy="${y + dy * sc}" r="${r * sc}" fill="${c1}" filter="url(#cut)"/>`));
+  out.push(`<circle cx="${x - 6 * sc}" cy="${y - 58 * sc}" r="${14 * sc}" fill="${c2}"/>`);
+}
+function maple(x, y, r, c) {
+  for (let i = 0; i < 7; i++) { const a = i / 7 * Math.PI * 2; out.push(`<circle cx="${x + Math.cos(a) * r * 0.6}" cy="${y + Math.sin(a) * r * 0.45}" r="${r * 0.5}" fill="${c}" filter="url(#cut)"/>`) }
+  out.push(`<circle cx="${x - r * 0.15}" cy="${y - r * 0.2}" r="${r * 0.35}" fill="#f08a56" opacity=".8"/>`);
+}
+const blossom = (x, y, r) => maple(x, y, r, '#e99aa0');
+function pagoda(x, y, sc) {
+  out.push(`<rect x="${x - 26 * sc}" y="${y - 40 * sc}" width="${52 * sc}" height="${40 * sc}" fill="#f2e8d6" filter="url(#cut)"/>`);
+  out.push(`<path d="${P([[x - 50 * sc, y - 36 * sc], [x - 30 * sc, y - 58 * sc], [x + 30 * sc, y - 58 * sc], [x + 50 * sc, y - 36 * sc], [x + 40 * sc, y - 42 * sc], [x - 40 * sc, y - 42 * sc]])}" fill="#2c3b45" filter="url(#cut)"/>`);
+  out.push(`<rect x="${x - 16 * sc}" y="${y - 86 * sc}" width="${32 * sc}" height="${30 * sc}" fill="#f2e8d6" filter="url(#cut)"/>`);
+  out.push(`<path d="${P([[x - 36 * sc, y - 82 * sc], [x - 18 * sc, y - 100 * sc], [x + 18 * sc, y - 100 * sc], [x + 36 * sc, y - 82 * sc], [x + 26 * sc, y - 88 * sc], [x - 26 * sc, y - 88 * sc]])}" fill="#2c3b45" filter="url(#cut)"/>`);
+  out.push(`<rect x="${x - 6 * sc}" y="${y - 24 * sc}" width="${12 * sc}" height="${24 * sc}" fill="#b8312a"/>`);
+}
+
+// 後雲（青灰）
+cloudPuff(330 - cs, 330, 1.1, '#cfe0db', '#9fbdb7'); cloudPuff(1640 - cs, 470, 0.85, '#cfe0db', '#9fbdb7');
+// 遠山（灰藍）
+const fm = CAM * 0.2;
+[[150, 300, 330], [430, 260, 420], [720, 240, 290], [1560, 280, 360], [1800, 240, 300]].forEach(([x, w, h], i) => crag(x - fm, 650, w, h, '#a9bfbd', '#8fa9a8', 7 + i));
+// 中雲（白）
+cloudPuff(560 - cs * 1.5, 470, 1.0, '#f8f2e6', '#d9c9ab'); cloudPuff(1180 - cs * 1.5, 560, 0.75, '#f8f2e6', '#d9c9ab');
+// 中山（青綠）＋樹＋小塔
+const mm = CAM * 0.35;
+const t1 = crag(250 - mm, 720, 300, 400, '#6f9a8e', '#557d74', 31);
+const t2 = crag(480 - mm, 720, 240, 290, '#7aa395', '#5d867b', 37);
+const t3 = crag(1720 - mm, 720, 300, 330, '#6f9a8e', '#557d74', 41);
+const t4 = crag(1950 - mm, 720, 260, 270, '#7aa395', '#5d867b', 43);
+pagoda(t1[0], t1[1] + 6, 0.9);
+pine(t2[0] - 30, t2[1] + 70, 0.55); roundTree(t2[0] + 40, t2[1] + 110, 0.7, '#4f7d6a', '#6d9a82');
+roundTree(t3[0] - 50, t3[1] + 90, 0.8, '#4f7d6a', '#6d9a82'); maple(t3[0] + 40, t3[1] + 70, 34, '#d24a2c'); pine(t4[0] - 20, t4[1] + 60, 0.5);
+cloudPuff(1920 - cs * 2, 330, 0.7, '#f8f2e6', '#d9c9ab');
+// 近崖（深綠）：畫面左右兩邊框住
+const nm = CAM * 0.55;
+crag(-40 - nm, 930, 460, 560, '#3f6450', '#2f4d3e', 51);
+crag(2010 - nm, 950, 420, 480, '#3f6450', '#2f4d3e', 57);
+pine(60 - nm, 560, 0.9); maple(150 - nm, 640, 46, '#d24a2c'); blossom(40 - nm, 700, 40); roundTree(190 - nm, 760, 0.9, '#4f7d6a', '#6d9a82'); pine(-10 - nm, 820, 0.8);
+pine(1890 - nm, 620, 0.85); maple(1800 - nm, 700, 44, '#e06a35'); blossom(1930 - nm, 740, 36);
+// ── 浪：一層一層，越前面越深、越高；每個浪頭有米白浪花和往前捲的爪 ──
+// 浪形：u 在 0..1，浪頂在 0.68，後坡緩、前坡陡（浪往右推）
+const shape = (u) => u < 0.68 ? Math.pow(u / 0.68, 2.3) : Math.pow(1 - (u - 0.68) / 0.32, 1.4);
+function waveY(L, x) { const u = (((x - L.ph) % L.wl) + L.wl) % L.wl / L.wl; return L.base - L.amp * shape(u) }
+const LAYERS = [
+  { base: 700, amp: 36, wl: 230, ph: 30, c: '#7ea2ad', d: 0.30 },
+  { base: 735, amp: 52, wl: 270, ph: 140, c: '#5f8e9c', d: 0.40 },
+  { base: 780, amp: 74, wl: 320, ph: 60, c: '#467889', d: 0.52 },
+  { base: 810, amp: 110, wl: 380, ph: 210, c: '#33657a', d: 0.65 },
+  { base: 880, amp: 150, wl: 470, ph: 100, c: '#25536a', d: 0.80 },   // ← Awaluz7 跳的這層
+  { base: 975, amp: 120, wl: 420, ph: 260, c: '#1a4258', d: 0.95 },
+  { base: 1050, amp: 70, wl: 300, ph: 40, c: '#123247', d: 1.10 },
+];
+const PLAY = 4;
+// 吸氣那格：玩家這層的浪抬高
+if (SHOT === 1) LAYERS[PLAY].amp = 200;
+if (SHOT === 3) LAYERS[PLAY].amp = 230;
+LAYERS.forEach(L => { L.ph -= CAM * L.d });
+
+function drawWave(L, idx) {
+  const pts = [[-40, H + 40]];
+  for (let x = -40; x <= W + 40; x += 6) pts.push([x, waveY(L, x)]);
+  pts.push([W + 40, H + 40]);
+  // 浪花：同一條邊往上一點的米白色，只在浪頂附近露出來
+  const foam = [[-40, H + 40]];
+  for (let x = -40; x <= W + 40; x += 6) {
+    const u = (((x - L.ph) % L.wl) + L.wl) % L.wl / L.wl;
+    foam.push([x, waveY(L, x) - Math.pow(shape(u), 4) * (10 + L.amp * 0.12)]);
+  }
+  foam.push([W + 40, H + 40]);
+  out.push(`<path d="${P(foam)}" fill="#f4ead6" filter="url(#tear)"/>`);
+  out.push(`<path d="${P(pts)}" fill="${L.c}" filter="url(#tear)"/>`);
+  // 浪身上的紋路：幾條平行的淺色弧線（剪紙的刻線）
+  for (let k = 1; k <= 3; k++) {
+    const line = [];
+    for (let x = -40; x <= W + 40; x += 10) line.push([x, waveY(L, x) + k * (12 + L.amp * 0.08)]);
+    out.push(`<path d="${P(line, false)}" fill="none" stroke="#ffffff" stroke-opacity="${0.16 - k * 0.03}" stroke-width="${3 - k * 0.5}"/>`);
+  }
+  // 每個浪頂的捲爪：往右前方捲的米白爪子
+  if (L.amp >= 80) {
+    const first = Math.floor((-40 - L.ph) / L.wl) - 1;
+    for (let k = first; k < first + 12; k++) {
+      const xp = L.ph + (k + 0.68) * L.wl; if (xp < -100 || xp > W + 100) continue;
+      const yp = L.base - L.amp, s = L.amp / 150;
+      // 捲爪：從浪頂往右前方伸出、再往下捲的一條漸細的勾（像北齋的浪爪），尾端分成幾根小爪
+      const R = 50 * s, cx0 = xp + R * 0.55, cy0 = yp + R * 0.95;
+      const ctr = [], N = 26;
+      for (let i = 0; i <= N; i++) {
+        const t = i / N, ang = -Math.PI * 0.62 + t * Math.PI * 1.45, rad = R * (1 - 0.55 * t);
+        ctr.push([cx0 + Math.cos(ang) * rad, cy0 + Math.sin(ang) * rad, ang]);
+      }
+      const left = [], right = [];
+      ctr.forEach(([x, y, ang], i) => {
+        const th = (30 - 24 * i / N) * s;                          // 越捲越細
+        left.push([x + Math.cos(ang) * th / 2, y + Math.sin(ang) * th / 2]);
+        right.push([x - Math.cos(ang) * th / 2, y - Math.sin(ang) * th / 2]);
+      });
+      out.push(`<path d="${P([[xp - 10 * s, yp + 6 * s], ...left, ...right.reverse()])}" fill="#f4ead6" filter="url(#cut)"/>`);
+      for (let j = 0; j < 4; j++) {                                // 外緣的小爪
+        const [x, y, ang] = ctr[6 + j * 4];
+        const fx = x + Math.cos(ang) * 14 * s, fy = y + Math.sin(ang) * 14 * s;
+        out.push(`<path d="${P([[x + Math.cos(ang + 1.6) * 4 * s, y + Math.sin(ang + 1.6) * 4 * s], [fx + Math.cos(ang + 0.9) * 8 * s, fy + Math.sin(ang + 0.9) * 8 * s], [x + Math.cos(ang - 1.6) * 4 * s, y + Math.sin(ang - 1.6) * 4 * s]])}" fill="#f4ead6" filter="url(#cut)"/>`);
+      }
+    }
+  }
+}
+
+// 畫：遠浪 → 玩家那層 → 前浪留到 Awaluz7 前面
+// 岩島：浪裡冒出來的小島，上面長樹（之後可以當跳台）
+function island(x, y, w, h) {
+  out.push(`<path d="${P([[x - w / 2, y + h], [x - w * 0.42, y + h * 0.2], [x - w * 0.25, y], [x + w * 0.2, y + h * 0.05], [x + w * 0.45, y + h * 0.35], [x + w / 2, y + h]])}" fill="#5a4538" filter="url(#tear)"/>`);
+  out.push(`<path d="${P([[x + w * 0.05, y + h * 0.02], [x + w * 0.2, y + h * 0.05], [x + w * 0.45, y + h * 0.35], [x + w / 2, y + h], [x + w * 0.1, y + h]])}" fill="#3e2f27" opacity=".7"/>`);
+}
+LAYERS.slice(0, 3).forEach(drawWave);
+const im = CAM * 0.5;
+island(1020 - im, 690, 230, 130); pine(980 - im, 700, 0.6); maple(1070 - im, 690, 30, '#d24a2c');
+island(1500 - im, 720, 180, 110); roundTree(1500 - im, 728, 0.7, '#4f7d6a', '#6d9a82'); blossom(1450 - im, 730, 24);
+LAYERS.slice(3, PLAY + 1).forEach(drawWave);
+
+// ── 跳躍軌跡（虛線）──
+const crestX = (L, k) => L.ph + (k + 0.68) * L.wl;
+const LP = LAYERS[PLAY];
+function crestNear(x) { const k = Math.round((x - LP.ph) / LP.wl - 0.68); return [crestX(LP, k), LP.base - LP.amp, k] }
+const [c1x, c1y, k1] = crestNear(SHOT === 3 ? 1150 : 620);
+const c2x = crestX(LP, k1 + 1), c2y = LP.base - LP.amp;
+if (SHOT === 1 || SHOT === 2) {
+  const arc = []; for (let t = 0; t <= 1.0001; t += 0.04) arc.push([c1x + (c2x - c1x) * t, c1y - 40 + (c2y - c1y) * t - Math.sin(t * Math.PI) * 230]);
+  out.push(`<path d="${P(arc, false)}" fill="none" stroke="#fff6e4" stroke-width="7" stroke-dasharray="2 18" stroke-linecap="round" opacity="${SHOT === 1 ? 0.8 : 0.45}"/>`);
+  out.push(`<circle cx="${c2x}" cy="${c2y - 30}" r="26" fill="none" stroke="#f6c25a" stroke-width="6" stroke-dasharray="10 8"/>`);
+}
+// 吐氣起跳：身後一串米白紙屑
+if (SHOT === 2) for (let i = 0; i < 14; i++) { const t = i / 14 * 0.42; const x = c1x + (c2x - c1x) * t + rr(-14, 14), y = c1y - 40 - Math.sin(t * Math.PI) * 230 + rr(-14, 14);
+  out.push(`<rect x="${x}" y="${y}" width="${rr(10, 18)}" height="${rr(6, 10)}" fill="${i % 3 ? '#f4ead6' : '#f6c25a'}" transform="rotate(${rr(0, 90)},${x},${y})" filter="url(#cut)"/>`) }
+// 過關：一圈金色紙星
+if (SHOT === 3) for (let i = 0; i < 9; i++) { const a = i / 9 * Math.PI * 2, x = c1x + Math.cos(a) * 210, y = c1y - 150 + Math.sin(a) * 120;
+  const st = []; for (let j = 0; j < 10; j++) { const r = j % 2 ? 9 : 22, b = j / 10 * Math.PI * 2 - Math.PI / 2; st.push([x + Math.cos(b) * r, y + Math.sin(b) * r]) }
+  out.push(`<path d="${P(st)}" fill="${i % 2 ? '#f6c25a' : '#fbe3a1'}" filter="url(#cut)"/>`) }
+
+LAYERS.slice(PLAY + 1).forEach(drawWave);
+// 前景：左下低雲、右下紅楓（像原圖角落）
+cloudPuff(120 - CAM * 0.9, 1010, 0.9, '#f8f2e6', '#d9c9ab');
+maple(1840 - CAM * 0.9, 1040, 60, '#d24a2c'); maple(1740 - CAM * 0.9, 1065, 40, '#e06a35');
+
+// ── HUD：紙卡（印在紙上，所以放在紙纖維下面）──
+function card(x, y, w, h, rot = 0, fill = '#fbf5e8') { out.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${fill}" transform="rotate(${rot},${x + w / 2},${y + h / 2})" filter="url(#cut)"/>`) }
+function text(x, y, s, size, c = '#1e2b33', anchor = 'start', weight = 700) { out.push(`<text x="${x}" y="${y}" font-family="${FONT}" font-size="${size}" font-weight="${weight}" fill="${c}" text-anchor="${anchor}">${s}</text>`) }
+const STAGE = SHOT === 3 ? 'STAGE 3・紅日' : 'STAGE 1・小浪';
+const done = [0, 0, 1, 3][SHOT];
+if (SHOT !== 0) {
+  card(60, 50, 430, 120);
+  text(90, 102, STAGE, 40); text(90, 146, '任務：跳過 3 個浪頭', 26, '#5a4e44', 'start', 500);
+  for (let i = 0; i < 3; i++) out.push(`<circle cx="${400 + i * 30}" cy="138" r="10" fill="${i < done ? '#d6452e' : 'none'}" stroke="#d6452e" stroke-width="3"/>`);
+  // 呼吸圈
+  const io = ['', '吸', '吐', '吐'][SHOT], sec = ['', '3', '5', '6'][SHOT], frac = [0, 0.75, 0.8, 1][SHOT];
+  out.push(`<circle cx="1800" cy="120" r="78" fill="#fbf5e8" filter="url(#cut)"/>`);
+  const ring = []; for (let i = 0; i <= 50; i++) { const a = -Math.PI / 2 + i / 50 * Math.PI * 2 * frac; ring.push([1800 + Math.cos(a) * 64, 120 + Math.sin(a) * 64]) }
+  out.push(`<path d="${P(ring, false)}" fill="none" stroke="${io === '吸' ? '#2f8f8a' : '#e8643a'}" stroke-width="12" stroke-linecap="round"/>`);
+  text(1800, 122, io, 50, '#1e2b33', 'middle'); text(1800, 166, sec, 30, '#5a4e44', 'middle', 500);
+}
+// 系統提示（電玩感）
+const PROMPT = ['', '▶ 吸氣 4 秒：浪慢慢升高，蹲低蓄力', '▶ 吐氣 6 秒：起跳！吐得越長飛得越遠', '★ 長吐氣解鎖：滑翔'][SHOT];
+if (PROMPT) { card(560, 970, 800, 76, 0, '#1e3442'); text(960, 1020, PROMPT, 34, '#fbf0d8', 'middle') }
+// 開場標題
+if (SHOT === 0) {
+  card(120, 140, 640, 250, -2);
+  out.push(`<rect x="388" y="122" width="110" height="34" fill="#f3d98b" opacity=".85" transform="rotate(-4,440,140)"/>`);
+  text(440, 262, '浪之試煉', 96, '#1e2b33', 'middle', 800);
+  text(440, 322, 'WAVE QUEST・吸 4 停 2 吐 6', 30, '#b8312a', 'middle', 700);
+  text(440, 362, '跟著呼吸，跳過每一道浪', 26, '#5a4e44', 'middle', 500);
+}
+if (SHOT === 3) {
+  card(700, 120, 520, 140, 2, '#b8312a');
+  text(960, 212, 'STAGE CLEAR', 72, '#fbf0d8', 'middle', 800);
+}
+
+// ── 紙纖維＋打光 ──
+out.push(`<rect width="${W}" height="${H}" filter="url(#fiber)" style="mix-blend-mode:multiply" opacity=".5"/>`);
+out.push(`<rect width="${W}" height="${H}" fill="url(#light)"/>`);
+
+// ── Awaluz7：原本 2D，放在紙紋上層 ──
+const SC = 0.36, FEET = 316;
+let ax, ay, st, pose, extra = {};
+if (SHOT === 0) { ax = c1x; ay = c1y; st = 'happy'; pose = 'wave' }
+if (SHOT === 1) { ax = c1x; ay = c1y + 10; st = 'in'; pose = 'crouch' }
+if (SHOT === 2) { const t = 0.42; ax = c1x + (c2x - c1x) * t; ay = c1y - 40 - Math.sin(t * Math.PI) * 230 + 70; st = 'out'; pose = 'jump' }
+if (SHOT === 3) { ax = c1x; ay = c1y; st = 'happy'; pose = 'wave' }
+const octo = awaluz7({ state: st, pose, x: 0, y: 0, s: 1, f: 0, fill: st === 'in' ? 0.9 : st === 'out' ? 0.3 : 0.5, lively: 0.6, ...extra });
+out.push(`<g transform="translate(${ax},${ay - FEET * SC}) scale(${SC})" style="filter:drop-shadow(6px 12px 8px rgba(8,20,30,.45))">${octo}</g>`);
+
+document.getElementById('S').innerHTML = `<defs>${DEFS}</defs>` + out.join('\n');
+window.ready = true;
+</script>
+</body></html>

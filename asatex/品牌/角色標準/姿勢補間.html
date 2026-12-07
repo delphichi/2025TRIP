@@ -1,0 +1,18 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;width:2400px;height:1460px;overflow:hidden;background:#faf7fd}svg{display:block}</style></head>
+<body><div id="root"></div><script src="awaluz7.js"></script>
+<script>
+/* 上排：7 個關鍵姿勢；下排：「蹲下蓄力 → 推出發射」程式自動補的 7 格 */
+const INK = '#3b2466', ZH = { idle: '待機', crouch: '蹲下蓄力', stretch: '吸飽伸展', push: '推出發射', sit: '坐下休息', jump: '跳起', wave: '揮手' };
+const st = { idle: 'in', crouch: 'in', stretch: 'hold', push: 'out', sit: 'rest', jump: 'happy', wave: 'happy' };
+let s = `<svg width="2400" height="1460" xmlns="http://www.w3.org/2000/svg"><rect width="2400" height="1460" fill="#faf7fd"/>
+  <text x="60" y="80" font-family="PingFang TC" font-weight="700" font-size="44" fill="${INK}">關鍵姿勢（人定 7 個）</text>
+  <text x="60" y="820" font-family="PingFang TC" font-weight="700" font-size="44" fill="${INK}">補間（程式自動算）：蹲下蓄力 → 推出發射</text>`;
+Object.keys(AW7_POSES).forEach((k, i) => { const x = 190 + i * 335, y = 380;
+  s += `<ellipse cx="${x}" cy="${y + 230}" rx="140" ry="14" fill="${INK}" opacity="0.08"/>` + awaluz7({ state: st[k], pose: k, x, y, s: 0.5 });
+  s += `<text x="${x}" y="${y + 300}" text-anchor="middle" font-family="PingFang TC" font-weight="700" font-size="34" fill="${INK}">${ZH[k]}</text><text x="${x}" y="${y + 340}" text-anchor="middle" font-family="Menlo" font-size="22" fill="#9a8fb5">'${k}'</text>`; });
+for (let j = 0; j < 7; j++) { const u = j / 6, x = 190 + j * 335, y = 1080;
+  s += `<ellipse cx="${x}" cy="${y + 230}" rx="140" ry="14" fill="${INK}" opacity="0.08"/>` + awaluz7({ state: u < 0.5 ? 'in' : 'out', pose: aw7Tween('crouch', 'push', u), x, y, s: 0.5 });
+  s += `<text x="${x}" y="${y + 300}" text-anchor="middle" font-family="Menlo" font-size="26" fill="${j === 0 || j === 6 ? '#8b5cf6' : '#9a8fb5'}">u=${u.toFixed(2)}${j === 0 || j === 6 ? ' ★' : ''}</text>`; }
+document.getElementById('root').innerHTML = s + '</svg>'; document.title = 'READY';
+</script></body></html>

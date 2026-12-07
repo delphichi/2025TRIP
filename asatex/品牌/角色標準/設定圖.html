@@ -1,0 +1,24 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;width:2400px;height:1500px;overflow:hidden;background:#faf7fd}svg{display:block}</style></head>
+<body><div id="root"></div>
+<script src="awaluz7.js"></script>
+<script>
+/* Awaluz7 角色設定圖：六種表情（呼吸四態＋開心、驚訝）＋大小示意 */
+const INK = '#3b2466';
+const P = [['in', '吸', 'BREATHE IN', '睜大、嘴 o'], ['hold', '停', 'HOLD', '半闔專注'], ['out', '吐', 'BREATHE OUT', '閉眼、吹氣泡'],
+           ['rest', '休息', 'REST', '閉眼微笑'], ['happy', '開心', 'HAPPY', '笑眼 ^^'], ['shock', '驚訝', 'SHOCK', '眼睛放大、嘴張開']];
+let s = `<svg width="2400" height="1500" xmlns="http://www.w3.org/2000/svg"><rect width="2400" height="1500" fill="#faf7fd"/>
+  <text x="70" y="90" font-family="Avenir Next, sans-serif" font-weight="800" font-size="46" fill="${INK}">Awaluz7 <tspan font-family="PingFang TC" font-weight="600">角色設定圖・固定 IP</tspan></text>
+  <text x="70" y="140" font-family="PingFang TC, sans-serif" font-size="28" fill="#7a6a99">身體＝CalmQuest LV4 衝浪（OctoV2）＋ 面罩＝10/24 最新 Vision Pro 版｜品牌/角色標準/awaluz7.js</text>`;
+P.forEach(([st, zh, en, note], i) => {
+  const cx = 230 + (i % 3) * 760 + (i >= 3 ? 0 : 0), cy = i < 3 ? 470 : 1100, col = i < 3 ? 0 : 1;
+  const x = 260 + (i % 3) * 760, y = i < 3 ? 470 : 1080;
+  s += `<ellipse cx="${x}" cy="${y + 240}" rx="230" ry="22" fill="${INK}" opacity="0.08"/>` + awaluz7({ state: st, x, y, s: 0.62, f: i * 9 });
+  s += `<text x="${x + 330}" y="${y - 40}" font-family="PingFang TC" font-weight="700" font-size="64" fill="${INK}">${zh}</text>
+        <text x="${x + 330}" y="${y + 10}" font-family="Avenir Next" font-size="28" letter-spacing="3" fill="#8b5cf6">${en}</text>
+        <text x="${x + 330}" y="${y + 60}" font-family="PingFang TC" font-size="28" fill="#7a6a99">${note}</text>
+        <text x="${x + 330}" y="${y + 104}" font-family="Menlo" font-size="22" fill="#9a8fb5">state:'${st}'</text>`;
+});
+document.getElementById('root').innerHTML = s + '</svg>';
+document.title = 'READY';
+</script></body></html>

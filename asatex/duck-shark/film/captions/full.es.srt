@@ -1,0 +1,160 @@
+1
+00:00:00,600 --> 00:00:02,560
+¡Derrape perfecto!
+
+2
+00:00:02,700 --> 00:00:04,700
+Espera... ¿qué fue eso?
+
+3
+00:00:05,300 --> 00:00:08,760
+¡Aaaah!
+
+4
+00:00:19,500 --> 00:00:22,180
+¡ALERTA! ¡Gran unidad hostil acercándose!
+
+5
+00:00:23,300 --> 00:00:25,520
+¡¡No traje equipo para nadar!!
+
+6
+00:00:34,200 --> 00:00:38,420
+¡Señal de auxilio recibida! Nueva misión: ¡rescatar al patito!
+
+7
+00:00:40,500 --> 00:00:42,640
+¡COMIENZA LA MISIÓN DE RESCATE!
+
+8
+00:00:47,400 --> 00:00:50,360
+¡Jugador uno, adelante!
+
+9
+00:00:56,000 --> 00:00:59,670
+¡Habilidad defensiva! ¡Escudo burbuja!
+
+10
+00:00:59,700 --> 00:01:01,280
+¡ESCUDO ACTIVADO!
+
+11
+00:01:06,000 --> 00:01:07,400
+¡ERROR! ¡Escudo fuera de control!
+
+12
+00:01:08,000 --> 00:01:11,520
+¿¡Esto es defensa o una catapulta!?
+
+13
+00:01:11,500 --> 00:01:15,000
+NUEVO OBJETIVO: Cruza el laberinto de coral
+
+14
+00:01:15,500 --> 00:01:18,960
+¡Nuevo objetivo! ¡Activa los tres mecanismos de corriente!
+
+15
+00:01:21,000 --> 00:01:24,480
+¡No! ¡Dirección equivocada! ¡Reinicia!
+
+16
+00:01:43,000 --> 00:01:44,400
+¡ENERGÍA 100%!
+
+17
+00:01:44,300 --> 00:01:46,390
+¡Sincronía de ocho brazos!
+
+18
+00:01:46,200 --> 00:01:48,660
+¡MOVIMIENTO ESPECIAL: ESTALLIDO DE MAREA!
+
+19
+00:01:55,000 --> 00:01:57,480
+¡COMBO! ¡Escapaste!
+
+20
+00:02:00,300 --> 00:02:02,430
+¡ALERTA! ¡El jefe se acerca otra vez!
+
+21
+00:02:03,400 --> 00:02:05,880
+¡Callejón sin salida! ¿¡Y ahora!?
+
+22
+00:02:07,300 --> 00:02:12,140
+¡Espera! Escaneando... ¡ruta oculta encontrada!
+
+23
+00:02:12,000 --> 00:02:13,520
+¡ACERTIJO ACTIVADO!
+
+24
+00:02:18,200 --> 00:02:19,600
+CÁMARA LENTA ACTIVADA
+
+25
+00:02:26,600 --> 00:02:30,700
+¡Primera casilla desbloqueada! ¡Sigue cargando!
+
+26
+00:02:32,300 --> 00:02:35,270
+¿Por qué se congeló? ¿Es un bug del juego?
+
+27
+00:02:36,300 --> 00:02:40,080
+¡Olvida el bug! ¡Ruta dos, abierta!
+
+28
+00:02:55,600 --> 00:02:57,000
+¡SINCRONÍA 100%! ¡CAMINO DESBLOQUEADO!
+
+29
+00:02:57,600 --> 00:03:00,910
+¡Corre! ¡Al siguiente punto de control!
+
+30
+00:03:05,800 --> 00:03:07,430
+¡PUNTO DE CONTROL ALCANZADO!
+
+31
+00:03:08,200 --> 00:03:12,190
+¿Cuánta vida me queda? Creo que solo una pluma...
+
+32
+00:03:12,600 --> 00:03:16,650
+Misión cumplida. Entrando a zona segura.
+
+33
+00:03:16,400 --> 00:03:18,770
+¿Ya no nos persigue? ¿Puedo descansar?
+
+34
+00:03:18,500 --> 00:03:21,820
+Sí. Aquí no hay cuenta regresiva.
+
+35
+00:03:45,600 --> 00:03:48,440
+¿Así que los héroes también pueden pausar?
+
+36
+00:03:48,200 --> 00:03:52,120
+Claro. Descansa y luego empieza otra partida.
+
+37
+00:03:51,900 --> 00:03:53,300
+PARTIDA GUARDADA
+
+38
+00:03:52,400 --> 00:03:59,900
+Respira hondo, aprende jugando | Vuelve a guardar aquí cuando quieras.
+
+39
+00:04:00,300 --> 00:04:02,600
+🎁 FINAL SECRETO desbloqueado
+
+40
+00:04:02,600 --> 00:04:05,000
+...¿jugamos juntos?
+

@@ -1,0 +1,616 @@
+{
+ "id": "park01",
+ "series": {
+  "zh": "章魚樂園",
+  "en": "Octopus Park",
+  "es": "Parque Pulpo"
+ },
+ "ep": 1,
+ "name": {
+  "zh": "雲霄飛車",
+  "en": "Roller Coaster",
+  "es": "Montaña rusa"
+ },
+ "tech": "478",
+ "voices": {
+  "zh": {
+   "sys": "a71c7dc48a9f4dc3b69df54f63769d63",
+   "awa": "e855dc04a51f48549b484e41c4d4d4cc"
+  },
+  "en": {
+   "sys": "say:Daniel",
+   "awa": "a325095a7cc049cebf39b1de9464fc73"
+  }
+ },
+ "versions": {
+  "long": {
+   "w": 1920,
+   "h": 1080,
+   "intro": 165,
+   "end": 77,
+   "steps": [
+    [
+     "in",
+     4
+    ],
+    [
+     "hold",
+     7
+    ],
+    [
+     "out",
+     8
+    ]
+   ],
+   "rounds": 12,
+   "trips": [
+    165,
+    271,
+    377
+   ],
+   "rest": 30,
+   "total": 530,
+   "note": "4-7-8；三趟各 4 輪（165/271/377 起），趟間休息 30 秒；台詞 at 絕對秒；2.5D 男友視角，大綱 park/park01-大綱.md"
+  }
+ },
+ "banners": [],
+ "labels": {},
+ "meta": {},
+ "titles": {
+  "zh": "9 分鐘 4-7-8 呼吸法｜睡前放鬆 腦袋停不下來 🎢 跟小章魚坐夜光雲霄飛車 · 呼吸電玩 FeelFul 章魚樂園 EP1",
+  "en": "4-7-8 Breathing Exercise for Sleep 🎢 Glow Roller Coaster with a Tiny Octopus | Octopus Park EP1",
+  "es": "Respiración 4-7-8 para dormir 🎢 Montaña rusa nocturna con un pulpito | Parque Pulpo EP1 · FeelFul"
+ },
+ "desc": {
+  "zh": "🫁 這是教「4-7-8 呼吸法」的電玩影片。4-7-8＝吸 4 秒、停 7 秒、吐 8 秒，吐氣比吸氣長一倍，睡前和緊張時都很好用。\n\n明明躺在床上很累，腦袋卻還在坐雲霄飛車？小章魚 Awaluz7 帶你走進章魚樂園，坐真的雲霄飛車：爬坡吸氣、到頂停住、衝下來慢慢吐。每吐完一輪，夜光軌道就亮一段。從下午坐到天黑，三趟一共 12 輪。\n\n0:00 開場：章魚樂園全景\n0:30 走進園區\n1:31 第一次亂坐：一直吸、忘了吐\n2:15 4-7-8 怎麼呼吸\n2:45 第一趟（下午）\n4:01 休息\n4:31 第二趟（夕陽）\n5:47 休息\n6:17 第三趟（夜晚）\n7:41 潮池餵海豹\n8:24 存檔・下一集\n\n※ 停氣 7 秒如果不舒服，就停短一點或自然呼吸；本影片幫助放鬆，不是醫療。\n\n👉 訂閱 FeelFul，深呼吸，用遊戲學習：https://www.youtube.com/@FeelFul?sub_confirmation=1\n\n#478呼吸法 #呼吸練習 #助眠 #放鬆 #雲霄飛車 #章魚樂園 #FeelFul",
+  "en": "🫁 A 4-7-8 breathing exercise you play like a video game. 4-7-8 = inhale 4 s, hold 7 s, exhale 8 s. The long exhale makes it a favorite for falling asleep and calming a racing mind.\n\nLying in bed, but your mind's still on a roller coaster? Awaluz7 the tiny octopus takes you into Octopus Park to ride a real one: breathe in on the climb, hold at the top, breathe out slowly on the drop. Every breath lights up one more piece of the Glow Track — from afternoon to night, 12 breaths over 3 rides.\n\n0:00 Intro: Octopus Park\n0:30 Walking in\n1:31 First try: all in, no out\n2:15 How to breathe 4-7-8\n2:45 Ride 1 (afternoon)\n4:01 Rest\n4:31 Ride 2 (sunset)\n5:47 Rest\n6:17 Ride 3 (night)\n7:41 Feeding the seals\n8:24 Checkpoint & next episode\n\n※ If the 7-second hold feels uncomfortable, hold for less or just breathe normally. For relaxation only, not medical advice.\n\n👉 Subscribe to FeelFul — breathe deep, learn through play: https://www.youtube.com/@FeelFul?sub_confirmation=1\n\n#478breathing #breathingexercise #sleep #relax #rollercoaster #FeelFul",
+  "es": "🫁 Respiración 4-7-8 que se juega como un videojuego: inhala 4 s, aguanta 7 s, exhala 8 s. La exhalación larga ayuda a dormir y a calmar la mente.\n\n¿En la cama, pero tu mente sigue en la montaña rusa? El pulpito Awaluz7 te lleva al Parque Pulpo a subir a una de verdad: inhala en la subida, aguanta arriba, exhala despacio en la bajada. Cada respiración enciende un tramo de la vía luminosa: 12 respiraciones en 3 vueltas, de la tarde a la noche.\n\n0:00 Intro: el Parque Pulpo\n0:30 Entrando\n1:31 Primer intento: solo inhalar\n2:15 Cómo respirar 4-7-8\n2:45 Vuelta 1 (tarde)\n4:01 Descanso\n4:31 Vuelta 2 (atardecer)\n5:47 Descanso\n6:17 Vuelta 3 (noche)\n7:41 Dando de comer a las focas\n8:24 Partida guardada y próximo episodio\n\n※ Si aguantar 7 segundos incomoda, aguanta menos o respira normal. Solo para relajarse, no es consejo médico.\n\n👉 Suscríbete a FeelFul: https://www.youtube.com/@FeelFul?sub_confirmation=1\n\n#respiracion478 #respiracion #dormir #relajacion #FeelFul"
+ },
+ "lines": [
+  {
+   "v": "long",
+   "id": "o1",
+   "who": "awa",
+   "at": 14.5,
+   "zh": "躺在床上，腦袋還在坐雲霄飛車？",
+   "en": "Lying in bed, but your mind's still on a roller coaster?",
+   "es": "¿En la cama, pero tu mente sigue en la montaña rusa?",
+   "tag": "[soft] ",
+   "sec": "開場"
+  },
+  {
+   "v": "long",
+   "id": "o2",
+   "who": "awa",
+   "at": 19.6,
+   "zh": "那我們去坐真的。",
+   "en": "Then let's ride a real one.",
+   "es": "Entonces subamos a una de verdad.",
+   "tag": "[excited] ",
+   "sec": "開場"
+  },
+  {
+   "v": "long",
+   "id": "w1",
+   "who": "awa",
+   "at": 31.0,
+   "zh": "跟緊喔，關門前要玩到。",
+   "en": "Stay close. We have to ride before closing.",
+   "es": "No te separes. Hay que subir antes del cierre.",
+   "tag": "[excited] ",
+   "sec": "走進園區"
+  },
+  {
+   "v": "long",
+   "id": "w2",
+   "who": "sys",
+   "at": 39.0,
+   "zh": "任務：關門前，點亮整條夜光軌道。",
+   "en": "Mission: light up the whole glow track before closing.",
+   "es": "Misión: ilumina toda la vía antes del cierre.",
+   "tag": "[calm] ",
+   "sec": "走進園區"
+  },
+  {
+   "v": "long",
+   "id": "w3",
+   "who": "sys",
+   "at": 45.5,
+   "zh": "你在這裡。",
+   "en": "You are here.",
+   "es": "Estás aquí.",
+   "tag": "[calm] ",
+   "sec": "走進園區"
+  },
+  {
+   "v": "long",
+   "id": "w4",
+   "who": "awa",
+   "at": 52.0,
+   "zh": "噴水池上面那個是我，帥吧？",
+   "en": "That's me on the fountain. Cool, right?",
+   "es": "Esa de la fuente soy yo. ¿Genial, no?",
+   "tag": "[excited] ",
+   "sec": "走進園區"
+  },
+  {
+   "v": "long",
+   "id": "w5",
+   "who": "awa",
+   "at": 64.0,
+   "zh": "聽到了嗎？咔、咔、咔……那是爬坡的聲音。",
+   "en": "Hear that? Click, click, click... that's the climb.",
+   "es": "¿Oyes? Clic, clic, clic... es la subida.",
+   "tag": "[soft] ",
+   "sec": "走進園區"
+  },
+  {
+   "v": "long",
+   "id": "w6",
+   "who": "awa",
+   "at": 78.0,
+   "zh": "就是它！",
+   "en": "There it is!",
+   "es": "¡Ahí está!",
+   "tag": "[excited] ",
+   "sec": "走進園區"
+  },
+  {
+   "v": "long",
+   "id": "r1",
+   "who": "awa",
+   "at": 91.0,
+   "zh": "不用學啦，坐就對了！",
+   "en": "No need to learn. Just ride!",
+   "es": "¡No hay que aprender, solo sube!",
+   "tag": "[excited] ",
+   "sec": "第一次亂坐"
+  },
+  {
+   "v": "long",
+   "id": "r2",
+   "who": "awa",
+   "at": 99.0,
+   "zh": "好高、好高、好高！",
+   "en": "So high, so high, so high!",
+   "es": "¡Qué alto, qué alto, qué alto!",
+   "tag": "[excited] ",
+   "sec": "第一次亂坐"
+  },
+  {
+   "v": "long",
+   "id": "r3",
+   "who": "awa",
+   "at": 106.5,
+   "zh": "哇啊啊啊——！",
+   "en": "Waaaaah!",
+   "es": "¡Aaaaah!",
+   "tag": "[screaming] ",
+   "sec": "第一次亂坐"
+  },
+  {
+   "v": "long",
+   "id": "r4",
+   "who": "awa",
+   "at": 115.5,
+   "zh": "頭好暈……",
+   "en": "So dizzy...",
+   "es": "Qué mareo...",
+   "tag": "[soft] ",
+   "sec": "第一次亂坐"
+  },
+  {
+   "v": "long",
+   "id": "r5",
+   "who": "awa",
+   "at": 120.0,
+   "zh": "看得出來，我哪裡做錯了嗎？",
+   "en": "Can you tell what I did wrong?",
+   "es": "¿Ves qué hice mal?",
+   "tag": "[soft] ",
+   "sec": "第一次亂坐"
+  },
+  {
+   "v": "long",
+   "id": "r6",
+   "who": "awa",
+   "at": 127.0,
+   "zh": "我一直吸、一直吸……忘了吐。",
+   "en": "I kept breathing in and in... and forgot to breathe out.",
+   "es": "Inhalé y inhalé... y olvidé exhalar.",
+   "tag": "[soft] ",
+   "sec": "第一次亂坐"
+  },
+  {
+   "v": "long",
+   "id": "l1",
+   "who": "sys",
+   "at": 135.5,
+   "zh": "4-7-8 呼吸：爬坡吸氣 4 秒，頂點停 7 秒，衝下來吐氣 8 秒。",
+   "en": "Four-seven-eight breathing. Climb, breathe in for four. At the top, hold for seven. Drop, breathe out for eight.",
+   "es": "Respiración cuatro-siete-ocho. Sube, inhala cuatro. Arriba, aguanta siete. Baja, exhala ocho.",
+   "tag": "[calm] ",
+   "sec": "學 4-7-8",
+   "zh_say": "四-七-八 呼吸：爬坡吸氣 四 秒，頂點停 七 秒，衝下來吐氣 八 秒。"
+  },
+  {
+   "v": "long",
+   "id": "l2",
+   "who": "awa",
+   "at": 148.0,
+   "zh": "重點是吐氣，要比吸氣長。",
+   "en": "The secret: breathe out longer than you breathe in.",
+   "es": "El truco: exhala más largo de lo que inhalas.",
+   "tag": "[soft] ",
+   "sec": "學 4-7-8"
+  },
+  {
+   "v": "long",
+   "id": "l3",
+   "who": "sys",
+   "at": 153.5,
+   "zh": "停不住，就自然呼吸，不用勉強。",
+   "en": "Can't hold that long? Just breathe naturally. No forcing.",
+   "es": "¿No aguantas? Respira normal. Sin forzar.",
+   "tag": "[calm] ",
+   "sec": "學 4-7-8"
+  },
+  {
+   "v": "long",
+   "id": "l4",
+   "who": "sys",
+   "at": 160.0,
+   "zh": "第一趟，出發。",
+   "en": "Ride one. Here we go.",
+   "es": "Primera vuelta. Vamos.",
+   "tag": "[calm] ",
+   "sec": "學 4-7-8"
+  },
+  {
+   "v": "long",
+   "id": "b1i",
+   "who": "sys",
+   "at": 165.15,
+   "zh": "爬坡，吸氣 4 秒。",
+   "en": "Climb. Breathe in, four.",
+   "es": "Sube. Inhala, cuatro.",
+   "tag": "[calm] ",
+   "sec": "第一趟",
+   "zh_say": "爬坡，吸氣 四 秒。"
+  },
+  {
+   "v": "long",
+   "id": "b1h",
+   "who": "sys",
+   "at": 169.15,
+   "zh": "到頂了，停 7 秒。",
+   "en": "The top. Hold, seven.",
+   "es": "Arriba. Aguanta, siete.",
+   "tag": "[calm] ",
+   "sec": "第一趟",
+   "zh_say": "到頂了，停 七 秒。"
+  },
+  {
+   "v": "long",
+   "id": "b1o",
+   "who": "sys",
+   "at": 176.15,
+   "zh": "衝下去，慢慢吐 8 秒。",
+   "en": "Drop. Breathe out slowly, eight.",
+   "es": "Baja. Exhala despacio, ocho.",
+   "tag": "[calm] ",
+   "sec": "第一趟",
+   "zh_say": "衝下去，慢慢吐 八 秒。"
+  },
+  {
+   "v": "long",
+   "id": "b2i",
+   "who": "sys",
+   "at": 184.15,
+   "zh": "吸氣——",
+   "en": "Breathe in.",
+   "es": "Inhala.",
+   "tag": "[calm] ",
+   "sec": "第一趟"
+  },
+  {
+   "v": "long",
+   "id": "b2h",
+   "who": "sys",
+   "at": 188.15,
+   "zh": "停住。",
+   "en": "And hold.",
+   "es": "Aguanta.",
+   "tag": "[calm] ",
+   "sec": "第一趟"
+  },
+  {
+   "v": "long",
+   "id": "b2o",
+   "who": "sys",
+   "at": 195.15,
+   "zh": "吐氣——",
+   "en": "Breathe out.",
+   "es": "Exhala.",
+   "tag": "[calm] ",
+   "sec": "第一趟"
+  },
+  {
+   "v": "long",
+   "id": "c1",
+   "who": "awa",
+   "at": 200.0,
+   "zh": "夕陽好漂亮……",
+   "en": "What a sunset...",
+   "es": "Qué atardecer...",
+   "tag": "[soft] ",
+   "sec": "第一趟"
+  },
+  {
+   "v": "long",
+   "id": "c2",
+   "who": "sys",
+   "at": 241.3,
+   "zh": "第一趟完成，軌道亮了 4 段。",
+   "en": "Ride one done. Four sections lit.",
+   "es": "Primera vuelta lista. Cuatro tramos encendidos.",
+   "tag": "[calm] ",
+   "sec": "休息",
+   "zh_say": "第一趟完成，軌道亮了 四 段。"
+  },
+  {
+   "v": "long",
+   "id": "c3",
+   "who": "awa",
+   "at": 249.0,
+   "zh": "休息一下，正常呼吸就好。",
+   "en": "Take a break. Breathe normally.",
+   "es": "Descansa. Respira normal.",
+   "tag": "[soft] ",
+   "sec": "休息"
+  },
+  {
+   "v": "long",
+   "id": "d1",
+   "who": "sys",
+   "at": 271.15,
+   "zh": "第二趟，吸氣——",
+   "en": "Ride two. Breathe in.",
+   "es": "Segunda vuelta. Inhala.",
+   "tag": "[calm] ",
+   "sec": "第二趟"
+  },
+  {
+   "v": "long",
+   "id": "d2",
+   "who": "sys",
+   "at": 275.15,
+   "zh": "停住。",
+   "en": "And hold.",
+   "es": "Aguanta.",
+   "tag": "[calm] ",
+   "sec": "第二趟"
+  },
+  {
+   "v": "long",
+   "id": "d3",
+   "who": "sys",
+   "at": 282.15,
+   "zh": "吐氣——",
+   "en": "Breathe out.",
+   "es": "Exhala.",
+   "tag": "[calm] ",
+   "sec": "第二趟"
+  },
+  {
+   "v": "long",
+   "id": "d4",
+   "who": "awa",
+   "at": 296.5,
+   "zh": "咦？燈怎麼暗了？",
+   "en": "Huh? The lights went out?",
+   "es": "¿Eh? ¿Se apagaron las luces?",
+   "tag": "[surprised] ",
+   "sec": "第二趟・反轉"
+  },
+  {
+   "v": "long",
+   "id": "d5",
+   "who": "sys",
+   "at": 301.15,
+   "zh": "吐氣，再長一點，燈會回來。",
+   "en": "Breathe out. A little longer. The lights will come back.",
+   "es": "Exhala. Un poco más largo. Las luces volverán.",
+   "tag": "[calm] ",
+   "sec": "第二趟・反轉"
+  },
+  {
+   "v": "long",
+   "id": "d6",
+   "who": "awa",
+   "at": 307.8,
+   "zh": "亮了！比剛剛更亮！",
+   "en": "They're back! Even brighter!",
+   "es": "¡Volvieron! ¡Más brillantes!",
+   "tag": "[excited] ",
+   "sec": "第二趟・反轉"
+  },
+  {
+   "v": "long",
+   "id": "d7",
+   "who": "sys",
+   "at": 347.3,
+   "zh": "第二趟完成，軌道亮了 8 段。",
+   "en": "Ride two done. Eight sections lit.",
+   "es": "Segunda vuelta lista. Ocho tramos encendidos.",
+   "tag": "[calm] ",
+   "sec": "休息",
+   "zh_say": "第二趟完成，軌道亮了 八 段。"
+  },
+  {
+   "v": "long",
+   "id": "d8",
+   "who": "awa",
+   "at": 355.0,
+   "zh": "天黑了……摩天輪也亮了。",
+   "en": "It's dark now... the Ferris wheel's lit up too.",
+   "es": "Ya anocheció... la noria también brilla.",
+   "tag": "[soft] ",
+   "sec": "休息"
+  },
+  {
+   "v": "long",
+   "id": "e1",
+   "who": "sys",
+   "at": 377.15,
+   "zh": "最後一趟，吸氣——",
+   "en": "Last ride. Breathe in.",
+   "es": "Última vuelta. Inhala.",
+   "tag": "[calm] ",
+   "sec": "第三趟"
+  },
+  {
+   "v": "long",
+   "id": "e2",
+   "who": "awa",
+   "at": 412.0,
+   "zh": "好安靜……只剩風的聲音。",
+   "en": "So quiet... just the wind.",
+   "es": "Qué calma... solo el viento.",
+   "tag": "[soft] ",
+   "sec": "第三趟"
+  },
+  {
+   "v": "long",
+   "id": "e3",
+   "who": "awa",
+   "at": 431.4,
+   "zh": "哈啊……好睏。",
+   "en": "Yawn... so sleepy.",
+   "es": "Aaah... qué sueño.",
+   "tag": "[yawning] ",
+   "sec": "第三趟"
+  },
+  {
+   "v": "long",
+   "id": "e4",
+   "who": "sys",
+   "at": 434.15,
+   "zh": "最後一輪，慢慢來。",
+   "en": "Last breath. Take it slow.",
+   "es": "Última respiración. Despacio.",
+   "tag": "[calm] ",
+   "sec": "第三趟"
+  },
+  {
+   "v": "long",
+   "id": "e5",
+   "who": "sys",
+   "at": 453.5,
+   "zh": "夜光軌道，全部點亮。",
+   "en": "Glow track: fully lit.",
+   "es": "Vía completamente encendida.",
+   "tag": "[calm] ",
+   "sec": "第三趟"
+  },
+  {
+   "v": "long",
+   "id": "t1",
+   "who": "awa",
+   "at": 461.0,
+   "zh": "陪我去一個地方。",
+   "en": "Come with me. One more place.",
+   "es": "Ven conmigo. Un lugar más.",
+   "tag": "[soft] ",
+   "sec": "潮池"
+  },
+  {
+   "v": "long",
+   "id": "t2",
+   "who": "awa",
+   "at": 472.0,
+   "zh": "海豹睏了，我們餵牠。",
+   "en": "The seal's sleepy. Let's feed it.",
+   "es": "La foca tiene sueño. Démosle de comer.",
+   "tag": "[soft] ",
+   "sec": "潮池"
+  },
+  {
+   "v": "long",
+   "id": "t3",
+   "who": "sys",
+   "at": 478.5,
+   "zh": "餵的時候，慢慢吐氣。",
+   "en": "As you feed it, breathe out slowly.",
+   "es": "Al darle de comer, exhala despacio.",
+   "tag": "[calm] ",
+   "sec": "潮池"
+  },
+  {
+   "v": "long",
+   "id": "t4",
+   "who": "awa",
+   "at": 491.0,
+   "zh": "睡著了。",
+   "en": "Asleep.",
+   "es": "Se durmió.",
+   "tag": "[whisper] ",
+   "sec": "潮池"
+  },
+  {
+   "v": "long",
+   "id": "t5",
+   "who": "awa",
+   "at": 496.0,
+   "zh": "吐氣比吸氣長，身體就知道，可以休息了。",
+   "en": "When you breathe out longer than in, your body knows it's time to rest.",
+   "es": "Cuando exhalas más largo que inhalas, tu cuerpo sabe que puede descansar.",
+   "tag": "[soft] ",
+   "sec": "潮池・宏大回報"
+  },
+  {
+   "v": "long",
+   "id": "t6",
+   "who": "sys",
+   "at": 504.5,
+   "zh": "存檔完成。",
+   "en": "Checkpoint saved.",
+   "es": "Progreso guardado.",
+   "tag": "[calm] ",
+   "sec": "片尾"
+  },
+  {
+   "v": "long",
+   "id": "t7",
+   "who": "awa",
+   "at": 509.0,
+   "zh": "今晚，你讓雲霄飛車慢下來了。",
+   "en": "Tonight, you slowed the roller coaster down.",
+   "es": "Esta noche frenaste la montaña rusa.",
+   "tag": "[soft] ",
+   "sec": "片尾"
+  },
+  {
+   "v": "long",
+   "id": "t8",
+   "who": "awa",
+   "at": 514.0,
+   "zh": "可是有些晚上，腦袋不是衝太快，是一直轉圈圈。",
+   "en": "But some nights, your mind isn't racing. It's spinning in circles.",
+   "es": "Pero algunas noches tu mente no corre. Da vueltas y vueltas.",
+   "tag": "[soft] ",
+   "sec": "片尾"
+  },
+  {
+   "v": "long",
+   "id": "t9",
+   "who": "awa",
+   "at": 521.0,
+   "zh": "明天，我們去坐摩天輪。",
+   "en": "Tomorrow, we ride the Ferris wheel.",
+   "es": "Mañana subimos a la noria.",
+   "tag": "[soft] ",
+   "sec": "片尾"
+  }
+ ]
+}

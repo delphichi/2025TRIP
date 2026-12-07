@@ -1,0 +1,250 @@
+<!doctype html>
+<!-- 〈Awaluz7 與美人魚〉整支故事片（2026-11-28）：window.setFrame(t)、window.TOTAL、window.CUES（配樂讀同一組時間）
+     S1 水下相遇（美人魚從右游到左，Awaluz7 看呆）→ S2 半水半天追（她往岸邊游、Awaluz7 背影追）
+     → S3 上岸變身（從浪裡站起來、魚尾化成泡沫變雙腿、走上沙灘）→ S4 鏡頭繞她 180°（orbit 同一套）
+     → S5 夕陽道別（Awaluz7 在前景浪裡揮手後潛回海裡，她在沙灘上揮手）→ 片尾字卡
+     人物＝fig3d.js 立體骨架（同一個人、同一個畫風），背景＝mermaid_lib.js＋fig3d.js 世界座標 -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<script src="../品牌/角色標準/awaluz7.js"></script>
+<script src="mermaid_lib.js"></script>
+<script src="fig3d.js"></script>
+<script>
+const LANG = Q.get('lang') || 'zh';
+const SC = { s1: [0, 9], s2: [9, 17], s3: [17, 28], s4: [28, 34.2], s5: [34.2, 43], end: [43, 47] };
+const TOTAL = 47;
+window.CUES = { scenes: SC, transform: [22.2, 23.6], dive: 37.6, orbit: [28.6, 33.0] };
+/* 水下：上方亮水面、光柱、浮游粒子、沙底、海草、泡泡 */
+function underwater(g, surfY = -1, opt = {}) {
+  const gr = g.createLinearGradient(0, Math.max(0, surfY), 0, H); gr.addColorStop(0, '#5fd0cc'); gr.addColorStop(.45, '#1d8ea6'); gr.addColorStop(1, '#0b3d5c');
+  g.fillStyle = gr; g.fillRect(0, Math.max(0, surfY), W, H);
+  // 水面從下往上看（波紋亮網）
+  if (surfY < 0) { for (let i = 0; i < 500; i++) { const x = RR(0, W), y = RR(0, 160); g.strokeStyle = `rgba(230,255,250,${RR(.1, .45) * (1 - y / 160)})`; g.lineWidth = RR(1, 3); g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + RR(10, 40), y + RR(-8, 8), x + RR(30, 90), y + RR(-4, 4)); g.stroke(); } }
+  // 光柱
+  const rl = mk(); const r = rl.getContext('2d'); r.filter = 'blur(18px)';
+  for (let i = 0; i < 11; i++) { const x = RR(100, W - 100), w = RR(30, 110), sk = RR(-.35, -.1); const y0 = Math.max(0, surfY); const lg = r.createLinearGradient(0, y0, 0, H); lg.addColorStop(0, `rgba(220,255,245,${RR(.18, .35)})`); lg.addColorStop(1, 'rgba(220,255,245,0)'); r.fillStyle = lg; r.beginPath(); r.moveTo(x, y0); r.lineTo(x + w, y0); r.lineTo(x + w * 2.5 + (H - y0) * sk, H); r.lineTo(x + (H - y0) * sk, H); r.fill(); }
+  g.save(); g.globalCompositeOperation = 'screen'; g.drawImage(rl, 0, 0); g.restore();
+  // 沙底＋光紋
+  if (!opt.noFloor) {
+    const fy = opt.floorY || 900;
+    g.fillStyle = '#c9b78a'; g.beginPath(); g.moveTo(0, fy); for (let x = 0; x <= W; x += 40) g.lineTo(x, fy + Math.sin(x * .004) * 25 + Math.sin(x * .013) * 8); g.lineTo(W, H); g.lineTo(0, H); g.fill();
+    const fg = g.createLinearGradient(0, fy - 30, 0, H); fg.addColorStop(0, 'rgba(20,90,120,.55)'); fg.addColorStop(1, 'rgba(10,50,80,.15)'); g.fillStyle = fg; g.fillRect(0, fy - 40, W, H);
+    g.strokeStyle = 'rgba(230,255,240,.35)'; g.lineWidth = 2; for (let i = 0; i < 160; i++) { const x = RR(0, W), y = RR(fy + 20, H); g.beginPath(); g.moveTo(x, y); g.bezierCurveTo(x + 20, y - 10, x + 40, y + 10, x + RR(50, 90), y); g.stroke(); }
+    // 礁石＋海草
+    for (let k = 0; k < 7; k++) { const x = RR(0, W), y = fy + RR(-10, 60), w = RR(80, 220); g.fillStyle = mix('#3c5f6a', '#24424e', R()); g.beginPath(); g.ellipse(x, y, w, w * .45, 0, Math.PI, 0); g.fill(); }
+    for (let k = 0; k < 26; k++) { const x = RR(0, W), y = fy + RR(0, 80), hh = RR(120, 340); g.strokeStyle = mix('#2f7a4a', '#5fa85a', R()); g.lineWidth = RR(8, 16); g.lineCap = 'round'; g.beginPath(); g.moveTo(x, y); g.bezierCurveTo(x + RR(-40, 40), y - hh * .35, x + RR(-60, 60), y - hh * .7, x + RR(-30, 50), y - hh); g.stroke(); }
+  }
+  // 浮游粒子＋遠景霧
+  for (let i = 0; i < 400; i++) { g.fillStyle = `rgba(220,255,250,${RR(.05, .3)})`; g.beginPath(); g.arc(RR(0, W), RR(Math.max(0, surfY), H), RR(.6, 2.2), 0, 7); g.fill(); }
+}
+const lerp2 = (a, b, u) => a + (b - a) * Math.max(0, Math.min(1, u));
+const sm = u => { u = Math.max(0, Math.min(1, u)); return u * u * (3 - 2 * u); };
+function tint(ly, col, a) { const c = mk(); const q = c.getContext('2d'); q.drawImage(ly, 0, 0); q.globalCompositeOperation = 'source-atop'; q.fillStyle = col; q.globalAlpha = a; q.fillRect(0, 0, W, H); return c; }
+function bubbles(g, list) { for (const [x, y, r] of list) { g.strokeStyle = 'rgba(235,255,255,.75)'; g.lineWidth = Math.max(1, r * .12); g.beginPath(); g.arc(x, y, r, 0, 7); g.stroke(); g.fillStyle = 'rgba(255,255,255,.5)'; g.beginPath(); g.arc(x - r * .35, y - r * .35, r * .25, 0, 7); g.fill(); } }
+function sparkles(g, list) { g.save(); g.globalCompositeOperation = 'lighter'; for (const [x, y, r] of list) { const sg = g.createRadialGradient(x, y, 0, x, y, r * 2); sg.addColorStop(0, 'rgba(255,255,240,.9)'); sg.addColorStop(1, 'rgba(255,240,200,0)'); g.fillStyle = sg; g.beginPath(); g.arc(x, y, r * 2, 0, 7); g.fill(); g.fillStyle = '#fffbe8'; g.beginPath(); for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4, rr = k % 2 ? r * .25 : r * 1.6; g.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); } g.fill(); } g.restore(); }
+const hash = i => { const x = Math.sin(i * 127.1) * 43758.5453; return x - Math.floor(x); };
+
+/* Awaluz7：先把會用到的表情×姿勢×觸手影格做好 */
+const AWK = {}; const awKey = o => JSON.stringify(o);
+async function aw(o) { const k = awKey(o); if (!AWK[k]) AWK[k] = await aw7Img(o); return AWK[k]; }
+const AWSETS = [{ state: 'in', pose: 'idle' }, { state: 'shock', pose: 'stretch' }, { view: 'back', state: 'in', pose: 'push' }, { state: 'shock', pose: 'idle' }, { state: 'happy', pose: 'idle' },
+  { state: 'shock', pose: 'sit', fill: .6 }, { state: 'happy', pose: 'wave' }, { view: 'back', state: 'out', pose: 'jump' }];
+async function setup() { for (const s of AWSETS) for (let f = 0; f < 6; f++) await aw({ ...s, f }); }
+const awImg = (s, t) => AWK[awKey({ ...s, f: Math.floor(t * 6) % 6 })];
+function drawAw(g, im, cx, foot, h, clipY = null) { const w = h * 800 / 900; g.save(); if (clipY != null) { g.beginPath(); g.rect(0, 0, W, clipY); g.clip(); } g.drawImage(im, cx - w / 2, foot - h * 740 / 900, w, h); g.restore(); }
+
+function resetFig() { MODEL = null; TAILA = 0; KICK = 0; WINDV = [.55, -.15, -.5]; WIND = 1; setPose('hip'); TH = 0; D = 14; CAMY = 2.7; HZ = 470; CX = 960; SUN3 = norm([-Math.sin(SUN_PSI) * .9, -.35, -Math.cos(SUN_PSI) * .9]); seed = 7; }
+
+/* ───────── S1 水下相遇 ───────── */
+function uwBack(g, t, surf = -1, opt = {}) {
+  seed = 7; underwater(g, surf, opt);
+  // 會晃的光：幾條斜光帶左右飄
+  g.save(); g.globalCompositeOperation = 'screen'; g.filter = 'blur(30px)';
+  for (let i = 0; i < 5; i++) { const x = 200 + i * 380 + Math.sin(t * .6 + i * 2) * 90; const lg = g.createLinearGradient(0, Math.max(0, surf), 0, H); lg.addColorStop(0, 'rgba(200,255,240,.22)'); lg.addColorStop(1, 'rgba(200,255,240,0)'); g.fillStyle = lg; g.beginPath(); g.moveTo(x, Math.max(0, surf)); g.lineTo(x + 70, Math.max(0, surf)); g.lineTo(x - 140, H); g.lineTo(x - 260, H); g.fill(); }
+  g.restore();
+  // 漂浮粒子
+  for (let i = 0; i < 160; i++) { const x = (hash(i) * W - t * 12 * (.5 + hash(i + 9)) + W * 4) % W, y = Math.max(0, surf) + ((hash(i + 3) * (H - Math.max(0, surf)) - t * 6 * hash(i + 5)) % (H - Math.max(0, surf)) + H) % (H - Math.max(0, surf)); g.fillStyle = `rgba(230,255,250,${.1 + .25 * hash(i + 7)})`; g.beginPath(); g.arc(x, y, .8 + 1.6 * hash(i + 11), 0, 7); g.fill(); }
+}
+function s1(t) {
+  resetFig(); uwBack(X, t, -1, { floorY: 930 });
+  // 美人魚從右游到左：身體躺平、頭朝左、臉朝鏡頭；尾巴擺、頭髮往尾巴方向飄
+  setPose('swim'); TAILA = 1; KICK = t * 4.2; WINDV = [0, .95, -.35]; HZ = 400; SUN3 = norm([.2, -1, .3]);
+  const tx = lerp2(11, -11, t / 9), ty = -.4 + Math.sin(t * 1.4) * .25;
+  MODEL = { R: mat.mul(mat.x(-.18), mat.mul(mat.z(-Math.PI / 2 + Math.sin(t * 1.4) * .06), mat.y(.25))), t: [tx, ty, 0] };
+  const fig = drawFigure3D(); MODEL = null;
+  X.drawImage(tint(fig, '#2aa7b8', .14), 0, 0);
+  // 她游過時留下的泡泡
+  bubbles(X, Array.from({ length: 10 }, (_, i) => { const age = (t * 1.5 + i * .37) % 3; const bx = 960 + (tx + 4.6 + i * .25) * 100; return [bx + Math.sin(age * 3 + i) * 10, 520 - age * 90, 4 + 5 * hash(i)]; }));
+  // Awaluz7：先發呆 → 她經過時嚇一跳 → 轉身準備追
+  const st = t < 2.8 ? { state: 'in', pose: 'idle' } : t < 7.2 ? { state: 'shock', pose: 'stretch' } : { view: 'back', state: 'in', pose: 'push' };
+  const hop = t > 2.8 && t < 3.4 ? Math.sin((t - 2.8) / .6 * Math.PI) * 40 : 0;
+  drawAw(X, awImg(st, t), 360, 990 - hop + Math.sin(t * 2) * 6, 310);
+  bubbles(X, Array.from({ length: 4 }, (_, i) => { const age = (t * .8 + i * .5) % 2; return [400 + i * 8, 760 - age * 160, 5 + 3 * hash(i + 20)]; }));
+  post(X, { grade: 'rgba(60,170,200,.22)', bloom: .3 });
+}
+
+/* ───────── S2 半水半天追 ───────── */
+function s2(t) {
+  resetFig(); const WL = 420, ph = t * 1.6;
+  seed = 7; sky(X, 300, 1500, 230, 0); seed = 7; sea(X, 300, WL + 30, 1500);
+  // 遠方小島＋椰子樹（慢慢靠近＝往岸邊游）
+  const zoom = 1 + t * .04, ix = 1460 - t * 10;
+  X.fillStyle = '#e9d3a5'; X.beginPath(); X.ellipse(ix, 304, 280 * zoom, 12 * zoom, 0, Math.PI, 0); X.fill();
+  seed = 31; palm(X, ix + 120 * zoom, 300, 170 * zoom, -.15); seed = 37; palm(X, ix + 30 * zoom, 302, 120 * zoom, .1);
+  // 水下層
+  const uw = mk(), g0 = uw.getContext('2d');
+  g0.save(); g0.beginPath(); for (let x = 0; x <= W; x += 10) { const y = WL + Math.sin(x * .012 + ph) * 10 + Math.sin(x * .031 - ph) * 4; x ? g0.lineTo(x, y) : g0.moveTo(x, y); } g0.lineTo(W, H); g0.lineTo(0, H); g0.closePath(); g0.clip();
+  uwBack(g0, t * 2.5, WL - 20, { noFloor: true });
+  setPose('swim'); TAILA = 1; KICK = t * 5; WINDV = [0, .95, -.35]; SUN3 = norm([-.2, -1, .3]);
+  const tx = lerp2(-1.5, 2.5, t / 8), ty = 1.7 + Math.sin(t * 1.6) * .2;
+  MODEL = { R: mat.mul(mat.x(-.2), mat.mul(mat.z(Math.PI / 2 + Math.sin(t * 1.6) * .05), mat.y(-.3))), t: [tx, ty, 0] };
+  const fig = drawFigure3D(); MODEL = null; g0.drawImage(tint(fig, '#2aa7b8', .16), 0, 0);
+  // Awaluz7 背影在後面追（一推一推）
+  const push = Math.max(0, Math.sin(t * 3.2)), ax = 330 + t * 38 + push * 30;
+  drawAw(g0, awImg({ view: 'back', state: 'in', pose: 'push' }, t), ax, 900 + Math.sin(t * 3.2) * 12, 300);
+  bubbles(g0, Array.from({ length: 8 }, (_, i) => { const age = (t * 1.3 + i * .3) % 2.4; return [ax - 70 - age * 60 + Math.sin(i) * 14, 820 - age * 70, 4 + 5 * hash(i + 40)]; }));
+  g0.restore(); X.drawImage(uw, 0, 0);
+  X.save(); X.strokeStyle = 'rgba(255,255,255,.85)'; X.lineWidth = 4; X.beginPath(); for (let x = 0; x <= W; x += 10) { const y = WL + Math.sin(x * .012 + ph) * 10 + Math.sin(x * .031 - ph) * 4; x ? X.lineTo(x, y) : X.moveTo(x, y); } X.stroke(); X.restore();
+  post(X, { grade: 'rgba(120,200,220,.15)', bloom: .3 });
+}
+
+/* ───────── S3 上岸變身 ───────── */
+function s3(t) {
+  resetFig(); const T = t;
+  world(X); palms(X, false);
+  // 位置：從深水往前走、慢慢站起來 → 變身 → 走上沙灘
+  let z, ty, walk = 0;
+  if (T < 2) { z = lerp2(-9, -6.5, T / 2); ty = lerp2(4.8, 3.8, T / 2); }
+  else if (T < 4.6) { z = lerp2(-6.5, -4, sm((T - 2) / 2.6)); ty = lerp2(3.8, 1.7, sm((T - 2) / 2.6)); }
+  else if (T < 7.2) { z = -4; ty = 1.7; }
+  else { const u = (T - 7.2) / 3.8; z = lerp2(-4, -.6, u); ty = lerp2(1.7, 0, sm(u * 1.2)); walk = 1; }
+  const tr = window.CUES.transform, TA = 1 - sm((T + 17 - tr[0]) / (tr[1] - tr[0]));
+  TAILA = TA; KICK = T * 3;
+  if (walk) setPose('walk', (T - 7.2) * 5.2, 1); else setPose('relaxed');
+  WINDV = [.45, -.1, -.4];
+  MODEL = { R: mat.y(0), t: [0, ty + (walk ? Math.abs(Math.sin((T - 7.2) * 5.2)) * -.06 : Math.sin(T * 1.8) * .05), z] };
+  const fig = drawFigure3D(); MODEL = null;
+  const wy = PW([0, 8, z])[1] + Math.sin(T * 2) * 3;   // 她所在位置的水面高度
+  const onSand = z > -ZS;
+  if (!onSand) {
+    // 水面以下：透過清水看得到一點（偏藍、淡）
+    const shoreY = PW([0, 8, -ZS])[1]; X.save(); X.beginPath(); X.rect(0, wy, W, Math.max(0, shoreY - wy)); X.clip(); X.globalAlpha = .35; X.drawImage(tint(fig, '#2a9fb0', .5), 0, 0); X.restore();
+    X.save(); X.beginPath(); X.rect(0, 0, W, wy); X.clip(); X.drawImage(fig, 0, 0); X.restore();
+    // 身邊一圈白浪
+    const c = PW([0, 8, z]); X.save(); X.filter = 'blur(1.5px)';
+    for (let i = 0; i < 70; i++) { const a = i / 70 * 6.283, rx = c[3] * (1.1 + .15 * Math.sin(i * 3 + T * 4)), x = c[0] + Math.cos(a) * rx, y = wy + Math.sin(a) * rx * .18; X.fillStyle = `rgba(255,250,240,${.4 + .4 * hash(i + Math.floor(T * 8))})`; X.beginPath(); X.ellipse(x, y, c[3] * .12, c[3] * .035, 0, 0, 7); X.fill(); }
+    X.restore();
+  } else X.drawImage(fig, 0, 0);
+  // 變身：閃光＋星星從腰往下掃
+  const tt = T + 17;
+  if (tt > tr[0] - .3 && tt < tr[1] + .8) {
+    const u = (tt - tr[0]) / (tr[1] - tr[0]), c = PW([0, 4 + ty, z]);
+    sparkles(X, Array.from({ length: 34 }, (_, i) => { const a = hash(i) * 6.283, r = c[3] * (.4 + 1.4 * hash(i + 3)) * (.4 + u); return [c[0] + Math.cos(a) * r, c[1] - c[3] * (1.5 - 3.2 * hash(i + 5)) + u * c[3] * 1.2, (6 + 10 * hash(i + 7)) * Math.max(0, 1 - Math.abs(u - .5) * 1.3)]; }));
+    X.save(); X.globalCompositeOperation = 'screen'; const fl = X.createRadialGradient(c[0], c[1], 10, c[0], c[1], 500); fl.addColorStop(0, `rgba(255,250,230,${.7 * Math.max(0, 1 - Math.abs(u - .5) * 2)})`); fl.addColorStop(1, 'rgba(255,250,230,0)'); X.fillStyle = fl; X.fillRect(0, 0, W, H); X.restore();
+  }
+  // Awaluz7 從左邊浪裡探頭（水面以上才看得到）
+  if (T > 2.4) { const az = -3.2, ap = PW([-2.6, 8, az]), rise = sm((T - 2.4) / 1.2) * .55, h = 2.4 * ap[3];
+    const st = tt < tr[0] ? { state: 'shock', pose: 'idle' } : { state: 'happy', pose: 'idle' };
+    drawAw(X, awImg(st, T), ap[0], ap[1] + h * (.62 - rise), h, ap[1] + Math.sin(T * 2.4) * 3); }
+  palms(X, true);
+  post(X, { grade: 'rgba(255,170,100,.18)', bloom: .25 });
+}
+
+/* ───────── S4 鏡頭繞她 180° ───────── */
+function s4(t) {
+  resetFig(); const u = ease((t - .6) / 4.4); TH = u * Math.PI; CX = 1140 + (960 - 1140) * Math.sin(u * Math.PI / 2);
+  world(X); palms(X, false); shadow(X);
+  const ap = PW([-2.6, 8, 1.1]), ah = 2.5 * ap[3], aBehind = ap[2] < 0, im = awImg({ state: 'shock', pose: 'sit', fill: .6 }, 3 / 6);
+  const dA = () => placeAw(X, im, ap[0], ap[1] + ah * .08, ah, { shadowY: 1 });
+  if (aBehind) dA(); X.drawImage(drawFigure3D(), 0, 0); if (!aBehind) dA();
+  palms(X, true);
+  birds(X, [[300 - TH * 500, 230, 16], [360 - TH * 500, 205, 11], [1350 - TH * 500, 160, 13]]);
+  post(X, { grade: 'rgba(255,170,100,.18)', bloom: .25 });
+}
+
+/* ───────── S5 夕陽道別（鏡頭在海裡看回沙灘） ───────── */
+function s5(t) {
+  resetFig(); TH = Math.PI; CX = 960; CAMY = 6.4;
+  world(X); palms(X, false);
+  // 她在沙灘遠處揮手
+  setPose('wave', t, t < 7.5 ? 1 : Math.max(0, 1 - (t - 7.5))); WINDV = [.4, -.1, -.4];
+  MODEL = { R: mat.y(Math.PI + .25), t: [1.2, 0, 10] };
+  const fig = drawFigure3D(); MODEL = null;
+  const sh = PW([1.2, 8, 10]); X.save(); X.fillStyle = 'rgba(40,25,18,.3)'; X.filter = 'blur(8px)'; X.beginPath(); X.ellipse(sh[0], sh[1], sh[3] * .9, sh[3] * .15, 0, 0, 7); X.fill(); X.restore();
+  X.drawImage(fig, 0, 0);
+  palms(X, true);
+  // Awaluz7 在前景浪裡：揮手 → 轉身潛回海裡
+  const ax = 3, az = -7.5, ap = PW([ax, 8, az]), h = 2.6 * ap[3], wy = ap[1] + Math.sin(t * 2.2) * 6;
+  const dive = window.CUES.dive - SC.s5[0];
+  if (t < dive) drawAw(X, awImg({ state: 'happy', pose: 'wave' }, t), ap[0], ap[1] + h * .1 + Math.sin(t * 2.2) * 8, h, wy);
+  else { const u = (t - dive) / 1.4; if (u < 1) drawAw(X, awImg({ view: 'back', state: 'out', pose: 'jump' }, t), ap[0] + u * 60, ap[1] + h * (.1 - .25 * Math.sin(u * Math.PI)) + sm(u) * h * 1.3, h, wy);
+    // 水花＋泡泡
+    if (u > .4 && u < 2.2) { const k = (u - .4) / 1.8; X.save(); X.strokeStyle = `rgba(255,255,255,${.8 * (1 - k)})`; X.lineWidth = 6 * (1 - k) + 1; X.beginPath(); X.ellipse(ap[0] + 60, wy, 120 + 260 * k, 22 + 40 * k, 0, 0, 7); X.stroke(); X.restore();
+      bubbles(X, Array.from({ length: 9 }, (_, i) => [ap[0] + 60 + (hash(i) - .5) * 160, wy - 10 - k * 120 * hash(i + 3), (1 - k) * (5 + 8 * hash(i + 5))])); } }
+  // 前景浪邊
+  X.save(); X.fillStyle = 'rgba(70,170,175,.55)'; X.beginPath(); X.moveTo(0, wy + 40); for (let x = 0; x <= W; x += 20) X.lineTo(x, wy + 40 + Math.sin(x * .006 + t * 1.5) * 12); X.lineTo(W, H); X.lineTo(0, H); X.fill(); X.restore();
+  birds(X, [[700 + t * 30, 220, 18], [760 + t * 30, 195, 12], [820 + t * 30, 235, 14]]);
+  post(X, { grade: 'rgba(255,130,70,.34)', bloom: .4 });
+}
+
+/* ───────── 片尾 ───────── */
+function endCard(t) {
+  s5(SC.end[0] - SC.s5[0] - .01 + t * .2);
+  X.save(); X.fillStyle = `rgba(12,8,20,${.35 + .4 * sm(t / 1.2)})`; X.fillRect(0, 0, W, H);
+  X.globalAlpha = sm((t - .3) / .9); X.fillStyle = '#fff4e2'; X.textAlign = 'center';
+  X.font = '700 92px "PingFang TC","Heiti TC",sans-serif'; X.fillText(LANG === 'zh' ? 'Awaluz7 與美人魚' : 'Awaluz7 & the Mermaid', W / 2, 500);
+  X.font = '400 40px "PingFang TC","Heiti TC",sans-serif'; X.fillStyle = 'rgba(255,240,220,.85)';
+  X.fillText(LANG === 'zh' ? '她回到沙灘，牠回到海裡　·　FeelFul' : 'She stays on the sand, he swims home · FeelFul', W / 2, 590);
+  X.globalAlpha = sm((t - 1.2) / .8); X.font = '600 44px "PingFang TC","Heiti TC",sans-serif'; X.fillStyle = '#9fdcff';
+  X.fillText(LANG === 'zh' ? '下次大跌：手機蓋上，站起來，吸 4 吐 6，做 3 次' : 'Next crash: phone face-down, stand up, in 4 out 6, three times', W / 2, 700);
+  X.restore();
+}
+
+/* ───────── 片頭（11/28 用戶：股票大跌時候怎麼辦）：困擾 → 一個動作 ───────── */
+const INTRO = 6;
+const ITX = LANG === 'zh' ? ['股票大跌，眼睛離不開盤？', '先把手機蓋上，站起來', '吸 4 · 吐 6 · 去看一眼海'] : ['Market crashing and you can\'t look away?', 'Flip your phone face-down. Stand up.', 'In 4 · out 6 · go look at the sea'];
+function intro(t) {
+  const g = X.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#121a33'); g.addColorStop(1, '#2a2140'); X.fillStyle = g; X.fillRect(0, 0, W, H);
+  const flip = sm((t - 3) / .6), cx = 1080, cy = 640, pw = 380, ph = 680;
+  X.save(); X.translate(cx, cy); X.scale(1, Math.abs(Math.cos(flip * Math.PI)) * .96 + .04);
+  X.fillStyle = '#0d0f14'; X.beginPath(); X.roundRect(-pw / 2, -ph / 2, pw, ph, 48); X.fill();
+  if (flip < .5) {   // 正面：紅色暴跌 K 線＋數字往下掉
+    X.fillStyle = '#1b1f2a'; X.beginPath(); X.roundRect(-pw / 2 + 18, -ph / 2 + 18, pw - 36, ph - 36, 34); X.fill();
+    const drop = Math.min(t, 3) / 3, pct = (2.1 + 7.6 * drop).toFixed(1);
+    X.fillStyle = '#ff4d5e'; X.font = '800 64px "Avenir Next",sans-serif'; X.textAlign = 'center'; X.fillText(`-${pct}%`, 0, -ph / 2 + 120);
+    X.strokeStyle = '#ff4d5e'; X.lineWidth = 6; X.beginPath();
+    for (let i = 0; i <= 40; i++) { const x = -pw / 2 + 40 + i * (pw - 80) / 40, y = -120 + i * 7 * drop + Math.sin(i * 1.7) * 18 + (i > 30 ? (i - 30) * 14 * drop : 0); i ? X.lineTo(x, y) : X.moveTo(x, y); }
+    X.stroke();
+    for (let i = 0; i < 10; i++) { const x = -pw / 2 + 50 + i * 32, o = 60 * drop + i * 9 * drop, h = 30 + 20 * hash(i); X.fillStyle = hash(i + 3) < .8 ? '#ff4d5e' : '#2fbf71'; X.fillRect(x, 140 + o - h / 2, 16, h); }
+  } else {   // 背面：只剩一個安靜的機殼
+    X.fillStyle = '#2b2f3a'; X.beginPath(); X.roundRect(-pw / 2 + 10, -ph / 2 + 10, pw - 20, ph - 20, 40); X.fill();
+    X.fillStyle = '#3a3f4c'; X.beginPath(); X.arc(-pw / 2 + 80, -ph / 2 + 80, 34, 0, 7); X.fill();
+  }
+  X.restore();
+  // Awaluz7：先嚇到，蓋上手機後吐一口氣
+  const im = awImg(t < 3.3 ? { state: 'shock', pose: 'stretch' } : { state: 'happy', pose: 'idle' }, t);
+  if (im) drawAw(X, im, 560, 860 + (t < 3 ? Math.sin(t * 9) * 6 : 0), 380);
+  // 字卡
+  const card = (txt, sub, a) => { X.save(); X.globalAlpha = a; X.fillStyle = 'rgba(255,250,240,.95)'; X.beginPath(); X.roundRect(W / 2 - 700, 70, 1400, sub ? 200 : 130, 30); X.fill();
+    X.fillStyle = '#2b2420'; X.textAlign = 'center'; X.font = `800 ${LANG === 'zh' ? 70 : 54}px "PingFang TC","Heiti TC",sans-serif`; X.fillText(txt, W / 2, 160);
+    if (sub) { X.font = `600 ${LANG === 'zh' ? 44 : 38}px "PingFang TC","Heiti TC",sans-serif`; X.fillStyle = '#5a7f9a'; X.fillText(sub, W / 2, 235); } X.restore(); };
+  if (t < 3.2) card(ITX[0], null, sm(t / .3)); else card(ITX[1], ITX[2], sm((t - 3.2) / .3));
+  post(X, { grade: 'rgba(40,60,120,.12)', bloom: .2 });
+  if (t > 5.4) { X.fillStyle = `rgba(0,0,0,${sm((t - 5.4) / .6)})`; X.fillRect(0, 0, W, H); }
+}
+const setFrameStory = async (t) => {
+  X.setTransform(1, 0, 0, 1, 0, 0); X.globalAlpha = 1; X.filter = 'none'; X.globalCompositeOperation = 'source-over'; X.clearRect(0, 0, W, H);
+  let k = 'end'; for (const [n, [a, b]] of Object.entries(SC)) if (t >= a && t < b) { k = n; break; }
+  const lt = t - SC[k][0];
+  ({ s1, s2, s3, s4, s5, end: endCard })[k](lt);
+  // 換場：淡出淡入（0.35 秒）
+  const [a, b] = SC[k], fade = Math.min(1, (t - a) / .35, (b - t) / .35);
+  if (fade < 1 && !(k === 's1' && t < .35 && false)) { X.fillStyle = `rgba(0,0,0,${1 - Math.max(0, fade)})`; X.fillRect(0, 0, W, H); }
+};
+window.setFrame = async (t) => {
+  if (t < INTRO) { X.setTransform(1, 0, 0, 1, 0, 0); X.globalAlpha = 1; X.filter = 'none'; X.globalCompositeOperation = 'source-over'; X.clearRect(0, 0, W, H); intro(t); return; }
+  await setFrameStory(t - INTRO);
+};
+window.TOTAL = TOTAL + INTRO; window.CUES.intro = INTRO;
+(async () => { await setup(); await window.setFrame(+(Q.get('t') || 0)); window.ready = true; })();
+</script></body></html>

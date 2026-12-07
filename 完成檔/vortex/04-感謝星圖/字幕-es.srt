@@ -1,0 +1,67 @@
+1
+00:00:00,400 --> 00:00:08,800
+¿Un mal día?
+
+2
+00:00:03,300 --> 00:00:08,800
+Gratitud: piensa en alguien y agradécele
+
+3
+00:00:06,300 --> 00:00:08,800
+¿Cuántas estrellas puedes encender?
+
+4
+00:00:09,000 --> 00:00:13,000
+Inhala, piensa en alguien a quien agradecer
+
+5
+00:00:13,000 --> 00:00:19,000
+Exhala, agradece en silencio a mamá
+
+6
+00:00:19,000 --> 00:00:23,000
+Inhala, piensa en alguien a quien agradecer
+
+7
+00:00:23,000 --> 00:00:29,000
+Exhala, agradece en silencio a un viejo amigo
+
+8
+00:00:29,000 --> 00:00:33,000
+Inhala, piensa en alguien a quien agradecer
+
+9
+00:00:33,000 --> 00:00:39,000
+Exhala, agradece en silencio a tu primer maestro
+
+10
+00:00:39,000 --> 00:00:43,000
+Inhala, piensa en alguien a quien agradecer
+
+11
+00:00:43,000 --> 00:00:49,000
+Exhala, agradece en silencio a quien te abrió la puerta
+
+12
+00:00:49,000 --> 00:00:53,000
+Inhala, piensa en alguien a quien agradecer
+
+13
+00:00:53,000 --> 00:00:59,000
+Exhala, agradece en silencio a un excompañero
+
+14
+00:00:59,000 --> 00:01:03,000
+Inhala, piensa en alguien a quien agradecer
+
+15
+00:01:03,000 --> 00:01:09,000
+Exhala, agradece en silencio a a ti mismo hoy
+
+16
+00:01:09,300 --> 00:01:13,800
+Regálate un minuto. Respira bien.
+
+17
+00:01:13,900 --> 00:01:18,600
+¿A quién quieres agradecer hoy?

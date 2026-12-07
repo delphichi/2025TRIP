@@ -1,0 +1,25 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:0;width:1080px;height:1920px;overflow:hidden;position:relative;font-family:"HanziPen TC","Hannotate TC","Kaiti TC",cursive;color:#1d2740;text-align:center}canvas{position:absolute;inset:0}#t{position:absolute;left:0;right:0;top:760px;font-size:78px;line-height:1.5}#t b{color:#9a2f45}#b{position:absolute;left:0;right:0;top:1120px;font-size:46px;color:#48546a}#o{position:absolute;left:410px;top:430px;width:260px}#t,#b{display:none}</style><canvas id="c" width="1080" height="1920"></canvas><div id="o"></div><div id="t"></div><div id="b"></div><script src="../品牌/角色標準/awaluz7.js"></script><script src="hud.js"></script><script>
+const q=new URLSearchParams(location.search),p=+(q.get('p')??.5),T=+(q.get('time')??3),io=q.get('io')||'in';
+const g=document.getElementById('c').getContext('webgl2',{preserveDrawingBuffer:true});
+const vs=`#version 300 es
+void main(){vec2 v=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(v*2.-1.,0,1);}`;
+const fs=`#version 300 es
+precision highp float;out vec4 O;uniform float p,T;
+float h(vec2 v){return fract(sin(dot(v,vec2(127.1,311.7)))*43758.5453);}
+float n(vec2 v){vec2 i=floor(v),f=fract(v);f=f*f*f*(f*(f*6.-15.)+10.);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float F(vec2 v){float a=.5,s=0.;for(int i=0;i<6;i++){s+=a*n(v);v=mat2(1.6,1.2,-1.2,1.6)*v+7.3;a*=.5;}return s;}
+void main(){vec2 u=gl_FragCoord.xy/1080.;u.y-=.889;u.x-=.5;
+ vec3 pap=vec3(.975,.968,.95)-.035*(n(gl_FragCoord.xy*.35)-.5)-.03*(F(gl_FragCoord.xy*.02)-.5);vec3 c=pap;
+ vec2 w=vec2(F(u*1.9+vec2(0,T*.045)),F(u*1.9+vec2(5.2,-T*.045)));vec2 w2=vec2(F(u*2.6+w*2.4+1.7+T*.02),F(u*2.6+w*2.4+8.3));
+ float top=u.y*.92-u.x*.28, bot=-u.y*.92+u.x*.28;float edge=max(top,bot)+(w2.x-.5)*.52+(w.y-.5)*.25;
+ float reach=mix(.72,.46,p);
+ vec3 ink[4];ink[0]=vec3(.62,.82,.84);ink[1]=vec3(.20,.52,.58);ink[2]=vec3(.78,.55,.46);ink[3]=vec3(.05,.20,.31);
+ for(int i=0;i<4;i++){float fi=float(i);float th=reach+fi*.085+(F(u*3.+fi*9.1+w2)-.5)*.16;float d=edge-th;float a=smoothstep(-.012,.05,d+.02*(F(u*14.+w2*5.)-.5));float tone=F(u*5.+w2*3.+fi*4.);float al=a*mix(.30,.82,tone)*(i==0?.75:.85);c*=mix(vec3(1.),ink[i],al);
+  float rim=exp(-d*d*(i==0?700.:2600.))*(i==0?.25:1.);c*=mix(vec3(1.),ink[i],rim*.30);
+  if(i==1||i==3){float gd=smoothstep(.50,.72,n(u*9.+fi*3.)*.5+F(u*28.)*.6);float band=smoothstep(.024,.0,abs(d-.004)-.006*tone);float gr=h(floor(gl_FragCoord.xy*.5));vec3 gold=mix(vec3(.55,.37,.10),vec3(1.,.86,.48),gr*.7+.3*F(u*60.));c=mix(c,gold,band*gd*.95);}}
+ vec2 id=floor(u*26.);vec2 f=fract(u*26.)-.5;float r=h(id);float e2=edge-reach+.13;if(r>.82&&e2>0.){float rr=.05+.22*h(id+3.);float dd=length(f-vec2(h(id+1.)-.5,h(id+2.)-.5)*.5);float s=smoothstep(rr,rr-.06,dd);c=mix(c,c*(r>.93?vec3(.80,.62,.30):vec3(.35,.60,.66)),s*.6);}
+ O=vec4(c,1);}`;
+const P=g.createProgram();for(const[t,s]of[[g.VERTEX_SHADER,vs],[g.FRAGMENT_SHADER,fs]]){const o=g.createShader(t);g.shaderSource(o,s);g.compileShader(o);if(!g.getShaderParameter(o,g.COMPILE_STATUS))console.error(g.getShaderInfoLog(o));g.attachShader(P,o)}g.linkProgram(P);g.useProgram(P);const up=g.getUniformLocation(P,'p'),uT=g.getUniformLocation(P,'T');
+const H=hud('#hm{top:760px;font:400 84px/1.5 "HanziPen TC","Kaiti TC";color:#1d2740}#hm b{color:#9a2f45;font-weight:400}#ha{top:1080px;font:400 52px "HanziPen TC","Kaiti TC";color:#33405a}#hr{top:1200px}',{hook:'話衝到嘴邊，<br>快要吵起來？',how:'站起來，跟著墨水退一步',msg:[['別人的情緒，<br>湧過來了','先退一步，<br>是為了<b>好好說話</b>'],['那句重話，<br>還在嘴邊','讓它停在<br><b>門口</b>就好'],['再一次，<br>腳踩在地上','中間，<br><b>空出來了</b>']],act:[['腳踩穩，胸口打開','往後退三步'],['腳踩穩','手慢慢放下'],['腳踩穩','肩膀放鬆，再開口']],q:'你會把哪句話<br>留到下一口氣再說？'});
+window.setFrame=i=>{const t=i/30,c=clock(t);g.uniform1f(up,c.fl);g.uniform1f(uT,t);g.drawArrays(g.TRIANGLES,0,3);H(c);const pose=aw7Tween?aw7Tween('idle','stretch',c.fl):'idle';document.getElementById('o').innerHTML='<svg viewBox="-420 -460 840 980" width="260">'+awaluz7({state:c.inn?'in':c.out?'out':'idle',pose,fill:c.fl,x:0,y:0,s:1,f:i})+'</svg>'};window.READY=1;
+</script>

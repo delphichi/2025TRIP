@@ -1,0 +1,60 @@
+1
+00:00:00,200 --> 00:00:04,000
+¡Adivina el dibujo! Inhala: elige un color. Exhala: colócalo
+
+2
+00:00:04,000 --> 00:00:08,000
+Respiración 1 · Inhala: negro
+
+3
+00:00:08,000 --> 00:00:14,000
+Exhala: colócalas. ¿Solo dos?
+
+4
+00:00:14,000 --> 00:00:18,000
+Respiración 2 · Inhala: verde oscuro
+
+5
+00:00:18,000 --> 00:00:24,000
+Exhala: colócalas. Bordes curvos…
+
+6
+00:00:24,000 --> 00:00:28,000
+Respiración 3 · Inhala: verde hoja
+
+7
+00:00:28,000 --> 00:00:34,000
+Exhala: colócalas. ¿Un estanque? ¿Un césped?
+
+8
+00:00:34,000 --> 00:00:38,000
+Respiración 4 · Inhala: blanco
+
+9
+00:00:38,000 --> 00:00:44,000
+Exhala: colócalas. Trozos blancos, curvos…
+
+10
+00:00:44,000 --> 00:00:48,000
+Respiración 5 · Inhala: naranja
+
+11
+00:00:48,000 --> 00:00:54,000
+Exhala: colócalas. ¿Ya lo tienes?
+
+12
+00:00:54,000 --> 00:00:58,000
+Última · Inhala: aguamarina
+
+13
+00:00:58,000 --> 00:01:04,000
+Exhala: colócalas. Llénalo todo…
+
+14
+00:01:04,000 --> 00:01:09,000
+¡Una carpa koi! ¿En qué respiración lo adivinaste?
+
+15
+00:01:09,000 --> 00:01:13,000
+Nuevo dibujo la próxima vez
+

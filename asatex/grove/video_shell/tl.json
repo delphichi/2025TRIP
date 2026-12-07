@@ -1,0 +1,212 @@
+{
+ "total": 84,
+ "end0": 73.3,
+ "scenes": [
+  {
+   "v": "aerial",
+   "t0": 0,
+   "t1": 9
+  },
+  {
+   "v": "path",
+   "t0": 9,
+   "t1": 30
+  },
+  {
+   "v": "gate",
+   "t0": 30,
+   "t1": 41
+  },
+  {
+   "v": "atrium",
+   "t0": 41,
+   "t1": 52
+  },
+  {
+   "v": "top",
+   "t0": 52,
+   "t1": 73
+  },
+  {
+   "v": "end",
+   "t0": 73,
+   "t1": 84
+  }
+ ],
+ "breaths": [
+  {
+   "t0": 9.6,
+   "tin": 4,
+   "tout": 6,
+   "where": "path"
+  },
+  {
+   "t0": 19.8,
+   "tin": 4,
+   "tout": 6,
+   "where": "path"
+  },
+  {
+   "t0": 30.6,
+   "tin": 4,
+   "tout": 6,
+   "where": "gate"
+  },
+  {
+   "t0": 41.6,
+   "tin": 4,
+   "tout": 6,
+   "where": "atrium"
+  },
+  {
+   "t0": 52.6,
+   "tin": 4,
+   "tout": 6,
+   "where": "top"
+  },
+  {
+   "t0": 62.8,
+   "tin": 4,
+   "tout": 6,
+   "where": "top"
+  }
+ ],
+ "caps": [
+  {
+   "t0": 0.4,
+   "t1": 3.2,
+   "zh": "工作壓力大？",
+   "en": "Stressed at work?",
+   "es": "¿Estrés en el trabajo?",
+   "kind": "q"
+  },
+  {
+   "t0": 3.3,
+   "t1": 6.2,
+   "zh": "呼吸運動：吸氣走 4 步、吐氣走 6 步",
+   "en": "Breathing walk: 4 steps in, 6 steps out",
+   "es": "Camina y respira: 4 pasos inhala, 6 exhala",
+   "kind": "a"
+  },
+  {
+   "t0": 6.3,
+   "t1": 8.8,
+   "zh": "能跟到最後一秒嗎？",
+   "en": "Can you follow to the very last second?",
+   "es": "¿Llegas hasta el último segundo?",
+   "kind": "c"
+  },
+  {
+   "t0": 9.6,
+   "t1": 13.6,
+   "zh": "吸氣，走 4 步",
+   "en": "Breathe in, 4 steps",
+   "es": "Inhala, 4 pasos",
+   "kind": ""
+  },
+  {
+   "t0": 13.6,
+   "t1": 19.6,
+   "zh": "吐氣，慢慢走 6 步",
+   "en": "Breathe out, 6 slow steps",
+   "es": "Exhala, 6 pasos lentos",
+   "kind": ""
+  },
+  {
+   "t0": 19.8,
+   "t1": 23.8,
+   "zh": "吸氣，秋天的樹在兩旁",
+   "en": "Breathe in, autumn trees on both sides",
+   "es": "Inhala, árboles de otoño",
+   "kind": ""
+  },
+  {
+   "t0": 23.8,
+   "t1": 29.8,
+   "zh": "吐氣，肩膀放下來",
+   "en": "Breathe out, drop your shoulders",
+   "es": "Exhala, suelta los hombros",
+   "kind": ""
+  },
+  {
+   "t0": 30.6,
+   "t1": 34.6,
+   "zh": "吸氣，看見扇貝殼了",
+   "en": "Breathe in, there's the shell house",
+   "es": "Inhala, ahí está la casa concha",
+   "kind": ""
+  },
+  {
+   "t0": 34.6,
+   "t1": 40.6,
+   "zh": "吐氣，走進拱門",
+   "en": "Breathe out, walk through the arch",
+   "es": "Exhala, cruza el arco",
+   "kind": ""
+  },
+  {
+   "t0": 41.6,
+   "t1": 45.6,
+   "zh": "吸氣，沿著走道",
+   "en": "Breathe in, along the walkway",
+   "es": "Inhala, por el pasillo",
+   "kind": ""
+  },
+  {
+   "t0": 45.6,
+   "t1": 51.6,
+   "zh": "吐氣，看中庭的小樹",
+   "en": "Breathe out, the little trees below",
+   "es": "Exhala, los arbolitos de abajo",
+   "kind": ""
+  },
+  {
+   "t0": 52.6,
+   "t1": 56.6,
+   "zh": "吸氣，坐下來",
+   "en": "Breathe in, sit down",
+   "es": "Inhala, siéntate",
+   "kind": ""
+  },
+  {
+   "t0": 56.6,
+   "t1": 62.6,
+   "zh": "吐氣，抬頭看天窗",
+   "en": "Breathe out, look up at the skylight",
+   "es": "Exhala, mira el tragaluz",
+   "kind": ""
+  },
+  {
+   "t0": 62.8,
+   "t1": 66.8,
+   "zh": "最後一口，吸氣",
+   "en": "Last one, breathe in",
+   "es": "La última, inhala",
+   "kind": ""
+  },
+  {
+   "t0": 66.8,
+   "t1": 72.8,
+   "zh": "吐氣……你跟到最後一秒了",
+   "en": "Breathe out… you made it to the last second",
+   "es": "Exhala… llegaste al último segundo",
+   "kind": ""
+  },
+  {
+   "t0": 73.6,
+   "t1": 78.1,
+   "zh": "給自己一分鐘，好好呼吸。",
+   "en": "Give yourself a minute. Breathe well.",
+   "es": "Regálate un minuto. Respira bien.",
+   "kind": "end"
+  },
+  {
+   "t0": 78.2,
+   "t1": 83.6,
+   "zh": "你最想住哪一座扇貝殼？留言告訴我",
+   "en": "Which shell house would you live in? Tell me below",
+   "es": "¿En qué casa concha vivirías? Cuéntame",
+   "kind": "end"
+  }
+ ]
+}

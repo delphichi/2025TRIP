@@ -1,0 +1,60 @@
+1
+00:00:00,200 --> 00:00:04,000
+In: pick a color. Out: place it. Guess!
+
+2
+00:00:04,000 --> 00:00:08,000
+Breath 1 · In — pick black
+
+3
+00:00:08,000 --> 00:00:14,000
+Out — place them. Only two?
+
+4
+00:00:14,000 --> 00:00:18,000
+Breath 2 · In — pick dark green
+
+5
+00:00:18,000 --> 00:00:24,000
+Out — place them. Curvy outlines…
+
+6
+00:00:24,000 --> 00:00:28,000
+Breath 3 · In — pick leaf green
+
+7
+00:00:28,000 --> 00:00:34,000
+Out — place them. A pond? A lawn?
+
+8
+00:00:34,000 --> 00:00:38,000
+Breath 4 · In — pick white
+
+9
+00:00:38,000 --> 00:00:44,000
+Out — place them. White pieces, curving…
+
+10
+00:00:44,000 --> 00:00:48,000
+Breath 5 · In — pick orange
+
+11
+00:00:48,000 --> 00:00:54,000
+Out — place them. Got it yet?
+
+12
+00:00:54,000 --> 00:00:58,000
+Last breath · In — pick aqua
+
+13
+00:00:58,000 --> 00:01:04,000
+Out — place them. Fill it all in…
+
+14
+00:01:04,000 --> 00:01:09,000
+A koi! Which breath gave it away?
+
+15
+00:01:09,000 --> 00:01:13,000
+New picture next time — guess with us
+

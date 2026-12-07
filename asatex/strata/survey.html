@@ -1,0 +1,55 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- 畫風〈表土〉＝考古測繪圖：白紙細方格、探方編號 A–D／1–3、已發掘格子斜線、黃色探坑、黑白比例尺、指北針、底部黑色剪影地面。
+     內容換成我們的：海床探方，格子裡記錄找到的塑膠。 -->
+<style>html,body{margin:0;background:#111}canvas{display:block}</style>
+<script src="../品牌/角色標準/awaluz7.js"></script><script src="matlib.js"></script>
+</head><body><canvas id="c" width="1080" height="1080"></canvas>
+<script>
+const c = document.getElementById('c').getContext('2d'), R = rng(3);
+const INK = '#1a1a1a';
+c.fillStyle = '#fbfaf6'; c.fillRect(0, 0, W, H);
+c.strokeStyle = 'rgba(80,120,160,.13)'; c.lineWidth = 1; for (let x = 0; x < W; x += 18) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, H); c.stroke(); } for (let y = 0; y < H; y += 18) { c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke(); }
+c.strokeStyle = 'rgba(80,120,160,.25)'; for (let x = 0; x < W; x += 90) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, H); c.stroke(); } for (let y = 0; y < H; y += 90) { c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke(); }
+// 外框＋邊條刻度
+c.strokeStyle = INK; c.lineWidth = 3; c.strokeRect(40, 40, W - 80, H - 80);
+for (let x = 40; x < W - 40; x += 18) { c.lineWidth = 1; c.beginPath(); c.moveTo(x, 40); c.lineTo(x, x % 90 === 40 % 90 ? 56 : 48); c.stroke(); }
+// 標題黑塊（直排）
+c.fillStyle = INK; c.fillRect(60, 60, 150, 380);
+c.fillStyle = '#fff'; c.font = '900 120px "PingFang TC",sans-serif'; c.textAlign = 'center'; c.fillText('海', 135, 180); c.fillText('床', 135, 310);
+c.fillStyle = '#fff'; c.fillRect(78, 350, 114, 50); c.fillStyle = INK; c.font = '800 30px "PingFang TC",sans-serif'; c.fillText('現 在', 135, 386);
+// 探方格 A–D × 1–3
+const GX = 270, GY = 90, CS = 150;
+c.font = '600 22px "PingFang TC",sans-serif'; c.fillStyle = INK;
+'ABCD'.split('').forEach((l, i) => c.fillText(l, GX + CS * i + CS / 2, GY - 12));
+[1, 2, 3].forEach((n, j) => { c.textAlign = 'left'; c.fillText(n, GX + CS * 4 + 14, GY + CS * j + CS / 2 + 8); c.textAlign = 'center'; });
+const dug = new Set(['0,0', '3,0', '1,1', '3,2', '0,2']);
+for (let j = 0; j < 3; j++) for (let i = 0; i < 4; i++) {
+  const x = GX + i * CS, y = GY + j * CS; c.lineWidth = 2.5; c.strokeStyle = INK; c.strokeRect(x + 6, y + 6, CS - 12, CS - 12);
+  if (dug.has(i + ',' + j)) { c.save(); c.beginPath(); c.rect(x + 14, y + 14, CS - 28, CS - 28); c.clip(); c.lineWidth = 1.6; for (let k = -CS; k < CS * 2; k += 9) { c.beginPath(); c.moveTo(x + k, y); c.lineTo(x + k + CS, y + CS); c.stroke(); } c.restore(); c.strokeRect(x + 14, y + 14, CS - 28, CS - 28); }
+  else { c.lineWidth = 1.5; c.beginPath(); c.moveTo(x + CS / 2 - 8, y + CS / 2); c.lineTo(x + CS / 2 + 8, y + CS / 2); c.moveTo(x + CS / 2, y + CS / 2 - 8); c.lineTo(x + CS / 2, y + CS / 2 + 8); c.stroke(); }
+}
+// 找到的東西：格子裡的小圖示（線稿）
+c.lineWidth = 2.2; c.strokeStyle = INK;
+{ const x = GX + CS * 2 + 30, y = GY + 40; c.beginPath(); c.roundRect(x, y, 70, 26, 12); c.rect(x + 70, y + 7, 14, 12); c.stroke(); c.font = '500 16px "PingFang TC"'; c.fillText('寶特瓶', x + 40, y + 60); }
+{ const x = GX + CS * 2 + 75, y = GY + CS * 2 + 60; c.beginPath(); c.ellipse(x, y, 20, 10, 0, 0, 6.283); c.stroke(); c.font = '500 16px "PingFang TC"'; c.fillText('瓶蓋', x, y + 36); }
+{ const x = GX + 40, y = GY + CS + 70; c.beginPath(); c.moveTo(x, y); c.lineTo(x + 80, y - 16); c.stroke(); c.font = '500 16px "PingFang TC"'; c.fillText('吸管', x + 40, y + 30); }
+// 黃色探坑（往下挖的那一格）
+const PX = GX + CS * 3 + 14, PY = GY + CS * 2 + 14;
+c.fillStyle = '#ffd31a'; c.fillRect(PX, PY, CS - 28, 600); c.save(); c.beginPath(); c.rect(PX, PY, CS - 28, 600); c.clip(); c.strokeStyle = 'rgba(0,0,0,.35)'; c.lineWidth = 2; for (let k = -600; k < 600; k += 16) { c.beginPath(); c.moveTo(PX + k, PY); c.lineTo(PX + k + 300, PY + 300); c.stroke(); } c.restore();
+c.fillStyle = INK; c.fillRect(PX, PY, CS - 28, 34); c.fillStyle = '#ffd31a'; c.font = '800 22px "PingFang TC"'; c.fillText('探坑', PX + (CS - 28) / 2, PY + 25);
+// 比例尺（黑白相間）
+const BX = 950, BY = 560; c.fillStyle = INK; c.textAlign = 'left'; c.font = '500 16px "PingFang TC"';
+for (let k = 0; k < 6; k++) { c.fillStyle = k % 2 ? '#fff' : INK; c.fillRect(BX, BY + k * 40, 16, 40); c.strokeStyle = INK; c.lineWidth = 1.5; c.strokeRect(BX, BY + k * 40, 16, 40); c.fillStyle = INK; c.fillText(String(100 - k * 20), BX + 22, BY + k * 40 + 6); }
+c.fillText('cm', BX + 22, BY - 14);
+// 指北針
+{ const x = 135, y = 560; c.lineWidth = 2; c.strokeStyle = INK; c.beginPath(); c.arc(x, y, 42, 0, 6.283); c.stroke(); c.fillStyle = INK; c.beginPath(); c.moveTo(x, y - 38); c.lineTo(x + 10, y); c.lineTo(x, y - 6); c.lineTo(x - 10, y); c.closePath(); c.fill(); c.beginPath(); c.moveTo(x, y + 38); c.lineTo(x + 10, y); c.lineTo(x - 10, y); c.closePath(); c.stroke(); c.textAlign = 'center'; c.font = '700 24px "PingFang TC"'; c.fillText('N', x, y - 52); }
+// 底部：黑色剪影海床＋海草＋石頭
+c.fillStyle = INK; c.beginPath(); c.moveTo(40, H - 40); for (let x = 40; x <= W - 40; x += 6) c.lineTo(x, 900 - 14 * Math.sin(x * .02) - 8 * Math.sin(x * .07)); c.lineTo(W - 40, H - 40); c.fill();
+for (let i = 0; i < 26; i++) { const x = R.rr(60, W - 60), hh = R.rr(30, 90); c.strokeStyle = INK; c.lineWidth = 4; c.beginPath(); c.moveTo(x, 905); c.bezierCurveTo(x - 14, 905 - hh * .4, x + 14, 905 - hh * .7, x + R.rr(-10, 10), 905 - hh); c.stroke(); }
+// 海床下的白色根狀線（像底圖裡的根）
+c.strokeStyle = '#fbfaf6'; c.lineWidth = 1.6; for (let i = 0; i < 14; i++) { let x = R.rr(80, W - 80), y = 920, a = Math.PI / 2; c.beginPath(); c.moveTo(x, y); for (let s = 0; s < R.rr(20, 60); s += 6) { a += R.rr(-.4, .4); x += Math.cos(a) * 6; y += Math.sin(a) * 6; c.lineTo(x, y); } c.stroke(); }
+// 探坑穿過黑色海床
+c.fillStyle = '#ffd31a'; c.fillRect(PX, 880, CS - 28, 160); c.save(); c.beginPath(); c.rect(PX, 880, CS - 28, 160); c.clip(); c.strokeStyle = 'rgba(0,0,0,.35)'; c.lineWidth = 2; for (let k = -300; k < 300; k += 16) { c.beginPath(); c.moveTo(PX + k, 880); c.lineTo(PX + k + 200, 1080); c.stroke(); } c.restore();
+c.fillStyle = '#fbfaf6'; c.font = '600 20px "PingFang TC"'; c.textAlign = 'left'; c.fillText('海底往下挖  ① / 8', 62, 1010); c.textAlign = 'right'; c.fillText('畫風：考古測繪圖', W - 62, 1010);
+awaluz(c, { state: 'in', x: 620, y: 904, sc: .3, shadow: false, tint: 'rgba(255,230,80,.35)', side: 'right' }).then(() => document.title = 'done');
+</script></body></html>

@@ -1,0 +1,186 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- 〈CalmQuest LV01 2.0〉睡前腦袋停不下來？睡前呼吸 4-7-8｜每吐一口點亮一顆星 —— 分鏡 v2（2026-11-27）?shot=1..10
+     v2（用戶：鏡頭視角變化？極光閃過？左邊那堆白線是什麼？）：場景畫在 2400×1350 的大畫布上，每個鏡頭各自推拉（遠景／臉部特寫／過肩仰角／面罩主觀／筆尖微距／大幅拉遠）；
+       「想法線」改成想法泡泡＋8 個看得懂的小圖示（每畫一顆星飄走一個）；第 8 顆星畫完，一道青綠→紫的厚塗極光掃過天空。v1 保留在 lv01_2.v1.html
+     畫法：厚塗筆觸（借 brushfield2 的三層筆：背光暗邊→本色→向光亮邊；大小遠小近大；疏密用雜訊場）。仿畫法不仿畫面：
+       台灣老公寓屋頂（水塔、盆栽、曬衣繩）、遠處熟睡的小鎮燈火、上三分之二是夜空；不畫漩渦、柏樹、山丘。
+     故事：空的夜空 → 8 口氣畫出「章魚座」（頭 3 顆、觸手 4 顆、最後一顆在臉中央）。吸 4＝筆刷蘸金色、停 7＝筆尖停住光聚起來、吐 8＝一筆筆畫出星。
+       頭上一團「想法線」每畫一顆星散掉一條；第 5 口一朵雲飄向第 8 顆的位置（伏筆），最後一口吐氣把雲吹開。
+     2.0 骨架：①困擾鉤子 ②呼吸法說明 ③VR 面罩操控 ④任務 ⑤片尾號召 ⑥白面罩 logo。30 分鐘以上的版本不放 HUD。 -->
+<style>html,body{margin:0;background:#000;width:1920px;height:1080px;overflow:hidden}canvas,svg{display:block;position:absolute;left:0;top:0}</style>
+<script src="../品牌/角色標準/awaluz7.js"></script>
+</head><body>
+<canvas id="C" width="1920" height="1080"></canvas>
+<svg id="ov" xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080"></svg>
+<script>
+(async () => {
+const W = 1920, H = 1080, MC = document.getElementById('C').getContext('2d'), SHOT = +(new URLSearchParams(location.search).get('shot') || 1);
+const SC = 1.6, WV = document.createElement('canvas'); WV.width = 2400 * SC; WV.height = 1350 * SC; const c = WV.getContext('2d'); c.setTransform(SC, 0, 0, SC, 240 * SC, 270 * SC);
+// 每張分鏡的狀態：已畫幾顆星、正在畫第幾顆（階段）、想法線剩幾條、雲的位置、是否面罩視角、章魚狀態
+const S = {   // cam＝[世界座標中心 x, y, 放大倍數]；awBack＝過肩（前景大背影）
+  1: { cam: [960, 560, 1.0], stars: 0, icons: 8, cloud: -400, aw: 'in', cap: ['睡前腦袋停不下來？', ''] },
+  2: { cam: [660, 545, 2.3], stars: 0, icons: 8, cloud: -400, aw: 'in', cap: ['腦袋裡，塞滿了明天的事', ''] },
+  3: { cam: [960, 560, 1.0], stars: 0, icons: 8, cloud: -400, aw: 'in', card: true },
+  4: { cam: [1120, 380, 1.15], stars: 0, icons: 8, cloud: -400, aw: 'in', awBack: true, cap: ['抬頭看，夜空是空的', '我們來畫一個星座'] },
+  5: { cam: [1180, 400, 1.25], stars: 0, phase: 'in', icons: 8, cloud: -400, aw: 'in', visor: true, cap: ['吸 4，筆刷蘸滿金色', ''] },
+  6: { cam: [1180, 190, 2.6], stars: 0, phase: 'hold', icons: 8, cloud: -400, aw: 'hold', visor: true, cap: ['停 7，筆尖輕輕停住', '光，慢慢聚起來'] },
+  7: { cam: [1120, 380, 1.15], stars: 1, phase: 'out', icons: 7, fly: 0, cloud: -400, aw: 'out', awBack: true, cap: ['吐 8，畫出第一顆星', '腦袋裡的事，飄走一件'] },
+  8: { cam: [1220, 330, 1.1], stars: 5, phase: 'out', icons: 3, cloud: 1180, aw: 'out', visor: true, cap: ['一朵雲，飄過來了……', ''] },
+  9: { cam: [960, 392, .82], stars: 8, icons: 0, cloud: 1700, aw: 'rest', aurora: true, cap: ['章魚座，畫好了', '晚安'] },
+  10: { cam: [960, 470, 1.12], stars: 8, icons: 0, cloud: 1700, aw: 'rest', aurora: true, end: true },
+}[SHOT];
+let sd = 7; const R = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+const LIGHT = [1280, 220];
+const nz = (x, y) => .5 + .25 * Math.sin(x * .011 + y * .007) + .15 * Math.sin(x * .027 - y * .019 + 2) + .1 * Math.sin(x * .061 + y * .043);
+const hsl = (h, s, l, a = 1) => `hsla(${h},${s}%,${Math.max(0, Math.min(100, l))}%,${a})`;
+function brush(x, y, col, L, w, ang, bend = .3, ctx = c) {
+  const [h, s, l] = col, dx = Math.cos(ang) * L / 2, dy = Math.sin(ang) * L / 2, b = (R() - .4) * L * bend;
+  const lx = LIGHT[0] - x, ly = LIGHT[1] - y, ln = Math.hypot(lx, ly) || 1, ox = lx / ln * w * .28, oy = ly / ln * w * .28;
+  const path = (sx, sy) => { ctx.beginPath(); ctx.moveTo(x - dx + sx, y - dy + sy); ctx.quadraticCurveTo(x - Math.sin(ang) * b + sx, y + Math.cos(ang) * b + sy, x + dx + sx, y + dy + sy) };
+  ctx.lineCap = 'round';
+  ctx.strokeStyle = hsl(h, s, l - 12, .7); ctx.lineWidth = w * .9; path(-ox, -oy); ctx.stroke();
+  ctx.strokeStyle = hsl(h, s, l, .95); ctx.lineWidth = w; path(0, 0); ctx.stroke();
+  ctx.strokeStyle = hsl(h - 4, s - 5, l + 11, .75); ctx.lineWidth = w * .3; path(ox * 1.3, oy * 1.3); ctx.stroke();
+}
+const jit = ([h, s, l], dh = 6, dl = 8) => [h + (R() - .5) * dh, s + (R() - .5) * 10, l + (R() - .5) * dl];
+function region(n, pick, col, size, ang, dens = 1, bend, lenK = 2.6) {
+  for (let i = 0; i < n; i++) { const p = pick(); if (!p) continue; const [x, y] = p;
+    if (R() > Math.min(1, dens * (.35 + nz(x, y) * .9))) continue;
+    const sz = size(x, y) * (.5 + nz(x * 1.7, y * 1.3) * .9) * (.6 + R() * .8) * (R() < .05 ? 1.8 : 1);
+    brush(x, y, jit(col(x, y)), sz * lenK, sz, ang(x, y), bend); }
+}
+const HOR = 760;
+// ── 夜空：深藍 → 靛紫 → 地平線一層暖霧（藍→紫→粉→橘 往上繞，避開綠）；筆觸橫向、上小下大 ──
+const g0 = c.createLinearGradient(0, -270, 0, HOR); g0.addColorStop(0, '#0c1430'); g0.addColorStop(.75, '#232650'); g0.addColorStop(1, '#4a3e66'); c.fillStyle = g0; c.fillRect(-240, -270, 2400, HOR + 270);
+region(26000, () => [-240 + R() * 2400, -270 + R() * (HOR + 270)], (x, y) => { const t = Math.min(1, Math.max(0, (y - 80 + (nz(x, y) - .5) * 140) / (HOR - 80))); return [224 + t * 46 + (t > .85 ? (t - .85) * 200 : 0), 30 + t * 10, 14 + t * 18] },
+  (x, y) => 3 + y * .006, (x, y) => (R() - .5) * .25 + .1 * Math.sin(x * .003 + y * .008), 1.4, .35, 4.6);
+// 原本就有的幾顆極暗小星（點亮的星才是主角）
+for (let i = 0; i < 130; i++) { const x = -240 + R() * 2400, y = -270 + R() * (HOR + 150); c.fillStyle = hsl(50, 40, 70, .25 + R() * .25); c.beginPath(); c.arc(x, y, 1 + R() * 1.4, 0, 7); c.fill(); }
+// ── 遠處熟睡的小鎮：低矮屋頂剪影＋稀疏暖窗 ──
+const town = x => HOR - 40 - 30 * nz(x * .5, 3) - (Math.floor(x / 70) % 3) * 12;
+c.fillStyle = '#2a2540'; c.beginPath(); c.moveTo(-240, HOR + 60); for (let x = -240; x <= 2160; x += 35) c.lineTo(x, town(x)); c.lineTo(2160, HOR + 60); c.fill();
+region(3500, () => { const x = -240 + R() * 2400, y = town(x) + R() * 90; return [x, y] }, () => [250, 24, 22], () => 4, () => (R() - .5) * .2, 1.2, .1, 2);
+for (let i = 0; i < 90; i++) { const x = -240 + R() * 2400, y = town(x) + 12 + R() * 60; if (R() < .55) brush(x, y, jit([40, 85, 62]), 7, 5, 0, .05); }
+// ── 屋頂：水泥地＋矮牆、水塔、盆栽、曬衣繩（近景大筆）──
+const ROOF = 820;
+c.fillStyle = '#4a4458'; c.fillRect(-240, ROOF, 2400, H - ROOF);
+region(6500, () => [-240 + R() * 2400, ROOF + R() * (H - ROOF)], (x, y) => [255, 12, 30 + (y - ROOF) * .02], (x, y) => 6 + (y - ROOF) * .05, () => (R() - .5) * .15, 1.3, .15, 3);
+c.fillStyle = '#5a5268'; c.fillRect(-240, ROOF - 46, 2400, 50);
+region(2000, () => [-240 + R() * 2400, ROOF - 44 + R() * 46], () => [258, 14, 38], () => 6, () => (R() - .5) * .1, 1.4, .1, 3.2);
+// 水塔（右）
+c.fillStyle = '#6a6a7a'; c.fillRect(1560, 520, 230, 260); c.fillStyle = '#3a3a48'; c.fillRect(1590, 780, 16, 50); c.fillRect(1744, 780, 16, 50);
+region(1400, () => [1560 + R() * 230, 520 + R() * 260], (x, y) => [230, 10, 44 - (x - 1560) * .04], () => 7, () => Math.PI / 2 + (R() - .5) * .15, 1.5, .1, 3);
+region(260, () => [1560 + R() * 230, 505 + R() * 22], () => [228, 12, 52], () => 6, () => (R() - .5) * .2, 1.4, .1, 3);
+// 盆栽（左下、右前）
+[[140, ROOF + 40, 1.2], [300, ROOF + 70, .9], [1460, ROOF + 60, 1.1]].forEach(([px, py, k]) => { c.fillStyle = '#7a4a3a'; c.beginPath(); c.moveTo(px - 50 * k, py); c.lineTo(px + 50 * k, py); c.lineTo(px + 38 * k, py + 70 * k); c.lineTo(px - 38 * k, py + 70 * k); c.fill();
+  region(700, () => { const a = R() * 6.283, r = R() * 90 * k; return [px + Math.cos(a) * r, py - 40 * k + Math.sin(a) * r * .8] }, () => [140, 36, 26], () => 8 * k, () => R() * 6.283, 1.6, .4, 2.6); });
+// 曬衣繩＋一條毛巾（左上）
+c.strokeStyle = 'rgba(30,26,40,.9)'; c.lineWidth = 3; c.beginPath(); c.moveTo(60, 560); c.quadraticCurveTo(330, 610, 600, 570); c.stroke();
+region(400, () => [300 + R() * 90, 590 + R() * 110], () => [196, 40, 52], () => 8, () => Math.PI / 2 + (R() - .5) * .2, 1.6, .1, 2.4);
+// 坐墊（章魚坐的地方）
+region(600, () => { const a = R() * 6.283, r = Math.sqrt(R()); return [640 + Math.cos(a) * r * 150, ROOF + 80 + Math.sin(a) * r * 34] }, (x, y) => [((x / 40 | 0) + (y / 20 | 0)) % 2 ? 350 : 210, 40, 50], () => 9, () => (R() - .5) * .3, 1.6, .2, 2.4);
+// 極光（第 8 顆星畫完的獎勵）：三條飄帶，直筆，下青綠上紫，半透明
+if (S.aurora) { c.save(); c.globalAlpha = .16; for (let r2 = 0; r2 < 3; r2++) { const base = x => -170 + r2 * 70 + 70 * Math.sin(x * .0035 + r2 * 1.9) + 30 * Math.sin(x * .011 + r2), Hh = 190 - r2 * 30;
+    region(2600, () => { const x = -240 + R() * 2400, t = R() ** 1.6; return [x, base(x) + t * Hh] }, (x, y) => { const t = (y - base(x)) / Hh; return [285 - t * 120, 55, 50 + t * 12] }, () => 5, () => Math.PI / 2 + (R() - .5) * .12, 1.6, .2, 5); }
+  c.restore(); }
+// ── 章魚星座：8 顆星的位置與連線 ──
+const ST = [[1180, 150], [1060, 250], [1300, 250], [980, 430], [1110, 480], [1250, 480], [1380, 430], [1180, 320]];
+const LINES = [[0, 1], [0, 2], [1, 3], [1, 4], [2, 5], [2, 6], [7, 1], [7, 2]];
+const lit = i => i < S.stars;
+// 星座連線（兩顆都亮了才畫；厚塗金色短筆串起來）
+LINES.forEach(([a, b]) => { if (!lit(a) || !lit(b)) return; const [x1, y1] = ST[a], [x2, y2] = ST[b], n = Math.hypot(x2 - x1, y2 - y1) / 14;
+  for (let k = 0; k < n; k++) { const u = k / n, bow = Math.sin(u * Math.PI) * 18 * (a === 1 || a === 2 ? -1 : 1); const x = x1 + (x2 - x1) * u + (y2 - y1) / Math.hypot(x2 - x1, y2 - y1) * bow, y = y1 + (y2 - y1) * u - (x2 - x1) / Math.hypot(x2 - x1, y2 - y1) * bow;
+    brush(x, y, jit([44, 80, 70], 4, 6), 14, 4, Math.atan2(y2 - y1, x2 - x1), .05); } });
+// 星：中心厚塗一團＋放射星芒
+function star(x, y, k = 1) { const gl = c.createRadialGradient(x, y, 0, x, y, 60 * k); gl.addColorStop(0, 'rgba(255,236,170,.55)'); gl.addColorStop(1, 'rgba(255,236,170,0)'); c.fillStyle = gl; c.beginPath(); c.arc(x, y, 60 * k, 0, 7); c.fill();
+  for (let i = 0; i < 26; i++) { const a = R() * 6.283, r = R() * 10 * k; brush(x + Math.cos(a) * r, y + Math.sin(a) * r, jit([48, 90, 84], 6, 8), 12 * k, 8 * k, a, .1); }
+  for (let i = 0; i < 8; i++) { const a = i / 8 * 6.283 + R() * .1, L = (i % 2 ? 14 : 26) * k; brush(x + Math.cos(a) * (14 + L / 2) * k, y + Math.sin(a) * (14 + L / 2) * k, jit([46, 85, 78], 4, 6), L, 5 * k, a, .05); } }
+if (S.stars >= 8) { c.save(); c.strokeStyle = 'rgba(255,226,150,.85)'; c.lineWidth = 6; c.lineCap = 'round'; c.setLineDash([2, 11]);
+  c.beginPath(); c.moveTo(ST[1][0], ST[1][1] + 20); c.bezierCurveTo(ST[1][0] - 60, ST[0][1] - 70, ST[2][0] + 60, ST[0][1] - 70, ST[2][0], ST[2][1] + 20); c.stroke();
+  c.setLineDash([]); c.strokeStyle = 'rgba(255,240,200,.5)'; c.lineWidth = 16; c.beginPath(); c.moveTo(ST[1][0] - 10, ST[7][1]); c.quadraticCurveTo(ST[7][0], ST[7][1] + 26, ST[2][0] + 10, ST[7][1]); c.stroke(); c.setLineDash([2, 11]); c.strokeStyle = 'rgba(255,226,150,.85)'; c.lineWidth = 6;
+  [[3, -1], [4, -1], [5, 1], [6, 1]].forEach(([i, s2]) => { const [x, y] = ST[i]; c.beginPath(); c.moveTo(x, y); c.bezierCurveTo(x + s2 * 10, y + 70, x - s2 * 70, y + 90, x - s2 * 60, y + 45); c.bezierCurveTo(x - s2 * 55, y + 20, x - s2 * 30, y + 25, x - s2 * 34, y + 45); c.stroke(); });
+  c.restore(); }
+ST.forEach(([x, y], i) => { if (lit(i)) star(x, y, i === 7 ? 1.25 : 1); });
+// 雲（伏筆）：灰紫厚塗一團
+if (S.cloud > -300) { const cx = S.cloud, cy = ST[7][1] + 10, cw = 230;
+  const inside = (x, y) => [[0, 0, 1], [-cw * .4, cw * .08, .7], [cw * .42, cw * .06, .7]].some(([bx, by, k]) => ((x - cx - bx) / (cw * .5 * k)) ** 2 + ((y - cy - by) / (cw * .2 * k)) ** 2 < 1);
+  region(1500, () => { const x = cx + (R() - .5) * cw * 1.8, y = cy + (R() - .5) * cw * .6; return inside(x, y) ? [x, y] : null }, (x, y) => [262, 18, 40 + (cy - y) * .06], () => 6, () => (R() - .5) * .3, 1.6, .4, 3.2); }
+// 章魚（原樣 2D，坐在坐墊上抬頭）
+if (!S.awBack && !S.visor) { const svg = window.awaluz7({ state: S.aw, pose: S.aw === 'rest' ? 'sit' : 'sit', f: 2, fill: S.aw === 'in' ? .8 : S.aw === 'hold' ? 1 : .3, lively: .5 });
+  const img = new Image(); img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-350 -330 700 760" width="700" height="760">${svg}</svg>`); await img.decode();
+  c.drawImage(img, 640 - 150, ROOF + 92 - 326, 300, 326); }
+// 鏡頭：從大畫布裁切推拉
+{ const [cx, cy, z] = S.cam, vw = W / z, vh = H / z; MC.drawImage(WV, (cx - vw / 2 + 240) * SC, (cy - vh / 2 + 270) * SC, vw * SC, vh * SC, 0, 0, W, H); }
+// 過肩：前景大背影
+if (S.awBack) { const svg = window.awaluz7({ view: 'back', state: S.aw, pose: 'sit', f: 2, fill: S.aw === 'in' ? .8 : .3, lively: .5 });
+  const img = new Image(); img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-350 -330 700 760" width="700" height="760">${svg}</svg>`); await img.decode();
+  MC.drawImage(img, 70, 600, 460, 500); }
+sd = 99;
+// ── 疊層：面罩視角、HUD、筆刷、字幕、說明卡、片尾 ──
+const SANS = 'PingFang TC, sans-serif', HUDC = '#8cf0ff', HUDB = 'rgba(8,30,70,.55)';
+const t2 = (x, y, s, size, col = '#fff', a = 'middle', wt = 800, extra = '') => `<text x="${x}" y="${y}" font-family="${SANS}" font-size="${size}" font-weight="${wt}" fill="${col}" text-anchor="${a}" ${extra}>${s}</text>`;
+let o = '';
+const VO = 'M70,210 C70,74 220,40 960,40 C1700,40 1850,74 1850,210 L1850,860 C1850,1000 1770,1044 1560,1044 C1320,1044 1200,1010 1110,968 C1040,936 880,936 810,968 C720,1010 600,1044 360,1044 C150,1044 70,1000 70,860 Z';
+const target = S.phase ? ST[Math.min(7, S.stars)] : null;
+const CAMT = `translate(960,540) scale(${S.cam[2]}) translate(${-S.cam[0]},${-S.cam[1]})`;
+// 想法泡泡（世界座標，掛在章魚頭上）：8 個小圖示，每畫一顆星飄走一個
+const ICONS = [
+  (x, y) => `<circle cx="${x}" cy="${y}" r="17" fill="#fff" stroke="#3b2466" stroke-width="3.5"/><path d="M${x},${y - 10} V${y} H${x + 8}" stroke="#3b2466" stroke-width="3.5" fill="none" stroke-linecap="round"/>`,   // 時鐘
+  (x, y) => `<rect x="${x - 19}" y="${y - 13}" width="38" height="26" rx="3" fill="#fff" stroke="#3b2466" stroke-width="3.5"/><path d="M${x - 19},${y - 13} L${x},${y + 2} L${x + 19},${y - 13}" stroke="#3b2466" stroke-width="3.5" fill="none"/>`,   // 信封
+  (x, y) => `<rect x="${x - 12}" y="${y - 19}" width="24" height="38" rx="5" fill="#fff" stroke="#3b2466" stroke-width="3.5"/><circle cx="${x}" cy="${y + 12}" r="2.5" fill="#3b2466"/><circle cx="${x + 9}" cy="${y - 16}" r="6" fill="#e8402f"/>`,   // 手機＋紅點
+  (x, y) => `<rect x="${x - 15}" y="${y - 19}" width="30" height="38" rx="3" fill="#fff" stroke="#3b2466" stroke-width="3.5"/>${[-8, 0, 8].map(d => `<path d="M${x - 9},${y + d} h4 M${x - 1},${y + d} h11" stroke="#3b2466" stroke-width="3" stroke-linecap="round"/>`).join('')}`,   // 待辦清單
+  (x, y) => `<text x="${x}" y="${y + 15}" font-size="44" font-weight="900" fill="#7a4ab0" text-anchor="middle" font-family="sans-serif">?</text>`,   // 問號
+  (x, y) => `<path d="M${x - 14},${y - 12} h26 v16 a13,13 0 0 1 -26,0 Z" fill="#fff" stroke="#3b2466" stroke-width="3.5"/><path d="M${x + 12},${y - 6} a7,7 0 0 1 0,12" stroke="#3b2466" stroke-width="3.5" fill="none"/><path d="M${x - 6},${y - 22} q4,-6 0,-10 M${x + 2},${y - 22} q4,-6 0,-10" stroke="#9a9286" stroke-width="2.5" fill="none"/>`,   // 咖啡
+  (x, y) => `<circle cx="${x}" cy="${y}" r="16" fill="#ffd77a" stroke="#3b2466" stroke-width="3.5"/><text x="${x}" y="${y + 7}" font-size="20" font-weight="900" fill="#3b2466" text-anchor="middle" font-family="sans-serif">$</text>`,   // 錢
+  (x, y) => `<path d="M${x - 20},${y - 14} h40 v22 h-24 l-10,9 v-9 h-6 Z" fill="#fff" stroke="#3b2466" stroke-width="3.5" stroke-linejoin="round"/><path d="M${x - 11},${y - 3} h22" stroke="#3b2466" stroke-width="3" stroke-linecap="round"/>`];   // 對話框
+const BX = 690, BY = 420;
+let bub = '';
+if (!S.visor && (S.icons > 0 || S.fly !== undefined)) {
+  bub += `<g opacity=".96"><circle cx="${BX - 80}" cy="${BY + 150}" r="9" fill="#fff8ec" stroke="#3b2466" stroke-width="3"/><circle cx="${BX - 60}" cy="${BY + 118}" r="15" fill="#fff8ec" stroke="#3b2466" stroke-width="3"/>
+    <path d="M${BX - 150},${BY + 20} q-40,-70 30,-90 q30,-50 100,-30 q60,-40 110,10 q70,0 60,70 q30,60 -40,80 q-30,40 -100,20 q-70,30 -110,-10 q-60,0 -50,-50 Z" fill="#fff8ec" stroke="#3b2466" stroke-width="4"/></g>`;
+  const pos = [[-110, -30], [-40, -50], [30, -45], [100, -25], [-95, 40], [-25, 30], [45, 35], [110, 40]];
+  for (let i = 8 - S.icons; i < 8; i++) bub += ICONS[i](BX + pos[i][0] * .9, BY + pos[i][1] * .9);
+  if (S.fly !== undefined) { const i = S.fly; bub += `<g opacity=".45" transform="translate(${BX + 40},${BY - 150}) rotate(-12) scale(1.1)">${ICONS[i](0, 0)}</g><path d="M${BX + 10},${BY - 80} q20,-30 10,-60" stroke="#fff8ec" stroke-width="3" stroke-dasharray="4 6" fill="none" opacity=".7"/>`; }
+}
+o += `<g transform="${CAMT}">${bub}</g>`;
+if (S.visor) {
+  // 筆刷（從畫面下方伸向要畫的那顆星）
+  o += `<g transform="${CAMT}">`;
+  if (target) { const [tx, ty] = target, bx = tx - 260, by = ty + 520, ang = Math.atan2(ty - by, tx - bx) * 180 / Math.PI, paint = S.phase === 'in' ? .55 : 1;
+    o += `<g transform="translate(${bx},${by}) rotate(${ang})"><rect x="-40" y="-14" width="420" height="28" rx="12" fill="#8a5a32" stroke="#2b2030" stroke-width="5"/><rect x="380" y="-18" width="70" height="36" rx="6" fill="#c9ccd6" stroke="#2b2030" stroke-width="5"/>
+      <path d="M450,-16 Q520,-12 560,0 Q520,12 450,16 Z" fill="#3b2e2a" stroke="#2b2030" stroke-width="4"/><path d="M${560 - 70 * paint},-9 Q560,-4 566,0 Q560,4 ${560 - 70 * paint},9 Z" fill="#ffd77a"/></g>`;
+    if (S.phase === 'hold') o += `<circle cx="${tx}" cy="${ty}" r="46" fill="none" stroke="#ffe9a0" stroke-width="3" stroke-dasharray="5 7" opacity=".9"/><circle cx="${tx}" cy="${ty}" r="16" fill="#fff6d0" opacity=".8"/>`;
+  }
+  // 還沒畫的星：虛線小圈（星座輪廓提示）
+  ST.forEach(([x, y], i) => { if (!lit(i) && !(target && target[0] === x && target[1] === y && S.phase === 'hold')) o += `<circle cx="${x}" cy="${y}" r="10" fill="none" stroke="rgba(255,240,200,.45)" stroke-width="2" stroke-dasharray="3 5"/>`; });
+  o += '</g>';
+  o += `<defs><pattern id="knit" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#b9b2d6"/><path d="M0,7 L7,0 M7,14 L14,7" stroke="#d6d1ea" stroke-width="3"/></pattern><clipPath id="op"><path d="${VO}"/></clipPath></defs>
+    <g clip-path="url(#op)"><path d="M260,0 L560,0 L200,1080 L-100,1080 Z" fill="#c9cbd6" opacity=".07"/><path d="M640,0 L720,0 L360,1080 L280,1080 Z" fill="#c9cbd6" opacity=".05"/></g>
+    <path d="M-200,-200 H2120 V1280 H-200 Z ${VO}" fill="url(#knit)" fill-rule="evenodd"/><path d="${VO}" fill="none" stroke="#fff" stroke-width="26"/><path d="${VO}" fill="none" stroke="#3b2466" stroke-width="4"/>`;
+  // HUD：左上模式、右上星座進度、下方吸／停／吐面板
+  o += `<g><rect x="200" y="86" width="430" height="50" rx="25" fill="${HUDB}" stroke="${HUDC}" stroke-opacity=".6" stroke-width="2"/><circle cx="228" cy="111" r="8" fill="${S.phase === 'in' ? '#7dd3ff' : S.phase === 'hold' ? '#c9a0ff' : '#ffb86b'}"/>${t2(248, 120, 'AWALUZ7 · STAR PAINT', 20, 'rgba(255,255,255,.85)', 'start', 800, 'letter-spacing="2"')}</g>`;
+  o += `<g><rect x="1390" y="80" width="340" height="110" rx="24" fill="${HUDB}" stroke="${HUDC}" stroke-opacity=".6" stroke-width="2"/>${t2(1414, 116, '章魚座', 22, 'rgba(255,255,255,.85)', 'start')}${t2(1706, 118, `${S.stars}/8`, 28, '#ffd77a', 'end', 900)}`;
+  ST.forEach(([x, y], i) => { const mx = 1430 + (x - 980) * .55, my = 150 + (y - 150) * .1; o += `<circle cx="${mx}" cy="${my}" r="6" fill="${lit(i) ? '#ffd77a' : 'rgba(255,255,255,.15)'}"/>`; }); o += '</g>';
+  const P = S.phase, y0 = 800; o += `<g><rect x="610" y="${y0}" width="700" height="120" rx="40" fill="${HUDB}" stroke="${HUDC}" stroke-opacity=".7" stroke-width="3"/>`;
+  [['in', 720, '吸 4', '#7dd3ff'], ['hold', 960, '停 7', '#c9a0ff'], ['out', 1200, '吐 8', '#ffb86b']].forEach(([k, x, l, col]) => { const on = P === k; o += `<rect x="${x - 90}" y="${y0 + 24}" width="180" height="72" rx="36" fill="${on ? col : 'rgba(255,255,255,.06)'}" stroke="${col}" stroke-width="3"/>${t2(x, y0 + 72, l, 32, on ? '#1c2540' : col, 'middle', 900)}`; });
+  o += '</g>';
+}
+// 字幕
+if (S.cap) { const [a, b] = S.cap; o += `<g><rect x="${960 - 400}" y="${S.visor ? 690 : 930}" width="800" height="${b ? 96 : 66}" rx="26" fill="rgba(255,250,240,.9)"/>${t2(960, (S.visor ? 690 : 930) + 44, a, 34, '#2b2150', 'middle', 900)}${b ? t2(960, (S.visor ? 690 : 930) + 82, b, 24, '#b8312a', 'middle', 800) : ''}</g>`; }
+// 呼吸法說明卡（片頭說明）
+if (S.card) o += `<rect width="1920" height="1080" fill="rgba(10,12,30,.45)"/><g><rect x="510" y="190" width="900" height="620" rx="40" fill="rgba(255,250,240,.95)"/>
+  ${t2(960, 280, '睡前呼吸 4-7-8', 56, '#2b2150', 'middle', 900)}
+  ${[['吸 4', '用鼻子慢慢吸，數到 4', '#2f7fc0'], ['停 7', '輕輕停住，不用力憋；停不到 7 就停短一點', '#7a4ab0'], ['吐 8', '嘴巴慢慢吐，像吹涼一碗湯', '#d0662a']].map(([k, d, col], i) => `<rect x="580" y="${340 + i * 110}" width="150" height="80" rx="40" fill="${col}"/>${t2(655, 393 + i * 110, k, 34, '#fff', 'middle', 900)}${t2(760, 393 + i * 110, d, 30, '#2b2150', 'start', 700)}`).join('')}
+  ${t2(960, 720, '照自己舒服的速度，不舒服就恢復平常呼吸', 26, '#5a4e44', 'middle', 600)}${t2(960, 770, 'You are safe. Play at your own pace.', 28, '#b8312a', 'middle', 800)}</g>`;
+// 片尾：號召＋下集＋白面罩 logo
+if (S.end) o += `<rect width="1920" height="1080" fill="rgba(10,12,30,.5)"/><g>
+  ${t2(960, 220, '今晚吐了幾口氣？', 64, '#fff6d0', 'middle', 900)}${t2(960, 290, '留言你的城市，跟大家說一聲晚安', 34, '#fff', 'middle', 700)}
+  ${t2(960, 380, '下次不用看片，自己數 4、7、8', 34, '#ffd77a', 'middle', 800)}
+  <rect x="660" y="440" width="600" height="80" rx="40" fill="rgba(8,30,70,.6)" stroke="#8cf0ff" stroke-opacity=".6" stroke-width="2"/>${t2(960, 492, '下一集：LV02 2.0　剪紙深海', 30, '#8cf0ff', 'middle', 800)}
+  <image href="../品牌/logo-simple-color-whitevisor.svg" x="770" y="580" width="180" height="180"/>${t2(980, 670, 'FeelFul', 64, '#fff', 'start', 900)}${t2(984, 715, 'A Little Game. A Better Moment.', 22, '#d6d1ea', 'start', 700, 'letter-spacing="1"')}</g>`;
+o += `<rect x="24" y="1020" width="220" height="44" rx="10" fill="rgba(20,18,40,.75)"/>${t2(134, 1050, `分鏡 ${SHOT}/10`, 22, '#f6dfa8', 'middle', 700)}`;
+document.getElementById('ov').innerHTML = o;
+window.ready = true;
+})();
+</script></body></html>

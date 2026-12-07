@@ -1,0 +1,9 @@
+{"id": "ep01", "title": "小鴨修復任務：毒花危機", "branch": "光球修復", "scene": "奇幻花園", "length": 240, "breath": [4, 2, 6],
+ "mechanic": "光球", "quest": "修復隊友", "quest_ui": "RESTORE 小鴨", "mistake": "偷吃隱藏道具（紫花）", "status": "POISONED",
+ "energy_source": "能量節點", "tool": "修復光球", "skill": "HEALING BURST", "twist": "能量卡在 35% → 遠處第二組花",
+ "revive": "螺旋眼停下、站起、甩頭", "cooldown_place": "存檔點旁的夕陽花園", "egg": "又想吃花 → 盆轉 180°「不可食用」→ 改吃補給品",
+ "done_ui": "REPAIR COMPLETE", "achievement": "TEAM RESCUE",
+ "l1_find": "喔！隱藏道具！", "l1_try": "吃一口，看看有什麼 Buff！", "l1_react": "欸？我沒按旋轉鍵啊！",
+ "twist_line": "只有 35%？不夠！", "l2_joke": "拜託快點！我的待機畫面快要跳出來了！", "l3_problem": "距離太近！光球不穩……調整角度！",
+ "l3_progress": "喔！畫面不轉了！再來一點！", "revive_line": "控制系統恢復！我又能走路了！", "lesson_line": "下次遇到隱藏道具……我先看說明書！",
+ "egg_1": "等等……這朵應該沒有毒吧？", "egg_2": "玩家，這個操作不在任務清單裡！", "egg_3": "那我改吃補給品！"}

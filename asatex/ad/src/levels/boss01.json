@@ -1,0 +1,697 @@
+{
+ "id": "boss01",
+ "series": {
+  "zh": "身體裡的魔王",
+  "en": "Bosses Inside You",
+  "es": "Jefes dentro de ti"
+ },
+ "ep": 1,
+ "name": {
+  "zh": "心跳魔王",
+  "en": "The Heartbeat Boss",
+  "es": "El Jefe Latido"
+ },
+ "tech": "46",
+ "voices": {
+  "zh": {
+   "sys": "a71c7dc48a9f4dc3b69df54f63769d63",
+   "awa": "e855dc04a51f48549b484e41c4d4d4cc"
+  },
+  "en": {
+   "sys": "say:Daniel",
+   "awa": "a325095a7cc049cebf39b1de9464fc73"
+  }
+ },
+ "versions": {
+  "short": {
+   "w": 1080,
+   "h": 1920,
+   "intro": 13,
+   "end": 7,
+   "steps": [
+    [
+     "in",
+     4
+    ],
+    [
+     "out",
+     6
+    ]
+   ],
+   "rounds": 4,
+   "bpm_intro": [
+    [
+     0,
+     120
+    ],
+    [
+     6.4,
+     120
+    ],
+    [
+     7.2,
+     130
+    ],
+    [
+     10.4,
+     130
+    ],
+    [
+     12.4,
+     120
+    ]
+   ],
+   "bpm_plan": [
+    [
+     0,
+     120
+    ],
+    [
+     1,
+     105
+    ],
+    [
+     2,
+     90
+    ],
+    [
+     3,
+     76
+    ],
+    [
+     4,
+     64
+    ]
+   ],
+   "bpm_end": 60,
+   "transform": "end"
+  },
+  "long": {
+   "w": 1920,
+   "h": 1080,
+   "intro": 45,
+   "end": 30,
+   "steps": [
+    [
+     "in",
+     4
+    ],
+    [
+     "out",
+     6
+    ]
+   ],
+   "rounds": 52,
+   "bpm_intro": [
+    [
+     0,
+     140
+    ]
+   ],
+   "bpm_plan": [
+    [
+     0,
+     140
+    ],
+    [
+     18,
+     100
+    ],
+    [
+     36,
+     75
+    ],
+    [
+     52,
+     60
+    ]
+   ],
+   "bpm_end": 60,
+   "transform": 36,
+   "phases": [
+    [
+     0,
+     "fight"
+    ],
+    [
+     18,
+     "thoughts"
+    ],
+    [
+     36,
+     "heart"
+    ]
+   ]
+  }
+ },
+ "banners": [
+  {
+   "v": "short",
+   "at": 1.6,
+   "until": 4.4,
+   "c": "#ff3355",
+   "zh": "⚠ 心跳魔王出現",
+   "en": "⚠ HEARTBEAT BOSS"
+  },
+  {
+   "v": "short",
+   "at": 6.6,
+   "until": 10.4,
+   "c": "#ff3355",
+   "zh": "⚠ 錯誤示範：吸太猛",
+   "en": "⚠ WRONG MOVE: TOO FAST"
+  },
+  {
+   "v": "short",
+   "at": 10.6,
+   "until": 13.0,
+   "c": "#6a3fd8",
+   "zh": "💡 武器不在吸氣裡",
+   "en": "💡 THE WEAPON ISN'T THE INHALE"
+  },
+  {
+   "v": "long",
+   "at": 1.0,
+   "until": 6.0,
+   "c": "#ff3355",
+   "zh": "⚠ 心跳魔王 第二次出現",
+   "en": "⚠ THE HEARTBEAT BOSS IS BACK"
+  },
+  {
+   "v": "long",
+   "at": 22.0,
+   "until": 30.0,
+   "c": "#ff3355",
+   "zh": "第一階段：打下心跳",
+   "en": "STAGE 1: BRING IT DOWN"
+  },
+  {
+   "v": "long",
+   "cue": "in:18",
+   "len": 7,
+   "c": "#8a4fd8",
+   "zh": "第二階段：胡思亂想",
+   "en": "STAGE 2: RACING THOUGHTS"
+  },
+  {
+   "v": "long",
+   "cue": "in:36",
+   "len": 7,
+   "c": "#4f6bd8",
+   "zh": "第三階段：小心臟",
+   "en": "STAGE 3: THE LITTLE HEART"
+  }
+ ],
+ "labels": {
+  "in": {
+   "zh": "INHALE · 集氣",
+   "en": "INHALE · CHARGE"
+  },
+  "out": {
+   "zh": "EXHALE · 慢慢放光束",
+   "en": "EXHALE · SLOW BEAM"
+  },
+  "out_thoughts": {
+   "zh": "EXHALE · 把想法吹走",
+   "en": "EXHALE · BLOW IT AWAY"
+  },
+  "in_heart": {
+   "zh": "INHALE",
+   "en": "INHALE"
+  },
+  "out_heart": {
+   "zh": "EXHALE",
+   "en": "EXHALE"
+  }
+ },
+ "lines": [
+  {
+   "v": "short",
+   "id": "s01",
+   "who": "sys",
+   "at": 1.6,
+   "zh": "警告！心跳魔王，120！",
+   "zh_say": "警告！心跳魔王，一百二！",
+   "en": "Warning! Heartbeat Boss! 120!",
+   "en_say": "Warning! Heartbeat Boss! One twenty!",
+   "es": "¡Alerta! Jefe Latido. 120 pulsaciones."
+  },
+  {
+   "v": "short",
+   "id": "s02",
+   "who": "awa",
+   "at": 4.5,
+   "zh": "交給我，深呼吸！",
+   "en": "My turn! Deep breath!",
+   "es": "¡Déjamelo a mí! ¡Respiro hondo!"
+  },
+  {
+   "v": "short",
+   "id": "s03",
+   "who": "sys",
+   "at": 6.6,
+   "zh": "錯誤示範：吸太猛！",
+   "en": "Wrong move! Too fast!",
+   "es": "Error: demasiado rápido. 130."
+  },
+  {
+   "v": "short",
+   "id": "s04",
+   "who": "awa",
+   "at": 8.55,
+   "zh": "咦？越吸越喘……",
+   "en": "Huh? It's worse!",
+   "es": "¿Eh? ¡Es peor!"
+  },
+  {
+   "v": "short",
+   "id": "s05",
+   "who": "sys",
+   "at": 10.6,
+   "zh": "武器不在吸氣裡，猜到了嗎？",
+   "en": "The weapon isn't the inhale. Guess?",
+   "es": "El arma no está en inhalar. ¿Adivinas?"
+  },
+  {
+   "v": "short",
+   "id": "r1i",
+   "who": "sys",
+   "cue": "in:0",
+   "zh": "吸氣 4 秒，集氣。",
+   "zh_say": "吸氣四秒，集氣。",
+   "en": "Breathe in four. Charge up.",
+   "es": "Inhala cuatro. Carga."
+  },
+  {
+   "v": "short",
+   "id": "r1o",
+   "who": "sys",
+   "cue": "out:0",
+   "zh": "吐氣 6 秒，慢慢放光束。",
+   "zh_say": "吐氣六秒，慢慢放光束。",
+   "en": "Breathe out six. Slow beam.",
+   "es": "Exhala seis. Rayo lento."
+  },
+  {
+   "v": "short",
+   "id": "r2i",
+   "who": "awa",
+   "cue": "in:1",
+   "zh": "吸的時候，心跳快了一點？",
+   "en": "My heart sped up when I breathed in?",
+   "es": "¿Al inhalar se me aceleró el corazón?"
+  },
+  {
+   "v": "short",
+   "id": "r2o",
+   "who": "sys",
+   "cue": "out:1",
+   "zh": "對。吸氣心跳快一點，吐氣慢一點。所以，吐要比吸長。",
+   "en": "Right. Breathing in speeds it up, breathing out slows it. So breathe out longer.",
+   "es": "Sí. Inhalar lo acelera, exhalar lo frena. Así que exhala más largo."
+  },
+  {
+   "v": "short",
+   "id": "r3o",
+   "who": "awa",
+   "cue": "out:2",
+   "zh": "再慢一點……",
+   "en": "Even slower…",
+   "es": "Más lento…"
+  },
+  {
+   "v": "short",
+   "id": "r4i",
+   "who": "sys",
+   "cue": "in:3",
+   "zh": "最後一擊。",
+   "en": "Final round.",
+   "es": "Último golpe."
+  },
+  {
+   "v": "short",
+   "id": "r4o",
+   "who": "sys",
+   "cue": "out:3",
+   "zh": "全部吐完。",
+   "en": "All the way out.",
+   "es": "Suéltalo todo."
+  },
+  {
+   "v": "short",
+   "id": "e1",
+   "who": "awa",
+   "at": 54.4,
+   "zh": "原來你只是太害怕。",
+   "en": "You were just scared.",
+   "es": "Solo tenías miedo."
+  },
+  {
+   "v": "short",
+   "id": "e2",
+   "who": "sys",
+   "at": 56.3,
+   "zh": "吸氣 4，吐氣 6。完整版在長片。",
+   "zh_say": "吸氣四，吐氣六。完整版在長片。",
+   "en": "In four, out six. Full fight in the long video.",
+   "es": "Inhala 4, exhala 6. La pelea completa, en el video largo."
+  },
+  {
+   "v": "long",
+   "id": "L01",
+   "who": "sys",
+   "at": 1.0,
+   "zh": "警告！心跳魔王，第二次出現。心跳 140。",
+   "zh_say": "警告！心跳魔王，第二次出現。心跳一百四。",
+   "en": "Warning! The Heartbeat Boss is back. 140 BPM.",
+   "en_say": "Warning! The Heartbeat Boss is back. One forty B P M.",
+   "es": "¡Alerta! El Jefe Latido volvió. 140 pulsaciones."
+  },
+  {
+   "v": "long",
+   "id": "L02",
+   "who": "awa",
+   "at": 6.5,
+   "zh": "上次我猛吸氣，結果更喘。",
+   "en": "Last time I gulped air, and it got worse.",
+   "es": "La última vez tragué aire y fue peor."
+  },
+  {
+   "v": "long",
+   "id": "L03",
+   "who": "awa",
+   "at": 11.0,
+   "zh": "這次我知道，武器在哪裡了。",
+   "en": "This time, I know where the weapon is.",
+   "es": "Esta vez sé dónde está el arma."
+  },
+  {
+   "v": "long",
+   "id": "L04",
+   "who": "sys",
+   "at": 15.5,
+   "zh": "十分鐘，三個階段。打完，你會比現在放鬆。",
+   "en": "Ten minutes. Three stages. You'll feel calmer than now.",
+   "es": "Diez minutos, tres etapas. Terminarás más tranquilo que ahora."
+  },
+  {
+   "v": "long",
+   "id": "L05",
+   "who": "sys",
+   "at": 22.0,
+   "zh": "第一階段：打下心跳。",
+   "en": "Stage one: bring the heartbeat down.",
+   "es": "Etapa uno: baja el latido."
+  },
+  {
+   "v": "long",
+   "id": "L06",
+   "who": "sys",
+   "at": 31.0,
+   "zh": "吸氣 4 秒，吐氣 6 秒。跟著畫面就好，不用數。",
+   "zh_say": "吸氣四秒，吐氣六秒。跟著畫面就好，不用數。",
+   "en": "In for four, out for six. Just follow the screen. No counting.",
+   "es": "Inhala cuatro, exhala seis. Sigue la pantalla, no cuentes."
+  },
+  {
+   "v": "long",
+   "id": "L07",
+   "who": "awa",
+   "at": 38.0,
+   "zh": "吸氣集氣，吐氣放光束。準備好了嗎？",
+   "en": "Breathe in to charge, breathe out to fire. Ready?",
+   "es": "Inhala para cargar, exhala para disparar. ¿Listo?"
+  },
+  {
+   "v": "long",
+   "id": "P1a",
+   "who": "sys",
+   "cue": "in:0",
+   "zh": "吸氣 4 秒，集氣。",
+   "zh_say": "吸氣四秒，集氣。",
+   "en": "Breathe in four. Charge up.",
+   "es": "Inhala cuatro. Carga."
+  },
+  {
+   "v": "long",
+   "id": "P1b",
+   "who": "sys",
+   "cue": "out:0",
+   "zh": "吐氣 6 秒，慢慢放光束。",
+   "zh_say": "吐氣六秒，慢慢放光束。",
+   "en": "Breathe out six. Slow beam.",
+   "es": "Exhala seis. Rayo lento."
+  },
+  {
+   "v": "long",
+   "id": "P1c",
+   "who": "awa",
+   "cue": "in:3",
+   "zh": "吸的時候心跳快一點，沒關係。",
+   "en": "Breathing in speeds it up. That's okay.",
+   "es": "Al inhalar sube un poco. Está bien."
+  },
+  {
+   "v": "long",
+   "id": "P1d",
+   "who": "sys",
+   "cue": "out:3",
+   "zh": "吐長一點，它就慢下來。",
+   "en": "Breathe out longer, and it slows down.",
+   "es": "Exhala más largo y se calma."
+  },
+  {
+   "v": "long",
+   "id": "P1e",
+   "who": "awa",
+   "cue": "out:7",
+   "zh": "肩膀放下來。",
+   "en": "Let your shoulders drop.",
+   "es": "Baja los hombros."
+  },
+  {
+   "v": "long",
+   "id": "P1f",
+   "who": "awa",
+   "cue": "out:11",
+   "zh": "它變小了。",
+   "en": "It's getting smaller.",
+   "es": "Se está haciendo pequeño."
+  },
+  {
+   "v": "long",
+   "id": "P1g",
+   "who": "sys",
+   "cue": "out:15",
+   "zh": "很好，心跳降下來了。",
+   "en": "Good. The heartbeat is coming down.",
+   "es": "Bien. El latido está bajando."
+  },
+  {
+   "v": "long",
+   "id": "P2a",
+   "who": "sys",
+   "cue": "in:18",
+   "zh": "第二階段：胡思亂想。",
+   "en": "Stage two: racing thoughts.",
+   "es": "Etapa dos: pensamientos acelerados."
+  },
+  {
+   "v": "long",
+   "id": "P2b",
+   "who": "awa",
+   "cue": "out:18",
+   "zh": "想法來了沒關係。吐氣，讓它飄走。",
+   "en": "Thoughts can come. Breathe out, let them float away.",
+   "es": "Pueden venir pensamientos. Exhala y déjalos ir."
+  },
+  {
+   "v": "long",
+   "id": "P2c",
+   "who": "sys",
+   "cue": "out:21",
+   "zh": "不用打它，吹走就好。",
+   "en": "No need to fight it. Just blow it away.",
+   "es": "No hay que pelear. Solo sóplalo."
+  },
+  {
+   "v": "long",
+   "id": "P2d",
+   "who": "awa",
+   "cue": "out:25",
+   "zh": "又一個。慢慢吹。",
+   "en": "Another one. Slowly.",
+   "es": "Otro más. Despacio."
+  },
+  {
+   "v": "long",
+   "id": "P2e",
+   "who": "sys",
+   "cue": "out:29",
+   "zh": "想法會來，也會離開。",
+   "en": "Thoughts come, and they go.",
+   "es": "Los pensamientos vienen y se van."
+  },
+  {
+   "v": "long",
+   "id": "P2f",
+   "who": "awa",
+   "cue": "out:33",
+   "zh": "泡泡越來越少了。",
+   "en": "Fewer and fewer bubbles.",
+   "es": "Cada vez menos burbujas."
+  },
+  {
+   "v": "long",
+   "id": "P3a",
+   "who": "sys",
+   "cue": "in:36",
+   "zh": "第三階段：小心臟。",
+   "en": "Stage three: the little heart.",
+   "es": "Etapa tres: el corazoncito."
+  },
+  {
+   "v": "long",
+   "id": "P3b",
+   "who": "awa",
+   "cue": "out:36",
+   "zh": "原來你只是太害怕。",
+   "en": "You were just scared.",
+   "es": "Solo tenías miedo."
+  },
+  {
+   "v": "long",
+   "id": "P3c",
+   "who": "awa",
+   "cue": "out:37",
+   "zh": "我抱著你，我們一起慢慢呼吸。",
+   "en": "I've got you. Let's breathe slowly together.",
+   "es": "Te tengo. Respiremos despacio juntos."
+  },
+  {
+   "v": "long",
+   "id": "P3d",
+   "who": "awa",
+   "cue": "in:40",
+   "zh": "可以閉上眼睛，聽心跳就好。",
+   "en": "You can close your eyes. Just listen to the heartbeat.",
+   "es": "Puedes cerrar los ojos. Solo escucha el latido."
+  },
+  {
+   "v": "long",
+   "id": "P3e",
+   "who": "sys",
+   "cue": "out:45",
+   "zh": "吸氣 4 秒，吐氣 6 秒。",
+   "zh_say": "吸氣四秒，吐氣六秒。",
+   "en": "Breathe in for four, out for six.",
+   "es": "Inhala cuatro, exhala seis."
+  },
+  {
+   "v": "long",
+   "id": "P3f",
+   "who": "awa",
+   "cue": "out:50",
+   "zh": "它睡著了。",
+   "en": "It's asleep.",
+   "es": "Se durmió."
+  },
+  {
+   "v": "long",
+   "id": "LE1",
+   "who": "sys",
+   "at": 567.0,
+   "zh": "心跳太快的時候：吸 4，吐 6。",
+   "zh_say": "心跳太快的時候：吸四，吐六。",
+   "en": "When your heart races: in four, out six.",
+   "es": "Cuando el corazón se acelere: inhala 4, exhala 6."
+  },
+  {
+   "v": "long",
+   "id": "LE2",
+   "who": "awa",
+   "at": 572.5,
+   "zh": "謝謝你陪我打完。",
+   "en": "Thanks for fighting with me.",
+   "es": "Gracias por pelear conmigo."
+  },
+  {
+   "v": "long",
+   "id": "LE3",
+   "who": "sys",
+   "at": 578.0,
+   "zh": "下一隻魔王，晚上才出現。",
+   "en": "The next boss only comes out at night.",
+   "es": "El próximo jefe solo sale de noche."
+  },
+  {
+   "v": "long",
+   "id": "LE4",
+   "who": "sys",
+   "at": 584.0,
+   "zh": "訂閱 FeelFul。深呼吸，用遊戲學習。",
+   "zh_say": "訂閱 Feel Ful。深呼吸，用遊戲學習。",
+   "en": "Subscribe to FeelFul. Breathe deep, learn through play.",
+   "es": "Suscríbete a FeelFul. Respira hondo, aprende jugando."
+  }
+ ],
+ "bubbles": {
+  "zh": [
+   "明天的簡報怎麼辦",
+   "他是不是生氣了",
+   "我是不是搞砸了",
+   "錢夠不夠",
+   "訊息怎麼還沒回",
+   "我是不是不夠好",
+   "來不及了",
+   "大家會怎麼看我",
+   "萬一失敗呢",
+   "我是不是忘了什麼",
+   "事情太多了",
+   "為什麼睡不著",
+   "我應該更努力",
+   "他們會不會離開",
+   "我做得到嗎",
+   "一切都好亂",
+   "又要開始了",
+   "如果…怎麼辦"
+  ],
+  "en": [
+   "What about tomorrow's talk?",
+   "Is he mad at me?",
+   "Did I mess up?",
+   "Is there enough money?",
+   "Why no reply yet?",
+   "Am I good enough?",
+   "I'm running late",
+   "What will they think?",
+   "What if I fail?",
+   "Did I forget something?",
+   "Too much to do",
+   "Why can't I sleep?",
+   "I should try harder",
+   "Will they leave?",
+   "Can I do this?",
+   "Everything's a mess",
+   "Here it goes again",
+   "What if…?"
+  ]
+ },
+ "meta": {
+  "use": {
+   "zh": "心跳很快、緊張的時候",
+   "en": "When your heart is racing",
+   "es": "Cuando el corazón se acelera"
+  },
+  "hook_short": {
+   "zh": "心跳 120 的魔王，只能用吐氣打倒",
+   "en": "Defeat the 120 BPM Boss With Only Your Exhale",
+   "es": "Vence al jefe de 120 pulsaciones solo exhalando"
+  },
+  "hook_long": {
+   "zh": "10 分鐘魔王戰，用吐氣把心跳打下來",
+   "en": "10-Minute Boss Fight: Slow Your Heartbeat With Your Exhale",
+   "es": "Pelea de 10 minutos: baja el latido exhalando"
+  }
+ }
+}

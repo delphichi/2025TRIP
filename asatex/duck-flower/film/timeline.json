@@ -1,0 +1,567 @@
+{
+ "T_END": 251.0,
+ "rounds": [
+  55.0,
+  78.0,
+  124.0,
+  165.0
+ ],
+ "ph": [
+  4,
+  2,
+  6
+ ],
+ "lines": [
+  {
+   "id": "d01",
+   "spk": "duck",
+   "t": 6.3,
+   "zh": "喔！隱藏道具！",
+   "en": "Ooh! A hidden item!",
+   "es": "¡Oh! ¡Un objeto oculto!",
+   "dur": 1.78
+  },
+  {
+   "id": "d02",
+   "spk": "duck",
+   "t": 9.2,
+   "zh": "吃一口，看看有什麼 Buff！",
+   "en": "One bite, let's see what buff I get!",
+   "es": "¡Un mordisco, a ver qué mejora me da!",
+   "dur": 2.03
+  },
+  {
+   "id": "s01",
+   "spk": "sys",
+   "t": 15.3,
+   "zh": "WARNING！STATUS ABNORMAL！",
+   "en": "WARNING! STATUS ABNORMAL!",
+   "es": "¡ALERTA! ¡ESTADO ANORMAL!",
+   "dur": 1.9
+  },
+  {
+   "id": "d03",
+   "spk": "duck",
+   "t": 19.3,
+   "zh": "欸？我沒按旋轉鍵啊！",
+   "en": "Huh? I didn't press the spin button!",
+   "es": "¿Eh? ¡No apreté el botón de girar!",
+   "dur": 2.05
+  },
+  {
+   "id": "d04",
+   "spk": "duck",
+   "t": 23.3,
+   "zh": "控制器失靈……請求支援！",
+   "en": "Controller malfunction... requesting backup!",
+   "es": "Control averiado... ¡pido refuerzos!",
+   "dur": 2.98
+  },
+  {
+   "id": "a01",
+   "spk": "awa",
+   "t": 31.2,
+   "zh": "收到！先別重開機，我來處理！",
+   "en": "Copy that! Don't reboot, I've got this!",
+   "es": "¡Recibido! ¡No te reinicies, yo me encargo!",
+   "dur": 3.6
+  },
+  {
+   "id": "s02",
+   "spk": "sys",
+   "t": 35.0,
+   "zh": "NEW QUEST：RESTORE 小鴨",
+   "en": "NEW QUEST: RESTORE THE DUCK",
+   "es": "NUEVA MISIÓN: RESTAURAR AL PATITO",
+   "dur": 0.77
+  },
+  {
+   "id": "a02",
+   "spk": "awa",
+   "t": 36.0,
+   "zh": "附近有能量節點……切換修復技能！",
+   "en": "Energy nodes nearby... switching to repair skill!",
+   "es": "Nodos de energía cerca... ¡cambio a habilidad de reparación!",
+   "dur": 3.33
+  },
+  {
+   "id": "s03",
+   "spk": "sys",
+   "t": 39.5,
+   "zh": "REPAIR MODE UNLOCKED",
+   "en": "REPAIR MODE UNLOCKED",
+   "es": "MODO REPARACIÓN DESBLOQUEADO",
+   "dur": 1.21
+  },
+  {
+   "id": "a03",
+   "spk": "awa",
+   "t": 45.4,
+   "zh": "修復技能需要能量！長按蓄力！",
+   "en": "Repair skill needs energy! Hold to charge!",
+   "es": "¡La reparación necesita energía! ¡Mantén para cargar!",
+   "dur": 3.22
+  },
+  {
+   "id": "a04",
+   "spk": "awa",
+   "t": 50.6,
+   "zh": "看著光球，跟上節奏！準備——",
+   "en": "Watch the orb, follow the rhythm! Ready—",
+   "es": "¡Mira el orbe, sigue el ritmo! ¿Listo?",
+   "dur": 3.61
+  },
+  {
+   "id": "c11",
+   "spk": "awa",
+   "t": 55.0,
+   "zh": "吸氣，長按蓄力！",
+   "en": "Breathe in, hold to charge!",
+   "es": "¡Inhala, mantén para cargar!",
+   "dur": 1.93
+  },
+  {
+   "id": "c12",
+   "spk": "awa",
+   "t": 59.0,
+   "zh": "停住，鎖定能量",
+   "en": "Hold, lock the energy",
+   "es": "Para, fija la energía",
+   "dur": 1.85
+  },
+  {
+   "id": "c13",
+   "spk": "awa",
+   "t": 61.0,
+   "zh": "慢慢吐氣，穩住能量",
+   "en": "Slowly breathe out, steady the energy",
+   "es": "Exhala despacio, estabiliza la energía",
+   "dur": 2.57
+  },
+  {
+   "id": "s04",
+   "spk": "sys",
+   "t": 67.3,
+   "zh": "CHARGE SUCCESSFUL",
+   "en": "CHARGE SUCCESSFUL",
+   "es": "CARGA EXITOSA",
+   "dur": 1.14
+  },
+  {
+   "id": "a05",
+   "spk": "awa",
+   "t": 72.2,
+   "zh": "只有 35%？不夠！",
+   "en": "Only 35%? Not enough!",
+   "es": "¿Solo 35%? ¡No alcanza!",
+   "dur": 2.48
+  },
+  {
+   "id": "d05",
+   "spk": "duck",
+   "t": 75.2,
+   "zh": "那邊！還有一組！",
+   "en": "Over there! Another set!",
+   "es": "¡Allá! ¡Hay otro grupo!",
+   "dur": 1.72
+  },
+  {
+   "id": "c21",
+   "spk": "awa",
+   "t": 78.0,
+   "zh": "再次蓄力，吸氣！",
+   "en": "Charge again, breathe in!",
+   "es": "¡Carga otra vez, inhala!",
+   "dur": 1.95
+  },
+  {
+   "id": "c22",
+   "spk": "awa",
+   "t": 82.0,
+   "zh": "停，穩住",
+   "en": "Hold, steady",
+   "es": "Para, firme",
+   "dur": 1.52
+  },
+  {
+   "id": "c23",
+   "spk": "awa",
+   "t": 84.0,
+   "zh": "吐氣，釋放震盪",
+   "en": "Breathe out, release the shake",
+   "es": "Exhala, suelta la vibración",
+   "dur": 2.3
+  },
+  {
+   "id": "s05",
+   "spk": "sys",
+   "t": 90.3,
+   "zh": "ENERGY 100%！",
+   "en": "ENERGY 100%!",
+   "es": "¡ENERGÍA 100%!",
+   "dur": 1.89
+  },
+  {
+   "id": "a06",
+   "spk": "awa",
+   "t": 95.2,
+   "zh": "滿格！修復光球已就緒！",
+   "en": "Full! Healing orb ready!",
+   "es": "¡Lleno! ¡Orbe de curación listo!",
+   "dur": 3.04
+  },
+  {
+   "id": "d06",
+   "spk": "duck",
+   "t": 100.2,
+   "zh": "拜託快點！我的待機畫面快要跳出來了！",
+   "en": "Hurry! My standby screen is about to pop up!",
+   "es": "¡Rápido! ¡Ya casi me sale el protector de pantalla!",
+   "dur": 3.33
+  },
+  {
+   "id": "s06",
+   "spk": "sys",
+   "t": 105.6,
+   "zh": "TARGET SCAN…",
+   "en": "TARGET SCAN…",
+   "es": "ESCANEANDO OBJETIVO…",
+   "dur": 0.8
+  },
+  {
+   "id": "a07",
+   "spk": "awa",
+   "t": 112.2,
+   "zh": "距離太近！光球不穩……調整角度！",
+   "en": "Too close! The orb is unstable... adjust the angle!",
+   "es": "¡Muy cerca! El orbe está inestable... ¡ajusta el ángulo!",
+   "dur": 4.34
+  },
+  {
+   "id": "d07",
+   "spk": "duck",
+   "t": 118.0,
+   "zh": "你慢慢來！我現在也跑不了！",
+   "en": "Take your time! I'm not going anywhere!",
+   "es": "¡Tómate tu tiempo! ¡No me voy a ir a ningún lado!",
+   "dur": 2.49
+  },
+  {
+   "id": "a08",
+   "spk": "awa",
+   "t": 120.8,
+   "zh": "啟動子彈時間！",
+   "en": "Bullet time, on!",
+   "es": "¡Activar tiempo bala!",
+   "dur": 1.79
+  },
+  {
+   "id": "s07",
+   "spk": "sys",
+   "t": 122.8,
+   "zh": "BULLET TIME",
+   "en": "BULLET TIME",
+   "es": "TIEMPO BALA",
+   "dur": 0.82
+  },
+  {
+   "id": "c31",
+   "spk": "awa",
+   "t": 124.0,
+   "zh": "長按蓄力，吸氣！",
+   "en": "Hold to charge, breathe in!",
+   "es": "¡Mantén para cargar, inhala!",
+   "dur": 1.91
+  },
+  {
+   "id": "c32",
+   "spk": "awa",
+   "t": 128.0,
+   "zh": "鎖定小鴨",
+   "en": "Lock on the duck",
+   "es": "Fija al patito",
+   "dur": 1.43
+  },
+  {
+   "id": "c33",
+   "spk": "awa",
+   "t": 130.0,
+   "zh": "HEALING BURST！慢慢吐氣",
+   "en": "HEALING BURST! Slowly breathe out",
+   "es": "¡HEALING BURST! Exhala despacio",
+   "dur": 3.51
+  },
+  {
+   "id": "d08",
+   "spk": "duck",
+   "t": 144.5,
+   "zh": "喔！畫面不轉了！再來一點！",
+   "en": "Oh! The screen stopped spinning! A bit more!",
+   "es": "¡Oh! ¡Ya no da vueltas! ¡Un poco más!",
+   "dur": 2.59
+  },
+  {
+   "id": "a09",
+   "spk": "awa",
+   "t": 150.5,
+   "zh": "還差最後一段，再一輪！",
+   "en": "One last stretch, one more round!",
+   "es": "¡Falta el último tramo, una ronda más!",
+   "dur": 2.54
+  },
+  {
+   "id": "c41",
+   "spk": "awa",
+   "t": 165.0,
+   "zh": "最後一輪，吸氣！",
+   "en": "Last round, breathe in!",
+   "es": "¡Última ronda, inhala!",
+   "dur": 2.13
+  },
+  {
+   "id": "c42",
+   "spk": "awa",
+   "t": 169.0,
+   "zh": "穩住",
+   "en": "Steady",
+   "es": "Firme",
+   "dur": 0.94
+  },
+  {
+   "id": "c43",
+   "spk": "awa",
+   "t": 171.0,
+   "zh": "吐氣，完成修復",
+   "en": "Breathe out, finish the repair",
+   "es": "Exhala, termina la reparación",
+   "dur": 2.36
+  },
+  {
+   "id": "s08",
+   "spk": "sys",
+   "t": 177.3,
+   "zh": "REPAIR COMPLETE！100%",
+   "en": "REPAIR COMPLETE! 100%",
+   "es": "¡REPARACIÓN COMPLETA! 100%",
+   "dur": 0.96
+  },
+  {
+   "id": "d09",
+   "spk": "duck",
+   "t": 182.4,
+   "zh": "等等！我好像可以動了！",
+   "en": "Wait! I think I can move!",
+   "es": "¡Espera! ¡Creo que puedo moverme!",
+   "dur": 1.77
+  },
+  {
+   "id": "d10",
+   "spk": "duck",
+   "t": 189.0,
+   "zh": "控制系統恢復！我又能走路了！",
+   "en": "Controls restored! I can walk again!",
+   "es": "¡Controles restaurados! ¡Puedo caminar otra vez!",
+   "dur": 2.73
+  },
+  {
+   "id": "a10",
+   "spk": "awa",
+   "t": 196.2,
+   "zh": "隊友狀態正常！任務完成！",
+   "en": "Teammate status normal! Mission complete!",
+   "es": "¡Compañero en estado normal! ¡Misión cumplida!",
+   "dur": 3.15
+  },
+  {
+   "id": "s09",
+   "spk": "sys",
+   "t": 199.5,
+   "zh": "ACHIEVEMENT UNLOCKED：TEAM RESCUE",
+   "en": "ACHIEVEMENT UNLOCKED: TEAM RESCUE",
+   "es": "LOGRO DESBLOQUEADO: RESCATE EN EQUIPO",
+   "dur": 1.17
+  },
+  {
+   "id": "d11",
+   "spk": "duck",
+   "t": 201.0,
+   "zh": "下次遇到隱藏道具……我先看說明書！",
+   "en": "Next hidden item... I'll read the manual first!",
+   "es": "Próximo objeto oculto... ¡primero leo el manual!",
+   "dur": 3.16
+  },
+  {
+   "id": "d12",
+   "spk": "duck",
+   "t": 206.0,
+   "zh": "下一關呢？現在立刻出發？",
+   "en": "Next level? Should we go right now?",
+   "es": "¿Y el siguiente nivel? ¿Salimos ya?",
+   "dur": 2.01
+  },
+  {
+   "id": "a11",
+   "spk": "awa",
+   "t": 209.0,
+   "zh": "技能還在冷卻。先休息，不用一直按按鈕。",
+   "en": "Skills are cooling down. Rest first, no need to keep pressing buttons.",
+   "es": "Las habilidades se están enfriando. Descansa, no hace falta apretar botones.",
+   "dur": 4.08
+  },
+  {
+   "id": "d13",
+   "spk": "duck",
+   "t": 213.6,
+   "zh": "所以現在可以什麼都不做？",
+   "en": "So right now I can do... nothing?",
+   "es": "¿Entonces ahora puedo no hacer nada?",
+   "dur": 1.35
+  },
+  {
+   "id": "a12",
+   "spk": "awa",
+   "t": 216.0,
+   "zh": "正確。讓系統自然恢復。",
+   "en": "Correct. Let the system recover on its own.",
+   "es": "Correcto. Deja que el sistema se recupere solo.",
+   "dur": 3.08
+  },
+  {
+   "id": "s10",
+   "spk": "sys",
+   "t": 226.0,
+   "zh": "CHECKPOINT SAVED！",
+   "en": "CHECKPOINT SAVED!",
+   "es": "¡PUNTO DE CONTROL GUARDADO!",
+   "dur": 1.01
+  },
+  {
+   "id": "d14",
+   "spk": "duck",
+   "t": 227.8,
+   "zh": "這次任務，我給自己五顆星！",
+   "en": "I'm giving myself five stars for this mission!",
+   "es": "¡Me doy cinco estrellas por esta misión!",
+   "dur": 3.24
+  },
+  {
+   "id": "a13",
+   "spk": "awa",
+   "t": 231.2,
+   "zh": "下一局見，玩家！",
+   "en": "See you next round, player!",
+   "es": "¡Nos vemos en la próxima partida, jugador!",
+   "dur": 1.97
+  },
+  {
+   "id": "d15",
+   "spk": "duck",
+   "t": 240.8,
+   "zh": "等等……這朵應該沒有毒吧？",
+   "en": "Wait... this one isn't poisonous, right?",
+   "es": "Espera... esta no es venenosa, ¿verdad?",
+   "dur": 1.98
+  },
+  {
+   "id": "s11",
+   "spk": "sys",
+   "t": 243.4,
+   "zh": "SECRET QUEST DETECTED！",
+   "en": "SECRET QUEST DETECTED!",
+   "es": "¡MISIÓN SECRETA DETECTADA!",
+   "dur": 1.43
+  },
+  {
+   "id": "a14",
+   "spk": "awa",
+   "t": 245.0,
+   "zh": "玩家，這個操作不在任務清單裡！",
+   "en": "Player, that move is not on the quest list!",
+   "es": "¡Jugador, esa acción no está en la lista de misiones!",
+   "dur": 3.13
+  },
+  {
+   "id": "d16",
+   "spk": "duck",
+   "t": 248.3,
+   "zh": "那我改吃補給品！",
+   "en": "Then I'll eat the supplies instead!",
+   "es": "¡Entonces mejor me como los suministros!",
+   "dur": 1.88
+  }
+ ],
+ "digits": [
+  [
+   57.0,
+   2
+  ],
+  [
+   58.0,
+   1
+  ],
+  [
+   64.0,
+   3
+  ],
+  [
+   65.0,
+   2
+  ],
+  [
+   66.0,
+   1
+  ],
+  [
+   80.0,
+   2
+  ],
+  [
+   81.0,
+   1
+  ],
+  [
+   87.0,
+   3
+  ],
+  [
+   88.0,
+   2
+  ],
+  [
+   89.0,
+   1
+  ],
+  [
+   126.0,
+   2
+  ],
+  [
+   127.0,
+   1
+  ],
+  [
+   134.0,
+   2
+  ],
+  [
+   135.0,
+   1
+  ],
+  [
+   168.0,
+   1
+  ],
+  [
+   174.0,
+   3
+  ],
+  [
+   175.0,
+   2
+  ],
+  [
+   176.0,
+   1
+  ]
+ ]
+}

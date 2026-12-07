@@ -1,0 +1,212 @@
+1
+00:00:06,300 --> 00:00:08,580
+Ooh! A hidden item!
+
+2
+00:00:09,200 --> 00:00:11,730
+One bite, let's see what buff I get!
+
+3
+00:00:15,300 --> 00:00:17,700
+WARNING! STATUS ABNORMAL!
+
+4
+00:00:19,300 --> 00:00:21,850
+Huh? I didn't press the spin button!
+
+5
+00:00:23,300 --> 00:00:26,780
+Controller malfunction... requesting backup!
+
+6
+00:00:31,200 --> 00:00:35,300
+Copy that! Don't reboot, I've got this!
+
+7
+00:00:35,000 --> 00:00:36,400
+NEW QUEST: RESTORE THE DUCK
+
+8
+00:00:36,000 --> 00:00:39,830
+Energy nodes nearby... switching to repair skill!
+
+9
+00:00:39,500 --> 00:00:41,210
+REPAIR MODE UNLOCKED
+
+10
+00:00:45,400 --> 00:00:49,120
+Repair skill needs energy! Hold to charge!
+
+11
+00:00:50,600 --> 00:00:54,710
+Watch the orb, follow the rhythm! Ready—
+
+12
+00:00:55,000 --> 00:00:57,430
+Breathe in, hold to charge!
+
+13
+00:00:59,000 --> 00:01:01,350
+Hold, lock the energy
+
+14
+00:01:01,000 --> 00:01:04,070
+Slowly breathe out, steady the energy
+
+15
+00:01:07,300 --> 00:01:08,940
+CHARGE SUCCESSFUL
+
+16
+00:01:12,200 --> 00:01:15,180
+Only 35%? Not enough!
+
+17
+00:01:15,200 --> 00:01:17,420
+Over there! Another set!
+
+18
+00:01:18,000 --> 00:01:20,450
+Charge again, breathe in!
+
+19
+00:01:22,000 --> 00:01:24,020
+Hold, steady
+
+20
+00:01:24,000 --> 00:01:26,800
+Breathe out, release the shake
+
+21
+00:01:30,300 --> 00:01:32,690
+ENERGY 100%!
+
+22
+00:01:35,200 --> 00:01:38,740
+Full! Healing orb ready!
+
+23
+00:01:40,200 --> 00:01:44,030
+Hurry! My standby screen is about to pop up!
+
+24
+00:01:45,600 --> 00:01:47,000
+TARGET SCAN…
+
+25
+00:01:52,200 --> 00:01:57,040
+Too close! The orb is unstable... adjust the angle!
+
+26
+00:01:58,000 --> 00:02:00,990
+Take your time! I'm not going anywhere!
+
+27
+00:02:00,800 --> 00:02:03,090
+Bullet time, on!
+
+28
+00:02:02,800 --> 00:02:04,200
+BULLET TIME
+
+29
+00:02:04,000 --> 00:02:06,410
+Hold to charge, breathe in!
+
+30
+00:02:08,000 --> 00:02:09,930
+Lock on the duck
+
+31
+00:02:10,000 --> 00:02:14,010
+HEALING BURST! Slowly breathe out
+
+32
+00:02:24,500 --> 00:02:27,590
+Oh! The screen stopped spinning! A bit more!
+
+33
+00:02:30,500 --> 00:02:33,540
+One last stretch, one more round!
+
+34
+00:02:45,000 --> 00:02:47,630
+Last round, breathe in!
+
+35
+00:02:49,000 --> 00:02:50,440
+Steady
+
+36
+00:02:51,000 --> 00:02:53,860
+Breathe out, finish the repair
+
+37
+00:02:57,300 --> 00:02:58,760
+REPAIR COMPLETE! 100%
+
+38
+00:03:02,400 --> 00:03:04,670
+Wait! I think I can move!
+
+39
+00:03:09,000 --> 00:03:12,230
+Controls restored! I can walk again!
+
+40
+00:03:16,200 --> 00:03:19,850
+Teammate status normal! Mission complete!
+
+41
+00:03:19,500 --> 00:03:21,170
+ACHIEVEMENT UNLOCKED: TEAM RESCUE
+
+42
+00:03:21,000 --> 00:03:24,660
+Next hidden item... I'll read the manual first!
+
+43
+00:03:26,000 --> 00:03:28,510
+Next level? Should we go right now?
+
+44
+00:03:29,000 --> 00:03:33,580
+Skills are cooling down. Rest first, no need to keep pressing buttons.
+
+45
+00:03:33,600 --> 00:03:35,450
+So right now I can do... nothing?
+
+46
+00:03:36,000 --> 00:03:39,580
+Correct. Let the system recover on its own.
+
+47
+00:03:46,000 --> 00:03:47,510
+CHECKPOINT SAVED!
+
+48
+00:03:47,800 --> 00:03:51,540
+I'm giving myself five stars for this mission!
+
+49
+00:03:51,200 --> 00:03:53,670
+See you next round, player!
+
+50
+00:04:00,800 --> 00:04:03,280
+Wait... this one isn't poisonous, right?
+
+51
+00:04:03,400 --> 00:04:05,330
+SECRET QUEST DETECTED!
+
+52
+00:04:05,000 --> 00:04:08,630
+Player, that move is not on the quest list!
+
+53
+00:04:08,300 --> 00:04:10,680
+Then I'll eat the supplies instead!
+

@@ -1,0 +1,68 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>漏斗呼吸 試畫</title>
+<style>html,body{margin:0;background:#0a0705}canvas{display:block}</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="../品牌/角色標準/awaluz7.js"></script>
+<script>
+/* 漏斗呼吸（原創）：沙漏形光線漏斗。吸＝光絲從上方大口往腰部收；停＝在腰部聚成一顆光；吐＝從腰部往下慢慢散開。
+   Awaluz7 坐在腰部，臉周圍留一圈淨空，光絲不經過面罩。 ?v=in|hold|out */
+const V = new URLSearchParams(location.search).get('v') || 'in';
+const c = document.getElementById('c'), g = c.getContext('2d'), W = 1080, H = 1920, CX = 540, CY = 900;
+let seed = 11; const R = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const MONO = '"SF Mono",Menlo,monospace', CJK = '"PingFang TC","Noto Sans TC",sans-serif', OR = '#ff8a3d', CR = '#ffe2c4';
+g.fillStyle = '#0a0705'; g.fillRect(0, 0, W, H);
+const vg = g.createRadialGradient(CX, CY, 20, CX, CY, 700); vg.addColorStop(0, 'rgba(255,140,60,.22)'); vg.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = vg; g.fillRect(0, 0, W, H);
+const TOP = 380, BOT = 1420, RIM = 400, WAIST = 46, CLEAR = 170;
+// 每條光絲：上緣某角度 → 腰 → 下緣另一角度（3D 橢圓投影）
+const lit = V === 'in' ? [0, 1] : V === 'hold' ? [0.85, 1] : [0, 1];  // 亮的區段
+g.globalCompositeOperation = 'lighter';
+for (let i = 0; i < 520; i++) {
+  const a1 = R() * 6.283, twist = 1.4 + R() * 0.6, a2 = a1 + twist;
+  g.beginPath(); let started = false;
+  for (let u = 0; u <= 1; u += 0.01) {  // u 0=上緣 0.5=腰 1=下緣
+    const y = TOP + (BOT - TOP) * u, k = Math.abs(u - 0.5) * 2, r = WAIST + (RIM - WAIST) * Math.pow(k, 1.6);
+    const a = a1 + twist * u, x = CX + Math.cos(a) * r, yy = y + Math.sin(a) * r * 0.18;
+    const hide = Math.hypot(x - CX, yy - CY) < CLEAR;
+    if (hide) { started = false; continue; }
+    started ? g.lineTo(x, yy) : g.moveTo(x, yy); started = true;
+  }
+  const up = V === 'in' ? 0.55 : V === 'hold' ? 0.3 : 0.12, dn = V === 'out' ? 0.55 : 0.1;
+  const gr = g.createLinearGradient(0, TOP, 0, BOT); gr.addColorStop(0, `rgba(255,200,150,${up * 0.5})`); gr.addColorStop(.45, `rgba(255,180,120,${(up + dn) * 0.6})`); gr.addColorStop(1, `rgba(255,160,100,${dn * 0.5})`);
+  g.strokeStyle = gr; g.lineWidth = 1; g.stroke();
+}
+// 流動的光粒（吸往下收、吐往外散）
+for (let i = 0; i < 900; i++) {
+  const u = V === 'in' ? R() * 0.48 : V === 'out' ? 0.52 + R() * 0.48 : 0.42 + R() * 0.16;
+  const k = Math.abs(u - 0.5) * 2, r = WAIST + (RIM - WAIST) * Math.pow(k, 1.6) + (V === 'out' ? R() * 60 * k : 0), a = R() * 6.283;
+  const x = CX + Math.cos(a) * r, y = TOP + (BOT - TOP) * u + Math.sin(a) * r * 0.18;
+  if (Math.hypot(x - CX, y - CY) < CLEAR) continue;
+  g.fillStyle = `rgba(255,${180 + R() * 60 | 0},140,${0.3 + R() * 0.6})`; g.fillRect(x, y, 2.4, 2.4);
+}
+// 腰部光核
+const gl = g.createRadialGradient(CX, CY, 0, CX, CY, CLEAR + 40); gl.addColorStop(0, `rgba(255,170,90,${V === 'hold' ? .55 : .25})`); gl.addColorStop(1, 'rgba(255,120,40,0)');
+g.fillStyle = gl; g.beginPath(); g.arc(CX, CY, CLEAR + 40, 0, 7); g.fill();
+g.globalCompositeOperation = 'source-over';
+// 上下緣標籤
+g.font = `600 26px ${MONO}`; g.fillStyle = OR; g.fillText(V === 'in' ? 'IN ▾ 吸 4 秒' : 'IN', 60, TOP + 20); g.fillText(V === 'out' ? 'OUT ▾ 吐 8 秒' : 'OUT', 60, BOT - 20);
+// HUD
+const panel = (x, y, w, h, title, live) => { g.fillStyle = 'rgba(20,14,10,.9)'; g.strokeStyle = 'rgba(255,138,61,.35)'; g.lineWidth = 2; g.beginPath(); g.roundRect(x, y, w, h, 6); g.fill(); g.stroke();
+  g.fillStyle = OR; g.font = `700 22px ${MONO}`; g.fillText('◆ ' + title, x + 18, y + 36); if (live) { g.strokeStyle = OR; g.strokeRect(x + w - 92, y + 16, 74, 30); g.fillText('LIVE', x + w - 80, y + 39); } };
+g.fillStyle = OR; g.fillRect(40, 44, 64, 64); g.fillStyle = '#0a0705'; g.font = `800 30px ${MONO}`; g.fillText('FF', 52, 88);
+g.fillStyle = CR; g.font = `800 44px ${CJK}`; g.fillText('awaluz7 // 呼吸漏斗', 124, 92);
+g.fillStyle = '#8a6f5a'; g.font = `500 24px ${CJK}`; g.fillText('一整天的雜事，從上面進、從下面慢慢放掉', 124, 130);
+panel(40, 170, 1000, 150, '節奏 · 4-4-8', true);
+const ph = [['吸', 4, 'in'], ['停', 4, 'hold'], ['吐', 8, 'out']]; let px = 70;
+ph.forEach(([t, s, k]) => { const w = s * 46; g.fillStyle = k === V ? OR : 'rgba(255,138,61,.15)'; g.fillRect(px, 230, w - 10, 56); g.fillStyle = k === V ? '#0a0705' : '#c9a98c'; g.font = `800 32px ${CJK}`; g.fillText(`${t} ${s}`, px + 16, 270); px += w; });
+g.fillStyle = CR; g.font = `700 30px ${MONO}`; g.fillText('第 3 口 / 8', 820, 270);
+// 下方：倒進漏斗的事（紀錄）
+panel(40, 1540, 1000, 330, '倒進漏斗的事', false);
+const rows = [['09:12', '會議改時間', '已放下'], ['11:40', '沒回的訊息', '已放下'], ['14:05', '被唸了一句', V === 'out' ? '放下中…' : '在漏斗裡'], ['17:30', '明天的報告', '排隊']];
+rows.forEach(([t, s, st], i) => { const y = 1610 + i * 62; g.font = `500 28px ${MONO}`; g.fillStyle = '#8a6f5a'; g.fillText(t, 70, y); g.font = `600 30px ${CJK}`; g.fillStyle = CR; g.fillText(s, 200, y); g.fillStyle = st.startsWith('已') ? '#7bd88f' : OR; g.fillText(st, 820, y); });
+// Awaluz7 坐在腰部
+const st = { in: ['in', 0.85, 'stretch'], hold: ['hold', 1, 'idle'], out: ['out', 0.2, 'sit'] }[V];
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-480 -420 960 1000">${awaluz7({ x: 0, y: 0, s: 1, f: 6, state: st[0], fill: st[1], lively: 1, pose: st[2] })}</svg>`;
+const im = new Image(); im.onload = () => { const w = 280, h = w * 1000 / 960; g.drawImage(im, CX - w / 2, CY - h * 0.44, w, h);
+  g.fillStyle = 'rgba(10,7,5,.72)'; g.fillRect(0, 1450, W, 0);
+  g.fillStyle = '#fff'; g.font = `700 50px ${CJK}`; g.textAlign = 'center';
+  g.fillText({ in: '吸氣，把雜事倒進漏斗', hold: '停一下，全部收在這一點', out: '吐氣，讓它慢慢漏下去' }[V], CX, 1500); g.textAlign = 'left'; window.done = true; };
+im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+</script></body></html>

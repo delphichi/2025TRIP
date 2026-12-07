@@ -1,0 +1,100 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;width:2400px;height:900px;overflow:hidden;background:#faf7fd}svg{display:block}</style>
+</head><body><div id="root"></div>
+<script>
+// FeelFul 呼吸圈 — 四種眼睛樣張（2026-10-24）
+// 頭＝品牌 Awaluz7（粉紅），腳＝線稿版捲曲觸手，眼鏡＝一片式深色玻璃面罩（Vision Pro 風、無商標），
+// 眼睛＝Teambot 式極簡、顯示在面罩玻璃上，外圈＝呼吸進度（從下方往兩側長，像笑嘴）。
+const INK = '#3a2464', PINK = '#f3a9cf', PINK2 = '#e58bb9';
+const STATES = [
+  { key: 'in', zh: '吸', en: 'Breathe in', sec: 4, f: 0.62, s: 1.04 },
+  { key: 'hold', zh: '停', en: 'Hold', sec: 4, f: 1.0, s: 1.06 },
+  { key: 'out', zh: '吐', en: 'Breathe out', sec: 6, f: 0.34, s: 0.98 },
+  { key: 'rest', zh: '好了', en: 'Rest', sec: '', f: 0, s: 0.96 },
+];
+const R = 232;  // 呼吸圈半徑
+function ring(f) {
+  // 從正下方往兩側對稱長出：f=1 滿圈
+  if (f <= 0) return '';
+  if (f >= 0.999) return `<circle r="${R}" fill="none" stroke="url(#prog)" stroke-width="34"/>`;
+  const half = Math.PI * f, a0 = Math.PI / 2 - half, a1 = Math.PI / 2 + half;   // 以下方(90°)為中心
+  const p = a => [Math.cos(a) * R, Math.sin(a) * R];
+  const [x0, y0] = p(a0), [x1, y1] = p(a1);
+  return `<path d="M${x0},${y0} A${R},${R} 0 ${f > 0.5 ? 1 : 0} 1 ${x1},${y1}" fill="none" stroke="url(#prog)" stroke-width="34" stroke-linecap="round"/>`;
+}
+function eyes(k) {
+  const L = -46, Rr = 46, y = -14, c = '#f6efff';
+  if (k === 'in') return `<circle cx="${L}" cy="${y}" r="15" fill="${c}"/><circle cx="${Rr}" cy="${y}" r="15" fill="${c}"/>`;
+  if (k === 'hold') return `<path d="M${L - 16},${y} L${L + 16},${y} M${Rr - 16},${y} L${Rr + 16},${y}" stroke="${c}" stroke-width="10" stroke-linecap="round"/>`;
+  if (k === 'out') return `<path d="M${L - 18},${y + 8} Q${L},${y - 18} ${L + 18},${y + 8} M${Rr - 18},${y + 8} Q${Rr},${y - 18} ${Rr + 18},${y + 8}" fill="none" stroke="${c}" stroke-width="9" stroke-linecap="round"/>`;
+  return `<path d="M${L - 17},${y - 4} Q${L},${y + 16} ${L + 17},${y - 4} M${Rr - 17},${y - 4} Q${Rr},${y + 16} ${Rr + 17},${y - 4}" fill="none" stroke="${c}" stroke-width="8" stroke-linecap="round"/>`;
+}
+const TENTS = [
+  "M-104,56 C-152,50 -182,88 -168,124 C-154,154 -114,148 -120,122",  // 左側：往外再向上捲（照線稿）
+  "M104,56 C152,50 182,88 168,124 C154,154 114,148 120,122",
+  "M-62,104 C-70,150 -100,178 -130,170 C-152,164 -152,140 -134,138", // 左下：往外捲
+  "M62,104 C70,150 100,178 130,170 C152,164 152,140 134,138",
+  "M-20,112 C-24,160 -16,190 -2,206",                                // 中間兩隻
+  "M20,112 C24,160 16,190 2,206",
+];
+const HEAD = "M-126,0 C-126,-98 -72,-140 0,-140 C72,-140 126,-98 126,0 C126,74 72,116 0,116 C-72,116 -126,74 -126,0Z";
+// 一片式面罩：寬過臉、下緣中間有鼻樑凹口
+const VISOR = "M-150,0 C-150,-56 -116,-80 -60,-84 C-20,-87 20,-87 60,-84 C116,-80 150,-56 150,0 C150,48 122,68 80,68 C50,68 36,56 22,42 C12,32 -12,32 -22,42 C-36,56 -50,68 -80,68 C-122,68 -150,48 -150,0 Z";  // 參考 Vision Pro 線稿：鵝卵石形＋兩層
+function octo(st) {
+  const bubbles = st.key === 'out' ? `<g fill="none" stroke="${INK}" stroke-width="5">
+      <circle cx="-150" cy="-170" r="16"/><circle cx="-120" cy="-215" r="9"/><circle cx="-168" cy="-238" r="12"/></g>` : '';
+  const zz = st.key === 'rest' ? `<g fill="${INK}" font-family="Avenir Next, Arial Rounded MT Bold, sans-serif" font-weight="800">
+      <text x="120" y="-150" font-size="42" transform="rotate(-12 120 -150)">z</text><text x="150" y="-188" font-size="58" transform="rotate(-12 150 -188)">Z</text></g>` : '';
+  return `
+  <g transform="scale(${st.s})">
+    ${TENTS.map(d => `<path d="${d}" fill="none" stroke="${INK}" stroke-width="34" stroke-linecap="round"/>`).join('')}
+    ${TENTS.map(d => `<path d="${d}" fill="none" stroke="${PINK}" stroke-width="22" stroke-linecap="round"/>`).join('')}
+    <path d="${HEAD}" fill="url(#head)" stroke="${INK}" stroke-width="9"/>
+    <ellipse cx="-52" cy="-112" rx="30" ry="12" fill="#fff" opacity="0.55" transform="rotate(-18 -52 -112)"/>
+    <!-- 針織頭帶 -->
+    <path d="M-124,-22 L-134,-22 L-134,14 L-122,14 Z M124,-22 L134,-22 L134,14 L122,14 Z" fill="url(#knit)" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <!-- 遮光墊＋鋁框＋玻璃 -->
+    <g transform="translate(0,4) scale(0.88)">
+    <path d="${VISOR}" transform="translate(0,8)" fill="${INK}" opacity="0.18"/>
+    <path d="${VISOR}" fill="#eef0f5" stroke="${INK}" stroke-width="9" stroke-linejoin="round"/>
+    <path d="${VISOR}" transform="scale(0.89,0.86)" fill="url(#glass)"/>
+    <path d="${VISOR}" transform="scale(0.89,0.86)" fill="none" stroke="${INK}" stroke-width="3.5"/>
+    <path d="M-96,-62 C-40,-72 40,-72 92,-62" transform="translate(0,2)" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-dasharray="70 14 10 14" opacity="0.55"/>
+    <path d="M-150,-30 C-148,-20 -146,-10 -145,0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+    <rect x="-132" y="-78" width="30" height="16" rx="8" fill="${INK}" transform="rotate(-24 -117 -70)"/>
+    <!-- 面罩外螢幕上的眼睛 -->
+    <g filter="url(#glow)">${eyes(st.key)}</g>
+    </g>
+    </g>
+    <path d="M-18,72 Q0,86 18,72" fill="none" stroke="${INK}" stroke-width="7" stroke-linecap="round"/>
+    <ellipse cx="-78" cy="66" rx="18" ry="9" fill="#ff7fb0" opacity="0.45"/><ellipse cx="78" cy="66" rx="18" ry="9" fill="#ff7fb0" opacity="0.45"/>
+    ${bubbles}${zz}
+  </g>`;
+}
+const W = 2400, H = 900;
+const panels = STATES.map((st, i) => {
+  const cx = 300 + i * 600, cy = 400;
+  return `<g transform="translate(${cx},${cy})">
+    <ellipse cx="0" cy="${R + 26}" rx="170" ry="16" fill="${INK}" opacity="0.07"/>
+    <circle r="${R}" fill="none" stroke="#ece4f6" stroke-width="34"/>
+    ${ring(st.f)}
+    ${octo(st)}
+  </g>
+  <text x="${cx}" y="772" text-anchor="middle" font-family="PingFang TC, sans-serif" font-weight="600" font-size="58" fill="${INK}">${st.zh}${st.sec ? ` <tspan font-family="Avenir Next, sans-serif" font-weight="300" fill="#8b5cf6">${st.sec}</tspan>` : ''}</text>
+  <text x="${cx}" y="822" text-anchor="middle" font-family="Avenir Next, sans-serif" font-size="28" letter-spacing="4" fill="#7a6a99">${st.en.toUpperCase()}</text>`;
+}).join('');
+document.getElementById('root').innerHTML = `<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="prog" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#ff8cc6"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient>
+    <radialGradient id="head" cx="0.4" cy="0.3" r="0.8"><stop offset="0" stop-color="#f9c4de"/><stop offset="1" stop-color="${PINK2}"/></radialGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#2f2752"/><stop offset="0.55" stop-color="#16122b"/><stop offset="1" stop-color="#241d44"/></linearGradient>
+    <pattern id="knit" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#6f6a86"/><path d="M0,4 L4,0 M4,8 L8,4" stroke="#9a95b3" stroke-width="2"/></pattern>
+    <filter id="glow" filterUnits="userSpaceOnUse" x="-200" y="-200" width="400" height="400"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="${W}" height="${H}" fill="#faf7fd"/>
+  <text x="60" y="78" font-family="Avenir Next, sans-serif" font-weight="700" font-size="34" fill="${INK}">FeelFul <tspan font-family="PingFang TC" font-weight="500">呼吸圈</tspan> <tspan font-weight="300" fill="#8b5cf6">· Breathing Ring</tspan></text>
+  ${panels}
+</svg>`;
+</script>
+</body></html>

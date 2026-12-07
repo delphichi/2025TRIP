@@ -1,0 +1,75 @@
+<!doctype html><meta charset=utf-8>
+<script src="../品牌/角色標準/awaluz7.js"></script><script src="duck.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1920px;height:1080px;overflow:hidden;font-family:'PingFang TC',sans-serif;background:#1b1030}
+#stage{position:absolute;inset:0}
+.top{position:absolute;left:50%;top:22px;transform:translateX(-50%);background:linear-gradient(#ffe7a8,#e9b85a);color:#4a2a08;font-weight:800;font-size:34px;padding:10px 60px;border-radius:14px;border:4px solid #7a4a12;letter-spacing:3px;box-shadow:0 6px 0 #5a340a}
+.hp{position:absolute;top:30px;font-size:44px;letter-spacing:4px}
+.name{position:absolute;top:92px;font-size:28px;font-weight:700;color:#fff;text-shadow:0 2px 6px #000}
+.word{position:absolute;left:50%;top:250px;transform:translateX(-50%);display:flex;gap:16px}
+.t{width:118px;height:118px;border-radius:16px;font:900 78px/118px Georgia,serif;text-align:center;color:#2a1a08;background:linear-gradient(#fffaf0,#efe1c2);border:4px solid #b88a4a;box-shadow:0 8px 0 #8a5e28}
+.t.lit{box-shadow:0 8px 0 #8a5e28,0 0 40px 10px rgba(120,220,255,.85)}
+.t.empty{background:rgba(255,255,255,.12);border:4px dashed rgba(255,255,255,.55);box-shadow:none;color:transparent}
+.panel{position:absolute;left:0;right:0;bottom:0;height:330px;background:linear-gradient(#3a1d0c,#1e0e06);border-top:8px solid #c9933f}
+.grid{position:absolute;left:50%;bottom:36px;transform:translateX(-50%);display:grid;grid-template-columns:repeat(4,96px);gap:10px}
+.grid .t{width:96px;height:62px;font-size:44px;line-height:62px;box-shadow:0 5px 0 #8a5e28}
+.grid .t.used{opacity:.25}
+.ring{position:absolute;left:300px;bottom:40px;width:250px;height:250px}
+.ringtxt{position:absolute;left:300px;bottom:40px;width:250px;height:250px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff}
+.ringtxt b{font-size:46px;color:#8fe3ff}.ringtxt span{font:800 96px/1 'PingFang TC'}
+.key{position:absolute;right:250px;bottom:110px;text-align:center;color:#fff}
+.key .btn{font:900 46px 'PingFang TC';padding:18px 50px;border-radius:18px;background:linear-gradient(#6fe0ff,#2a8fd8);border:4px solid #bff1ff;box-shadow:0 8px 0 #145a8f,0 0 30px rgba(110,220,255,.7)}
+.key small{display:block;margin-top:18px;font-size:26px;opacity:.85}
+.say{position:absolute;left:190px;top:390px;background:#fff;color:#222;font-size:34px;font-weight:800;padding:14px 26px;border-radius:22px}
+.say:after{content:'';position:absolute;left:60px;bottom:-22px;border:14px solid transparent;border-top:22px solid #fff}
+.say2{position:absolute;left:640px;top:470px;background:#ffe36b;color:#222;font-size:28px;font-weight:800;padding:10px 20px;border-radius:18px}
+.sys{position:absolute;left:50%;top:400px;transform:translateX(-50%);color:#ffd27a;font:700 30px 'PingFang TC';letter-spacing:4px;text-shadow:0 2px 8px #000}
+.hint{position:absolute;left:40px;bottom:350px;color:#fff;opacity:.7;font-size:24px}
+</style>
+<svg id=stage viewBox="0 0 1920 1080">
+<defs>
+ <linearGradient id=sky x1=0 y1=0 x2=0 y2=1><stop offset=0 stop-color="#2b1a55"/><stop offset=.55 stop-color="#c8577a"/><stop offset=1 stop-color="#ffb36b"/></linearGradient>
+ <linearGradient id=sand x1=0 y1=0 x2=0 y2=1><stop offset=0 stop-color="#e3a25c"/><stop offset=1 stop-color="#b8703a"/></linearGradient>
+ <radialGradient id=lamp cx=.5 cy=.5 r=.5><stop offset=0 stop-color="#fff2c0" stop-opacity=.9 /><stop offset=1 stop-color="#fff2c0" stop-opacity=0 /></radialGradient>
+</defs>
+<rect width=1920 height=760 fill="url(#sky)"/>
+<circle cx=1450 cy=560 r=120 fill="#ffe2a0" opacity=".8"/>
+<path d="M0 620 Q300 560 620 610 T1300 590 T1920 600 V760 H0Z" fill="#c9824a"/>
+<rect y=640 width=1920 height=120 fill="url(#sand)"/>
+<!-- 乾掉的溝 -->
+<path d="M380 700 Q900 680 1500 705" stroke="#7a4420" stroke-width=14 fill=none stroke-linecap=round opacity=".7"/>
+<path d="M300 735 Q900 720 1650 742" stroke="#7a4420" stroke-width=12 fill=none stroke-linecap=round opacity=".6"/>
+<!-- 恐懼巨人：其實是小蚱蜢的影子 -->
+<g opacity=.92>
+ <path d="M1380 650 C1360 470 1420 300 1560 250 C1700 210 1800 300 1810 430 C1830 560 1790 640 1780 650Z" fill="#160b22"/>
+ <path d="M1430 330 L1300 170 M1520 260 L1470 90 M1700 300 L1850 180" stroke="#160b22" stroke-width=26 stroke-linecap="round"/>
+ <circle cx=1530 cy=370 r=26 fill="#ff3b5c"/><circle cx=1650 cy=370 r=26 fill="#ff3b5c"/>
+ <path d="M1500 470 Q1590 430 1680 470" stroke="#ff3b5c" stroke-width=10 fill="none"/>
+</g>
+<ellipse cx=1580 cy=650 rx=60 ry=60 fill="url(#lamp)"/>
+<g transform="translate(1580,640)"><ellipse rx=22 ry=9 fill="#5fae3a"/><circle cx=18 cy=-6 r=7 fill="#5fae3a"/><path d="M-6 0 L-26 -16 L-30 4 M6 0 L-2 -20" stroke="#3f7f22" stroke-width=3 fill="none"/></g>
+<g id=aw></g><g id=dk></g><g transform="translate(668,585) rotate(12)"><rect x="-26" y="-26" width="52" height="52" rx="8" fill="#fffaf0" stroke="#b88a4a" stroke-width="4"/><text y="16" text-anchor="middle" font-family="Georgia" font-weight="900" font-size="40" fill="#2a1a08">M</text></g>
+</svg>
+<div class=top>CHAPTER 2 · 沙漠挖溝</div>
+<div class=hp style="left:40px">💗💗💗</div><div class=name style="left:44px">Awaluz7 ＋ 小鴨</div>
+<div class=hp style="right:40px">🖤🖤🖤🖤🖤</div><div class=name style="right:44px">恐懼巨人 FEAR</div>
+<div class=word><div class="t lit">C</div><div class="t lit">A</div><div class="t lit">L</div><div class="t empty">M</div></div>
+<div class=sys>CHARGE ▸ 一秒點亮一個字母</div>
+<div class=say>吸氣蓄力——四秒拼一個字！</div>
+<div class=say2>我先咬住 M……</div>
+<div class=panel></div>
+<svg class=ring viewBox="0 0 250 250"><circle cx=125 cy=125 r=105 stroke="rgba(255,255,255,.18)" stroke-width=18 fill=none /><circle cx=125 cy=125 r=105 stroke="#8fe3ff" stroke-width=18 fill=none stroke-dasharray="494 660" transform="rotate(-90 125 125)" stroke-linecap=round /></svg>
+<div class=ringtxt><b>吸</b><span>3</span></div>
+<div class=grid>
+ <div class="t used">C</div><div class=t>O</div><div class=t>R</div><div class=t>D</div>
+ <div class=t>P</div><div class="t used">A</div><div class=t>I</div><div class=t>N</div>
+ <div class=t>H</div><div class=t>E</div><div class="t used">L</div><div class=t>S</div>
+ <div class=t>T</div><div class=t>U</div><div class=t>G</div><div class=t>W</div>
+</div>
+<div class=key><div class=btn>長按 ▸ CHARGE</div><small>放開＝吐氣 6 秒發射</small></div>
+<div class=hint>停不住就自然呼吸</div>
+<script>
+document.getElementById('aw').outerHTML = awaluz7({state:'in',pose:'crouch',x:330,y:600,s:0.32});
+document.getElementById('dk').outerHTML = duck(560,650,0.45,'happy');
+</script>

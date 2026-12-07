@@ -1,0 +1,4 @@
+interface:
+  display_name: "中文动画工作室 · 繁体输出"
+  short_description: "先分析多种素材并估时，再选风格动效、确认分镜字幕，每次制作不超过60秒"
+  default_prompt: "使用 $explainer-video-studio-hant，先分析我的材料并估算时长，推荐三组风格与主要动效让我选择，再给当前段分镜和无普通标点字幕；每步提醒我该做什么，每次只制作不超过60秒的一段。"

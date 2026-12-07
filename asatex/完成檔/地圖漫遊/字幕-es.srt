@@ -1,0 +1,95 @@
+1
+00:00:00,000 --> 00:00:03,913
+Paseo por el mapa · Iquique
+
+2
+00:00:03,913 --> 00:00:07,826
+Sigue al pulpito: un paso, una respiración
+
+3
+00:00:07,826 --> 00:00:10,435
+Inhala… la ciudad crece
+
+4
+00:00:10,435 --> 00:00:14,348
+Exhala, sigue caminando
+
+5
+00:00:14,348 --> 00:00:16,957
+Inhala, un poco más alto
+
+6
+00:00:16,957 --> 00:00:20,870
+Exhala, baja los hombros
+
+7
+00:00:20,870 --> 00:00:23,478
+Inhala, toda la ciudad despierta
+
+8
+00:00:23,478 --> 00:00:27,391
+Exhala, entremos
+
+9
+00:00:32,609 --> 00:00:36,522
+¡Buenos días, Iquique!
+
+10
+00:00:36,522 --> 00:00:41,087
+Camina despacio, un paso por tiempo
+
+11
+00:00:41,739 --> 00:00:43,043
+Frutería · Conchita
+
+12
+00:00:43,043 --> 00:00:45,652
+Inhala el aroma a naranja
+
+13
+00:00:45,652 --> 00:00:49,565
+Exhala, di buenos días
+
+14
+00:00:56,087 --> 00:00:57,391
+Florería · Aire
+
+15
+00:00:57,391 --> 00:01:00,000
+Inhala, huele una flor
+
+16
+00:01:00,000 --> 00:01:03,913
+Exhala, deja que se abran los pétalos
+
+17
+00:01:10,435 --> 00:01:11,739
+Tienda de ropa · Sereno
+
+18
+00:01:11,739 --> 00:01:14,348
+Inhala, elige el color de hoy
+
+19
+00:01:14,348 --> 00:01:18,261
+Exhala, cuelga el ánimo viejo
+
+20
+00:01:24,783 --> 00:01:26,087
+Café · Calmar
+
+21
+00:01:26,087 --> 00:01:28,696
+Inhala el aroma del café
+
+22
+00:01:28,696 --> 00:01:32,609
+Exhala, siéntate a descansar
+
+23
+00:01:32,609 --> 00:01:37,174
+Regálate un minuto. Respira bien.
+
+24
+00:01:37,174 --> 00:01:41,739
+¿En qué tienda te detendrías? Cuéntame en los comentarios

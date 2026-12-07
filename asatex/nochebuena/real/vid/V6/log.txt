@@ -1,0 +1,9 @@
+模型：kling-v3-pro ／ 接口：image-to-video（fal-ai/kling-video/v3/pro/image-to-video）
+參考圖：nano-banana-2-20261014-1434.png
+參數：{"prompt": "Handheld camera shake. The young man jolts awake with wide eyes, looks down at his glowing phone in shock and grabs it. Cold blue hard light. No text, no subtitles. Keep faces, hair and clothing exactly as in the first frame.", "duration": "3", "generate_audio": false, "image_url": "<data-uri 1922006 bytes>"}
+→ 送出佇列任務：fal-ai/kling-video/v3/pro/image-to-video
+   request_id = 01a13b82-062e-75c0-a821-207c5f6cfc26
+   狀態：IN_PROGRESS
+   狀態：COMPLETED
+✅ 已儲存：/Volumes/Crucial X6/claudecode/2025TRIP/asatex/nochebuena/real/vid/V6/kling-v3-pro-20261014-1444.mp4
+{"saved": ["/Volumes/Crucial X6/claudecode/2025TRIP/asatex/nochebuena/real/vid/V6/kling-v3-pro-20261014-1444.mp4"]}

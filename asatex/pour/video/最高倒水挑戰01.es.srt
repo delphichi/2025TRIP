@@ -1,0 +1,57 @@
+1
+00:00:00,100 --> 00:00:02,450
+Apuesto a que no llegas al vaso 5. Cuanto más lento exhalas, menos derramas.
+
+2
+00:00:02,500 --> 00:00:04,450
+Inhala 2, sube un nivel. Exhala, sirve despacio.
+
+3
+00:00:04,500 --> 00:00:06,450
+Vaso 1: inhala 2, sube un nivel
+
+4
+00:00:06,500 --> 00:00:09,500
+Exhala 3 segundos, sirve despacio…
+
+5
+00:00:09,800 --> 00:00:11,750
+Vaso 2: inhala 2, sube un nivel
+
+6
+00:00:11,800 --> 00:00:14,800
+Exhala 3 segundos, sirve despacio…
+
+7
+00:00:15,100 --> 00:00:17,050
+Vaso 3: inhala 2, sube un nivel
+
+8
+00:00:17,100 --> 00:00:20,600
+Exhala 3.5 segundos, sirve despacio…
+
+9
+00:00:20,900 --> 00:00:22,850
+Vaso 4: inhala 2, sube un nivel
+
+10
+00:00:22,900 --> 00:00:26,900
+Exhala 4 segundos, sirve despacio…
+
+11
+00:00:27,200 --> 00:00:29,150
+Vaso 5: inhala 2, sube un nivel
+
+12
+00:00:29,200 --> 00:00:33,700
+Exhala 4.5 segundos, sirve despacio…
+
+13
+00:00:34,000 --> 00:00:36,450
+¡Cinco vasos sin derramar! Bebida arcoíris lista.
+
+14
+00:00:36,500 --> 00:00:39,500
+¿Hasta qué vaso llegaste? Cuéntame en los comentarios.
+Date un minuto para respirar.
+

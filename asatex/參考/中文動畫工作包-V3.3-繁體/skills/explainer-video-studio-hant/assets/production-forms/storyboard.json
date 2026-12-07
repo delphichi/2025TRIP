@@ -1,0 +1,22 @@
+[
+  {
+    "id": "SC01",
+    "batch_id": "B01",
+    "start": 0,
+    "end": null,
+    "narration_id": "N01",
+    "narration": "",
+    "narration_captions": [],
+    "display_captions": [],
+    "caption_rule": "narration_captions 保留原标点并拼接为 narration；display_captions 逐条对应，经目标字形及字幕规则转换，普通标点不显示",
+    "on_screen": [],
+    "visual": "",
+    "action": "",
+    "stable_reading": "",
+    "transition": "",
+    "sfx": [],
+    "sources": [],
+    "source_refs": [],
+    "confirmed": false
+  }
+]

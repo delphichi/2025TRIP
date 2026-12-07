@@ -1,0 +1,194 @@
+{
+"ep": 5,
+"total": 53.0,
+"intro": 4.0,
+"reveal": 44.0,
+"end": 49.0,
+"breaths": [
+{
+"i": 0,
+"k": "R",
+"a": 4.0,
+"m": 8.0,
+"b": 14.0
+},
+{
+"i": 1,
+"k": "Y",
+"a": 14.0,
+"m": 18.0,
+"b": 24.0
+},
+{
+"i": 2,
+"k": "B",
+"a": 24.0,
+"m": 28.0,
+"b": 34.0
+},
+{
+"i": 3,
+"k": "G",
+"a": 34.0,
+"m": 38.0,
+"b": 44.0
+}
+],
+"order": [
+"R",
+"Y",
+"B",
+"G"
+],
+"answer": [
+"聖誕樹",
+"A Christmas tree",
+"Un árbol de Navidad"
+],
+"names": {
+"R": [
+"紅色",
+"red",
+"rojo"
+],
+"Y": [
+"黃色",
+"yellow",
+"amarillo"
+],
+"B": [
+"咖啡色",
+"brown",
+"marrón"
+],
+"G": [
+"綠色",
+"green",
+"verde"
+]
+},
+"pattern": {
+"cols": 24,
+"rows": 24,
+"colors": {
+"R": "#d9302c",
+"Y": "#f7cf3a",
+"B": "#7a4a2a",
+"G": "#3fa34d"
+},
+"grid": [
+"...........YY...........",
+"..........YYYY..........",
+"...........YY...........",
+"...........GGG..........",
+"..........GGGGG.........",
+".........GGGGGG.........",
+"........GGGGGGGG........",
+".......GGGRGGGGGG.......",
+"......GGGGGGGGGGGG......",
+"........GGGGGGGGG.......",
+".......GGGGGGRGGG.......",
+"......GGGGGGGGGGGG......",
+".....GGGRGGGGGGGGGG.....",
+"....GGGGGGGGGGGGGGGG....",
+".......GGGGGGGGRGG......",
+"......GGGGGRGGGGGGG.....",
+"....GGGGGGGGGGGGGGGG....",
+"...GGGRGGGGGGGGGGGGGG...",
+"..GGGGGGGGGGRGGGGRGGGG..",
+"..........BBBB..........",
+"..........BBBB..........",
+"..........BBBB..........",
+"..........BBBB..........",
+"........................"
+]
+},
+"table": "#1f3f5c",
+"board": "#d4dde3",
+"peg": "#eef2f5",
+"slug": "tree",
+"captions": [
+{
+"a": 0.2,
+"b": 4.0,
+"zh": "猜猜我拼什麼？吸氣挑一種顏色，吐氣放上去",
+"en": "In: pick a color. Out: place it. Guess!",
+"es": "¡Adivina el dibujo! Inhala: elige un color. Exhala: colócalo"
+},
+{
+"a": 4.0,
+"b": 8.0,
+"zh": "第 1 口・吸——挑紅色",
+"en": "Breath 1 · In — pick red",
+"es": "Respiración 1 · Inhala: rojo"
+},
+{
+"a": 8.0,
+"b": 14.0,
+"zh": "吐——放上去。零零散散的紅點……",
+"en": "Out — place them. Scattered red dots…",
+"es": "Exhala: colócalas. Puntos rojos sueltos…"
+},
+{
+"a": 14.0,
+"b": 18.0,
+"zh": "第 2 口・吸——挑黃色",
+"en": "Breath 2 · In — pick yellow",
+"es": "Respiración 2 · Inhala: amarillo"
+},
+{
+"a": 18.0,
+"b": 24.0,
+"zh": "吐——放上去。頂上一點黃……",
+"en": "Out — place them. A yellow dot on top…",
+"es": "Exhala: colócalas. Un punto amarillo arriba…"
+},
+{
+"a": 24.0,
+"b": 28.0,
+"zh": "第 3 口・吸——挑咖啡色",
+"en": "Breath 3 · In — pick brown",
+"es": "Respiración 3 · Inhala: marrón"
+},
+{
+"a": 28.0,
+"b": 34.0,
+"zh": "吐——放上去。底下一塊咖啡色……",
+"en": "Out — place them. Brown at the bottom…",
+"es": "Exhala: colócalas. Marrón abajo…"
+},
+{
+"a": 34.0,
+"b": 38.0,
+"zh": "最後一口・吸——挑綠色",
+"en": "Last breath · In — pick green",
+"es": "Última · Inhala: verde"
+},
+{
+"a": 38.0,
+"b": 44.0,
+"zh": "吐——放上去。最後一口，揭曉！",
+"en": "Out — place them. Last one — reveal!",
+"es": "Exhala: colócalas. ¡Última: revelación!"
+},
+{
+"a": 44.0,
+"b": 49.0,
+"zh": "是聖誕樹！你第幾口猜到？",
+"en": "A Christmas tree! Which breath gave it away?",
+"es": "¡Un árbol de Navidad! ¿En qué respiración lo adivinaste?"
+},
+{
+"a": 49.0,
+"b": 53.0,
+"zh": "下一張圖，下次一起猜",
+"en": "New picture next time — guess with us",
+"es": "Nuevo dibujo la próxima vez"
+}
+],
+"titles": {
+"zh": "專注呼吸｜吸4吐6・猜猜我拼什麼？3D 拼豆猜圖 EP5 🎄 🐙 FeelFul",
+"en": "Focus Breathing | 4-6 — Guess the Bead Picture! 3D Perler Puzzle EP5 🎄 🐙 FeelFul",
+"es": "Respiración para concentrarse | 4-6: ¡Adivina el dibujo de cuentas! EP5 🎄 🐙 FeelFul"
+}
+}

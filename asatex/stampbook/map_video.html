@@ -1,0 +1,321 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- 〈章魚漫遊・台北〉片頭／片尾影片頁（2026-11-27）
+     ?part=intro|outro&lang=zh|en ；window.TOTAL（秒）、window.setFrame(t)、window.CAPS（字幕＝畫面字）
+     主觀鏡頭＝Awaluz7 的 Vision Pro 面罩（白框、框內灰反光、外圈織布），台北地圖是鏡片上的 AR 地圖。
+     VR 操控面板：左上模式／右上郵票進度＋下一站／左下方向鍵／下方中間呼吸面板（吸 4 步・吐 6 步）。
+     時間以拍計：92 BPM 一步一拍，跟配樂 music/roam_taipei_bookends_music.py 對拍。
+     地圖、郵票圖共用 taipei_stamps.js；靜態層開頁時先點陣化（濾鏡很貴，不能每格重算）。 -->
+<style>html,body{margin:0;background:#000;width:1920px;height:1080px;overflow:hidden}svg{display:block}</style>
+<script src="../品牌/角色標準/awaluz7.js"></script>
+<script src="taipei_stamps.js"></script>
+</head><body>
+<svg id="S" xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080"></svg>
+<script>
+(async () => {
+const Q = new URLSearchParams(location.search), PART = Q.get('part') || 'intro', LANG = Q.get('lang') || 'zh', EN = LANG === 'en';
+const BPM = 92, BEAT = 60 / BPM, TOTAL_B = PART === 'intro' ? 48 : 54;
+window.TOTAL = TOTAL_B * BEAT;
+const RED = '#d6402f', GRAYL = '#9a9286', WATER = '#8cc3dd', HILL = '#9cbf6a', HILL2 = '#6c8f3a', HUDC = '#8cf0ff', HUDB = 'rgba(8,30,70,.62)';
+const SANS = 'PingFang TC, Hiragino Sans, sans-serif';
+const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), ease = u => (u = cl(u), u < .5 ? 2 * u * u : 1 - (-2 * u + 2) ** 2 / 2), lerp = (a, b, u) => a + (b - a) * u;
+const win = (t, a, b, fi = .5, fo = .5) => cl((t - a) / fi) * cl((b - t) / fo);
+// ── 文字 ──
+const NAME_EN = [['Longshan Temple', 'Morning'], ['Ximen Red House', 'Late morning'], ['CKS Memorial Hall', 'Noon'], ['Maokong Gondola', 'Afternoon'], ["Tamsui Lover's Bridge", 'Sunset'], ['Taipei 101', 'Night']];
+const NAMES = SPOTS.map((s, i) => EN ? NAME_EN[i] : s.split('・'));
+const TXT = EN ? {
+  title: 'Octopus Roam · Taipei', sub: '6 stops in one day · 6 stamps to collect', route: "Today's route", prac: 'Practice one breath', inh: 'Breathe in · 4 steps', exh: 'Breathe out · 6 steps', go: "Let's go!",
+  recap: "Today's walk", plus: '+1 stamp', done: 'All 6 stamps collected!', last: 'One last breath together', next: 'Where to next?', cta: 'Comment your city —', cta2: 'the next stamp book might be yours',
+  pill: 'IN 4 steps · OUT 6 steps', IN: 'IN', OUT: 'OUT', stamps: 'STAMPS', nextL: 'NEXT', tod: ['MORNING', 'LATE MORNING', 'NOON', 'AFTERNOON', 'SUNSET', 'NIGHT'], city: 'TAIPEI'
+} : {
+  title: '章魚漫遊・台北', sub: '一天走 6 站・集 6 枚郵票', route: '今天的路線', prac: '先練一口氣', inh: '吸氣・走 4 步', exh: '吐氣・走 6 步', go: '出發！',
+  recap: '今天走過的路', plus: '+1 郵票', done: '6 枚郵票集滿了！', last: '最後一起呼吸一次', next: '下一座城是哪裡？', cta: '留言你的城市，', cta2: '說不定下一本就是你家',
+  pill: '吸 4 步・吐 6 步', IN: '吸', OUT: '吐', stamps: '郵票', nextL: '下一站', tod: ['早晨', '上午', '中午', '下午', '夕陽', '夜景'], city: '台北'
+};
+const t2 = (x, y, s, size, c = '#fff', a = 'middle', wt = 700, extra = '') => `<text x="${x}" y="${y}" font-family="${SANS}" font-size="${size}" font-weight="${wt}" fill="${c}" text-anchor="${a}" ${extra}>${s}</text>`;
+// ── 地圖幾何（同 map.html）──
+const P = [[600, 712], [688, 556], [884, 690], [1452, 872], [300, 262], [1352, 560]];
+const SPOS = [[400, 742, -3], [600, 330, 2], [930, 720, 2.5], [1560, 700, -2], [370, 120, 2], [1430, 360, -2.5]];
+const SC = .44, SW = 340 * SC, SH = 290 * SC;
+const seg = (a, b, bend) => { const [x1, y1] = P[a], [x2, y2] = P[b]; return `M${x1},${y1} Q${(x1 + x2) / 2 + bend[0]},${(y1 + y2) / 2 + bend[1]} ${x2},${y2}` };
+const SEGS = [seg(0, 1, [-60, 10]), seg(1, 2, [40, -60]), seg(2, 3, [80, 120]),
+  `M${P[3]} Q1250,980 1000,930 Q700,880 520,700 Q470,520 410,410 Q350,300 ${P[4]}`, `M${P[4]} Q520,330 760,380 Q1000,430 1150,400 Q1300,420 ${P[5]}`];
+// ── 靜態層點陣化（SVG→Image→canvas→blob URL）──
+async function raster(inner, w, h, scale) {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w * scale}" height="${h * scale}" viewBox="0 0 ${w} ${h}"><defs>${DEFS}</defs>${inner}</svg>`;
+  const img = new Image(); img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); await img.decode();
+  const c = document.createElement('canvas'); c.width = w * scale; c.height = h * scale; c.getContext('2d').drawImage(img, 0, 0);
+  return await new Promise(r => c.toBlob(b => r(URL.createObjectURL(b)), 'image/png'));
+}
+const B = [];
+B.push(fillP(R(-200, -200, 2320, 1480), PAPER));
+B.push(sh('M0,0 H420 Q330,90 250,150 Q170,215 90,240 Q40,260 0,250 Z', '#a9d1e6', 3));
+B.push(txt(110, 90, EN ? 'Taiwan Strait' : '台灣海峽', 28, '#3f6f9a', 'middle', 700, 'opacity=".8"'));
+[[60, 150], [200, 60], [150, 190]].forEach(([x, y]) => B.push(`<path d="M${x},${y} q12,-10 24,0 t24,0" stroke="#3f6f9a" stroke-width="3" fill="none" opacity=".6"/>`));
+const hills = (x, y, n, w, c) => [...Array(n)].map((_, k) => sh(`M${x + k * w * .7},${y} q${w / 2},-${w * .7} ${w},0 Z`, c, 2.5)).join('');
+B.push(hills(760, 210, 6, 150, HILL) + txt(1060, 120, EN ? 'Yangmingshan' : '陽明山', 30, '#3e5a22', 'middle', 800));
+B.push(sh('M1180,1280 V1080 Q1260,860 1400,820 Q1520,780 1640,840 Q1780,900 2120,860 V1280 Z', HILL2, 3));
+[0, 1, 2, 3, 4].forEach(k => B.push(`<path d="M${1230 + k * 10},${1000 - k * 34} Q1520,${900 - k * 34} 2120,${930 - k * 30}" stroke="#4a6a28" stroke-width="5" fill="none" opacity=".7"/>`));
+B.push(txt(1760, 1040, EN ? 'Maokong tea hills' : '貓空茶園', 28, '#f6ecd6', 'middle', 800));
+const river = (d, w) => `<path d="${d}" fill="none" stroke="${K}" stroke-width="${w + 8}" stroke-linecap="round" filter="url(#ink)"/><path d="${d}" fill="none" stroke="${WATER}" stroke-width="${w}" stroke-linecap="round"/>`;
+B.push(river('M250,150 Q330,300 420,380 Q500,450 520,560 Q530,680 470,800 Q430,900 440,1280', 34));
+B.push(river('M430,400 Q560,330 760,360 Q980,400 1120,330 Q1300,250 1520,300 Q1700,340 2120,300', 22));
+B.push(river('M500,760 Q640,860 820,900 Q1000,940 1150,1010 Q1210,1040 1300,1280', 22));
+B.push(txt(380, 520, EN ? 'Tamsui River' : '淡水河', 24, '#2e5f80', 'middle', 800, 'transform="rotate(62,380,520)"'));
+B.push(txt(1240, 260, EN ? 'Keelung River' : '基隆河', 24, '#2e5f80', 'middle', 800));
+B.push(txt(900, 960, EN ? 'Xindian River' : '新店溪', 24, '#2e5f80', 'middle', 800, 'transform="rotate(14,900,960)"'));
+[...Array(46)].forEach((_, k) => { const x = 640 + (k * 97) % 720, y = 450 + (k * 53) % 330; if (Math.hypot(x - 884, y - 690) > 60 && Math.hypot(x - 688, y - 556) > 60 && Math.hypot(x - 1352, y - 560) > 60)
+  B.push(`<rect x="${x}" y="${y}" width="${22 + k % 3 * 8}" height="${16 + k % 4 * 5}" fill="#e6d6b4" stroke="#cdb991" stroke-width="2"/>`) });
+B.push(`<rect x="-200" y="-200" width="2320" height="1480" filter="url(#paper)" style="mix-blend-mode:multiply" opacity=".28"/>`);
+const baseURL = await raster(`<g transform="translate(200,200)">${B.join('')}</g>`, 2320, 1480, 2);
+// 郵票（彩／灰）各點陣化一張
+function stampSVG(i, locked) {
+  let s = `<g transform="translate(14,14)"><rect width="340" height="290" fill="${locked ? '#efe9dc' : CREAM}"/>`;
+  for (let k = 0; k <= 17; k++) s += `<circle cx="${k * 20}" cy="0" r="7" fill="${PAPER}"/><circle cx="${k * 20}" cy="290" r="7" fill="${PAPER}"/>`;
+  for (let k = 0; k <= 14; k++) s += `<circle cx="0" cy="${k * 290 / 14}" r="7" fill="${PAPER}"/><circle cx="340" cy="${k * 290 / 14}" r="7" fill="${PAPER}"/>`;
+  s += `<g transform="translate(20,20)"><clipPath id="m${i}"><rect width="300" height="240"/></clipPath><g clip-path="url(#m${i})" ${locked ? 'filter="url(#gray)" opacity=".7"' : ''}>${ART[i]()}</g><rect width="300" height="240" fill="none" stroke="${K}" stroke-width="4"/></g>`;
+  if (locked) s += `<circle cx="170" cy="140" r="40" fill="${CREAM}" stroke="${GRAYL}" stroke-width="4"/><path d="M156,146 h28 v22 h-28 Z M161,146 v-12 a9,9 0 0 1 18,0 v12" fill="none" stroke="${GRAYL}" stroke-width="5"/>`;
+  return s + '</g>';
+}
+const STC = [], STG = [];
+for (let i = 0; i < 6; i++) { STC.push(await raster(stampSVG(i, false), 368, 318, 1)); STG.push(await raster(stampSVG(i, true), 368, 318, 1)); }
+// ── 場景骨架 ──
+const tagW = EN ? 250 : 184;
+let stops = '';
+for (let i = 0; i < 6; i++) {
+  const [sx, sy, r] = SPOS[i], [px, py] = P[i], cx = sx + SW / 2, cy = sy + SH / 2, [n1, n2] = NAMES[i];
+  const tag = (lk) => `<rect x="${cx - tagW / 2}" y="${sy + SH + 12}" width="${tagW}" height="58" rx="10" fill="${lk ? '#efe9dc' : CREAM}" stroke="${lk ? GRAYL : RED}" stroke-width="2.5"/>` +
+    t2(cx, sy + SH + 38, n1, EN ? 19 : 22, lk ? GRAYL : K, 'middle', 800) + t2(cx, sy + SH + 62, n2, 16, lk ? GRAYL : '#7a6a58', 'middle', 600);
+  stops += `<g id="st${i}"><path d="M${px},${py} L${cx},${cy}" stroke="${GRAYL}" stroke-width="2.5" stroke-dasharray="3 6"/>
+   <g id="sg${i}" style="filter:drop-shadow(4px 8px 6px rgba(58,42,24,.28))"><g transform="rotate(${r},${cx},${cy})">
+    <image href="${STG[i]}" x="${sx - 14 * SC}" y="${sy - 14 * SC}" width="${368 * SC}" height="${318 * SC}"/>
+    <image id="sc${i}" href="${STC[i]}" x="${sx - 14 * SC}" y="${sy - 14 * SC}" width="${368 * SC}" height="${318 * SC}" opacity="0"/>
+    <g id="pm${i}" opacity="0" transform-origin="${sx + 286 * SC} ${sy + 56 * SC}"><g transform="rotate(-14,${sx + 286 * SC},${sy + 56 * SC})"><circle cx="${sx + 286 * SC}" cy="${sy + 56 * SC}" r="${52 * SC}" fill="none" stroke="#6b3a6a" stroke-width="2.4"/>
+     ${t2(sx + 286 * SC, sy + 53 * SC, 'TAIPEI', 8, '#6b3a6a', 'middle', 800)}${t2(sx + 286 * SC, sy + 66 * SC, '2026.12', 7, '#6b3a6a', 'middle', 700)}</g></g></g>
+    <g id="tg${i}">${tag(true)}</g><g id="tc${i}" opacity="0">${tag(false)}</g></g>
+   <circle id="ring${i}" cx="${px}" cy="${py}" r="22" fill="none" stroke="${RED}" stroke-width="4" opacity="0"/>
+   <circle id="dot${i}" cx="${px}" cy="${py}" r="22" fill="#fff" stroke="${GRAYL}" stroke-width="5"/><text id="dn${i}" x="${px}" y="${py + 8}" font-family="${SANS}" font-size="24" font-weight="900" fill="${GRAYL}" text-anchor="middle">${i + 1}</text></g>`;
+}
+// 路線：灰點線（片頭逐段畫出）＋紅虛線（片尾跟著走）。用遮罩做「畫出來」
+let routes = '<defs>';
+SEGS.forEach((d, i) => routes += `<mask id="mg${i}" maskUnits="userSpaceOnUse" x="-200" y="-200" width="2400" height="1500"><path id="mgp${i}" d="${d}" stroke="#fff" stroke-width="40" fill="none" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/></mask>
+  <mask id="mr${i}" maskUnits="userSpaceOnUse" x="-200" y="-200" width="2400" height="1500"><path id="mrp${i}" d="${d}" stroke="#fff" stroke-width="40" fill="none" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/></mask>`);
+routes += '</defs>';
+SEGS.forEach((d, i) => routes += `<g mask="url(#mg${i})"><path d="${d}" fill="none" stroke="${GRAYL}" stroke-width="7" stroke-linecap="round" stroke-dasharray="4 16"/></g>
+  <g mask="url(#mr${i})"><path d="${d}" fill="none" stroke="#fff6e0" stroke-width="18" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${RED}" stroke-width="9" stroke-linecap="round" stroke-dasharray="22 12"/></g><path id="sp${i}" d="${d}" fill="none" stroke="none"/>`);
+const VISOR_OPEN = 'M70,210 C70,74 220,40 960,40 C1700,40 1850,74 1850,210 L1850,860 C1850,1000 1770,1044 1560,1044 C1320,1044 1200,1010 1110,968 C1040,936 880,936 810,968 C720,1010 600,1044 360,1044 C150,1044 70,1000 70,860 Z';
+const INK = '#3b2466';
+const visor = `<defs><pattern id="knit" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#b9b2d6"/><path d="M0,7 L7,0 M7,14 L14,7" stroke="#d6d1ea" stroke-width="3"/></pattern>
+  <radialGradient id="vig" cx=".5" cy=".5" r=".62"><stop offset=".7" stop-color="#0a1840" stop-opacity="0"/><stop offset="1" stop-color="#0a1840" stop-opacity=".4"/></radialGradient>
+  <linearGradient id="tint" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bff4ff" stop-opacity=".10"/><stop offset=".5" stop-color="#bff4ff" stop-opacity="0"/><stop offset="1" stop-color="#9a8cff" stop-opacity=".10"/></linearGradient><clipPath id="op"><path d="${VISOR_OPEN}"/></clipPath>
+  <filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+  <g clip-path="url(#op)"><rect width="1920" height="1080" fill="url(#tint)"/><rect width="1920" height="1080" fill="url(#vig)"/><path d="M260,0 L560,0 L200,1080 L-100,1080 Z" fill="#c9cbd6" opacity=".08"/><path d="M640,0 L720,0 L360,1080 L280,1080 Z" fill="#c9cbd6" opacity=".06"/></g>
+  <path d="M-200,-200 H2120 V1280 H-200 Z ${VISOR_OPEN}" fill="url(#knit)" fill-rule="evenodd"/><path d="${VISOR_OPEN}" fill="none" stroke="#ffffff" stroke-width="26"/><path d="${VISOR_OPEN}" fill="none" stroke="${INK}" stroke-width="4"/>`;
+document.getElementById('S').innerHTML = `<defs>${DEFS}<radialGradient id="glow101"><stop offset="0" stop-color="#ffe9a0" stop-opacity=".9"/><stop offset="1" stop-color="#ffe9a0" stop-opacity="0"/></radialGradient></defs>
+  <rect width="1920" height="1080" fill="#2c2230"/>
+  <g id="cam"><image href="${baseURL}" x="-200" y="-200" width="2320" height="1480"/><rect id="tod" x="-200" y="-200" width="2320" height="1480" fill="#1d2050" opacity="0" style="mix-blend-mode:multiply"/>
+   <circle id="g101" cx="1352" cy="500" r="160" fill="url(#glow101)" opacity="0"/>
+   <g id="routes">${routes}</g><g id="stops">${stops}</g><g id="stamper"></g><g id="avatar"></g></g>
+  <rect id="dim" width="1920" height="1080" fill="#0b1630" opacity="0"/>
+  <g id="banner"></g><g id="page"></g><g id="hud" filter="url(#gl)"></g><g id="visor">${visor}</g><rect id="fade" width="1920" height="1080" fill="#000" opacity="1"/>`;
+const $ = id => document.getElementById(id);
+const SP = SEGS.map((_, i) => $('sp' + i)), SPL = SP.map(p => p.getTotalLength());
+const ptOn = (i, u) => { const q = SP[i].getPointAtLength(cl(u) * SPL[i]); return [q.x, q.y] };
+const LOGO = '../品牌/logo-simple-color-whitevisor.svg';
+// ── 時間軸（拍）──
+// 片頭：0–4 開機｜4–10 標題｜10–34 預覽路線（每站 4 拍）｜34–44 練一口（吸 4 吐 6）｜44–48 出發
+// 片尾：0–4 回顧標題｜4–28 一站一站蓋章（第 i 站在 5+4i 拍蓋）｜28–34 集滿｜34–44 最後一口｜44–54 下一座城
+const WIDE = [960, 520, .86];
+const THUMP = [5, 9, 13, 17, 21, 25];
+const CAPS = [];
+const capAdd = (b0, b1, zh, en) => CAPS.push([b0 * BEAT, b1 * BEAT, zh, en]);
+if (PART === 'intro') {
+  capAdd(4, 10, '章魚漫遊・台北　一天走 6 站・集 6 枚郵票', 'Octopus Roam · Taipei — 6 stops in one day, 6 stamps to collect');
+  for (let i = 0; i < 6; i++) capAdd(10 + 4 * i, 14 + 4 * i, `今天的路線　${i + 1}. ${SPOTS[i]}`, `Today's route — ${i + 1}. ${NAME_EN[i].join(' · ')}`);
+  capAdd(34, 38, '先練一口氣：吸氣，走 4 步', 'Practice one breath: breathe in for 4 steps');
+  capAdd(38, 44, '吐氣，走 6 步', 'Breathe out for 6 steps');
+  capAdd(44, 48, '出發！', "Let's go!");
+} else {
+  capAdd(0, 4, '今天走過的路', "Today's walk");
+  for (let i = 0; i < 6; i++) capAdd(THUMP[i] - .5, THUMP[i] + 3, `+1 郵票・${SPOTS[i]}`, `+1 stamp · ${NAME_EN[i].join(' · ')}`);
+  capAdd(28, 34, '6 枚郵票集滿了！', 'All 6 stamps collected!');
+
+  capAdd(34, 38, '最後一起呼吸一次：吸氣，走 4 步', 'One last breath together: breathe in for 4 steps');
+  capAdd(38, 44, '吐氣，走 6 步', 'Breathe out for 6 steps');
+  capAdd(48.5, 54, '下一座城是哪裡？留言你的城市，說不定下一本就是你家', 'Where to next? Comment your city — the next stamp book might be yours');
+}
+window.CAPS = CAPS;
+function camKeys(b) {
+  if (PART === 'intro') {
+    if (b < 10) return [WIDE[0], WIDE[1], lerp(.8, .86, ease(b / 8))];
+    if (b < 34) { const i = Math.min(5, Math.floor((b - 10) / 4)), u = ease(((b - 10) - 4 * i) / 1.6), f = foc(i), g = i ? foc(i - 1) : WIDE;
+      return [lerp(g[0], f[0], u), lerp(g[1], f[1], u), lerp(g[2], f[2], u)]; }
+    const s1 = [560, 800, 1.5]; const prev = foc(5);
+    if (b < 44) { const u = ease((b - 34) / 2); return [lerp(prev[0], s1[0], u), lerp(prev[1], s1[1], u), lerp(prev[2], s1[2], u)]; }
+    const u = ease((b - 44) / 4) ** 2; return [lerp(560, 600, u), lerp(800, 712, u), lerp(1.5, 6, u)];
+  } else {
+    if (b < 4) return [WIDE[0], WIDE[1], lerp(.82, .86, ease(b / 4))];
+    if (b < 28) { const a = avPos(b), u = ease((b - 4) / 2), c = [lerp(a[0], 960, .25), lerp(a[1], 520, .25), 1.3];
+      return [lerp(WIDE[0], c[0], u), lerp(WIDE[1], c[1], u), lerp(WIDE[2], c[2], u)].map((v, k) => b > 26 ? lerp(v, WIDE[k], ease((b - 26) / 2)) : v); }
+    if (b < 34) return WIDE;
+    const f = [1330, 520, 1.7]; const u = ease((b - 34) / 2); return [lerp(WIDE[0], f[0], u), lerp(WIDE[1], f[1], u), lerp(WIDE[2], f[2], u)];
+  }
+}
+function foc(i) { const [sx, sy] = SPOS[i]; return [lerp(P[i][0], sx + SW / 2, .5), lerp(P[i][1], sy + SH / 2, .5) + 20, 1.35]; }
+// 片尾：Awaluz7 在路線上的位置
+function avPos(b) {
+  for (let i = 0; i < 6; i++) {
+    const tb = THUMP[i];
+    if (b < tb + 1 || i === 5) return P[i];
+    if (b < THUMP[i + 1] - .5) { const u = ease((b - tb - 1) / (THUMP[i + 1] - .5 - tb - 1)); return ptOn(i, u); }
+  }
+  return P[5];
+}
+// ── HUD ──
+function hud(b, st) {
+  let s = '';
+  const a = st.hudA;
+  if (a <= 0) return '';
+  // 左上：模式＋城市＋時段
+  s += `<g opacity="${a}"><rect x="210" y="84" width="${EN ? 560 : 420}" height="46" rx="23" fill="${HUDB}" stroke="${HUDC}" stroke-opacity=".6" stroke-width="2"/>
+    <circle cx="236" cy="107" r="7" fill="${st.btn === 'in' ? '#7dd3ff' : st.btn === 'out' ? '#ffb86b' : '#7dff9a'}"/>${t2(254, 115, 'AWALUZ7 · ROAM', 20, 'rgba(255,255,255,.8)', 'start', 800, 'letter-spacing="3"')}
+    ${t2(EN ? 750 : 610, 115, `${TXT.city} · ${TXT.tod[st.tod]}`, 20, HUDC, 'end', 800)}</g>`;
+  // 右上：郵票進度
+  const x0 = 1370;
+  s += `<g opacity="${a}"><rect x="${x0}" y="80" width="360" height="124" rx="22" fill="${HUDB}" stroke="${HUDC}" stroke-opacity=".6" stroke-width="2"/>
+    ${t2(x0 + 22, 114, TXT.stamps, 18, 'rgba(255,255,255,.75)', 'start', 800, 'letter-spacing="2"')}${t2(x0 + 338, 116, `${st.got}/6`, 26, HUDC, 'end', 900)}`;
+  for (let k = 0; k < 6; k++) { const on = k < st.got, x = x0 + 22 + k * 54, pop = k === st.got - 1 ? 1 + .35 * st.popAmt : 1;
+    s += `<g transform="translate(${x + 22},150) scale(${pop})"><rect x="-21" y="-17" width="42" height="34" rx="4" fill="${on ? '#ffd77a' : 'rgba(255,255,255,.08)'}" stroke="${on ? '#ffd77a' : 'rgba(140,240,255,.5)'}" stroke-width="2" stroke-dasharray="${on ? '' : '3 3'}"/>${t2(0, 7, on ? '✓' : k + 1, 18, on ? '#3a2f4a' : 'rgba(255,255,255,.5)', 'middle', 900)}</g>`; }
+  s += t2(x0 + 22, 192, st.next != null ? `${TXT.nextL} ▸ ${NAMES[st.next][0]}` : `${TXT.nextL} ▸ ?`, 17, 'rgba(255,255,255,.8)', 'start', 700) + '</g>';
+  // 左下：方向鍵（朝下一站的方向亮）
+  const dx = 240, dy = 880, dir = st.dir;
+  s += `<g opacity="${a}"><circle cx="${dx}" cy="${dy}" r="78" fill="${HUDB}" stroke="${HUDC}" stroke-opacity=".6" stroke-width="2"/>`;
+  [[0, -1], [1, 0], [0, 1], [-1, 0]].forEach(([ux, uy], k) => { const on = dir && (ux * dir[0] + uy * dir[1]) > .5;
+    s += `<path d="M${dx + ux * 50 - uy * 18},${dy + uy * 50 + ux * 18} L${dx + ux * 70},${dy + uy * 70} L${dx + ux * 50 + uy * 18},${dy + uy * 50 - ux * 18} Z" fill="${on ? HUDC : 'rgba(255,255,255,.25)'}"/>`; });
+  s += `<circle cx="${dx}" cy="${dy}" r="22" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="2"/></g>`;
+  // 下方中間：呼吸面板（展開＝練習／最後一口；收合＝小膠囊）
+  const e = st.panel;
+  if (e < 1) s += `<g opacity="${a * (1 - e)}"><rect x="760" y="872" width="400" height="44" rx="22" fill="${HUDB}" stroke="${HUDC}" stroke-opacity=".6" stroke-width="2"/>${t2(960, 902, TXT.pill, 21, '#fff', 'middle', 800)}</g>`;
+  if (e > 0) {
+    const y0 = lerp(880, 760, ease(e));
+    s += `<g opacity="${a * ease(e)}"><rect x="620" y="${y0}" width="680" height="${930 - y0}" rx="40" fill="${HUDB}" stroke="${HUDC}" stroke-opacity=".7" stroke-width="3"/>`;
+    const btn = (k, x, lab) => { const on = st.btn === k, col = k === 'in' ? '#7dd3ff' : '#ffb86b';
+      return `<circle cx="${x}" cy="${y0 + 85}" r="${on ? 52 : 46}" fill="${on ? col : 'rgba(255,255,255,.08)'}" stroke="${col}" stroke-width="4"/>${t2(x, y0 + 85 + (EN ? 9 : 11), lab, EN ? 26 : 32, on ? '#1c2540' : col, 'middle', 900)}`; };
+    s += btn('in', 700, TXT.IN) + btn('out', 1220, TXT.OUT);
+    for (let k = 0; k < 10; k++) { const x = 800 + k * 36 + (k >= 4 ? 24 : 0), lit = k < st.step, col = k < 4 ? '#7dd3ff' : '#ffb86b';
+      s += `<circle cx="${x}" cy="${y0 + 58}" r="${lit && k === st.step - 1 ? 13 : 10}" fill="${lit ? col : 'rgba(255,255,255,.12)'}" stroke="${col}" stroke-width="2"/>`; }
+    s += `<rect x="790" y="${y0 + 92}" width="340" height="14" rx="7" fill="rgba(255,255,255,.12)"/><rect x="790" y="${y0 + 92}" width="${340 * st.gauge}" height="14" rx="7" fill="${st.btn === 'out' ? '#ffb86b' : '#7dd3ff'}"/>`;
+    s += t2(960, y0 + 140, st.blab || '', 24, '#fff', 'middle', 800) + '</g>';
+  }
+  return s;
+}
+const banner = (y, big, small, a, sz = 64) => a <= 0 ? '' : `<g opacity="${a}"><rect x="${960 - (EN ? 560 : 420)}" y="${y - sz - 20}" width="${EN ? 1120 : 840}" height="${sz + (small ? 76 : 44)}" rx="24" fill="rgba(20,18,40,.72)" stroke="${HUDC}" stroke-opacity=".5" stroke-width="2"/>
+  ${t2(960, y, big, sz, '#fff', 'middle', 900)}${small ? t2(960, y + 46, small, 26, HUDC, 'middle', 700) : ''}</g>`;
+// ── 每一格 ──
+window.setFrame = async (t) => {
+  const b = t / BEAT, st = { hudA: 0, got: 0, popAmt: 0, next: 0, dir: null, panel: 0, btn: null, step: 0, gauge: 0, blab: '', tod: 0 };
+  let ban = '', page = '', av = null, avState = 'happy', avFill = .3, dim = 0, fade = 0, stamper = '';
+  const stopVis = Array(6).fill(0), stopCol = Array(6).fill(0), pmA = Array(6).fill(0), pulse = Array(6).fill(0), ring = Array(6).fill(-1), gDraw = Array(5).fill(0), rDraw = Array(5).fill(0);
+  const breath = (b0) => { const k = b - b0; if (k < 0 || k >= 10) return; const inn = k < 4;
+    st.panel = 1; st.btn = inn ? 'in' : 'out'; st.step = Math.floor(k) + 1; st.gauge = inn ? k / 4 : 1 - (k - 4) / 6; st.blab = inn ? TXT.inh : TXT.exh;
+    avState = inn ? 'in' : 'out'; avFill = inn ? .3 + .7 * ease(k / 4) : 1 - .7 * ease((k - 4) / 6); };
+  if (PART === 'intro') {
+    fade = 1 - cl(b / 1.2) + cl((b - 46.6) / 1.4) * 0; // 開頭由黑淡入
+    st.hudA = cl((b - .8) / 1.2);
+    if (b < 4) ban = banner(540, 'SYSTEM BOOT', 'ROAM MODE', win(b, .6, 3.8, .4, .4), 56);
+    ban += banner(500, TXT.title, TXT.sub, win(b, 4.2, 9.8, .6, .6), 72);
+    for (let i = 0; i < 6; i++) { const b0 = 10 + 4 * i; stopVis[i] = ease((b - b0) / .6); if (b >= b0) ring[i] = (b - b0) / 2;
+      if (i) gDraw[i - 1] = ease((b - (b0 - 2.4)) / 2.4); }
+    if (b >= 10 && b < 34) ban += `<g opacity="${win(b, 10, 34, .6, .8)}"><rect x="${960 - 150}" y="64" width="300" height="52" rx="26" fill="rgba(20,18,40,.72)" stroke="${HUDC}" stroke-opacity=".5" stroke-width="2"/>${t2(960, 99, TXT.route, 26, '#fff', 'middle', 800)}</g>`;
+    const cur = b < 10 ? 0 : Math.min(5, Math.floor((b - 10) / 4)); st.next = b < 34 ? cur : 0;
+    if (b >= 34) { av = [668, 700]; breath(34); if (b < 36) ban += banner(250, TXT.prac, '', win(b, 34, 36, .3, .4), 48); }
+    if (b >= 44) { ban += banner(470, TXT.go, '', win(b, 44, 48, .4, .3), 88); st.panel = 1 - cl((b - 44) / 1); avState = 'happy'; avFill = .3; st.dir = [-.2, -1]; }
+    if (b >= 46.5) fade = 0;
+    const white = cl((b - 46.4) / 1.6);
+    $('fade').setAttribute('fill', b > 40 ? '#fff' : '#000'); if (b > 40) fade = white;
+  } else {
+    fade = 1 - cl(b / 1) + cl((b - 52.2) / 1.8);
+    $('fade').setAttribute('fill', '#000');
+    st.hudA = cl(b / 1);
+    for (let i = 0; i < 6; i++) stopVis[i] = 1;
+    for (let i = 0; i < 5; i++) gDraw[i] = 1;
+    ban += banner(260, TXT.recap, '', win(b, .4, 4, .4, .5), 52);
+    let got = 0;
+    for (let i = 0; i < 6; i++) { const tb = THUMP[i];
+      if (b >= tb) { got = i + 1; stopCol[i] = ease((b - tb) / .35); pmA[i] = cl((b - tb) / .15); pulse[i] = Math.exp(-(b - tb) * 3) * (b - tb < 2 ? 1 : 0); ring[i] = (b - tb) / 1.6; }
+      // 印章落下（tb-0.7 → tb）再抬起
+      const sb = b - (tb - .7);
+      if (sb > 0 && sb < 2) { const [sx, sy] = SPOS[i], cx = sx + 286 * SC, cy = sy + 56 * SC, drop = sb < .7 ? -60 * (1 - ease(sb / .7)) : -50 * ease((sb - .7) / 1.1), op = cl(sb / .25) * cl((2 - sb) / .4);
+        stamper = `<g opacity="${op}" transform="translate(${cx + 6},${cy - 34 + drop}) rotate(12)"><rect x="-14" y="-6" width="28" height="38" rx="7" fill="#c8553d" stroke="${K}" stroke-width="2"/><rect x="-22" y="30" width="44" height="12" rx="3" fill="#6b3a26" stroke="${K}" stroke-width="2"/><circle cx="0" cy="-12" r="11" fill="#e8b13a" stroke="${K}" stroke-width="2"/></g>`; }
+      if (i < 5 && b > tb + 1) rDraw[i] = ease((b - tb - 1) / (THUMP[i + 1] - .5 - tb - 1));
+      if (b >= tb - .5 && b < tb + 3) ban += `<g opacity="${win(b, tb - .3, tb + 2.8, .3, .5)}"><rect x="${960 - (EN ? 330 : 250)}" y="64" width="${EN ? 660 : 500}" height="52" rx="26" fill="rgba(20,18,40,.72)" stroke="#ffd77a" stroke-opacity=".7" stroke-width="2"/>${t2(960, 99, `${TXT.plus} · ${NAMES[i][0]}`, 26, '#ffd77a', 'middle', 800)}</g>`;
+    }
+    st.got = got; const lastT = THUMP[got - 1] ?? -9; st.popAmt = Math.exp(-(b - lastT) * 3);
+    st.next = got < 6 ? got : null;
+    st.tod = Math.max(0, got - 1);
+    av = b < 34 ? avPos(b) : [1290, 470];
+    if (b > 4 && b < 28) { const a = avPos(b), a2 = avPos(b + .1); const d = Math.hypot(a2[0] - a[0], a2[1] - a[1]); if (d > .5) st.dir = [(a2[0] - a[0]) / d, (a2[1] - a[1]) / d]; }
+    if (b >= 28 && b < 34) { ban += banner(250, TXT.done, 'COMPLETE · 6/6', win(b, 28.2, 34, .4, .6), 72); avState = 'happy'; }
+    if (b >= 34 && b < 44) { breath(34); if (b < 36.5) ban += banner(250, TXT.last, '', win(b, 34, 36.5, .3, .4), 48); }
+    if (b >= 44) { st.panel = 0; const u = ease((b - 44) / 2); dim = .55 * u; st.hudA = 1 - u;
+      // 郵冊翻頁：44–46 書從下方升上來（台北那頁攤開）→ 46.5–48.5 右頁沿書脊翻過去 → 背面＝下一座城的左頁，底下露出灰色問號
+      const dy = lerp(1100, 0, u), fu = ease((b - 46.5) / 2), th = fu * Math.PI, c = Math.cos(th), sn = Math.sin(th), lg = cl((b - 49) / 1.2);
+      const SPINE = 964, PW = 810;
+      let slots = ''; for (let k = 0; k < 6; k++) { const sx = 1040 + (k % 3) * 240, sy = 300 + Math.floor(k / 3) * 280, w = 4 * Math.sin(k * 2.1);
+        slots += `<g transform="rotate(${w},${sx + 90},${sy + 100})"><rect x="${sx}" y="${sy}" width="180" height="200" rx="6" fill="#efe9dc" stroke="${GRAYL}" stroke-width="3" stroke-dasharray="8 6"/>${t2(sx + 90, sy + 124, '?', 84, '#c9bfae', 'middle', 900)}${t2(sx + 18, sy + 188, `0${k + 1}`, 18, GRAYL, 'start', 800)}</g>`; }
+      // 台北右頁（翻頁正面）：6 枚彩色郵票＋郵戳
+      let tp = ''; for (let k = 0; k < 6; k++) { const ss = .58, sx = 1012 + (k % 3) * 252, sy = 232 + Math.floor(k / 3) * 330, w = 3 * Math.sin(k * 1.7 + 1), cx = sx + 184 * ss, cy = sy + 159 * ss;
+        tp += `<g transform="rotate(${w},${cx},${cy})"><image href="${STC[k]}" x="${sx}" y="${sy}" width="${368 * ss}" height="${318 * ss}"/><g transform="rotate(-14,${sx + 300 * ss},${sy + 70 * ss})" opacity=".85"><circle cx="${sx + 300 * ss}" cy="${sy + 70 * ss}" r="${52 * ss}" fill="none" stroke="#6b3a6a" stroke-width="3"/>${t2(sx + 300 * ss, sy + 66 * ss, 'TAIPEI', 10, '#6b3a6a', 'middle', 800)}${t2(sx + 300 * ss, sy + 82 * ss, '2026.12', 9, '#6b3a6a', 'middle', 700)}</g>
+          ${t2(cx, sy + 318 * ss + 26, NAMES[k][0], EN ? 17 : 20, K, 'middle', 800)}</g>`; }
+      // 台北左頁：封面＋集滿清單
+      let tl = t2(210, 270, EN ? 'Octopus Roam' : '章魚漫遊', 36, '#b8312a', 'start', 800) + t2(210, 370, EN ? 'Taipei' : '台北', 92, K, 'start', 900) +
+        `<rect x="210" y="400" width="${EN ? 300 : 220}" height="50" rx="25" fill="#3fa596"/>` + t2(210 + (EN ? 150 : 110), 434, EN ? '6/6 COMPLETE' : '6/6 集滿', 26, '#fff', 'middle', 800);
+      for (let k = 0; k < 6; k++) tl += t2(214, 510 + k * 58, `✓  ${k + 1}. ${NAMES[k][0]}・${NAMES[k][1]}`, EN ? 26 : 30, '#5a4e44', 'start', 700);
+      // 翻過去的背面＝下一座城左頁
+      const back = t2(210, 270, EN ? 'Octopus Roam' : '章魚漫遊', 36, '#b8312a', 'start', 800) + t2(210, 380, TXT.next, EN ? 70 : 84, K, 'start', 900) +
+        t2(210, 470, TXT.cta, 36, '#5a4e44', 'start', 700) + t2(210, 524, TXT.cta2, 36, '#5a4e44', 'start', 700) +
+        `<g opacity="${lg}"><image href="${LOGO}" x="210" y="600" width="220" height="220"/>${t2(450, 700, 'FeelFul', 56, K, 'start', 900)}${t2(452, 744, 'BREATHE IN · DREAM OUT', 20, '#7a6a58', 'start', 700, 'letter-spacing="3"')}</g>`;
+      const sq = Math.abs(c), lift = 1 + .05 * sn, sk = (c > 0 ? -1 : 1) * 5 * sn;
+      const flipT = `translate(${SPINE},540) skewY(${sk}) scale(${sq},${lift}) translate(${-SPINE},-540)`;
+      const shade = `<rect x="${c > 0 ? SPINE : 146}" y="178" width="${PW}" height="724" fill="#3a2a18" opacity="${(.32 * sn).toFixed(3)}"/>`;
+      const flip = fu <= 0 ? `<rect x="${SPINE}" y="178" width="${PW}" height="724" fill="${PAPER}"/>${tp}` :
+        c > 0 ? `<g transform="${flipT}"><rect x="${SPINE}" y="178" width="${PW}" height="724" fill="${PAPER}"/>${tp}${shade}</g>`
+              : `<g transform="${flipT}"><rect x="146" y="178" width="${PW}" height="724" fill="${PAPER}"/>${back}${shade}</g>`;
+      // 翻頁時投在底下頁面的影子
+      const cast = fu > 0 && fu < 1 ? (c > 0 ? `<rect x="${SPINE + PW * c}" y="178" width="${Math.min(120, PW * (1 - c))}" height="724" fill="url(#pgsh)" opacity="${sn}"/>` : `<rect x="${SPINE - PW * sq - 120}" y="178" width="120" height="724" fill="url(#pgshL)" opacity="${sn}"/>`) : '';
+      page = `<defs><linearGradient id="pgsh"><stop offset="0" stop-color="#3a2a18" stop-opacity=".35"/><stop offset="1" stop-color="#3a2a18" stop-opacity="0"/></linearGradient><linearGradient id="pgshL"><stop offset="0" stop-color="#3a2a18" stop-opacity="0"/><stop offset="1" stop-color="#3a2a18" stop-opacity=".35"/></linearGradient></defs>
+        <g transform="translate(0,${dy})"><rect x="120" y="160" width="1680" height="760" rx="20" fill="#7a2f2a"/>
+        <rect x="146" y="178" width="${PW}" height="724" fill="${PAPER}"/>${fu < 1 ? tl : back}
+        <rect x="${SPINE}" y="178" width="${PW}" height="724" fill="${PAPER}"/>${slots}${cast}${flip}
+        <rect x="940" y="178" width="48" height="724" fill="url(#dots)" opacity=".12"/></g>`;
+    }
+    // 天色：早晨→上午→中午→下午→夕陽→夜
+    const todCol = ['#ffffff', '#ffffff', '#ffffff', '#f6c75a', '#e9718a', '#3a4aa8'], todOp = [0, 0, 0, .14, .26, .42];
+    const k = Math.max(0, got - 1), prevK = Math.max(0, k - 1), u = got ? ease((b - THUMP[k]) / 1.5) : 0;
+    $('tod').setAttribute('fill', todCol[k]); $('tod').setAttribute('opacity', (todOp[k] * u + (todCol[prevK] === todCol[k] ? todOp[prevK] * (1 - u) : 0)).toFixed(3));
+    $('g101').setAttribute('opacity', got === 6 ? (.7 + .2 * Math.sin(b * 2)) * ease((b - THUMP[5]) / 1.5) : 0);
+  }
+  // 套用到場景
+  const [cx, cy, z] = camKeys(b);
+  $('cam').setAttribute('transform', `translate(960,540) scale(${z}) translate(${-cx},${-cy})`);
+  for (let i = 0; i < 6; i++) {
+    const v = stopVis[i], [px, py] = P[i], [sx, sy] = SPOS[i], scx = sx + SW / 2, scy = sy + SH / 2, s = (.4 + .6 * ease(v)) * (1 + .14 * pulse[i]);
+    const g = $('st' + i); g.setAttribute('opacity', cl(v * 1.5)); $('sg' + i).setAttribute('transform', `translate(${scx},${scy}) scale(${s}) translate(${-scx},${-scy})`);
+    $('sc' + i).setAttribute('opacity', stopCol[i]); $('tc' + i).setAttribute('opacity', stopCol[i]); $('tg' + i).setAttribute('opacity', 1 - stopCol[i]);
+    $('pm' + i).setAttribute('opacity', pmA[i] * .9); $('pm' + i).setAttribute('transform', `scale(${1 + .5 * (1 - pmA[i])})`);
+    const on = stopCol[i] > .5; $('dot' + i).setAttribute('fill', on ? RED : '#fff'); $('dot' + i).setAttribute('stroke', on ? RED : GRAYL); $('dn' + i).setAttribute('fill', on ? '#fff' : GRAYL);
+    const r = ring[i]; $('ring' + i).setAttribute('opacity', r >= 0 && r < 1 ? 1 - r : 0); $('ring' + i).setAttribute('r', 22 + 50 * cl(r)); $('ring' + i).setAttribute('stroke', PART === 'intro' ? HUDC : '#ffd77a');
+  }
+  for (let i = 0; i < 5; i++) { $('mgp' + i).setAttribute('stroke-dashoffset', 1 - gDraw[i]); $('mrp' + i).setAttribute('stroke-dashoffset', 1 - rDraw[i]); }
+  $('stamper').innerHTML = stamper;
+  if (av) { const step = Math.floor(b), bob = -Math.abs(Math.sin(b * Math.PI)) * 8;
+    $('avatar').innerHTML = `<g transform="translate(${av[0]},${av[1] - 70 + bob}) scale(.2)">${awaluz7({ x: 0, y: 0, s: 1, f: b * 9, state: avState, fill: avFill, lively: .7 })}</g>`;
+  } else $('avatar').innerHTML = '';
+  $('dim').setAttribute('opacity', dim);
+  $('banner').innerHTML = ban; $('page').innerHTML = page; $('hud').innerHTML = hud(b, st);
+  $('fade').setAttribute('opacity', cl(fade));
+};
+await window.setFrame(0);
+window.ready = true;
+})();
+</script></body></html>

@@ -1,0 +1,301 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- CalmQuest LV02 2.0〈剪紙深海・吸4吐8〉分鏡（2026-11-28 v2：?shot=1..11；先觀眾的問題→一個動作→海底故事→片尾實作；v1＝lv02_2.v1.html）?shot
+     企劃：asatex/FeelFul-LV02-2.0-企劃.md｜剪紙技法照 papercraft/compare.html 定案版（cut／tear／piece／fiber 濾鏡；Awaluz7 原樣 2D＋投影，畫在紙纖維上面）
+     1 鉤子：被 8 顆壓力石壓在海溝底｜2 剖面大遠景：8 層紙海｜3 呼吸法說明｜4 面罩主觀 HUD｜5 吸 4 臉部特寫｜6 吐 8 放掉一顆（俯視）
+     7 第 3 口：巨大黑影游過（伏筆）｜8 第 5 口：黑影是溫柔的鯨魚＋第一道光｜9 第 8 口：破水日出｜10 片尾號召 -->
+<style>html,body{margin:0;background:#000}svg{display:block}</style>
+<script src="../品牌/角色標準/awaluz7.js"></script>
+</head><body>
+<svg id="S" xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080"></svg>
+<script>
+const W = 1920, H = 1080, SHOT = +(new URLSearchParams(location.search).get('shot') || 1);
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647; const rr = (a, b) => a + (b - a) * rnd();
+const FONT = 'Hiragino Maru Gothic ProN, PingFang TC, sans-serif';
+const DEFS = `
+<filter id="cut" x="-20%" y="-20%" width="140%" height="150%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="3" result="n"/>
+  <feDisplacementMap in="SourceGraphic" in2="n" scale="3" result="g"/>
+  <feGaussianBlur in="g" stdDeviation="0.4" result="gs"/>
+  <feOffset in="gs" dx="5" dy="8" result="o"/><feGaussianBlur in="o" stdDeviation="2.6" result="ob"/>
+  <feColorMatrix in="ob" type="matrix" values="0 0 0 0 .02  0 0 0 0 .03  0 0 0 0 .08  0 0 0 .6 0" result="sh"/>
+  <feMerge><feMergeNode in="sh"/><feMergeNode in="g"/></feMerge>
+</filter>
+<filter id="tear" x="-10%" y="-20%" width="120%" height="150%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="9" result="n"/>
+  <feDisplacementMap in="SourceGraphic" in2="n" scale="12" result="g"/>
+  <feMorphology in="g" operator="dilate" radius="4" result="d"/>
+  <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="21" result="n2"/>
+  <feDisplacementMap in="d" in2="n2" scale="9" result="dd"/>
+  <feFlood flood-color="#eef4f6"/><feComposite in2="dd" operator="in" result="core"/>
+  <feOffset in="dd" dx="6" dy="10" result="o"/><feGaussianBlur in="o" stdDeviation="3.2" result="ob"/>
+  <feColorMatrix in="ob" type="matrix" values="0 0 0 0 .02  0 0 0 0 .03  0 0 0 0 .08  0 0 0 .55 0" result="sh"/>
+  <feMerge><feMergeNode in="sh"/><feMergeNode in="core"/><feMergeNode in="g"/></feMerge>
+</filter>
+<filter id="piece" x="-30%" y="-30%" width="160%" height="170%">
+  <feOffset in="SourceAlpha" dx="4" dy="7" result="o"/><feGaussianBlur in="o" stdDeviation="2" result="ob"/>
+  <feColorMatrix in="ob" type="matrix" values="0 0 0 0 .02  0 0 0 0 .03  0 0 0 0 .1  0 0 0 .55 0" result="sh"/>
+  <feMerge><feMergeNode in="sh"/><feMergeNode in="SourceGraphic"/></feMerge>
+</filter>
+<filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="10" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="fiber" x="0" y="0" width="100%" height="100%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="2" result="a"/>
+  <feTurbulence type="fractalNoise" baseFrequency="0.02 0.12" numOctaves="2" seed="8" result="b"/>
+  <feComposite in="a" in2="b" operator="arithmetic" k2="0.8" k3="0.3" result="m"/>
+  <feColorMatrix in="m" type="matrix" values="0 0 0 0 .45  0 0 0 0 .4  0 0 0 0 .36  -1.4 0 0 0 .78"/>
+</filter>
+<radialGradient id="light" cx="0.5" cy="0" r="1.1"><stop offset="0" stop-color="#fff" stop-opacity=".14"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000814" stop-opacity=".35"/></radialGradient>`;
+
+const out = [];
+const P = (pts) => 'M' + pts.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' L') + ' Z';
+const wavy = (y0, amp, freq, ph, bottom) => { const pts = [[-60, bottom]]; for (let x = -60; x <= W + 60; x += 14) pts.push([x, y0 - amp * Math.sin(x * freq + ph) - amp * .35 * Math.sin(x * freq * 2.7 + ph * 2)]); pts.push([W + 60, bottom]); return P(pts); };
+// 8 層海的紙色（深→淺）與深度
+const SEA = ['#0b1630', '#141f48', '#262a6a', '#1d3c86', '#1c5ca4', '#1d83a6', '#29a298', '#5cc6b0'];
+const DEPTH = [1000, 800, 600, 400, 200, 100, 50, 10];
+const ICON = ['clock', 'mail', 'phone', 'todo', 'ask', 'coin', 'talk', 'coffee'];
+const LABEL = ['截止時間', '信箱', '通知', '待辦', '擔心', '錢', '吵架的話', '好累'];
+
+/* ── 元件 ── */
+function seaBack(layers, topCol) {   // 背景：一大張底色＋往上疊撕邊紙帶
+  out.push(`<rect width="${W}" height="${H}" fill="${topCol}"/>`);
+  layers.forEach(([y, col, amp], i) => out.push(`<path d="${wavy(y, amp ?? 14, .004 + i * .0013, i * 1.7, H + 60)}" fill="${col}" filter="url(#tear)"/>`));
+}
+function rays(n, x0, spread, col = '#bfe9ff', op = .16) {   // 光：半透明描圖紙條
+  for (let i = 0; i < n; i++) { const x = x0 + (i - n / 2) * spread + rr(-30, 30), w = rr(50, 120), sk = rr(-160, 60);
+    out.push(`<path d="${P([[x, -20], [x + w, -20], [x + w * 2.4 + sk, H + 20], [x + sk, H + 20]])}" fill="${col}" opacity="${op}" filter="url(#piece)"/>`); }
+}
+function bubbles(list, col = '#e8f7ff') { list.forEach(([x, y, r]) => out.push(`<g filter="url(#cut)"><circle cx="${x}" cy="${y}" r="${r}" fill="${col}" opacity=".9"/><circle cx="${x - r * .3}" cy="${y - r * .3}" r="${r * .28}" fill="#fff"/></g>`)); }
+function icon(kind, x, y, s) {   // 壓力石上的白紙圖示
+  const c = '#2b2420', g = [];
+  if (kind === 'clock') g.push(`<circle cx="0" cy="0" r="26" fill="#fffaf0"/><circle cx="0" cy="0" r="26" fill="none" stroke="${c}" stroke-width="5"/><path d="M0,0 L0,-15 M0,0 L11,6" stroke="${c}" stroke-width="5" stroke-linecap="round"/>`);
+  if (kind === 'mail') g.push(`<rect x="-30" y="-20" width="60" height="40" rx="4" fill="#fffaf0"/><path d="M-30,-18 L0,6 L30,-18" fill="none" stroke="${c}" stroke-width="5"/>`);
+  if (kind === 'phone') g.push(`<rect x="-18" y="-30" width="36" height="60" rx="7" fill="#fffaf0"/><rect x="-12" y="-22" width="24" height="38" fill="#cfe3ee"/><circle cx="16" cy="-28" r="9" fill="#e5533c"/>`);
+  if (kind === 'todo') g.push(`<rect x="-24" y="-30" width="48" height="60" rx="4" fill="#fffaf0"/>${[-16, 0, 16].map(yy => `<rect x="-16" y="${yy - 4}" width="8" height="8" fill="none" stroke="${c}" stroke-width="3"/><rect x="-3" y="${yy - 2}" width="20" height="4" fill="${c}"/>`).join('')}`);
+  if (kind === 'ask') g.push(`<circle cx="0" cy="0" r="27" fill="#fffaf0"/><text x="0" y="16" text-anchor="middle" font-family="${FONT}" font-size="46" font-weight="700" fill="${c}">?</text>`);
+  if (kind === 'coin') g.push(`<circle cx="0" cy="0" r="27" fill="#f3c74b"/><circle cx="0" cy="0" r="20" fill="none" stroke="#b8891f" stroke-width="4"/><text x="0" y="12" text-anchor="middle" font-family="${FONT}" font-size="32" font-weight="700" fill="#8a5f10">$</text>`);
+  if (kind === 'talk') g.push(`<path d="M-30,-20 h60 v32 h-36 l-14,12 v-12 h-10 z" fill="#fffaf0"/><path d="M-18,-6 h36 M-18,4 h22" stroke="${c}" stroke-width="4"/>`);
+  if (kind === 'coffee') g.push(`<path d="M-22,-14 h40 v22 a20,20 0 0 1 -40,0 z" fill="#fffaf0"/><path d="M18,-6 a9,9 0 0 1 0,16" fill="none" stroke="#fffaf0" stroke-width="5"/><path d="M-8,-30 q6,8 0,12 M6,-30 q6,8 0,12" stroke="#fffaf0" stroke-width="4" fill="none"/>`);
+  return `<g transform="translate(${x},${y}) scale(${s})" filter="url(#piece)">${g.join('')}</g>`;
+}
+function stone(x, y, r, k, rot = 0, opt = {}) {   // 壓力石：灰黑撕邊紙塊＋圖示
+  const pts = []; seed = 50 + k * 7; for (let i = 0; i < 14; i++) { const a = i / 14 * Math.PI * 2, rad = r * rr(.82, 1.08); pts.push([Math.cos(a) * rad * 1.15, Math.sin(a) * rad * .85]); }
+  out.push(`<g transform="translate(${x},${y}) rotate(${rot})" opacity="${opt.op ?? 1}"><path d="${P(pts)}" fill="${opt.col || ['#4a5360', '#3d4550', '#565f6b'][k % 3]}" filter="url(#tear)"/>${icon(ICON[k], 0, 0, r / 46)}</g>`);
+}
+function rope(x1, y1, x2, y2) { out.push(`<path d="M${x1},${y1} Q${(x1 + x2) / 2},${(y1 + y2) / 2 + 30} ${x2},${y2}" stroke="#c9b48a" stroke-width="7" fill="none" stroke-linecap="round" filter="url(#piece)"/>`); }
+function card(x, y, w, h, text, size, rot, sub) {
+  out.push(`<g transform="rotate(${rot},${x + w / 2},${y + h / 2})"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#fffaf0" filter="url(#cut)"/>
+    <rect x="${x + w / 2 - 50}" y="${y - 16}" width="100" height="30" fill="#f3d98b" opacity=".85" transform="rotate(-4,${x + w / 2},${y})"/>
+    <text x="${x + w / 2}" y="${y + (sub ? h * .36 : h / 2) + size * .36}" text-anchor="middle" font-family="${FONT}" font-size="${size}" font-weight="700" fill="#2b2420">${text}</text>
+    ${sub ? `<text x="${x + w / 2}" y="${y + h * .84}" text-anchor="middle" font-family="${FONT}" font-size="${size * .5}" fill="#5a4d44">${sub}</text>` : ''}</g>`);
+}
+function lanternFish(x, y, s, flip = 1) {
+  out.push(`<g transform="translate(${x},${y}) scale(${s * flip},${s})"><path d="M-60,0 Q-20,-38 40,-18 Q60,-8 62,6 Q40,30 -20,26 Q-50,20 -60,0 Z" fill="#1e2a44" filter="url(#cut)"/><path d="M-60,0 L-92,-22 L-88,22 Z" fill="#18223a" filter="url(#cut)"/>
+    <path d="M40,-16 Q66,-60 92,-46" stroke="#2c3a5a" stroke-width="5" fill="none"/><circle cx="92" cy="-46" r="11" fill="#fff3b0" filter="url(#glow)"/>
+    <path d="M30,4 l14,6 l14,-6" fill="#e8f2ff" filter="url(#piece)"/><circle cx="34" cy="-8" r="6" fill="#fffaf0"/><circle cx="35" cy="-8" r="3" fill="#0b1020"/></g>`);
+}
+function jelly(x, y, s, col = '#c9a6ff') {
+  let g = `<path d="M-50,0 Q-50,-56 0,-58 Q50,-56 50,0 Q25,-8 0,0 Q-25,-8 -50,0 Z" fill="${col}" opacity=".85" filter="url(#cut)"/>`;
+  for (let i = 0; i < 6; i++) { const xx = -38 + i * 15; g += `<path d="M${xx},0 q${rr(-12, 12)},40 ${rr(-8, 8)},${rr(70, 120)}" stroke="${col}" stroke-width="5" fill="none" opacity=".7"/>`; }
+  out.push(`<g transform="translate(${x},${y}) scale(${s})" filter="url(#glow)">${g}</g>`);
+}
+function fish(x, y, s, col, flip = 1) { out.push(`<g transform="translate(${x},${y}) scale(${s * flip},${s})"><path d="M-30,0 Q0,-18 30,0 Q0,18 -30,0 Z M-30,0 L-46,-12 L-46,12 Z" fill="${col}" filter="url(#piece)"/><circle cx="18" cy="-3" r="3.5" fill="#0b1020"/></g>`); }
+function whale(x, y, s, opt = {}) {   // 剪紙鯨魚（朝右）
+  const dark = opt.shadow;
+  const body = 'M-420,10 Q-300,-120 20,-120 Q300,-120 420,-20 Q450,10 410,50 Q260,120 -40,110 Q-300,100 -420,10 Z';
+  const tail = 'M-400,10 Q-520,-10 -600,-110 Q-560,-20 -640,30 Q-560,40 -600,130 Q-520,40 -400,30 Z';
+  let g = `<path d="${tail}" fill="${dark ? '#05081a' : '#3f6fa8'}" filter="url(#cut)"/><path d="${body}" fill="${dark ? '#070b22' : '#4a80bd'}" filter="url(#cut)"/>`;
+  if (!dark) {
+    g += `<path d="M-300,60 Q0,150 360,40 Q300,90 -40,110 Q-260,104 -300,60 Z" fill="#dbe9f2" filter="url(#piece)"/>`;
+    for (let i = 0; i < 7; i++) g += `<path d="M${-220 + i * 70},${86 + Math.sin(i) * 4} q30,10 60,0" stroke="#a9c3d6" stroke-width="5" fill="none"/>`;
+    g += `<path d="M40,60 Q80,150 10,190 Q20,120 -30,70 Z" fill="#3f6fa8" filter="url(#cut)"/>`;
+    g += `<circle cx="300" cy="-10" r="20" fill="#fffaf0" filter="url(#piece)"/><circle cx="305" cy="-10" r="11" fill="#0b1020"/><circle cx="300" cy="-15" r="4" fill="#fff"/>`;
+    g += `<path d="M285,-38 q18,-12 36,0" stroke="#2c4f7a" stroke-width="5" fill="none"/><path d="M330,40 q30,14 60,-4" stroke="#2c4f7a" stroke-width="6" fill="none" stroke-linecap="round"/>`;
+    for (let i = 0; i < 8; i++) g += `<circle cx="${-180 + rr(-120, 300)}" cy="${-60 + rr(-40, 50)}" r="${rr(5, 12)}" fill="#cfe0ee" opacity=".8"/>`;
+  } else g += `<circle cx="300" cy="-10" r="9" fill="#2a3a66" opacity=".6"/>`;
+  out.push(`<g transform="translate(${x},${y}) scale(${s * (opt.flip || 1)},${s})" opacity="${opt.op ?? 1}">${g}</g>`);
+}
+function sun(x, y, r) {
+  for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2; const r1 = r * (1.6 + (i % 2) * .25);
+    out.push(`<path d="${P([[x + Math.cos(a - .08) * r, y + Math.sin(a - .08) * r], [x + Math.cos(a) * r1, y + Math.sin(a) * r1], [x + Math.cos(a + .08) * r, y + Math.sin(a + .08) * r]])}" fill="${i % 2 ? '#f6a531' : '#f8c03c'}" filter="url(#cut)"/>`); }
+  out.push(`<circle cx="${x}" cy="${y}" r="${r}" fill="#f9b934" filter="url(#cut)"/><circle cx="${x - 6}" cy="${y - 6}" r="${r * .74}" fill="#fcd04f" filter="url(#cut)"/>`);
+}
+function depthMeter(x, y, h, cur) {   // 左邊深度計（紙條＋夾子）
+  out.push(`<rect x="${x}" y="${y}" width="70" height="${h}" rx="12" fill="#fffaf0" filter="url(#cut)"/>`);
+  SEA.forEach((c, i) => out.push(`<rect x="${x + 14}" y="${y + 18 + (7 - i) * (h - 36) / 8}" width="42" height="${(h - 36) / 8 - 4}" fill="${c}"/>`));
+  const yy = y + 18 + (7 - cur) * (h - 36) / 8 + (h - 36) / 16;
+  out.push(`<path d="M${x + 70},${yy} l26,-16 v32 z" fill="#e5533c" filter="url(#piece)"/><text x="${x + 104}" y="${yy + 12}" font-family="${FONT}" font-size="34" font-weight="700" fill="#fffaf0">${DEPTH[cur]}m</text>`);
+}
+let OCTO = [];   // Awaluz7 最後畫（在紙纖維上面，保持乾淨）
+function octo(x, y, s, o = {}) { OCTO.push(`<g transform="translate(${x},${y}) scale(${s})" style="filter:drop-shadow(6px 12px 8px rgba(0,5,20,.45))">${awaluz7({ state: 'in', pose: 'idle', x: 0, y: 0, s: 1, f: 0, fill: .7, lively: .6, ...o })}</g>`); }
+function finish(dark = .0) {
+  out.push(`<rect width="${W}" height="${H}" filter="url(#fiber)" style="mix-blend-mode:multiply" opacity=".5"/>`);
+  out.push(`<rect width="${W}" height="${H}" fill="url(#light)"/>`);
+  if (dark) out.push(`<rect width="${W}" height="${H}" fill="#000814" opacity="${dark}"/>`);
+  out.push(...OCTO);
+}
+
+/* 紙做的上半身小人（示範聳肩／放下） */
+function person(x, y, s, up) {
+  const sh = up ? -95 : 25, g = [];
+  g.push(`<path d="M-150,${170} Q-150,${40 + sh} -70,${20 + sh} L70,${20 + sh} Q150,${40 + sh} 150,${170} Z" fill="#f2b98a" filter="url(#cut)"/>`);   // 肩膀＋身體
+  g.push(`<path d="M-150,${170} Q-150,${60 + sh} -70,${44 + sh} L70,${44 + sh} Q150,${60 + sh} 150,${170} Z" fill="#5b7fb8" filter="url(#piece)"/>`);   // 上衣
+  if (!up) g.push(`<rect x="-26" y="-20" width="52" height="${70 + sh}" fill="#f2b98a" filter="url(#piece)"/>`);
+  g.push(`<circle cx="0" cy="-70" r="62" fill="#f2b98a" filter="url(#cut)"/><path d="M-62,-80 Q-60,-140 0,-138 Q60,-140 62,-80 Q30,-110 -62,-80 Z" fill="#3a2a22" filter="url(#piece)"/>`);
+  g.push(up ? `<path d="M-22,-66 q8,-6 16,0 M8,-66 q8,-6 16,0" stroke="#2b2420" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="0" cy="-36" rx="10" ry="8" fill="#9a4a4a"/>`
+            : `<path d="M-22,-62 q8,6 16,0 M8,-62 q8,6 16,0" stroke="#2b2420" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M-12,-38 q12,8 24,0" stroke="#9a4a4a" stroke-width="5" fill="none" stroke-linecap="round"/>`);
+  return `<g transform="translate(${x},${y}) scale(${s})">${g.join('')}</g>`;
+}
+function arrow(x, y, dir, col) { out.push(`<path d="M${x},${y} l0,${dir * 90} M${x - 26},${y + dir * 60} L${x},${y + dir * 92} L${x + 26},${y + dir * 60}" stroke="${col}" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#piece)"/>`); }
+/* ── 11 張分鏡（11/28 v2：先觀眾的問題 → 再一個動作 → 海底故事 → 片尾實作） ── */
+const SHOTS = {
+  q() {   // 觀眾的問題（常見困擾，不假造留言者）
+    seaBack([[380, '#0d1838', 10], [720, '#0a1430', 18], [880, '#070f26', 24]], '#101c40');
+    out.push(`<g filter="url(#cut)"><rect x="300" y="250" width="1320" height="420" rx="40" fill="#fffaf0"/><path d="M420,670 l-20,90 l110,-90 z" fill="#fffaf0"/></g>`);
+    out.push(`<text x="380" y="340" font-family="${FONT}" font-size="40" fill="#8a7a6e">你是不是也這樣？</text>`);
+    out.push(`<text x="380" y="450" font-family="${FONT}" font-size="66" font-weight="700" fill="#2b2420">業績壓得喘不過氣，</text><text x="380" y="545" font-family="${FONT}" font-size="66" font-weight="700" fill="#2b2420">肩膀緊到快聳到耳朵……</text>`);
+    stone(1460, 600, 52, 0, 12); stone(1540, 470, 40, 3, -10); stone(1380, 470, 36, 1, 8);
+    octo(1580, 900, .34, { state: 'out', pose: 'crouch', fill: .3 });
+    finish(.05);
+  },
+  act() {   // 先做一個動作：吸 4 聳肩、吐 8 慢慢放下
+    seaBack([[300, '#122050'], [640, '#101c46'], [900, '#0d1838']], '#16244f');
+    card(460, 70, 1000, 140, '先做一個動作（坐著站著都行）', 54, -1);
+    out.push(`<rect x="250" y="280" width="620" height="620" rx="40" fill="#fffaf0" filter="url(#cut)"/>${person(560, 640, 1.2, true)}`); arrow(330, 520, -1, '#5a9ee0'); arrow(790, 520, -1, '#5a9ee0');
+    out.push(`<rect x="1050" y="280" width="620" height="620" rx="40" fill="#fffaf0" filter="url(#cut)"/>${person(1360, 640, 1.2, false)}`); arrow(1130, 420, 1, '#e0a23a'); arrow(1590, 420, 1, '#e0a23a');
+    out.push(`<text x="560" y="960" text-anchor="middle" font-family="${FONT}" font-size="62" font-weight="700" fill="#7fd6ff">吸 4 · 肩膀聳到耳朵</text>`);
+    out.push(`<text x="1360" y="960" text-anchor="middle" font-family="${FONT}" font-size="62" font-weight="700" fill="#ffd36b">吐 8 · 慢慢放下來</text>`);
+    out.push(`<text x="960" y="1040" text-anchor="middle" font-family="${FONT}" font-size="34" fill="#cfe0ee">不用吐到底，吐不到 8 就吐短一點 · 每放下一次，就放掉一顆石頭</text>`);
+    finish();
+  },
+  1() {   // 鉤子：被 8 顆石頭壓在海溝底
+    seaBack([[380, '#0d1838', 10], [720, '#0a1430', 18], [880, '#070f26', 24]], '#101c40');
+    out.push(`<path d="M-40,${H} L-40,520 L260,600 L420,820 L560,980 L1360,980 L1520,800 L1700,620 L1960,560 L1960,${H} Z" fill="#050a1c" filter="url(#tear)"/>`);   // 海溝兩壁
+    lanternFish(1500, 360, 1.1, -1); lanternFish(330, 300, .7);
+    octo(960, 830, .42, { state: 'out', pose: 'crouch', fill: .3 });
+    [[760, 860, 58], [880, 760, 52], [1040, 760, 54], [1160, 870, 58], [820, 960, 50], [960, 690, 48], [1110, 970, 50], [960, 990, 46]].forEach(([x, y, r], k) => { rope(x, y, 960, 860); stone(x, y, r, k, rr(-14, 14)); });
+    card(560, 90, 800, 150, '業績壓得喘不過氣？', 76, -1.5);
+    finish(.1);
+  },
+  2() {   // 剖面大遠景：8 層紙海像紙劇場
+    out.push(`<rect width="${W}" height="${H}" fill="#9fd0e6"/>`); sun(1500, 70, 60);
+    out.push(`<path d="${wavy(150, 10, .012, 1, 240)}" fill="#7fc3d9" filter="url(#tear)"/>`);
+    SEA.slice().reverse().forEach((c, i) => out.push(`<path d="${wavy(170 + i * 108, 12, .006 + i * .001, i * 1.3, H + 60)}" fill="${c}" filter="url(#tear)"/>`));
+    [['#5cc6b0', 0]].forEach(() => {});
+    fish(1280, 300, .9, '#f39a3c'); fish(1330, 320, .7, '#f39a3c'); fish(1250, 330, .8, '#f39a3c');
+    jelly(520, 600, .7); whale(1400, 760, .32, { shadow: true, op: .9 });
+    lanternFish(300, 980, .6);
+    rays(5, 900, 260, '#e6f8ff', .1);
+    octo(980, 1010, .14, { state: 'shock', pose: 'crouch' });
+    for (let k = 0; k < 8; k++) stone(930 + (k % 4) * 22 - 30, 1040 - Math.floor(k / 4) * 18, 13, k);
+    depthMeter(60, 170, 860, 0);
+    card(1330, 900, 520, 120, '8 口氣 · 浮回海面', 54, 1.5);
+    finish();
+  },
+  3() {   // 呼吸法說明
+    seaBack([[300, '#122050'], [640, '#101c46'], [900, '#0d1838']], '#16244f');
+    card(360, 110, 1200, 140, '減壓呼吸 吸 4 · 吐 8', 80, -1);
+    // 呼吸條：吸 4 一段、吐 8 兩倍長
+    out.push(`<rect x="300" y="360" width="440" height="110" rx="24" fill="#7fd6ff" filter="url(#cut)"/><text x="520" y="438" text-anchor="middle" font-family="${FONT}" font-size="58" font-weight="700" fill="#0d1838">吸 4</text>`);
+    out.push(`<rect x="760" y="360" width="880" height="110" rx="24" fill="#ffd36b" filter="url(#cut)"/><text x="1200" y="438" text-anchor="middle" font-family="${FONT}" font-size="58" font-weight="700" fill="#3a2a10">吐 8 · 像吹泡泡一樣慢慢吐</text>`);
+    card(300, 560, 1340, 230, '不用吐到底，吐不到 8 就吐短一點', 52, .8, '照自己舒服的速度 · You are safe. Play at your own pace.');
+    octo(1640, 880, .32, { state: 'out', pose: 'idle', fill: .3 });
+    bubbles([[1500, 760, 16], [1470, 700, 11], [1450, 650, 8]]);
+    finish();
+  },
+  4() {   // 面罩主觀 HUD
+    seaBack([[260, '#0f1a42', 10], [560, '#0c1638', 16], [860, '#09122e', 20]], '#122050');
+    lanternFish(1220, 480, 1.4, -1); lanternFish(560, 640, .8);
+    for (let i = 0; i < 30; i++) out.push(`<circle cx="${rr(100, 1820)}" cy="${rr(80, 1000)}" r="${rr(2, 5)}" fill="#bfe6ff" opacity="${rr(.2, .6)}"/>`);
+    finish();
+    // 面罩框：白框、框內灰反光（Vision Pro 規則）
+    out.push(`<path d="M0,0 H${W} V${H} H0 Z M140,120 Q140,70 220,70 H1700 Q1780,70 1780,120 V900 Q1780,990 1680,990 H1140 Q1040,990 960,930 Q880,990 780,990 H240 Q140,990 140,900 Z" fill="#f4f6f8" fill-rule="evenodd"/>
+      <path d="M180,130 Q300,100 520,110" stroke="#c9ced4" stroke-width="10" fill="none" opacity=".7"/><path d="M1500,108 Q1640,104 1730,150" stroke="#c9ced4" stroke-width="8" fill="none" opacity=".6"/>
+      <g font-family="${FONT}" font-weight="700" fill="#7ff0ff"><text x="230" y="190" font-size="40">深度 1000m</text><text x="230" y="240" font-size="28" opacity=".8">DEPTH</text>
+      <text x="1690" y="190" font-size="40" text-anchor="end">石頭 8 / 8</text></g>
+      ${[...Array(8)].map((_, k) => `<circle cx="${1340 + k * 44}" cy="240" r="15" fill="#5a6370" stroke="#7ff0ff" stroke-width="3"/>`).join('')}
+      <rect x="760" y="840" width="400" height="22" rx="11" fill="#0d2a3a" stroke="#7ff0ff" stroke-width="3"/><rect x="760" y="840" width="140" height="22" rx="11" fill="#7ff0ff"/>
+      <text x="960" y="822" text-anchor="middle" font-family="${FONT}" font-size="36" font-weight="700" fill="#7ff0ff">吸 · 2</text>`);
+  },
+  5() {   // 吸 4 臉部特寫（第 1 層）
+    seaBack([[200, '#0e1a40'], [700, '#0b1534']], '#122050');
+    lanternFish(1600, 300, .9, -1);
+    bubbles([[600, 620, 22], [650, 520, 14], [1300, 640, 18], [1250, 520, 12], [700, 440, 9], [1200, 430, 8]]);
+    octo(960, 640, 1.05, { state: 'in', pose: 'stretch', fill: 1, f: 2 });
+    stone(1500, 900, 64, 0, 10); rope(1500, 900, 1140, 860);
+    card(160, 100, 400, 190, '吸 4', 84, -2, '你也聳肩');
+    finish(.05);
+  },
+  6() {   // 吐 8 放掉一顆（俯視：石頭往下沉）
+    seaBack([[260, '#141f48'], [600, '#101a40', 20], [900, '#0a1230', 26]], '#1a2858');
+    out.push(`<circle cx="1180" cy="760" r="230" fill="#060b20" opacity=".7" filter="url(#tear)"/>`);   // 往下的深處
+    stone(1180, 760, 70, 0, 25, { op: .9 });
+    out.push(`<path d="M1120,690 q-60,-120 -230,-250" stroke="#c9b48a" stroke-width="7" fill="none" stroke-dasharray="18 14" filter="url(#piece)"/>`);   // 斷掉的繩子
+    octo(820, 360, .62, { state: 'out', pose: 'push', fill: .25, f: 3 });
+    bubbles([[700, 520, 18], [660, 600, 13], [740, 640, 10], [690, 700, 8], [760, 470, 12]]);
+    for (let k = 1; k < 8; k++) stone(330 + (k % 4) * 46, 420 + Math.floor(k / 4) * 60, 22, k, rr(-10, 10));
+    card(1260, 120, 560, 160, '吐 8 · 放掉一顆', 62, 1.5, '肩膀放下＝⏰ 截止時間沉下去');
+    depthMeter(60, 170, 760, 1);
+    finish();
+  },
+  7() {   // 第 3 口：巨大黑影游過（伏筆）
+    seaBack([[240, '#262a6a'], [560, '#202460', 18], [860, '#1a1d52', 22]], '#2d3278');
+    whale(1000, 520, 1.15, { shadow: true, op: .92 });
+    out.push(`<path d="${wavy(760, 18, .007, 2, H + 60)}" fill="#1a1d52" filter="url(#tear)"/>`);   // 黑影在一層紙後面
+    for (let i = 0; i < 12; i++) out.push(`<circle cx="${380 + i * 110 + rr(-20, 20)}" cy="${300 + Math.sin(i) * 30}" r="${rr(4, 8)}" fill="#7ad9ff" filter="url(#glow)" opacity=".8"/>`);   // 管水母光點
+    octo(360, 860, .42, { state: 'shock', pose: 'crouch', fill: .5 });
+    card(1280, 860, 560, 130, '……那是什麼？', 58, -1.5);
+    finish(.08);
+  },
+  8() {   // 第 5 口：黑影是溫柔的鯨魚＋第一道光
+    seaBack([[300, '#2068a8'], [640, '#1c5ca4', 16], [900, '#174f92', 20]], '#2a7ab8');
+    rays(7, 960, 230, '#e8faff', .18);
+    whale(1050, 560, .95);
+    for (let i = 0; i < 4; i++) out.push(`<text x="${1460 + i * 70}" y="${360 - i * 50}" font-family="${FONT}" font-size="${56 - i * 6}" fill="#fffaf0" filter="url(#piece)">♪</text>`);
+    octo(560, 470, .5, { state: 'happy', pose: 'idle', fill: .6 });
+    for (let k = 5; k < 8; k++) stone(380 + (k - 5) * 50, 640, 24, k);
+    card(120, 860, 700, 140, '原來是鯨魚，陪我一起浮上去', 46, 1);
+    depthMeter(1760 - 70, 120, 700, 4);
+    finish();
+  },
+  9() {   // 第 8 口：破水日出
+    out.push(`<rect width="${W}" height="${H}" fill="#ffb98a"/>`);
+    out.push(`<path d="${wavy(240, 12, .01, 1, 520)}" fill="#ffcf9a" filter="url(#tear)"/><path d="${wavy(380, 10, .014, 3, 560)}" fill="#ffdcae" filter="url(#tear)"/>`);
+    sun(960, 520, 120);
+    out.push(`<path d="${wavy(560, 16, .006, 0, H + 60)}" fill="#5cc6b0" filter="url(#tear)"/><path d="${wavy(700, 18, .008, 2, H + 60)}" fill="#3fb0a3" filter="url(#tear)"/><path d="${wavy(880, 22, .01, 4, H + 60)}" fill="#2aa39a" filter="url(#tear)"/>`);
+    for (let i = 0; i < 9; i++) out.push(`<rect x="${880 + rr(-60, 60)}" y="${600 + i * 40}" width="${rr(60, 180)}" height="10" rx="5" fill="#ffe9a6" opacity=".8" filter="url(#piece)"/>`);   // 太陽倒影紙條
+    whale(1450, 760, .45); out.push(`<path d="M1600,560 q-20,-90 -60,-130 M1600,560 q10,-100 40,-140 M1600,560 q30,-80 90,-110" stroke="#e8faff" stroke-width="12" fill="none" stroke-linecap="round" filter="url(#piece)"/>`);   // 鯨魚噴氣
+    [[420, 220], [500, 180], [1300, 160]].forEach(([x, y]) => out.push(`<path d="M${x - 30},${y} q15,-18 30,0 q15,-18 30,0" stroke="#5a3a2a" stroke-width="6" fill="none" filter="url(#piece)"/>`));
+    octo(640, 600, .62, { state: 'happy', pose: 'jump', fill: .8 });
+    bubbles([[560, 700, 20], [720, 690, 16], [640, 740, 24]], '#ffffff');
+    card(1200, 860, 620, 140, '浮上來了 · 0m', 64, -1.5);
+    finish();
+  },
+  10() {   // 片尾實作＋號召
+    out.push(`<rect width="${W}" height="${H}" fill="#ffcf9a"/>`); sun(1650, 180, 70);
+    out.push(`<path d="${wavy(420, 14, .008, 1, H + 60)}" fill="#5cc6b0" filter="url(#tear)"/><path d="${wavy(640, 16, .01, 3, H + 60)}" fill="#29a298" filter="url(#tear)"/><path d="${wavy(860, 18, .012, 5, H + 60)}" fill="#1d83a6" filter="url(#tear)"/>`);
+    for (let k = 0; k < 8; k++) stone(240 + k * 200, 980 + (k % 2) * 30, 30, k, rr(-20, 20), { op: .55 });   // 石頭都沉在下面了
+    card(300, 90, 1320, 200, '下次業績又壓上來：站起來', 66, -1, '聳肩吸 4 · 放下吐 8 · 做 3 次');
+    card(420, 380, 1080, 150, '留言：你放掉了幾顆石頭？', 54, 1, '從幾分緊，降到幾分？（1–10）');
+    card(1300, 640, 520, 110, '下一集：LV03 雲上賽車', 40, -2);
+    octo(500, 720, .45, { state: 'happy', pose: 'wave', fill: .6 });
+    finish();
+  },
+};
+const ORDER = ['q', 'act', 1, 2, 4, 5, 6, 7, 8, 9, 10];
+(SHOTS[ORDER[SHOT - 1]] || SHOTS.q)();
+// 4–10：角落一直放著「聳肩吸 4／放下吐 8」的小卡（觀眾邊看邊做；用戶 11/28）
+function actBadge(x, y, up) {
+  const col = up ? '#5a9ee0' : '#e0a23a', txt = up ? '聳肩吸 4' : '放下吐 8';
+  out.push(`<g transform="rotate(${up ? -2 : 2},${x + 150},${y + 150})"><rect x="${x}" y="${y}" width="300" height="340" rx="28" fill="#fffaf0" filter="url(#cut)"/>
+    <rect x="${x + 100}" y="${y - 14}" width="100" height="28" fill="#f3d98b" opacity=".85"/>
+    <g transform="translate(${x + 150},${y + 140}) scale(.44)">${person(0, 0, 1, up).replace(/^<g transform="translate\(0,0\) scale\(1\)">/, '<g>')}</g>
+    <path d="M${x + 40},${y + (up ? 150 : 90)} l0,${up ? -60 : 60} M${x + 22},${y + (up ? 110 : 130)} L${x + 40},${y + (up ? 88 : 152)} L${x + 58},${y + (up ? 110 : 130)}" stroke="${col}" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M${x + 260},${y + (up ? 150 : 90)} l0,${up ? -60 : 60} M${x + 242},${y + (up ? 110 : 130)} L${x + 260},${y + (up ? 88 : 152)} L${x + 278},${y + (up ? 110 : 130)}" stroke="${col}" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="${x + 150}" y="${y + 312}" text-anchor="middle" font-family="${FONT}" font-size="46" font-weight="700" fill="${col}">${txt}</text></g>`);
+}
+const BADGE = { 4: [190, 40, true], 5: [200, 610, true], 6: [1560, 60, true], 7: [1560, 700, false], 8: [1560, 60, false], 9: [80, 60, false], 10: [80, 60, false] };
+if (BADGE[SHOT]) actBadge(...BADGE[SHOT]);
+document.getElementById('S').innerHTML = `<defs>${DEFS}</defs>` + out.join('\n');
+window.ready = true;
+</script>
+</body></html>

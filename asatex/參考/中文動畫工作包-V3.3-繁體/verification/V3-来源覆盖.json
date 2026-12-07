@@ -1,0 +1,42 @@
+{
+  "pass": true,
+  "date": "2026-10-22",
+  "sourceCoverage": {
+    "lookKeys": [
+      "midnight",
+      "aurora",
+      "ember",
+      "graphite",
+      "lime",
+      "paper",
+      "porcelain",
+      "sand"
+    ],
+    "themeKeys": [
+      "ink-press",
+      "modern-light",
+      "midnight",
+      "solar-pop",
+      "coral-burst",
+      "color-play",
+      "deep-ocean",
+      "obsidian-violet",
+      "vintage-kraft"
+    ],
+    "documentedKnowledgeCases": [
+      "collage",
+      "particles",
+      "documentary",
+      "poster",
+      "notebook",
+      "color-card"
+    ],
+    "exactSourcePathsExist": true
+  },
+  "visualCount": 32,
+  "newSceneCount": 23,
+  "jpgCount": 55,
+  "runtimeUnchanged": true,
+  "galleryIdenticalAcrossLanguagePackages": true,
+  "oldVideoTemplatesAbsent": true
+}

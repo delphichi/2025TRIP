@@ -1,0 +1,79 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>呼吸光譜環 試畫</title>
+<style>html,body{margin:0;background:#080a1c}canvas{display:block}</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="../品牌/角色標準/awaluz7.js"></script>
+<script>
+/* 呼吸光譜環（原創）：一個巨大的弧形環。吸 5 秒＝左邊的光束聚焦到 Awaluz7 身上、環內格子一格格點亮；
+   吐 5 秒＝環外側的光譜長條往右放射，越吐越短越慢。共振呼吸 5-5。 ?v=in|out */
+const V = new URLSearchParams(location.search).get('v') || 'in', IN = V === 'in';
+const c = document.getElementById('c'), g = c.getContext('2d'), W = 1080, H = 1920;
+let seed = 5; const R = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const MONO = '"SF Mono",Menlo,monospace', CJK = '"PingFang TC","Noto Sans TC",sans-serif';
+const AMB = '#9fe3b0', SAL = '#f6a6bd', DIM = '#4f4c80', CR = '#e6f3ea';
+g.fillStyle = '#080a1c'; g.fillRect(0, 0, W, H);
+const RCX = -420, RCY = 880, RR = 1020;  // 環心在畫面左外
+const FX = RCX + RR, FY = RCY;           // 焦點＝環最右的點（Awaluz7 位置）
+const P = (a, r) => [RCX + Math.cos(a) * r, RCY + Math.sin(a) * r];
+// 環內細網格（星圖）
+g.strokeStyle = 'rgba(159,227,176,.06)'; g.lineWidth = 1;
+for (let k = 0; k < 40; k++) { const a = -0.9 + k * 0.045; const [x1, y1] = P(a, 200), [x2, y2] = P(a, RR - 140); g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); }
+// 吸：光束從左方很多點聚焦到焦點
+g.globalCompositeOperation = 'lighter';
+for (let i = 0; i < 260; i++) {
+  const sx = -40, sy = 200 + R() * 1400, al = IN ? 0.05 + R() * 0.18 : 0.015 + R() * 0.03;
+  const gr = g.createLinearGradient(sx, sy, FX, FY); gr.addColorStop(0, `rgba(159,227,176,0)`); gr.addColorStop(1, `rgba(190,245,205,${al * 2})`);
+  g.strokeStyle = gr; g.lineWidth = IN ? 1.4 : 0.8; g.beginPath(); g.moveTo(sx, sy); g.lineTo(FX - 150, FY + (sy - FY) * 0.05); g.stroke();
+}
+// 吐：環外側光譜長條往右放射
+for (let i = 0; i < 300; i++) {
+  const a = -0.8 + i / 300 * 1.6, near = Math.exp(-Math.pow(a / 0.35, 2));
+  const len = (IN ? 30 + R() * 50 : 60 + near * 420 * (0.6 + R() * 0.6)) ;
+  const [x1, y1] = P(a, RR + 14), [x2, y2] = P(a, RR + 14 + len);
+  g.strokeStyle = `rgba(246,166,189,${IN ? 0.25 : 0.35 + near * 0.4})`; g.lineWidth = 2.2; g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke();
+}
+g.globalCompositeOperation = 'source-over';
+// 主環（雙線）
+[[RR, 3, AMB], [RR - 26, 1.5, DIM], [RR - 150, 1.5, DIM]].forEach(([r, w, col]) => { g.strokeStyle = col; g.lineWidth = w; g.beginPath(); g.arc(RCX, RCY, r, -1.0, 1.0); g.stroke(); });
+// 環上的小圓刻度
+for (let k = 0; k < 26; k++) { const a = -0.95 + k * 0.076, [x, y] = P(a, RR - 13); g.strokeStyle = 'rgba(230,243,234,.35)'; g.lineWidth = 1.5; g.beginPath(); g.arc(x, y, 6, 0, 7); g.stroke(); }
+// 環內的格子帶：一口氣 = 一欄，已完成的欄全亮；這一口正在亮的欄依秒數亮
+const DONE = 4, cols = 30;
+for (let col = 0; col < cols; col++) {
+  const a = -0.62 + col * 0.042;
+  for (let row = 0; row < 5; row++) {
+    const [x, y] = P(a, RR - 50 - row * 20);
+    let on = col < DONE * 3 ? 1 : col < DONE * 3 + 3 ? (row < (IN ? 3 : 5) ? 1 : 0) : 0;
+    if (col >= DONE * 3 + 3 && R() < 0.08) on = 0.3;
+    g.fillStyle = on === 1 ? (col < DONE * 3 ? 'rgba(246,166,189,.85)' : AMB) : on ? 'rgba(159,227,176,.25)' : 'rgba(62,90,75,.35)';
+    g.save(); g.translate(x, y); g.rotate(a); g.fillRect(-7, -7, 14, 14); g.restore();
+  }
+}
+// 焦點光暈（臉周圍淨空、只有柔光）
+const gl = g.createRadialGradient(FX, FY, 0, FX, FY, 260); gl.addColorStop(0, IN ? 'rgba(190,245,205,.45)' : 'rgba(246,166,189,.25)'); gl.addColorStop(1, 'rgba(0,0,0,0)');
+g.fillStyle = gl; g.beginPath(); g.arc(FX, FY, 260, 0, 7); g.fill();
+// 資訊框（像原圖的 REFERENCE 方框，改成呼吸讀數）
+const box = (x, y, w, h, t1, t2) => { g.fillStyle = 'rgba(8,10,28,.9)'; g.strokeStyle = AMB; g.lineWidth = 1.5; g.fillRect(x, y, w, h); g.strokeRect(x, y, w, h);
+  g.fillStyle = AMB; g.font = `700 20px ${MONO}`; g.fillText(t1, x + 16, y + 32); g.fillStyle = CR; g.font = `600 30px ${CJK}`; g.fillText(t2, x + 16, y + 74); };
+box(640, IN ? 520 : 1170, 400, 96, IN ? 'BREATH IN · 5s' : 'BREATH OUT · 5s', IN ? '光聚到身上 · 第 5 口' : '光譜放出去 · 越來越慢');
+{ const hg = g.createLinearGradient(0, 230, 0, 290); hg.addColorStop(0, '#080a1c'); hg.addColorStop(1, 'rgba(8,10,28,0)'); g.fillStyle = '#080a1c'; g.fillRect(0, 0, W, 230); g.fillStyle = hg; g.fillRect(0, 230, W, 60); }
+// 頂部標頭＋指標列
+g.fillStyle = CR; g.font = `800 40px ${MONO}`; g.fillText('FEELFUL / 呼吸光譜環', 40, 76);
+g.fillStyle = DIM; g.font = `500 22px ${CJK}`; g.fillText('共振呼吸 5-5 · 一分鐘 6 口 · 跟著光走', 40, 114);
+[['口數', '5/12'], ['每分', '6'], ['節奏', '5-5'], ['心跳', IN ? '78' : '72']].forEach(([k, v], i) => { const x = 40 + i * 255; g.fillStyle = DIM; g.font = `600 20px ${CJK}`; g.fillText(k, x, 160); g.fillStyle = i === 3 ? SAL : CR; g.font = `700 40px ${MONO}`; g.fillText(v, x, 204); g.fillStyle = i === 0 ? SAL : 'rgba(62,90,75,.5)'; g.fillRect(x, 220, 220, 3); });
+// 下方 HUD
+const panel = (x, y, w, h, t) => { g.fillStyle = 'rgba(14,14,34,.94)'; g.strokeStyle = 'rgba(159,227,176,.25)'; g.lineWidth = 1.5; g.fillRect(x, y, w, h); g.strokeRect(x, y, w, h); g.fillStyle = AMB; g.font = `700 20px ${MONO}`; g.fillText(t, x + 16, y + 30); };
+panel(40, 1500, 490, 380, '呼吸波形 / WAVE');
+g.strokeStyle = SAL; g.lineWidth = 3; g.beginPath();
+for (let i = 0; i <= 100; i++) { const x = 60 + i * 4.5, y = 1690 - Math.sin(i / 100 * Math.PI * 2 * 2.5) * 90 * (1 - i / 260); i ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke();
+g.fillStyle = AMB; g.beginPath(); g.arc(60 + (IN ? 58 : 80) * 4.5, 1690 - Math.sin((IN ? 58 : 80) / 100 * Math.PI * 5) * 90 * (1 - (IN ? 58 : 80) / 260), 9, 0, 7); g.fill();
+g.fillStyle = DIM; g.font = `500 22px ${MONO}`; g.fillText('IN 5s ─── OUT 5s', 60, 1850);
+panel(550, 1500, 490, 380, '今天放進環裡的 / LOG');
+const log = [['01', '起床', '✓'], ['02', '通勤', '✓'], ['03', '午餐後', '✓'], ['04', '開會前', '✓'], ['05', '現在', IN ? '吸…' : '吐…']];
+log.forEach(([n, t, s], i) => { const y = 1580 + i * 58; g.font = `500 24px ${MONO}`; g.fillStyle = DIM; g.fillText(n, 570, y); g.font = `600 28px ${CJK}`; g.fillStyle = CR; g.fillText(t, 630, y); g.fillStyle = s === '✓' ? AMB : SAL; g.fillText(s, 960, y); });
+// Awaluz7 在焦點
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-480 -420 960 1000">${awaluz7({ x: 0, y: 0, s: 1, f: 6, state: IN ? 'in' : 'out', fill: IN ? 0.9 : 0.2, lively: 1, pose: IN ? 'stretch' : 'idle' })}</svg>`;
+const im = new Image(); im.onload = () => { const w = 300, h = w * 1000 / 960; g.drawImage(im, FX - w / 2 - 10, FY - h * 0.42, w, h);
+  g.fillStyle = 'rgba(8,10,28,.75)'; g.fillRect(0, 1350, W, 110); g.fillStyle = '#fff'; g.font = `700 50px ${CJK}`; g.textAlign = 'center';
+  g.fillText(IN ? '吸氣，把光收進來' : '吐氣，讓它一圈圈放出去', W / 2, 1424); g.textAlign = 'left'; window.done = true; };
+im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+</script></body></html>

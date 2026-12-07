@@ -1,0 +1,132 @@
+[
+ {
+  "id": "l01",
+  "t": 0.6,
+  "tag": "[輕聲，像在說睡前故事]",
+  "say": "有一天，太陽不再升起了。",
+  "audio": "public/feelful/lightcity/l01.wav",
+  "status": "通過",
+  "duration": 2.45,
+  "heard": "有一天,太陽不再升起了"
+ },
+ {
+  "id": "l02",
+  "t": 5.6,
+  "tag": "[溫柔，慢慢地]",
+  "say": "海底城裡，所有的顏色，都不見了。",
+  "audio": "public/feelful/lightcity/l02.wav",
+  "status": "通過",
+  "duration": 3.3,
+  "heard": "海底成立,所有的颜色都不见了。"
+ },
+ {
+  "id": "l03",
+  "t": 11.2,
+  "tag": "[溫柔，帶一點期待]",
+  "say": "只有兩個小夥伴，提著一盞快要熄滅的燈籠。",
+  "audio": "public/feelful/lightcity/l03.wav",
+  "status": "通過",
+  "duration": 3.31,
+  "heard": "只有兩個小夥伴,提著一盞快要熄滅的燈籠。"
+ },
+ {
+  "id": "l04",
+  "t": 17.3,
+  "tag": "[驚喜，小聲地]",
+  "say": "你看，牆縫裡，有一點點光。",
+  "audio": "public/feelful/lightcity/l04.wav",
+  "status": "通過",
+  "duration": 2.17,
+  "heard": "你看,墙缝里有一点点光。"
+ },
+ {
+  "id": "l05",
+  "t": 21.6,
+  "tag": "[平靜，引導呼吸]",
+  "say": "跟它們一起，吸氣，把光收進來。",
+  "audio": "public/feelful/lightcity/l05.wav",
+  "status": "通過",
+  "duration": 2.87,
+  "heard": "跟它們一起吸氣把光收進來"
+ },
+ {
+  "id": "l06",
+  "t": 25.7,
+  "tag": "[平靜，放鬆]",
+  "say": "吐氣，燈籠亮了一點。",
+  "audio": "public/feelful/lightcity/l06.wav",
+  "status": "通過",
+  "duration": 1.8,
+  "heard": "吐氣,燈籠亮了一點。"
+ },
+ {
+  "id": "l07",
+  "t": 31.8,
+  "tag": "[輕快，發現了什麼]",
+  "say": "街角，還有一點。",
+  "audio": "public/feelful/lightcity/l07.wav",
+  "status": "通過",
+  "duration": 0.89,
+  "heard": "接角還有一點。"
+ },
+ {
+  "id": "l08",
+  "t": 35.7,
+  "tag": "[平靜，引導呼吸]",
+  "say": "再吸一口氣……慢慢吐。",
+  "audio": "public/feelful/lightcity/l08.wav",
+  "status": "通過",
+  "duration": 2.73,
+  "heard": "再吸一口氣慢慢吐"
+ },
+ {
+  "id": "l09",
+  "t": 45.7,
+  "tag": "[溫柔而堅定]",
+  "say": "最後，吸一口氣。",
+  "audio": "public/feelful/lightcity/l09.wav",
+  "status": "通過",
+  "duration": 1.53,
+  "heard": "最後吸一口氣"
+ },
+ {
+  "id": "l10",
+  "t": 49.7,
+  "tag": "[溫柔而堅定，慢慢地]",
+  "say": "打開燈籠，長長地吐氣，把光送回天上。",
+  "audio": "public/feelful/lightcity/l10.wav",
+  "status": "通過",
+  "duration": 3.83,
+  "heard": "打開燈籠,長長的吐氣,把光送回天上"
+ },
+ {
+  "id": "l11",
+  "t": 57.3,
+  "tag": "[充滿驚喜，溫暖]",
+  "say": "光照到哪裡，哪裡就醒過來。",
+  "audio": "public/feelful/lightcity/l11.wav",
+  "status": "通過",
+  "duration": 1.91,
+  "heard": "光照到哪裡,哪裡就醒過來。"
+ },
+ {
+  "id": "l12",
+  "t": 70.0,
+  "tag": "[溫柔，若有所思]",
+  "say": "光從來沒有消失，只是我們忘了怎麼看見它。",
+  "audio": "public/feelful/lightcity/l12.wav",
+  "status": "通過",
+  "duration": 3.2,
+  "heard": "光從來沒有消失,只是我們忘了怎麼看見他"
+ },
+ {
+  "id": "l13",
+  "t": 77.0,
+  "tag": "[溫暖，輕聲]",
+  "say": "給自己一分鐘，好好呼吸。",
+  "audio": "public/feelful/lightcity/l13.wav",
+  "status": "通過",
+  "duration": 2.07,
+  "heard": "給自己一分鐘,好好呼吸"
+ }
+]

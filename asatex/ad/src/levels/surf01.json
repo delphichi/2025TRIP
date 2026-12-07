@@ -1,0 +1,265 @@
+{
+  "id": "surf01",
+  "series": {
+    "zh": "呼吸衝浪",
+    "en": "Breathing Surf",
+    "es": "Surf respirando"
+  },
+  "ep": 1,
+  "name": {
+    "zh": "乘浪上下 Waikiki",
+    "en": "Waikiki Wave Ride",
+    "es": "Ola en Waikiki"
+  },
+  "tech": "coherent-5-5",
+  "voices": {
+    "zh": {
+      "sys": "a71c7dc48a9f4dc3b69df54f63769d63",
+      "awa": "e855dc04a51f48549b484e41c4d4d4cc"
+    },
+    "en": {
+      "sys": "say:Daniel",
+      "awa": "a325095a7cc049cebf39b1de9464fc73"
+    }
+  },
+  "versions": {
+    "long": {
+      "w": 1920,
+      "h": 1080,
+      "intro": 15,
+      "end": 9,
+      "steps": [
+        [
+          "in",
+          5
+        ],
+        [
+          "out",
+          5
+        ]
+      ],
+      "rounds": 16,
+      "note": "共振呼吸 5-5；台詞全用 at 絕對秒；時間軸在 surf01course.ts"
+    }
+  },
+  "banners": [],
+  "labels": {},
+  "lines": [
+    {
+      "v": "long",
+      "id": "o1",
+      "who": "awa",
+      "at": 0.8,
+      "zh": "夏威夷！今天來衝浪！",
+      "en": "Waikiki! Let's surf!",
+      "es": "¡Waikiki! ¡A surfear!",
+      "tag": "[excited] "
+    },
+    {
+      "v": "long",
+      "id": "o2",
+      "who": "sys",
+      "at": 4.6,
+      "zh": "規則很簡單：爬上浪頂吸氣 5 秒，滑下浪底吐氣 5 秒。",
+      "en": "Simple rules. Ride up the wave, breathe in for five. Slide down, breathe out for five.",
+      "es": "Reglas simples. Sube la ola, inhala cinco. Baja, exhala cinco.",
+      "tag": "[calm] ",
+      "zh_say": "規則很簡單：爬上浪頂吸氣五秒，滑下浪底吐氣五秒。"
+    },
+    {
+      "v": "long",
+      "id": "o3",
+      "who": "awa",
+      "at": 11.4,
+      "zh": "跟著海浪的節奏，不用停氣。",
+      "en": "Just follow the wave. No holding.",
+      "es": "Sigue la ola. Sin aguantar.",
+      "tag": "[soft] "
+    },
+    {
+      "v": "long",
+      "id": "a1i",
+      "who": "sys",
+      "at": 15.15,
+      "zh": "爬上去，吸氣 5 秒。",
+      "en": "Up the wave. Breathe in, five.",
+      "es": "Sube. Inhala, cinco.",
+      "tag": "[calm] ",
+      "zh_say": "爬上去，吸氣五秒。"
+    },
+    {
+      "v": "long",
+      "id": "a1o",
+      "who": "sys",
+      "at": 20.15,
+      "zh": "滑下來，吐氣 5 秒。",
+      "en": "Slide down. Breathe out, five.",
+      "es": "Baja. Exhala, cinco.",
+      "tag": "[calm] ",
+      "zh_say": "滑下來，吐氣五秒。"
+    },
+    {
+      "v": "long",
+      "id": "a2i",
+      "who": "awa",
+      "at": 25.15,
+      "zh": "這道浪好大！",
+      "en": "What a wave!",
+      "es": "¡Qué ola!",
+      "tag": "[excited] "
+    },
+    {
+      "v": "long",
+      "id": "a2o",
+      "who": "sys",
+      "at": 30.15,
+      "zh": "吐氣要跟吸氣一樣長。",
+      "en": "Make the out-breath as long as the in-breath.",
+      "es": "Exhala tan largo como inhalas.",
+      "tag": "[calm] "
+    },
+    {
+      "v": "long",
+      "id": "a3d",
+      "who": "awa",
+      "at": 37.3,
+      "zh": "有海豚！",
+      "en": "Dolphins!",
+      "es": "¡Delfines!",
+      "tag": "[excited] "
+    },
+    {
+      "v": "long",
+      "id": "a4o",
+      "who": "sys",
+      "at": 50.15,
+      "zh": "一分鐘六口氣，心跳最穩。",
+      "en": "Six breaths a minute. That's when your heart is calmest.",
+      "es": "Seis respiraciones por minuto. Así el corazón está más tranquilo.",
+      "tag": "[calm] "
+    },
+    {
+      "v": "long",
+      "id": "b1i",
+      "who": "sys",
+      "at": 75.15,
+      "zh": "正午藍浪。一樣吸 5 秒、吐 5 秒。",
+      "en": "Midday blue. Same rhythm: in five, out five.",
+      "es": "Azul del mediodía. Mismo ritmo: cinco y cinco.",
+      "tag": "[calm] ",
+      "zh_say": "正午的藍色海浪。一樣吸五秒、吐五秒。"
+    },
+    {
+      "v": "long",
+      "id": "b1o",
+      "who": "awa",
+      "at": 80.15,
+      "zh": "整道浪推著我往前……",
+      "en": "The wave is carrying me…",
+      "es": "La ola me lleva…",
+      "tag": "[soft] "
+    },
+    {
+      "v": "long",
+      "id": "b3d",
+      "who": "awa",
+      "at": 97.3,
+      "zh": "海豚又來了！",
+      "en": "The dolphins are back!",
+      "es": "¡Volvieron los delfines!",
+      "tag": "[excited] "
+    },
+    {
+      "v": "long",
+      "id": "b4o",
+      "who": "sys",
+      "at": 110.15,
+      "zh": "肩膀放鬆，讓海浪帶你。",
+      "en": "Relax your shoulders. Let the wave carry you.",
+      "es": "Relaja los hombros. Deja que la ola te lleve.",
+      "tag": "[calm] "
+    },
+    {
+      "v": "long",
+      "id": "c1i",
+      "who": "sys",
+      "at": 125.15,
+      "zh": "最後一段，夕陽下的金色海浪。",
+      "en": "Last stretch. Golden sunset waves.",
+      "es": "Último tramo. Olas doradas al atardecer.",
+      "tag": "[calm] "
+    },
+    {
+      "v": "long",
+      "id": "c1o",
+      "who": "awa",
+      "at": 130.15,
+      "zh": "整片海都變金色了……",
+      "en": "The whole sea turned gold…",
+      "es": "Todo el mar se volvió dorado…",
+      "tag": "[soft] "
+    },
+    {
+      "v": "long",
+      "id": "c4o",
+      "who": "sys",
+      "at": 160.15,
+      "zh": "不用急，慢慢吐完。",
+      "en": "No rush. Breathe all the way out.",
+      "es": "Sin prisa. Exhala hasta el final.",
+      "tag": "[calm] "
+    },
+    {
+      "v": "long",
+      "id": "c5i",
+      "who": "sys",
+      "at": 165.15,
+      "zh": "最後一道浪。",
+      "en": "Last wave.",
+      "es": "Última ola.",
+      "tag": "[calm] "
+    },
+    {
+      "v": "long",
+      "id": "c5o",
+      "who": "awa",
+      "at": 170.15,
+      "zh": "全部吐完……",
+      "en": "All the way out…",
+      "es": "Suéltalo todo…",
+      "tag": "[soft] "
+    },
+    {
+      "v": "long",
+      "id": "e1",
+      "who": "sys",
+      "at": 175.3,
+      "zh": "16 道浪，完成。",
+      "en": "Sixteen waves. Complete.",
+      "es": "Dieciséis olas. Completado.",
+      "tag": "[calm] ",
+      "zh_say": "十六道浪，完成。"
+    },
+    {
+      "v": "long",
+      "id": "e2",
+      "who": "awa",
+      "at": 178.0,
+      "zh": "跟著海浪，慢慢呼吸！下次見！",
+      "en": "Ride the wave, breathe slow! See you next time!",
+      "es": "¡Sigue la ola, respira lento! ¡Hasta la próxima!",
+      "tag": "[excited] "
+    }
+  ],
+  "meta": {},
+  "titles": {
+    "en": "Coherent Breathing Exercise 5-5 for Calm 🏄 Surf a Wave in Waikiki, Hawaii with a Tiny Octopus",
+    "zh": "3 分鐘共振呼吸 5-5｜平靜放鬆 🏄 跟小章魚在夏威夷 Waikiki 衝浪 · 呼吸電玩 FeelFul",
+    "es": "Respiración coherente 5-5 para la calma 🏄 Surf en Waikiki, Hawái con un pulpito · FeelFul"
+  },
+  "desc": {
+    "zh": "🫁 這是教「共振呼吸」的電玩影片。共振呼吸＝吸 5 秒、吐 5 秒，一分鐘大約 6 口氣，不用停氣，是讓心跳和呼吸一起慢下來最簡單的方法。\n\n小章魚 Awaluz7 在夏威夷 Waikiki 衝浪：爬上浪頂時吸氣、滑回浪底時吐氣，跟著海浪的節奏，一共 16 道浪。右上角的波形計會跟著浪一起走。\n\n0:00 開場：兩個規則\n0:15 第 1 段 清晨淺浪\n1:15 第 2 段 正午藍浪\n2:05 第 3 段 夕陽金浪\n2:55 16 道浪完成\n\n※ 本影片幫助放鬆，不是醫療。\n\n👉 訂閱 FeelFul，深呼吸，用遊戲學習：https://www.youtube.com/@FeelFul?sub_confirmation=1\n\n#共振呼吸 #呼吸練習 #放鬆 #衝浪 #夏威夷 #FeelFul",
+    "en": "🫁 A coherent breathing exercise you play like a video game. Coherent breathing = inhale 5 s, exhale 5 s — about 6 breaths a minute, no holding. It's the simplest way to slow your heart and breath together.\n\nAwaluz7 the tiny octopus surfs in Waikiki, Hawaii: breathe in as you ride up the wave, breathe out as you slide back down — 16 waves in all. The wave meter in the top-right corner moves with you.\n\n0:00 Intro: two rules\n0:15 Stage 1 Morning Swell\n1:15 Stage 2 Midday Blue\n2:05 Stage 3 Golden Sunset\n2:55 16 waves complete\n\n※ For relaxation only, not medical advice.\n\n👉 Subscribe to FeelFul — breathe deep, learn through play: https://www.youtube.com/@FeelFul?sub_confirmation=1\n\n#coherentbreathing #breathingexercise #calm #surfing #Hawaii #FeelFul",
+    "es": "🫁 Respiración coherente que se juega como un videojuego: inhala 5 s, exhala 5 s, unas 6 respiraciones por minuto, sin retener. La forma más simple de calmar el corazón y la respiración.\n\nEl pulpito Awaluz7 surfea en Waikiki, Hawái: inhala al subir la ola, exhala al bajar. 16 olas en total. El medidor de ola arriba a la derecha se mueve contigo.\n\n0:00 Intro: dos reglas\n0:15 Etapa 1 Oleaje de la mañana\n1:15 Etapa 2 Azul del mediodía\n2:05 Etapa 3 Atardecer dorado\n2:55 16 olas completas\n\n※ Solo para relajarse, no es consejo médico.\n\n👉 Suscríbete a FeelFul: https://www.youtube.com/@FeelFul?sub_confirmation=1\n\n#respiracioncoherente #respiracion #calma #surf #Hawai #FeelFul"
+  }
+}

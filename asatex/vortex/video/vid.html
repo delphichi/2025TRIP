@@ -1,0 +1,59 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>vortex video</title>
+<style>html,body{margin:0;background:#080a1c;overflow:hidden}canvas{display:block}</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../品牌/角色標準/awaluz7.js"></script><script src="../../品牌/角色標準/family.js"></script><script src="vframes.js"></script>
+<script>
+/* 六款呼吸面板 逐格播放器：vid.html?k=01..06 → window.renderAt(t)。頁面本體在 vframes.js，這裡疊開頭卡／呼吸圈／片尾。 */
+const K = new URLSearchParams(location.search).get('k') || '04';
+const c = document.getElementById('c'), g = c.getContext('2d'), W = 1080, H = 1920, CJK = '"PingFang TC","Noto Sans TC",sans-serif', MONO = '"SF Mono",Menlo,monospace';
+const sm = (x) => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
+let TL;
+function state(t) {
+  const L = TL.ph.reduce((a, [, d]) => a + d, 0), S = { TL, NB: TL.NB, t, cap: { zh: '' }, pre: false, post: false };
+  if (t < TL.t0) Object.assign(S, { pre: true, n: 1, p: TL.ph[0][0], u: 0, done: 0, prog: 0, el: 0 });
+  else if (t >= TL.end0) Object.assign(S, { post: true, n: TL.NB, p: TL.ph[TL.ph.length - 1][0], u: 1, done: TL.NB, prog: 1, el: TL.end0 - TL.t0 });
+  else { const el = t - TL.t0, k = Math.floor(el / L); let w = el - k * L, p, u;
+    for (const [pp, d] of TL.ph) { if (w < d) { p = pp; u = w / d; break; } w -= d; }
+    Object.assign(S, { n: k + 1, p, u, done: k, prog: el / (TL.end0 - TL.t0), el });
+    S.cap = TL.caps.find((c) => !c.kind && t >= c.t0 && t < c.t1) || S.cap; }
+  S.last = S.n === TL.NB; S.lastDoneT = S.done ? TL.t0 + S.done * L : -9; return S;
+}
+function loadImg(src) { return new Promise((r) => { const im = new Image(); im.onload = () => r(im); im.src = src; }); }
+const COL = { in: '#ff8fab', hold: '#b9a4ff', out: '#4fd1c5' };
+function wrapCenter(text, y, size, color, weight = 800) {
+  g.font = `${weight} ${size}px ${CJK}`; g.fillStyle = color; g.textAlign = 'center';
+  const parts = text.length > 16 && text.includes('：') ? [text.split('：')[0] + '：', text.split('：').slice(1).join('：')] : [text];
+  parts.forEach((s, i) => g.fillText(s, W / 2, y + i * size * 1.35)); g.textAlign = 'left'; return parts.length;
+}
+window.renderAt = async (t) => {
+  const S = state(t);
+  const frags = window.VDRAW[K](g, S);
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${frags.join('')}</svg>`;
+  g.drawImage(await loadImg('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg)), 0, 0);
+  // 呼吸圈（右上）
+  if (!S.pre && !S.post) { const x = 990, y = 92, r = 46, d = TL.ph.find(([p]) => p === S.p)[1], col = COL[S.p];
+    g.fillStyle = 'rgba(8,10,28,.85)'; g.beginPath(); g.arc(x, y, r + 10, 0, 7); g.fill();
+    g.strokeStyle = 'rgba(255,255,255,.12)'; g.lineWidth = 8; g.beginPath(); g.arc(x, y, r, 0, 7); g.stroke();
+    g.strokeStyle = col; g.lineCap = 'round'; g.beginPath(); g.arc(x, y, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.max(0.01, S.u)); g.stroke(); g.lineCap = 'butt';
+    g.fillStyle = '#fff'; g.font = `800 40px ${MONO}`; g.textAlign = 'center'; g.fillText(String(Math.min(d, 1 + Math.floor(S.u * d))), x, y + 8);
+    g.fillStyle = col; g.font = `700 20px ${CJK}`; g.fillText({ in: '吸', hold: '輕停', out: '吐' }[S.p], x, y + 34); g.textAlign = 'left'; }
+  // 開頭卡（問題／動作／挑戰）
+  if (t < TL.t0 + 0.6) { const a = t < TL.t0 - 0.4 ? 1 : 1 - sm((t - TL.t0 + 0.4) / 1.0);
+    g.globalAlpha = a; g.fillStyle = 'rgba(6,7,20,.82)'; g.fillRect(0, 0, W, H);
+    const [q, ac, ch] = TL.caps.filter((c) => 'qac'.includes(c.kind) && c.kind);
+    const ap = (c) => sm((t - c.t0) / 0.6);
+    g.globalAlpha = a * ap(q); wrapCenter(q.zh, 560, 84, '#ffffff');
+    g.globalAlpha = a * ap(ac); wrapCenter(ac.zh, 860, 54, '#ffd29d', 700);
+    g.globalAlpha = a * ap(ch); g.strokeStyle = '#ff8fab'; g.lineWidth = 3; g.font = `800 60px ${CJK}`; const cw = g.measureText(ch.zh).width + 80;
+    g.beginPath(); g.roundRect(W / 2 - cw / 2, 1150, cw, 110, 55); g.stroke(); wrapCenter(ch.zh, 1228, 60, '#ff8fab');
+    g.globalAlpha = a; g.fillStyle = '#ffd29d'; g.font = `800 40px ${MONO}`; g.textAlign = 'center'; g.fillText('FeelFul', W / 2, 1700); g.textAlign = 'left'; g.globalAlpha = 1; }
+  // 片尾
+  if (t >= TL.end0) { const a = sm((t - TL.end0) / 1.2), e1 = TL.caps.find((c) => c.kind === 'end'), e2 = TL.caps.find((c) => c.kind === 'end2');
+    g.fillStyle = `rgba(6,7,20,${0.86 * a})`; g.fillRect(0, 0, W, H);
+    g.globalAlpha = sm((t - e1.t0) / 0.8); wrapCenter(e1.zh, 620, 66, '#ffffff');
+    g.globalAlpha = sm((t - e2.t0) / 0.8); g.fillStyle = 'rgba(255,210,157,.12)'; g.beginPath(); g.roundRect(90, 1080, 900, 170, 30); g.fill(); wrapCenter(e2.zh, 1185, 54, '#ffd29d');
+    g.globalAlpha = a; g.fillStyle = '#ffd29d'; g.font = `800 56px ${MONO}`; g.textAlign = 'center'; g.fillText('FeelFul', W / 2, 1640);
+    g.fillStyle = '#9fb3c8'; g.font = `500 28px ${MONO}`; g.fillText('BREATHE IN · DREAM OUT', W / 2, 1690); g.textAlign = 'left'; g.globalAlpha = 1; }
+};
+fetch(`tl_${K}.json`).then((r) => r.json()).then(async (j) => { TL = j; await window.renderAt(new URLSearchParams(location.search).has('t') ? +new URLSearchParams(location.search).get('t') : 12); window.done = true; });
+</script></body></html>

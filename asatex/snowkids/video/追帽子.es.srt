@@ -1,0 +1,78 @@
+1
+00:00:00,100 --> 00:00:02,950
+¿Los niños gritan "¡rápido, rápido!"?
+
+2
+00:00:03,000 --> 00:00:04,200
+¡El gorro voló! Misión: alcanzarlo en 5 respiraciones.
+
+3
+00:00:04,250 --> 00:00:05,950
+Frente a frente, de la mano. Inhala 4, suban juntos. Exhala 6, bajen juntos. Sin aguantar el aire. Si duelen las rodillas, sentados.
+
+4
+00:00:06,000 --> 00:00:09,950
+Respiración 1: salimos
+Inhala 4 · suban despacio juntos
+
+5
+00:00:10,000 --> 00:00:15,950
+Exhala 6 · bajen despacio juntos
+
+6
+00:00:16,000 --> 00:00:19,950
+Respiración 2: casi
+Inhala 4 · suban juntos
+
+7
+00:00:20,000 --> 00:00:22,400
+Exhala 6 · bajen juntos
+
+8
+00:00:22,450 --> 00:00:25,950
+¡Casi!
+Exhala 6 · bajen juntos
+
+9
+00:00:26,000 --> 00:00:29,950
+Respiración 3: con el viento
+Inhala 4 · abran los brazos, suban
+
+10
+00:00:30,000 --> 00:00:35,950
+Exhala 6 · bajen con el viento
+
+11
+00:00:36,000 --> 00:00:39,950
+Respiración 4: el mismo ritmo
+Inhala 4 · suban juntos
+
+12
+00:00:40,000 --> 00:00:45,950
+Exhala 6 · bajen juntos, más suave
+
+13
+00:00:46,000 --> 00:00:49,950
+Respiración 5: ¿quién es?
+Inhala 4 · la última, suban
+
+14
+00:00:50,000 --> 00:00:55,950
+Exhala 6 · bajen y frenen despacio
+
+15
+00:00:56,000 --> 00:00:57,950
+Estaba en tu cabeza.
+
+16
+00:00:58,000 --> 00:00:59,400
+Está temblando…
+
+17
+00:00:59,700 --> 00:01:02,550
+Quédatelo, abriga más.
+
+18
+00:01:02,600 --> 00:01:06,600
+¿Se lo regalarías o lo recuperarías? Cuéntame.
+

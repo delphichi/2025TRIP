@@ -1,0 +1,89 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- 〈Riso 網版風〉試畫（2026-11-27）：用戶貼了三張網版印刷風插畫問「這些畫風你能畫?」
+     借的是技法：有限色票平塗、黑墨線（微抖）、網點陰影、印刷顆粒（色塊裡細小白點）、套色微偏、條紋／點點／格紋布料。
+     場景自己的：Awaluz7 的小咖啡店早晨，窗外瓦爾帕萊索彩色山坡房子，客人 Sereno6 在格紋桌巾旁看書。 -->
+<style>html,body{margin:0;background:#000}svg{display:block}</style>
+<script src="../品牌/角色標準/awaluz7.js"></script><script src="../品牌/角色標準/family.js"></script>
+</head><body>
+<svg id="S" xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080"></svg>
+<script>
+const W = 1920, H = 1080, out = [];
+const K = '#201b1b', PAPER = '#f2e5c8', RED = '#d6402f', MUS = '#e3aa30', PINK = '#f1a5b5', BLUE = '#6f93cb', GRN = '#6c7d38', PLUM = '#6b2a48', TEAL = '#2f7f86';
+let sd = 5; const R = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+const DEFS = `
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.95" numOctaves="1" seed="4" result="n"/>
+  <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -22 8.2" result="m"/>
+  <feFlood flood-color="#f6ecd6" result="pc"/><feComposite in="pc" in2="m" operator="in" result="sp"/><feComposite in="sp" in2="SourceAlpha" operator="in" result="sp2"/>
+  <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="sp2"/></feMerge></filter>
+<filter id="ink" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.5"/></filter>
+<filter id="paper" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="3" seed="2" result="a"/>
+  <feColorMatrix in="a" type="matrix" values="0 0 0 0 .35  0 0 0 0 .28  0 0 0 0 .2  -1.2 0 0 0 .62"/></filter>
+<pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="4.5" cy="4.5" r="1.9" fill="${K}"/></pattern>
+<pattern id="dotsW" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="4.5" fill="${PAPER}"/><circle cx="20" cy="20" r="4.5" fill="${PAPER}"/></pattern>
+<pattern id="wall" width="70" height="40" patternUnits="userSpaceOnUse"><path d="M35,0 q12,10 0,20 q-12,10 0,20" fill="none" stroke="${BLUE}" stroke-width="5"/></pattern>
+<pattern id="plaid" width="60" height="60" patternUnits="userSpaceOnUse"><rect width="60" height="60" fill="${MUS}"/><rect x="0" y="22" width="60" height="14" fill="${RED}" opacity=".55"/><rect x="22" y="0" width="14" height="60" fill="${RED}" opacity=".55"/><path d="M0,10 H60 M0,48 H60 M10,0 V60 M48,0 V60" stroke="${BLUE}" stroke-width="3"/></pattern>
+<pattern id="stripe" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="20" height="40" fill="${BLUE}"/><rect x="20" width="20" height="40" fill="${PAPER}"/></pattern>
+<pattern id="check" width="120" height="120" patternUnits="userSpaceOnUse"><rect width="120" height="120" fill="${PAPER}"/><rect width="60" height="60" fill="${PLUM}"/><rect x="60" y="60" width="60" height="60" fill="${PLUM}"/></pattern>`;
+// 色塊（印刷顆粒）＋墨線（套色偏 3px）
+const fillP = (d, c, extra = '') => out.push(`<path d="${d}" fill="${c}" filter="url(#grain)" ${extra}/>`);
+const line = (d, w = 4, extra = '') => out.push(`<path d="${d}" fill="none" stroke="${K}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" filter="url(#ink)" transform="translate(3,-2)" ${extra}/>`);
+const shape = (d, c, w = 4) => { fillP(d, c); line(d, w) };
+const shade = (d, o = .35) => out.push(`<path d="${d}" fill="url(#dots)" opacity="${o}"/>`);
+const rect = (x, y, w, h) => `M${x},${y} H${x + w} V${y + h} H${x} Z`;
+
+// 牆：米色＋藍色波浪線壁紙
+out.push(`<rect width="${W}" height="${H}" fill="${PAPER}"/>`); out.push(`<rect width="${W}" height="700" fill="url(#wall)" opacity=".75"/>`);
+// 窗：瓦爾帕萊索山坡彩色房子
+shape(rect(1060, 70, 780, 520), '#86a9db', 0);
+fillP('M1060,420 Q1200,330 1330,380 T1600,330 T1840,360 V590 H1060 Z', GRN);
+const cols = [RED, MUS, PINK, BLUE, TEAL, '#e27a3c', PAPER];
+for (let r = 0; r < 4; r++) for (let i = 0; i < 9; i++) {
+  const x = 1075 + i * 86 + (r % 2) * 40, y = 380 + r * 52 - Math.sin(i * .7) * 20 - (i > 4 ? 25 : 0), w = 62, h = 46;
+  if (x > 1800) continue; const c = cols[(i * 3 + r * 2) % cols.length];
+  shape(rect(x, y, w, h), c, 3); shape(`M${x - 5},${y} L${x + w / 2},${y - 22} L${x + w + 5},${y} Z`, r % 2 ? RED : PLUM, 3);
+  out.push(`<rect x="${x + 12}" y="${y + 12}" width="12" height="14" fill="${K}"/><rect x="${x + 36}" y="${y + 12}" width="12" height="14" fill="${K}"/>`) }
+fillP(rect(1060, 560, 780, 30), BLUE); shade(rect(1060, 70, 780, 200), .18);
+out.push(`<path d="${rect(1060, 70, 780, 520)} M1450,70 V590" fill="none" stroke="${K}" stroke-width="18"/>`);
+// 窗台上睡覺的 Aire8 小卷
+// 層架：杯子、植物、罐子
+shape(rect(110, 250, 620, 26), PLUM);
+[[150, PINK, 'dotsW'], [250, BLUE, 0], [345, MUS, 'dotsW']].forEach(([x, c, p]) => { shape(rect(x, 175, 70, 75), c, 3.5); if (p) out.push(`<rect x="${x}" y="175" width="70" height="75" fill="url(#${p})" opacity=".9"/>`); line(`M${x + 70},195 q26,4 0,36`, 4) });
+shape('M470,250 L480,190 L560,190 L570,250 Z', RED, 3.5);
+for (let i = 0; i < 7; i++) { const a = -2.6 + i * .35; shape(`M520,190 q${Math.cos(a) * 40},${Math.sin(a) * 70} ${Math.cos(a) * 70},${Math.sin(a) * 100} q${-Math.cos(a) * 10},${-Math.sin(a) * 50} ${-Math.cos(a) * 70},${-Math.sin(a) * 100}`, GRN, 3) }
+shape(rect(610, 150, 80, 100), '#cfe0e4', 3.5); fillP(rect(610, 200, 80, 50), MUS);
+// 菜單黑板
+shape(rect(780, 140, 230, 230), '#2c3a33', 5); for (let i = 0; i < 5; i++) out.push(`<path d="M805,${205 + i * 30} q45,-8 90,0 t90,0" stroke="${PAPER}" stroke-width="4" fill="none" opacity=".8"/>`);
+out.push(`<text x="895" y="185" text-anchor="middle" font-family="Hiragino Maru Gothic ProN, sans-serif" font-size="30" font-weight="800" fill="${MUS}">MENU</text>`);
+// 地板（右）：棋盤格
+out.push(`<path d="M1150,740 H1920 V1080 H1150 Z" fill="url(#check)" filter="url(#grain)"/>`);
+// 吧台後的 Awaluz7（原樣 2D）
+out.push(`<g transform="translate(985,${655 - 316 * .4}) scale(.4)">${awaluz7({ x: 0, y: 0, s: 1, f: 0, state: 'happy', pose: 'wave', fill: .3, lively: .6 })}</g>`);
+// 吧台
+shape(rect(0, 610, 1220, 52), '#ea6d50', 5);
+shape(rect(0, 662, 1190, 420), RED, 5);
+for (let i = 0; i < 9; i++) { const y = 700 + i * 42; out.push(`<path d="M${20 + (i % 3) * 60},${y} q200,${-10 + (i % 2) * 20} 400,0 t400,0 t300,0" stroke="${K}" stroke-width="2.5" fill="none" opacity=".55" filter="url(#ink)"/>`) }
+shade(rect(0, 662, 1190, 80), .3);
+// 咖啡機
+shape(rect(230, 430, 260, 180), BLUE, 5); shape(rect(250, 400, 220, 34), K, 3);
+shape(rect(270, 470, 180, 40), PAPER, 3); out.push(`<circle cx="300" cy="490" r="10" fill="${RED}"/><circle cx="340" cy="490" r="10" fill="${MUS}"/>`);
+shape(rect(330, 530, 60, 30), K, 3); shape('M335,575 h50 l-6,35 h-38 Z', PAPER, 3); shade(rect(230, 430, 60, 180), .35);
+// 蛋糕罩
+shape('M600,610 Q600,470 710,470 Q820,470 820,610 Z', '#dcebef', 4);
+shape('M640,610 L660,555 L770,555 L790,610 Z', PINK, 3.5); shape('M660,555 L770,555 L760,540 L670,540 Z', PAPER, 3);
+for (let i = 0; i < 5; i++) out.push(`<circle cx="${675 + i * 22}" cy="535" r="7" fill="${RED}"/>`);
+out.push(`<path d="M640,520 Q660,490 700,485" stroke="#fff" stroke-width="6" fill="none" opacity=".8"/>`);
+// 圓桌（右前）＋ Sereno6 看書
+out.push(`<g transform="translate(0,0)">${aw7family({ who: 'sereno', x: 1500, y: 790, s: .42, f: 0, fill: .5, state: 'ready', back: false, lively: 1 })}</g>`);
+shape('M1150,860 Q1150,800 1500,800 Q1850,800 1850,860 L1880,1080 L1120,1080 Z', 'url(#plaid)', 5);
+shade('M1150,860 L1120,1080 L1300,1080 L1290,860 Z', .3);
+// 書、馬克杯、蛋糕盤
+shape('M1330,820 L1480,800 L1490,870 L1340,895 Z', PAPER, 3.5); shape('M1480,800 L1620,815 L1615,885 L1490,870 Z', PAPER, 3.5);
+for (let i = 0; i < 4; i++) { line(`M${1350},${830 + i * 14} q30,-6 60,-4 t60,-6`, 2); line(`M${1500},${822 + i * 14} q30,4 50,3 t50,4`, 2) }
+shape('M1700,790 h70 v80 h-70 Z', 'url(#stripe)', 4); line('M1770,805 q28,6 0,40', 4); line('M1735,790 q10,40 20,60', 1.5); shape(rect(1748, 846, 16, 18), PAPER, 2);
+shape('M1220,880 a80,22 0 1,0 160,0 a80,22 0 1,0 -160,0', GRN, 3.5); shape('M1250,875 L1340,860 L1330,840 Z', PINK, 3);
+// 紙紋＋整體網點
+out.push(`<rect width="${W}" height="${H}" filter="url(#paper)" style="mix-blend-mode:multiply" opacity=".3"/>`);
+document.getElementById('S').innerHTML = `<defs>${DEFS}</defs>` + out.join('\n');
+window.ready = true;
+</script></body></html>

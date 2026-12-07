@@ -1,0 +1,907 @@
+{
+ "id": "park03",
+ "series": {
+  "zh": "章魚樂園",
+  "en": "Octopus Park",
+  "es": "Parque Pulpo"
+ },
+ "ep": 3,
+ "name": {
+  "zh": "海馬旋轉木馬",
+  "en": "Seahorse Carousel",
+  "es": "Carrusel de caballitos de mar"
+ },
+ "tech": "box",
+ "voices": {
+  "zh": {
+   "sys": "a71c7dc48a9f4dc3b69df54f63769d63",
+   "awa": "e855dc04a51f48549b484e41c4d4d4cc"
+  },
+  "en": {
+   "sys": "say:Daniel",
+   "awa": "a325095a7cc049cebf39b1de9464fc73"
+  }
+ },
+ "versions": {
+  "long": {
+   "w": 1920,
+   "h": 1080,
+   "intro": 165,
+   "end": 81,
+   "steps": [
+    [
+     "in",
+     4
+    ],
+    [
+     "hold",
+     4
+    ],
+    [
+     "out",
+     4
+    ],
+    [
+     "hold2",
+     4
+    ]
+   ],
+   "rounds": 15,
+   "trips": [
+    165,
+    275,
+    385
+   ],
+   "rest": 30,
+   "total": 546,
+   "hr": [
+    [
+     0,
+     104
+    ],
+    [
+     12,
+     112
+    ],
+    [
+     22,
+     110
+    ],
+    [
+     52,
+     108
+    ],
+    [
+     74,
+     112
+    ],
+    [
+     88,
+     114
+    ],
+    [
+     90.5,
+     118
+    ],
+    [
+     94,
+     121
+    ],
+    [
+     101,
+     126
+    ],
+    [
+     106.5,
+     130
+    ],
+    [
+     113.5,
+     128
+    ],
+    [
+     119.5,
+     122
+    ],
+    [
+     135,
+     118
+    ],
+    [
+     165,
+     118
+    ],
+    [
+     181,
+     113
+    ],
+    [
+     197,
+     108
+    ],
+    [
+     213,
+     103
+    ],
+    [
+     229,
+     97
+    ],
+    [
+     245,
+     92
+    ],
+    [
+     275,
+     90
+    ],
+    [
+     291,
+     88
+    ],
+    [
+     307,
+     86
+    ],
+    [
+     308.3,
+     110
+    ],
+    [
+     323,
+     100
+    ],
+    [
+     339,
+     88
+    ],
+    [
+     355,
+     76
+    ],
+    [
+     385,
+     76
+    ],
+    [
+     401,
+     72
+    ],
+    [
+     417,
+     68
+    ],
+    [
+     433,
+     65
+    ],
+    [
+     449,
+     62
+    ],
+    [
+     465,
+     60
+    ],
+    [
+     999,
+     60
+    ]
+   ],
+   "note": "箱式 4-4-4-4；三趟各 5 口（165/275/385 起），趟間休息 30 秒；台詞 at 絕對秒；大綱 park/park03-大綱.md；背景音樂 park/park_music.py（速度跟心跳）"
+  }
+ },
+ "banners": [],
+ "labels": {},
+ "meta": {},
+ "lines": [
+  {
+   "v": "long",
+   "id": "o1",
+   "who": "awa",
+   "at": 14.5,
+   "zh": "心跳好快，整個人慌掉？",
+   "en": "Heart racing? Totally panicking?",
+   "es": "¿El corazón a mil? ¿Entraste en pánico?",
+   "tag": "[soft] ",
+   "sec": "開場"
+  },
+  {
+   "v": "long",
+   "id": "o2",
+   "who": "awa",
+   "at": 19.6,
+   "zh": "那我們去坐一個，會帶你回到原點的。",
+   "en": "Then let's ride something that always brings you back.",
+   "es": "Entonces subamos a algo que siempre te trae de vuelta.",
+   "tag": "[excited] ",
+   "sec": "開場"
+  },
+  {
+   "v": "long",
+   "id": "w1",
+   "who": "awa",
+   "at": 31.0,
+   "zh": "兩個章了！今天第三個。",
+   "en": "Two stamps! Third one today.",
+   "es": "¡Dos sellos! Hoy el tercero.",
+   "tag": "[excited] ",
+   "sec": "走進園區"
+  },
+  {
+   "v": "long",
+   "id": "w2",
+   "who": "sys",
+   "at": 39.0,
+   "zh": "任務：讓心跳回到 60。",
+   "en": "Mission: bring your heart rate back to 60.",
+   "es": "Misión: baja tu pulso a 60.",
+   "tag": "[calm] ",
+   "sec": "走進園區",
+   "zh_say": "任務：讓心跳回到 六十。"
+  },
+  {
+   "v": "long",
+   "id": "w3",
+   "who": "sys",
+   "at": 45.5,
+   "zh": "你在這裡。",
+   "en": "You are here.",
+   "es": "Estás aquí.",
+   "tag": "[calm] ",
+   "sec": "走進園區"
+  },
+  {
+   "v": "long",
+   "id": "w4",
+   "who": "awa",
+   "at": 52.0,
+   "zh": "聽到了嗎？咚咚咚的，是我的心跳。",
+   "en": "Hear that? Thump, thump, thump. That's my heart.",
+   "es": "¿Oyes? Pum, pum, pum. Es mi corazón.",
+   "tag": "[soft] ",
+   "sec": "走進園區"
+  },
+  {
+   "v": "long",
+   "id": "w5",
+   "who": "awa",
+   "at": 60.0,
+   "zh": "每次一緊張，它就自己跑起來。",
+   "en": "Every time I get nervous, it just takes off.",
+   "es": "Cada vez que me pongo nerviosa, se dispara solo.",
+   "tag": "[soft] ",
+   "sec": "走進園區"
+  },
+  {
+   "v": "long",
+   "id": "w6",
+   "who": "awa",
+   "at": 74.0,
+   "zh": "就是它！海馬旋轉木馬！",
+   "en": "There it is! The seahorse carousel!",
+   "es": "¡Ahí está! ¡El carrusel de caballitos de mar!",
+   "tag": "[excited] ",
+   "sec": "走進園區"
+  },
+  {
+   "v": "long",
+   "id": "r1",
+   "who": "sys",
+   "at": 90.5,
+   "zh": "心跳：118。",
+   "en": "Heart rate: 118.",
+   "es": "Pulso: 118.",
+   "tag": "[calm] ",
+   "sec": "第一次亂坐",
+   "zh_say": "心跳：一百一十八。"
+  },
+  {
+   "v": "long",
+   "id": "r2",
+   "who": "awa",
+   "at": 94.0,
+   "zh": "冷靜！冷靜！冷靜！",
+   "en": "Calm down! Calm down! Calm down!",
+   "es": "¡Calma! ¡Calma! ¡Calma!",
+   "tag": "[panicked] ",
+   "sec": "第一次亂坐"
+  },
+  {
+   "v": "long",
+   "id": "r3",
+   "who": "awa",
+   "at": 101.0,
+   "zh": "呼、呼、呼、呼……",
+   "en": "Huff, huff, huff, huff...",
+   "es": "Uf, uf, uf, uf...",
+   "tag": "[panting] ",
+   "sec": "第一次亂坐"
+  },
+  {
+   "v": "long",
+   "id": "r4",
+   "who": "sys",
+   "at": 106.5,
+   "zh": "海馬速度：失控。",
+   "en": "Seahorse speed: out of control.",
+   "es": "Velocidad del caballito: fuera de control.",
+   "tag": "[calm] ",
+   "sec": "第一次亂坐"
+  },
+  {
+   "v": "long",
+   "id": "r5",
+   "who": "awa",
+   "at": 113.5,
+   "zh": "哇——我好暈……",
+   "en": "Whoa... so dizzy...",
+   "es": "Uy... qué mareo...",
+   "tag": "[soft] ",
+   "sec": "第一次亂坐"
+  },
+  {
+   "v": "long",
+   "id": "r6",
+   "who": "awa",
+   "at": 119.5,
+   "zh": "看得出來，我哪裡做錯了嗎？",
+   "en": "Can you tell what I did wrong?",
+   "es": "¿Ves qué hice mal?",
+   "tag": "[soft] ",
+   "sec": "第一次亂坐"
+  },
+  {
+   "v": "long",
+   "id": "r7",
+   "who": "awa",
+   "at": 126.5,
+   "zh": "我呼吸太快了，連海馬都被我弄暈了。",
+   "en": "I was breathing so fast, even the seahorse got dizzy.",
+   "es": "Respiraba tan rápido que hasta el caballito se mareó.",
+   "tag": "[soft] ",
+   "sec": "第一次亂坐"
+  },
+  {
+   "v": "long",
+   "id": "l1",
+   "who": "sys",
+   "at": 135.5,
+   "zh": "箱式呼吸 4-4-4-4：升上去吸 4 秒，上面停 4 秒，降下來吐 4 秒，下面停 4 秒。",
+   "en": "Box breathing, four-four-four-four. Rise, breathe in for four. Hold at the top for four. Sink, breathe out for four. Hold at the bottom for four.",
+   "es": "Respiración cuadrada, cuatro-cuatro-cuatro-cuatro. Sube, inhala cuatro. Arriba, aguanta cuatro. Baja, exhala cuatro. Abajo, aguanta cuatro.",
+   "tag": "[calm] ",
+   "sec": "學 4-4-4-4",
+   "zh_say": "箱式呼吸 四四四四：升上去吸 四 秒，上面停 四 秒，降下來吐 四 秒，下面停 四 秒。"
+  },
+  {
+   "v": "long",
+   "id": "l2",
+   "who": "awa",
+   "at": 149.5,
+   "zh": "慌的時候，給呼吸四個角，讓它有地方停。",
+   "en": "When you panic, give your breath four corners. Somewhere to rest.",
+   "es": "Cuando entras en pánico, dale a tu respiración cuatro esquinas. Un lugar donde parar.",
+   "tag": "[soft] ",
+   "sec": "學 4-4-4-4"
+  },
+  {
+   "v": "long",
+   "id": "l3",
+   "who": "sys",
+   "at": 156.0,
+   "zh": "停不住就停短一點。第一趟，出發。",
+   "en": "Can't hold? Hold shorter. Ride one, here we go.",
+   "es": "¿No aguantas? Aguanta menos. Primera vuelta, vamos.",
+   "tag": "[calm] ",
+   "sec": "學 4-4-4-4"
+  },
+  {
+   "v": "long",
+   "id": "b1i",
+   "who": "sys",
+   "at": 165.15,
+   "zh": "升上去，吸 4 秒。",
+   "en": "Rise. Breathe in, four.",
+   "es": "Sube. Inhala, cuatro.",
+   "tag": "[calm] ",
+   "sec": "第一趟",
+   "zh_say": "升上去，吸 四 秒。"
+  },
+  {
+   "v": "long",
+   "id": "b1h",
+   "who": "sys",
+   "at": 169.15,
+   "zh": "上面，停 4 秒。",
+   "en": "Top. Hold, four.",
+   "es": "Arriba. Aguanta, cuatro.",
+   "tag": "[calm] ",
+   "sec": "第一趟",
+   "zh_say": "上面，停 四 秒。"
+  },
+  {
+   "v": "long",
+   "id": "b1o",
+   "who": "sys",
+   "at": 173.15,
+   "zh": "降下來，吐 4 秒。",
+   "en": "Sink. Breathe out, four.",
+   "es": "Baja. Exhala, cuatro.",
+   "tag": "[calm] ",
+   "sec": "第一趟",
+   "zh_say": "降下來，吐 四 秒。"
+  },
+  {
+   "v": "long",
+   "id": "b1b",
+   "who": "sys",
+   "at": 177.15,
+   "zh": "下面，停 4 秒。",
+   "en": "Bottom. Hold, four.",
+   "es": "Abajo. Aguanta, cuatro.",
+   "tag": "[calm] ",
+   "sec": "第一趟",
+   "zh_say": "下面，停 四 秒。"
+  },
+  {
+   "v": "long",
+   "id": "b2i",
+   "who": "sys",
+   "at": 181.15,
+   "zh": "升上去，吸 4 秒。",
+   "en": "Rise. Breathe in, four.",
+   "es": "Sube. Inhala, cuatro.",
+   "tag": "[calm] ",
+   "sec": "第一趟",
+   "zh_say": "升上去，吸 四 秒。"
+  },
+  {
+   "v": "long",
+   "id": "b2h",
+   "who": "sys",
+   "at": 185.15,
+   "zh": "上面，停 4 秒。",
+   "en": "Top. Hold, four.",
+   "es": "Arriba. Aguanta, cuatro.",
+   "tag": "[calm] ",
+   "sec": "第一趟",
+   "zh_say": "上面，停 四 秒。"
+  },
+  {
+   "v": "long",
+   "id": "b2o",
+   "who": "sys",
+   "at": 189.15,
+   "zh": "降下來，吐 4 秒。",
+   "en": "Sink. Breathe out, four.",
+   "es": "Baja. Exhala, cuatro.",
+   "tag": "[calm] ",
+   "sec": "第一趟",
+   "zh_say": "降下來，吐 四 秒。"
+  },
+  {
+   "v": "long",
+   "id": "b2b",
+   "who": "sys",
+   "at": 193.15,
+   "zh": "下面，停 4 秒。",
+   "en": "Bottom. Hold, four.",
+   "es": "Abajo. Aguanta, cuatro.",
+   "tag": "[calm] ",
+   "sec": "第一趟",
+   "zh_say": "下面，停 四 秒。"
+  },
+  {
+   "v": "long",
+   "id": "b3i",
+   "who": "sys",
+   "at": 197.15,
+   "zh": "吸——",
+   "en": "Breathe in.",
+   "es": "Inhala.",
+   "tag": "[calm] ",
+   "sec": "第一趟"
+  },
+  {
+   "v": "long",
+   "id": "b3h",
+   "who": "sys",
+   "at": 201.15,
+   "zh": "停。",
+   "en": "Hold.",
+   "es": "Aguanta.",
+   "tag": "[calm] ",
+   "sec": "第一趟"
+  },
+  {
+   "v": "long",
+   "id": "b3o",
+   "who": "sys",
+   "at": 205.15,
+   "zh": "吐——",
+   "en": "Breathe out.",
+   "es": "Exhala.",
+   "tag": "[calm] ",
+   "sec": "第一趟"
+  },
+  {
+   "v": "long",
+   "id": "b3b",
+   "who": "sys",
+   "at": 209.15,
+   "zh": "停。",
+   "en": "Hold.",
+   "es": "Aguanta.",
+   "tag": "[calm] ",
+   "sec": "第一趟"
+  },
+  {
+   "v": "long",
+   "id": "c1",
+   "who": "awa",
+   "at": 226.0,
+   "zh": "心跳……慢下來了一點。",
+   "en": "My heart... it's slowing down a little.",
+   "es": "Mi corazón... va más lento.",
+   "tag": "[soft] ",
+   "sec": "第一趟"
+  },
+  {
+   "v": "long",
+   "id": "c2",
+   "who": "sys",
+   "at": 245.3,
+   "zh": "第一趟完成，心跳 92。",
+   "en": "Ride one done. Heart rate: 92.",
+   "es": "Primera vuelta lista. Pulso: 92.",
+   "tag": "[calm] ",
+   "sec": "休息"
+  },
+  {
+   "v": "long",
+   "id": "c3",
+   "who": "awa",
+   "at": 253.0,
+   "zh": "休息一下，正常呼吸就好。",
+   "en": "Take a break. Breathe normally.",
+   "es": "Descansa. Respira normal.",
+   "tag": "[soft] ",
+   "sec": "休息"
+  },
+  {
+   "v": "long",
+   "id": "d1",
+   "who": "sys",
+   "at": 275.15,
+   "zh": "第二趟，吸——",
+   "en": "Ride two. Breathe in.",
+   "es": "Segunda vuelta. Inhala.",
+   "tag": "[calm] ",
+   "sec": "第二趟"
+  },
+  {
+   "v": "long",
+   "id": "d2",
+   "who": "awa",
+   "at": 304.0,
+   "zh": "晚上的木馬，燈好漂亮。",
+   "en": "The carousel lights at night are so pretty.",
+   "es": "Las luces del carrusel de noche son preciosas.",
+   "tag": "[soft] ",
+   "sec": "第二趟"
+  },
+  {
+   "v": "long",
+   "id": "d3",
+   "who": "awa",
+   "at": 308.0,
+   "zh": "哇啊！什麼聲音？！",
+   "en": "Whoa! What was that?!",
+   "es": "¡Uy! ¿¡Qué fue eso!?",
+   "tag": "[startled] ",
+   "sec": "第二趟・反轉"
+  },
+  {
+   "v": "long",
+   "id": "d4",
+   "who": "sys",
+   "at": 311.2,
+   "zh": "心跳：110。",
+   "en": "Heart rate: 110.",
+   "es": "Pulso: 110.",
+   "tag": "[calm] ",
+   "sec": "第二趟・反轉",
+   "zh_say": "心跳：一百一十。"
+  },
+  {
+   "v": "long",
+   "id": "d5",
+   "who": "sys",
+   "at": 315.2,
+   "zh": "抓住四個角。吐 4 秒。",
+   "en": "Hold on to the four corners. Breathe out, four.",
+   "es": "Agárrate a las cuatro esquinas. Exhala, cuatro.",
+   "tag": "[calm] ",
+   "sec": "第二趟・反轉",
+   "zh_say": "抓住四個角。吐 四 秒。"
+  },
+  {
+   "v": "long",
+   "id": "d6",
+   "who": "sys",
+   "at": 319.2,
+   "zh": "停。",
+   "en": "Hold.",
+   "es": "Aguanta.",
+   "tag": "[calm] ",
+   "sec": "第二趟・反轉"
+  },
+  {
+   "v": "long",
+   "id": "d7",
+   "who": "sys",
+   "at": 323.2,
+   "zh": "吸 4 秒。",
+   "en": "Breathe in, four.",
+   "es": "Inhala, cuatro.",
+   "tag": "[calm] ",
+   "sec": "第二趟・反轉",
+   "zh_say": "吸 四 秒。"
+  },
+  {
+   "v": "long",
+   "id": "d8",
+   "who": "sys",
+   "at": 327.2,
+   "zh": "停。",
+   "en": "Hold.",
+   "es": "Aguanta.",
+   "tag": "[calm] ",
+   "sec": "第二趟・反轉"
+  },
+  {
+   "v": "long",
+   "id": "d9",
+   "who": "sys",
+   "at": 331.2,
+   "zh": "吐 4 秒。",
+   "en": "Breathe out, four.",
+   "es": "Exhala, cuatro.",
+   "tag": "[calm] ",
+   "sec": "第二趟・反轉",
+   "zh_say": "吐 四 秒。"
+  },
+  {
+   "v": "long",
+   "id": "d10",
+   "who": "awa",
+   "at": 343.5,
+   "zh": "咦？這次掉得好快。",
+   "en": "Huh? It's dropping faster this time.",
+   "es": "¿Eh? Esta vez baja más rápido.",
+   "tag": "[surprised] ",
+   "sec": "第二趟・反轉"
+  },
+  {
+   "v": "long",
+   "id": "d11",
+   "who": "awa",
+   "at": 348.5,
+   "zh": "第二次慌，回來得比較快。",
+   "en": "The second panic comes down faster.",
+   "es": "El segundo susto pasa más rápido.",
+   "tag": "[soft] ",
+   "sec": "第二趟・反轉"
+  },
+  {
+   "v": "long",
+   "id": "d12",
+   "who": "sys",
+   "at": 355.3,
+   "zh": "第二趟完成，心跳 76。",
+   "en": "Ride two done. Heart rate: 76.",
+   "es": "Segunda vuelta lista. Pulso: 76.",
+   "tag": "[calm] ",
+   "sec": "休息"
+  },
+  {
+   "v": "long",
+   "id": "d13",
+   "who": "awa",
+   "at": 361.0,
+   "zh": "原來是煙火啊……",
+   "en": "Oh... it was fireworks...",
+   "es": "Ah... eran fuegos artificiales...",
+   "tag": "[soft] ",
+   "sec": "休息"
+  },
+  {
+   "v": "long",
+   "id": "d14",
+   "who": "awa",
+   "at": 367.0,
+   "zh": "同樣的煙火，剛剛好可怕，現在好漂亮。",
+   "en": "Same fireworks. Scary a minute ago, beautiful now.",
+   "es": "Los mismos fuegos. Daban miedo hace un rato, ahora son preciosos.",
+   "tag": "[soft] ",
+   "sec": "休息"
+  },
+  {
+   "v": "long",
+   "id": "e1",
+   "who": "sys",
+   "at": 385.15,
+   "zh": "最後一趟，吸——",
+   "en": "Last ride. Breathe in.",
+   "es": "Última vuelta. Inhala.",
+   "tag": "[calm] ",
+   "sec": "第三趟"
+  },
+  {
+   "v": "long",
+   "id": "e2",
+   "who": "awa",
+   "at": 414.0,
+   "zh": "海馬也變慢了……",
+   "en": "The seahorse is slowing down too...",
+   "es": "El caballito también va más lento...",
+   "tag": "[soft] ",
+   "sec": "第三趟"
+  },
+  {
+   "v": "long",
+   "id": "e3",
+   "who": "awa",
+   "at": 446.0,
+   "zh": "哈啊……好睏。",
+   "en": "Yawn... so sleepy.",
+   "es": "Aaah... qué sueño.",
+   "tag": "[yawning] ",
+   "sec": "第三趟"
+  },
+  {
+   "v": "long",
+   "id": "e4",
+   "who": "sys",
+   "at": 449.15,
+   "zh": "最後一口，慢慢來。",
+   "en": "Last breath. Take it slow.",
+   "es": "Última respiración. Despacio.",
+   "tag": "[calm] ",
+   "sec": "第三趟"
+  },
+  {
+   "v": "long",
+   "id": "e5",
+   "who": "sys",
+   "at": 465.3,
+   "zh": "心跳 60。任務完成。",
+   "en": "Heart rate: 60. Mission complete.",
+   "es": "Pulso: 60. Misión cumplida.",
+   "tag": "[calm] ",
+   "sec": "第三趟",
+   "zh_say": "心跳 六十。任務完成。"
+  },
+  {
+   "v": "long",
+   "id": "e6",
+   "who": "awa",
+   "at": 469.5,
+   "zh": "咚……咚……好安靜。",
+   "en": "Thump... thump... so quiet.",
+   "es": "Pum... pum... qué calma.",
+   "tag": "[soft] ",
+   "sec": "第三趟"
+  },
+  {
+   "v": "long",
+   "id": "t1",
+   "who": "awa",
+   "at": 476.0,
+   "zh": "最後，陪我去一個地方。",
+   "en": "One more place. Come with me.",
+   "es": "Un lugar más. Ven conmigo.",
+   "tag": "[soft] ",
+   "sec": "潮池"
+  },
+  {
+   "v": "long",
+   "id": "t2",
+   "who": "awa",
+   "at": 487.0,
+   "zh": "河豚被煙火嚇到，鼓成一顆球了。",
+   "en": "The pufferfish got scared by the fireworks. It puffed up into a ball.",
+   "es": "El pez globo se asustó con los fuegos. Se infló como una pelota.",
+   "tag": "[soft] ",
+   "sec": "潮池"
+  },
+  {
+   "v": "long",
+   "id": "t3",
+   "who": "sys",
+   "at": 493.5,
+   "zh": "餵牠的時候，慢慢吐氣。",
+   "en": "As you feed it, breathe out slowly.",
+   "es": "Al darle de comer, exhala despacio.",
+   "tag": "[calm] ",
+   "sec": "潮池"
+  },
+  {
+   "v": "long",
+   "id": "t4",
+   "who": "awa",
+   "at": 507.0,
+   "zh": "消氣了……睡著了。",
+   "en": "It's deflating... it's asleep.",
+   "es": "Se desinfló... se durmió.",
+   "tag": "[whisper] ",
+   "sec": "潮池"
+  },
+  {
+   "v": "long",
+   "id": "t5",
+   "who": "awa",
+   "at": 512.0,
+   "zh": "心跳快的時候，不用逼它慢下來。給呼吸四個角，心會自己跟上。",
+   "en": "When your heart races, don't force it to slow down. Give your breath four corners, and your heart will follow.",
+   "es": "Cuando el corazón se acelera, no lo obligues a frenar. Dale cuatro esquinas a tu respiración, y el corazón te seguirá.",
+   "tag": "[soft] ",
+   "sec": "潮池・宏大回報"
+  },
+  {
+   "v": "long",
+   "id": "t6",
+   "who": "sys",
+   "at": 521.0,
+   "zh": "存檔完成。",
+   "en": "Checkpoint saved.",
+   "es": "Progreso guardado.",
+   "tag": "[calm] ",
+   "sec": "片尾"
+  },
+  {
+   "v": "long",
+   "id": "t7",
+   "who": "awa",
+   "at": 524.5,
+   "zh": "今晚，你讓跳太快的心，慢慢跟上來了。",
+   "en": "Tonight, you helped a racing heart catch up with you.",
+   "es": "Esta noche ayudaste a tu corazón acelerado a calmarse.",
+   "tag": "[soft] ",
+   "sec": "片尾"
+  },
+  {
+   "v": "long",
+   "id": "t8",
+   "who": "awa",
+   "at": 530.0,
+   "zh": "可是有些時候，不是慌，是壓力堆太多，整個人快要爆炸。",
+   "en": "But sometimes it's not panic. The stress just piles up until you're about to burst.",
+   "es": "Pero a veces no es pánico. El estrés se acumula hasta que vas a explotar.",
+   "tag": "[soft] ",
+   "sec": "片尾"
+  },
+  {
+   "v": "long",
+   "id": "t9",
+   "who": "awa",
+   "at": 538.5,
+   "zh": "明天，我們去坐海盜船。",
+   "en": "Tomorrow, we ride the pirate ship.",
+   "es": "Mañana subimos al barco pirata.",
+   "tag": "[soft] ",
+   "sec": "片尾"
+  }
+ ],
+ "titles": {
+  "zh": "9 分鐘箱式呼吸 4-4-4-4｜心跳好快 慌掉的時候 🎠 跟小章魚坐海馬旋轉木馬 · 呼吸電玩 FeelFul 章魚樂園 EP3",
+  "en": "Box Breathing 4-4-4-4 for Anxiety 🎠 Seahorse Carousel with a Tiny Octopus | Octopus Park EP3",
+  "es": "Respiración cuadrada 4-4-4-4 para la ansiedad 🎠 Carrusel con un pulpito | Parque Pulpo EP3"
+ },
+ "desc": {
+  "zh": "🫁 這是教「箱式呼吸 4-4-4-4」的電玩影片。吸 4 秒、停 4 秒、吐 4 秒、停 4 秒，像沿著一個正方形的四條邊走。慌的時候，給呼吸四個角，讓它有地方停。\n\n心跳突然好快、整個人慌掉，越叫自己「冷靜」越慌？小章魚 Awaluz7 帶你坐章魚樂園的海馬旋轉木馬：海馬升上去吸 4、上面停 4、降下來吐 4、下面停 4。角落的心跳計從 118 開始，每做完一口就慢一點，任務是回到 60。中途煙火「碰！」一聲，心跳又衝回 110——這次抓住四個角，回來得比第一次快。\n\n0:00 開場：心跳好快\n0:23 集章地圖：今天坐旋轉木馬\n1:30 第一次亂坐：越喊冷靜越快\n2:15 箱式呼吸 4-4-4-4 怎麼做\n2:45 第一趟（晚霞）\n4:05 休息\n4:35 第二趟：煙火嚇到\n5:55 休息：同樣的煙火，現在好漂亮\n6:25 第三趟（深夜）\n7:45 心跳 60，任務完成\n7:56 潮池餵河豚\n8:41 存檔・下一集\n\n※ 停 4 秒不舒服就停短一點，或改成自然呼吸。心跳很快又胸悶、喘不過氣，請找人幫忙或就醫。本影片幫助放鬆，不是醫療。\n\n👉 訂閱 FeelFul，深呼吸，用遊戲學習：https://www.youtube.com/@FeelFul?sub_confirmation=1\n\n#箱式呼吸 #呼吸練習 #焦慮 #恐慌 #放鬆 #旋轉木馬 #章魚樂園 #FeelFul",
+  "en": "🫁 A box breathing exercise you play like a video game. Breathe in for 4, hold 4, out 4, hold 4 — like walking around the four sides of a square. When you panic, give your breath four corners to rest on.\n\nHeart racing out of nowhere, and telling yourself to \"calm down\" only makes it worse? Awaluz7 the tiny octopus takes you on the Octopus Park seahorse carousel: the seahorse rises as you breathe in, pauses at the top, sinks as you breathe out, pauses at the bottom. A heart-rate meter starts at 118 and slows a little with every box — the quest is to bring it back to 60. Halfway through, fireworks go BANG and the heart jumps back to 110. This time, holding on to the four corners, it comes back faster.\n\n0:00 Intro: heart racing\n0:23 Stamp map: today's ride\n1:30 First try: \"calm down!\" makes it faster\n2:15 How to do box breathing 4-4-4-4\n2:45 Ride 1 (sunset)\n4:05 Rest\n4:35 Ride 2: the fireworks scare\n5:55 Rest: same fireworks, now beautiful\n6:25 Ride 3 (night)\n7:45 Heart rate 60 — quest complete\n7:56 Feeding the pufferfish\n8:41 Checkpoint & next episode\n\n※ If holding for 4 feels uncomfortable, hold shorter or breathe normally. If your heart is racing with chest pain or you can't catch your breath, get help. For relaxation only, not medical advice.\n\n👉 Subscribe to FeelFul — breathe deep, learn through play: https://www.youtube.com/@FeelFul?sub_confirmation=1\n\n#boxbreathing #breathingexercise #anxiety #panic #relax #carousel #FeelFul",
+  "es": "🫁 Un ejercicio de respiración cuadrada que se juega como un videojuego. Inhala 4, retén 4, exhala 4, retén 4: como recorrer los cuatro lados de un cuadrado.\n\n¿El corazón se acelera y decirte \"cálmate\" lo empeora? Awaluz7, el pulpito, te lleva al carrusel de caballitos de mar del Parque Pulpo: el caballito sube al inhalar, se detiene arriba, baja al exhalar y se detiene abajo. El pulso empieza en 118 y la misión es volver a 60.\n\n0:00 Intro: el corazón acelerado\n0:23 Mapa de sellos\n1:30 Primer intento: \"¡cálmate!\" lo acelera\n2:15 Cómo hacer la respiración 4-4-4-4\n2:45 Vuelta 1 (atardecer)\n4:05 Descanso\n4:35 Vuelta 2: el susto de los fuegos artificiales\n5:55 Descanso: los mismos fuegos, ahora bonitos\n6:25 Vuelta 3 (noche)\n7:45 Pulso 60: misión cumplida\n7:56 Alimentar al pez globo\n8:41 Guardado y próximo episodio\n\n※ Si retener 4 segundos te incomoda, retén menos o respira normal. Si tienes dolor en el pecho o falta de aire, busca ayuda. Solo para relajarse, no es consejo médico.\n\n👉 Suscríbete a FeelFul: https://www.youtube.com/@FeelFul?sub_confirmation=1\n\n#respiracioncuadrada #respiracion #ansiedad #relajacion #FeelFul"
+ }
+}

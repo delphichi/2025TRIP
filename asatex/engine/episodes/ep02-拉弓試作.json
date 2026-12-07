@@ -1,0 +1,9 @@
+{"id": "ep02", "title": "小鴨射箭特訓：迷霧標靶（試作）", "branch": "拉弓學習", "scene": "迷霧射箭場", "length": 240, "breath": [4, 2, 6],
+ "mechanic": "拉弓", "quest": "射中三個發光標靶、驅散迷霧", "quest_ui": "CLEAR THE FOG", "mistake": "小鴨亂射一通，箭卡在自己帽沿上", "status": "TANGLED",
+ "energy_source": "迷霧裡的光點", "tool": "光之弓", "skill": "STAR ARROW", "twist": "第一箭沒中 → 看回饋 → 修正角度 → 第二箭命中",
+ "revive": "小鴨把箭拔下來，自己拉弓命中最後一靶", "cooldown_place": "迷霧散開後的山頂", "egg": "小鴨想用彈弓偷射蘋果 → Awaluz7 把蘋果換成標靶",
+ "done_ui": "FOG CLEARED", "achievement": "FIRST BULLSEYE",
+ "l1_find": "看我的連發技！", "l1_try": "閉著眼睛射應該也會中吧？", "l1_react": "欸？箭怎麼插在我頭上？",
+ "twist_line": "偏了一點！先看箭落在哪裡！", "l2_joke": "我的帽沿現在是箭靶了嗎？", "l3_problem": "風往左吹……準星往右修！",
+ "l3_progress": "中了！我看到標靶亮了！", "revive_line": "換我拉弓！這次我有在看準星！", "lesson_line": "原來射偏不是失敗，是在收集資料！",
+ "egg_1": "那顆蘋果看起來是很好的標靶……", "egg_2": "玩家，蘋果不在任務清單裡！", "egg_3": "那我改射真的標靶！"}

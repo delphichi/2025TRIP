@@ -1,0 +1,44 @@
+1
+00:00:00,200 --> 00:00:04,000
+¡Adivina el dibujo! Inhala: elige un color. Exhala: colócalo
+
+2
+00:00:04,000 --> 00:00:08,000
+Respiración 1 · Inhala: rosa
+
+3
+00:00:08,000 --> 00:00:14,000
+Exhala: colócalas. ¿Dos pares de puntos rosa…?
+
+4
+00:00:14,000 --> 00:00:18,000
+Respiración 2 · Inhala: negro
+
+5
+00:00:18,000 --> 00:00:24,000
+Exhala: colócalas. Puntas negras…
+
+6
+00:00:24,000 --> 00:00:28,000
+Respiración 3 · Inhala: blanco
+
+7
+00:00:28,000 --> 00:00:34,000
+Exhala: colócalas. ¿Una cara blanca?
+
+8
+00:00:34,000 --> 00:00:38,000
+Última · Inhala: naranja
+
+9
+00:00:38,000 --> 00:00:44,000
+Exhala: colócalas. ¡Última: revelación!
+
+10
+00:00:44,000 --> 00:00:49,000
+¡Un zorrito! ¿En qué respiración lo adivinaste?
+
+11
+00:00:49,000 --> 00:00:53,000
+Nuevo dibujo la próxima vez
+

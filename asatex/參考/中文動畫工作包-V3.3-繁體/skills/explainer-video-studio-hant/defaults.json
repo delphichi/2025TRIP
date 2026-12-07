@@ -1,0 +1,18 @@
+{
+  "version": 3,
+  "workflow_version": "3.3",
+  "max_segment_seconds": 60,
+  "preview_seconds": 10,
+  "subtitle_punctuation": "omit-prose-preserve-numeric",
+  "skill_name": "explainer-video-studio-hant",
+  "video_script": "Hant",
+  "video_language": "zh-Hant",
+  "font_file": "NotoSansTC.ttf",
+  "font_family": "Noto Sans TC",
+  "narration_voice": "zh-CN-XiaoxiaoNeural",
+  "motion_selection": "three-preview-options",
+  "renderer": "hyperframes",
+  "renderer_version": "0.8.181",
+  "font_license": "NotoTC-OFL.txt",
+  "resource_policy": "shared-workspace-content-addressed"
+}

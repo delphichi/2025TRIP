@@ -1,0 +1,125 @@
+{
+ "fps": 30,
+ "total": 63.0,
+ "in": 4.0,
+ "land": 2.0,
+ "res": 55.0,
+ "rounds": [
+  {
+   "id": "mini",
+   "n": 5,
+   "s": 5.0,
+   "ex": 9.0,
+   "end": 14.0,
+   "land": 16.0
+  },
+  {
+   "id": "squid",
+   "n": 6,
+   "s": 16.0,
+   "ex": 20.0,
+   "end": 26.0,
+   "land": 28.0
+  },
+  {
+   "id": "reef",
+   "n": 7,
+   "s": 28.0,
+   "ex": 32.0,
+   "end": 39.0,
+   "land": 41.0
+  },
+  {
+   "id": "octo",
+   "n": 8,
+   "s": 41.0,
+   "ex": 45.0,
+   "end": 53.0,
+   "land": 55.0
+  }
+ ],
+ "captions": [
+  {
+   "a": 0.3,
+   "b": 5,
+   "zh": "吐幾秒，就跳幾公尺",
+   "en": "Seconds out = meters up",
+   "es": "Segundos exhalando = metros de altura"
+  },
+  {
+   "a": 5.0,
+   "b": 9.0,
+   "zh": "第 1 跳 · Aire8 · 吸氣蹲下",
+   "en": "Jump 1 · Aire8 · breathe in, crouch",
+   "es": "Salto 1 · Aire8 · inhala, agáchate"
+  },
+  {
+   "a": 9.0,
+   "b": 16.0,
+   "zh": "跟牠一起：鼻子吸，閉著嘴哼「嗯——」",
+   "en": "Join in: breathe in through your nose, hum “Mmm—” with your mouth closed",
+   "es": "Acompáñalo: inhala por la nariz y tararea “Mmm—” con la boca cerrada"
+  },
+  {
+   "a": 16.0,
+   "b": 20.0,
+   "zh": "第 2 跳 · Calmar4 · 吸氣蹲下",
+   "en": "Jump 2 · Calmar4 · breathe in, crouch",
+   "es": "Salto 2 · Calmar4 · inhala, agáchate"
+  },
+  {
+   "a": 20.0,
+   "b": 28.0,
+   "zh": "吐 6 秒：跟得上就一起，跟不上就換一隻",
+   "en": "6 seconds out — keep up, or pick another octopus",
+   "es": "6 segundos — síguelo, o elige otro pulpo"
+  },
+  {
+   "a": 28.0,
+   "b": 32.0,
+   "zh": "第 3 跳 · Sereno6 · 吸氣蹲下",
+   "en": "Jump 3 · Sereno6 · breathe in, crouch",
+   "es": "Salto 3 · Sereno6 · inhala, agáchate"
+  },
+  {
+   "a": 32.0,
+   "b": 41.0,
+   "zh": "吐 7 秒：頭暈就停，回到平常呼吸",
+   "en": "7 seconds — feel dizzy? Stop and breathe normally",
+   "es": "7 segundos — ¿mareo? Para y respira normal"
+  },
+  {
+   "a": 41.0,
+   "b": 45.0,
+   "zh": "第 4 跳 · Awaluz7 · 吸氣蹲下",
+   "en": "Jump 4 · Awaluz7 · breathe in, crouch",
+   "es": "Salto 4 · Awaluz7 · inhala, agáchate"
+  },
+  {
+   "a": 45.0,
+   "b": 55.0,
+   "zh": "Awaluz7：8 隻觸手、8 秒、8 公尺",
+   "en": "Awaluz7: 8 tentacles, 8 seconds, 8 meters",
+   "es": "Awaluz7: 8 tentáculos, 8 segundos, 8 metros"
+  },
+  {
+   "a": 55.0,
+   "b": 59.0,
+   "zh": "不分輸贏：你的高度就是你的分數",
+   "en": "No winners — your height is your score",
+   "es": "Sin ganadores: tu altura es tu puntaje"
+  },
+  {
+   "a": 59.0,
+   "b": 63.0,
+   "zh": "留言告訴我們：你跳了幾公尺？",
+   "en": "Comment: how many meters did you jump?",
+   "es": "Comenta: ¿cuántos metros saltaste?"
+  }
+ ],
+ "titles": {
+  "zh": "放鬆呼吸 ｜一口氣 你能跳幾公尺？🐙 章魚跳高比賽 · FeelFul",
+  "en": "Relaxing Breath | How High Can You Jump in One Breath? 🐙 Octopus High Jump · FeelFul",
+  "es": "Respiración relajante | ¿Cuánto saltas en una respiración? 🐙 Salto de pulpos · FeelFul"
+ }
+}

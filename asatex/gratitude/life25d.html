@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>感恩呼吸EP03分鏡</title>
+<style>
+  html, body { margin: 0; background: #1b1714; }
+  #wrap { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+  #wrap canvas, #wrap svg { position: absolute; left: 0; top: 0; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="bg" width="1080" height="1920"></canvas>
+  <svg id="oc" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <canvas id="fg" width="1080" height="1920"></canvas>
+  <svg id="top" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+</div>
+<!-- 感恩呼吸 EP03〈八十億分之一〉—— 靜態分鏡（剪紙風，同 EP01／02 管線）
+     開場 777 人生拉霸：城市輪＋物種輪 → 停在「瓦爾帕萊索 × 章魚 Awaluz7」→ 五段人生（出生／童年／學習／相遇／現在）× 吸4吐6。
+     玩法借「選一個角色、一座城市，過一段時光」（人生模擬類遊戲＋1in8b），畫面／角色全部原創。?shot=0..12 -->
+<script>
+const FPS = 24, W = 1080, H = 1920;
+const SAFE = { top: 240, bottom: 420, right: 140 };
+const HAND = '"Hiragino Maru Gothic ProN", "Chalkboard SE", "PingFang TC", sans-serif';
+const CX = 470;
+</script>
+<script src="vendor/core.js"></script>
+<script src="vendor/cutpaper.js"></script>
+<script src="../品牌/角色標準/awaluz7.js"></script>
+<script src="../品牌/角色標準/family.js"></script>
+<script>
+"use strict";
+const V_Q = new URLSearchParams(location.search), SHOT = +(V_Q.get('shot') ?? 0);
+const V_BG = document.getElementById('bg').getContext('2d'), V_FG = document.getElementById('fg').getContext('2d');
+const LAWS = [
+  { n: '①', name: '波動共振', stage: '出生', sky: '#f8cfb0', sky2: '#f6dfc4' },
+  { n: '②', name: '因果循環', stage: '童年', sky: '#cfe2ee', sky2: '#e3eef4' },
+  { n: '③', name: '陰陽平衡', stage: '學習', sky: '#bfe0f0', sky2: '#dcedf6' },
+  { n: '④', name: '萬物一體', stage: '相遇', sky: '#d9d2f0', sky2: '#e8e2f8' },
+  { n: '⑤', name: '順應自然', stage: '現在', sky: '#f4a878', sky2: '#f8c89a' },
+];
+const SHOTS = [
+  { k: 'spin' }, { k: 'jackpot' },
+  { law: 0, io: 'in',  cap: '吸 4 · 聽世界的心跳' },
+  { law: 0, io: 'out', cap: '吐 6 · 謝謝生下我的人', thanks: ['謝謝生下我的人'] },
+  { law: 1, io: 'in',  cap: '吸 4 · 想起第一個抱過你的人' },
+  { law: 1, io: 'out', cap: '吐 6 · 謝謝照顧我的人', thanks: ['謝謝照顧我的人'] },
+  { law: 2, io: 'in',  cap: '吸 4 · 想起學會的，也想起跌倒的' },
+  { law: 2, io: 'out', cap: '吐 6 · 謝謝教我的人，也謝謝跌倒', thanks: ['謝謝教我的人', '謝謝那些跌倒'] },
+  { law: 3, io: 'in',  cap: '吸 4 · 想起遇見的人' },
+  { law: 3, io: 'out', cap: '吐 6 · 謝謝遇見的每一個人', thanks: ['謝謝遇見的每一個人'] },
+  { law: 4, io: 'in',  cap: '吸 4 · 摸摸自己的心口' },
+  { law: 4, io: 'out', cap: '吐 6 · 謝謝自己、這一刻、因緣聚合', thanks: ['謝謝自己', '謝謝這一刻', '謝謝因緣聚合'] },
+  { k: 'card' },
+];
+const S = SHOTS[SHOT] || SHOTS[0];
+TT = 1.3 + SHOT * 0.37; B = SHOT * 3; F = B * 2;
+const NLIT = [0, 0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 10][SHOT];       // 人生地圖點亮幾格
+const GROW = [0, 0, 0.1, 0.15, 0.25, 0.35, 0.45, 0.55, 0.65, 0.75, 0.85, 1, 1][SHOT]; // 光點長成小樹的進度
+let V_oc = [], V_top = [];
+
+/* ── 共用 ── */
+function g_sun(x, y, r, c = '#f6cf55') { for (let i = 0; i < 12; i++) { const a = i / 12 * TAU; cut(capsulePts(x + Math.cos(a) * r * 1.15, y + Math.sin(a) * r * 1.15, x + Math.cos(a) * r * 1.55, y + Math.sin(a) * r * 1.55, r * 0.22), '#f3b84a', { key: 'ray' + i, sb: 5, sy: 3, tear: 0.6, grain: 0.4 }); } cut(ellipsePts(x, y, r, r, 0, 40), c, { key: 'sun', crayon: '#e9a93a', crAl: 0.35 }); }
+function g_moon(x, y, r, bg) { cut(ellipsePts(x, y, r, r, 0, 36), '#f6efc9', { key: 'moon' }); cut(ellipsePts(x + r * 0.45, y - r * 0.2, r * 0.85, r * 0.85, 0, 30), bg, { key: 'moonc', shadow: false, grain: 0.4, shade: false }); }
+function g_cloud(x, y, s, key) { cut(ellipsePts(x, y, 110 * s, 46 * s, 0, 24), '#fbf6ea', { key: key + 'a', sb: 8, grain: 0.4 }); cut(ellipsePts(x - 40 * s, y - 30 * s, 60 * s, 46 * s, 0, 20), '#fbf6ea', { key: key + 'b', shadow: false, grain: 0.4 }); cut(ellipsePts(x + 34 * s, y - 36 * s, 54 * s, 44 * s, 0, 20), '#fbf6ea', { key: key + 'c', shadow: false, grain: 0.4 }); }
+function g_glowDots(x0, y0, x1, y1, n, key) { const R = RNG('gd', key); ctx.save(); ctx.shadowColor = 'rgba(255,230,120,0.95)'; ctx.shadowBlur = 18; for (let i = 0; i < n; i++) { const u = (i + 0.5) / n, x = lerp(x0, x1, u) + Math.sin(u * 9 + R.f()) * 26, y = lerp(y0, y1, u) - Math.sin(u * Math.PI) * 110 + R.n(12); sparkle(x, y, 9 + 10 * Math.sin(u * Math.PI), '#fff3b0'); } ctx.restore(); }
+function g_thanks(str, x, y, size = 56, r = -0.04) { let sz = size; while (handW(str, sz) > 780) sz -= 2; const w = handW(str, sz); x = clamp(x, w / 2 + 70, W - SAFE.right - w / 2 - 20); tag(str, x, y, sz, { rot: r, fill: '#fff8e6' }); ctx.save(); ctx.shadowColor = 'rgba(255,200,90,0.9)'; ctx.shadowBlur = 20; sparkle(x + w / 2 + 30, y - sz * 0.7, 16, '#ffe27a'); ctx.restore(); }
+function fitTag(str, x, y, size, maxW, o) { let sz = size; while (handW(str, sz) + sz * 0.9 > maxW && sz > 22) sz -= 2; tag(str, x, y, sz, o); }
+function octo(st, x, headY, s, extra = {}, top) { (top ? V_top : V_oc).push(`<g style="filter:drop-shadow(4px 10px 8px rgba(35,20,10,.35))">` + awaluz7({ state: st, x, y: headY, s, f: TT * 30, fill: st === 'in' ? 0.85 : st === 'out' ? 0.3 : 0.5, lively: 0.6, ...extra }) + '</g>'); }
+function fam(who, x, y, s, o = {}) { (o.top ? V_top : V_oc).push(`<g style="filter:drop-shadow(3px 8px 6px rgba(35,20,10,.3))">` + aw7family({ who, x, y, s, f: TT * 30, fill: o.fill ?? 0.5, state: o.state ?? 'ready', back: !!o.back, lively: 1 }) + '</g>'); }
+function heart(x, y, s, key, c = '#f37a9a') { cut([[x, y + 22 * s], [x - 26 * s, y - 2 * s], [x - 22 * s, y - 20 * s], [x - 8 * s, y - 22 * s], [x, y - 12 * s], [x + 8 * s, y - 22 * s], [x + 22 * s, y - 20 * s], [x + 26 * s, y - 2 * s]], c, { key, sb: 4, grain: false }); }
+
+/* ── 人生的光：光點 → 發芽 → 小樹 → 開花 ── */
+function g_lifeLight(x, y, g, key) {
+  ctx.save(); ctx.shadowColor = 'rgba(255,236,150,1)'; ctx.shadowBlur = 40 + 30 * g;
+  if (g > 0.2) { const h = 30 + 150 * clamp((g - 0.2) / 0.8); ink([[x, y], [x + 4, y - h * 0.5], [x, y - h]], { w: 6 + 6 * g, color: '#7a4a2e', key: key + 'tr', amt: 0.5 });
+    const nl = Math.round(clamp((g - 0.2) / 0.8) * 7); for (let i = 0; i < nl; i++) { const a = -Math.PI / 2 + (i - nl / 2) * 0.5, L = 30 + 12 * (i % 3); cut(rot(ellipsePts(x + Math.cos(a) * L, y - h + 10 + Math.sin(a) * L * 0.6, 22, 11, 0, 12), x + Math.cos(a) * L, y - h + 10 + Math.sin(a) * L * 0.6, a), ['#7cbf6a', '#5aa05a', '#a9d98a'][i % 3], { key: key + 'lf' + i, sb: 4, grain: false }); }
+    if (g >= 1) for (let i = 0; i < 6; i++) { const a = i / 6 * TAU, px = x + Math.cos(a) * 48, py = y - h + 6 + Math.sin(a) * 30; cut(ellipsePts(px, py, 13, 13, 0, 10), ['#f3a3bf', '#fff3b0', '#f6cf55'][i % 3], { key: key + 'fl' + i, sb: 3, grain: false }); }
+  }
+  cut(ellipsePts(x, y, 26 + 6 * g, 26 + 6 * g, 0, 24), '#fff6c8', { key: key + 'core', shadow: false, grain: false });
+  ctx.restore();
+  sparkle(x + 30, y - 30, 12, '#ffffff');
+}
+
+/* ── 瓦爾帕萊索：彩色山城、纜車、海港 ── */
+const HOUSE_C = ['#f6cf55', '#4c6fb5', '#f3a3bf', '#5aa05a', '#ec7a4f', '#8c7ad8', '#3f9f9a', '#e0503c', '#a9d9c6'];
+function g_valpo(L, o = {}) {
+  ctx.fillStyle = L.sky; ctx.fillRect(0, 0, W, H);
+  const R0 = RNG('skyband'); for (let i = 0; i < 4; i++) cut(rect(-40, 330 + i * 150 + R0.n(20), W + 80, 70, 0), L.sky2, { key: 'band' + i, shadow: false, tear: 2.2, grain: 0.5, shade: false });
+  if (o.split) { cut([[640, -40], [W + 40, -40], [W + 40, 1300], [430, 1300]], '#26315f', { key: 'night', shadow: false, tear: 2, grain: 0.4, shade: false }); const R = RNG('st'); for (let i = 0; i < 30; i++) { const x = R.r(560, 1060), y = R.r(300, 900); if (x > 640 - y / 1300 * 210 + 30) sparkle(x, y, R.r(5, 10), '#fff6c8'); } g_sun(190, 520, 66); g_moon(880, 470, 60, '#26315f'); }
+  else if (o.sunset) { g_sun(260, 640, 96, '#f7a04a'); g_cloud(700, 500, 0.9, 'c1'); }
+  else { g_sun(o.dawn ? 300 : 820, o.dawn ? 640 : 520, 74); g_cloud(240, 470, 1, 'c1'); g_cloud(640, 400, 0.7, 'c2'); }
+  // 海（左下）＋港口吊車＋船
+  cut([[-40, 1080], [520, 1080], [520, 1500], [-40, 1500]], o.sunset ? '#5a6fb0' : '#4c8fc4', { key: 'sea', shadow: false, tear: 0, pat: pat.stripes('rgba(255,255,255,0.18)', 4, 40, 0), grain: 0.5 });
+  cut([[60, 1060], [190, 1060], [170, 1090], [80, 1090]], '#e0503c', { key: 'ship', sb: 5 }); cut(rect(100, 1010, 50, 50, 4), '#fbf6ea', { key: 'shipC', sb: 4 });
+  ink([[300, 1080], [300, 930], [420, 930]], { w: 8, color: '#d9a441', key: 'crane', amt: 0.4 }); ink([[410, 930], [410, 990]], { w: 3, color: PAL.ink, key: 'crw', amt: 0.2 });
+  // 山坡＋一層層的彩色房子
+  cut([[340, 1500], [420, 1100], [600, 900], [800, 760], [1000, 700], [W + 40, 690], [W + 40, 1500]], '#8cc084', { key: 'hill', pat: pat.stripes('rgba(255,255,255,0.10)', 10, 34, -0.5) });
+  const R = RNG('houses');
+  for (let row = 0; row < 6; row++) for (let i = 0; i < 6; i++) {
+    const x = 470 + i * 110 + row * 34 + R.n(10), base = 1380 - row * 115 + (i * 18);
+    if (base < 760 + (1000 - x) * 0.12) continue;
+    const w = R.r(80, 104), h = R.r(70, 110), c = HOUSE_C[(row * 3 + i * 2) % HOUSE_C.length];
+    cut(rect(x - w / 2, base - h, w, h, 3), c, { key: `h${row}_${i}`, sb: 6, grain: 0.5 });
+    cut([[x - w / 2 - 6, base - h + 2], [x + w / 2 + 6, base - h + 2], [x + w / 2 - 4, base - h - 22], [x - w / 2 + 4, base - h - 22]], '#8a5a3a', { key: `r${row}_${i}`, sb: 3, grain: false });
+    for (let k = 0; k < 2; k++) cut(rect(x - w / 2 + 14 + k * (w / 2 - 4), base - h + 18, 20, 24, 2), o.windowsLit ? '#fff1a8' : '#cfe2ee', { key: `w${row}_${i}_${k}`, shadow: false, grain: false });
+  }
+  // 纜車（ascensor）
+  ink([[370, 1440], [560, 1000]], { w: 8, color: '#4a4550', key: 'rail', amt: 0.3 });
+  ctx.save(); ctx.translate(450, 1250); ctx.rotate(-0.4);
+  cut(rect(-50, -40, 100, 70, 6), '#e0503c', { key: 'funi', sb: 5 }); cut(rect(-38, -28, 32, 26, 2), '#cfe2ee', { key: 'funiW1', shadow: false, grain: false }); cut(rect(6, -28, 32, 26, 2), '#cfe2ee', { key: 'funiW2', shadow: false, grain: false });
+  ctx.restore();
+  // 章魚站的露台
+  cut(rect(560, 1270, 460, 40, 6), '#c08048', { key: 'terrace', sb: 8, pat: pat.grainWood('rgba(90,50,20,0.22)') });
+  for (let i = 0; i < 6; i++) cut(rect(580 + i * 80, 1210, 10, 64, 2), '#f3ead6', { key: 'rail' + i, sb: 2, grain: false });
+  cut(rect(570, 1204, 440, 12, 3), '#f3ead6', { key: 'railTop', sb: 3, grain: false });
+}
+
+/* ── 人生地圖（下半部）── */
+function g_lifeMap(n, cur) {
+  cut(rect(30, 1500, 1020, 400, 12), '#26315f', { key: 'mapF', sb: 10 });
+  const st = LAWS.map(l => l.stage);
+  for (let c = 0; c < 5; c++) {
+    const x = 60 + c * 196;
+    handText(st[c], x + 88 - handW(st[c], 34) / 2, 1560, 34, c === cur ? '#f6cf55' : '#d9e2f6', { key: 'ms' + c });
+    for (let r = 0; r < 2; r++) {
+      const i = c * 2 + r, lit = i < n, y = 1590 + r * 140;
+      if (lit) { ctx.save(); ctx.shadowColor = 'rgba(255,220,120,0.9)'; ctx.shadowBlur = 22; }
+      cut(rect(x + 8, y, 160, 118, 10), lit ? ['#f8cfb0', '#cfe2ee', '#d6e8c4', '#e3d8f6', '#f7c38a'][c] : '#3a4677', { key: 'cell' + i, sb: lit ? 0 : 4, grain: 0.4 });
+      if (lit) { ctx.restore(); sparkle(x + 140, y + 22, 10, '#ffffff'); heart(x + 88, y + 62, 0.8, 'mh' + i, ['#ec7a4f', '#4c6fb5', '#5aa05a', '#8c7ad8', '#e0503c'][c]); }
+    }
+  }
+  handText('人生地圖', 540 - handW('人生地圖', 26) / 2, 1890, 26, '#aab4dc', { key: 'mt' });
+}
+
+/* ── 777 人生拉霸 ── */
+const CITIES = ['瓦爾帕萊索', '伊基克', '邁阿密', '里約', '威基基', '大溪地', '京都', '開普敦'];
+const SPECIES = [['octo', '章魚'], ['calmar', '小烏賊'], ['sereno', '軟絲'], ['aire', '小卷'], ['scallop', '扇貝']];
+function g_slot(landed) {
+  ctx.fillStyle = '#2a1d3f'; ctx.fillRect(0, 0, W, H);
+  const R = RNG('stars0'); for (let i = 0; i < 90; i++) sparkle(R.r(0, W), R.r(0, H), R.r(3, 8), 'rgba(255,246,200,0.8)');   // 80 億個光點的夜空
+  cut(rect(90, 330, 900, 1120, 60), '#c8564a', { key: 'body', sb: 18, sy: 10, pat: pat.stripes('rgba(255,255,255,0.08)', 10, 40, 0.3) });
+  cut(rect(150, 380, 780, 170, 30), '#f6cf55', { key: 'marquee', sb: 8, pat: pat.dots('rgba(255,255,255,0.35)', 5, 22) });
+  const ttl = '人生拉霸'; handText(ttl, 540 - handW(ttl, 80, 700) / 2, 495, 80, '#c4542e', { weight: 700, key: 'mq' });
+  for (let i = 0; i < 26; i++) { const a = i / 26; const x = a < 0.5 ? lerp(120, 960, a * 2) : lerp(960, 120, (a - 0.5) * 2), y = a < 0.5 ? 350 : 1420; const on = landed ? true : i % 2 === 0; if (on) { ctx.save(); ctx.shadowColor = 'rgba(255,230,120,1)'; ctx.shadowBlur = 20; } dot(x, y, 12, on ? '#fff1a8' : '#8a5a3a'); if (on) ctx.restore(); }
+  // 兩個輪框
+  const win = [[160, 620, 440, 500], [620, 620, 300, 500]];
+  win.forEach(([x, y, w, h], k) => cut(rect(x, y, w, h, 20), '#fbf6ea', { key: 'win' + k, sb: 10, grain: 0.4 }));
+  handText('城市', 380 - handW('城市', 34) / 2, 600, 34, '#fff6c8', { key: 'l1' }); handText('物種', 770 - handW('物種', 34) / 2, 600, 34, '#fff6c8', { key: 'l2' });
+  // 城市輪
+  ctx.save(); ctx.beginPath(); ctx.rect(160, 620, 440, 500); ctx.clip();
+  const off = landed ? 0 : 70;
+  for (let i = -2; i <= 2; i++) { const s = CITIES[(i + 8) % 8], y = 870 + i * 150 + off, sz = i === 0 ? 58 : 44; if (!landed) { ctx.globalAlpha = 0.6; } handText(s, 380 - handW(s, sz) / 2, y + 20, sz, i === 0 ? '#c4542e' : '#8a7a6a', { key: 'ct' + i }); ctx.globalAlpha = 1; }
+  if (!landed) for (let i = 0; i < 8; i++) ink([[180 + i * 55, 640], [180 + i * 55, 1100]], { w: 3, color: 'rgba(138,122,106,0.25)', key: 'blur' + i, amt: 2 });
+  ctx.restore();
+  // 物種輪（角色畫在 SVG，用 clipPath 裁進輪框）
+  const clip = `<clipPath id="reel2"><rect x="620" y="620" width="300" height="500" rx="20"/></clipPath>`;
+  let g = '';
+  for (let i = -1; i <= 1; i++) { const [who] = SPECIES[(i + 5) % 5], y = 870 + i * 220 + off, s = i === 0 ? 0.26 : 0.18;
+    g += who === 'octo' ? awaluz7({ state: landed ? 'happy' : 'rest', x: 770, y: y - 20, s, f: TT * 30, pose: landed ? 'wave' : 'idle' }) : aw7family({ who, x: 770, y: y - 20, s, f: TT * 30 }); }
+  V_top.push(clip + `<g clip-path="url(#reel2)" opacity="${landed ? 1 : 0.75}">${g}</g>`);
+  ctx = V_FG;
+  ink([[150, 870], [930, 870]], { w: 4, color: 'rgba(196,84,46,0.6)', key: 'payline', amt: 0.4 });
+  // 拉桿
+  const down = landed ? 0 : 1;
+  ink([[990, 700], [1040, down ? 900 : 560]], { w: 18, color: '#8a8590', key: 'lever', amt: 0.3 }); cut(ellipsePts(1040, down ? 900 : 560, 34, 34, 0, 20), '#e0503c', { key: 'knob', sb: 8 });
+  cut(rect(220, 1180, 640, 200, 24), '#26315f', { key: 'tray', sb: 6 });
+  if (landed) {
+    ctx.save(); ctx.shadowColor = 'rgba(255,220,90,1)'; ctx.shadowBlur = 30; for (let i = 0; i < 14; i++) { const a = i / 14 * TAU; sparkle(540 + Math.cos(a) * 470, 870 + Math.sin(a) * 330, 18, '#ffe27a'); } ctx.restore();
+    handText('JACKPOT', 540 - handW('JACKPOT', 64, 700) / 2, 1260, 64, '#f6cf55', { weight: 700, key: 'jp' });
+    handText('1 / 約 82 億', 540 - handW('1 / 約 82 億', 48) / 2, 1340, 48, '#fff6c8', { key: 'odds' });
+    tag('這一次，你是…', 540, 230 + 40, 54, { rot: -0.02, fill: '#fff8e6' });
+    tag('瓦爾帕萊索的章魚 Awaluz7', CX, H - SAFE.bottom - 40, 48, { rot: 0.01, tape: false, fill: '#fff1d6' });
+  } else {
+    handText('7  7  7', 540 - handW('7  7  7', 60, 700) / 2, 1300, 60, '#f6cf55', { weight: 700, key: 's7' });
+    tag('感恩呼吸 EP03', 540, 230 + 40, 50, { rot: -0.02, fill: '#ffe2b8' });
+    tag('八十億分之一', 540, 160 + 40 + 1440 - 160, 64, { rot: 0.02, fill: '#fff8e6' });
+  }
+}
+
+/* ── HUD ── */
+function g_hud(s) {
+  const L = LAWS[s.law], lt = `${L.n} ${L.name} · ${L.stage}`;
+  tag(lt, 80 + handW(lt, 48) / 2 + 26, SAFE.top + 70, 48, { rot: -0.035 });
+  const x = 860, y = SAFE.top + 110, r = 80, inh = s.io === 'in', u = inh ? 0.62 : 0.55;
+  cut(ellipsePts(x, y, r, r, 0, 36), '#fbf6ea', { key: 'ring', sb: 10 });
+  ctx.lineCap = 'round'; ctx.lineWidth = 14; ctx.strokeStyle = 'rgba(42,29,24,0.12)'; ctx.beginPath(); ctx.arc(x, y, r - 20, 0, TAU); ctx.stroke();
+  ctx.strokeStyle = inh ? '#3f9f9a' : '#e9a93a'; ctx.beginPath(); ctx.arc(x, y, r - 20, -Math.PI / 2, -Math.PI / 2 + TAU * u); ctx.stroke();
+  const big = inh ? '吸' : '吐', num = inh ? '4' : '6';
+  handText(big, x - handW(big, 48) / 2, y + 4, 48, PAL.ink, { key: 'rb' }); handText(num, x - handW(num, 30) / 2, y + 42, 30, 'rgba(42,29,24,0.7)', { key: 'rn' });
+  fitTag(s.cap, CX, H - SAFE.bottom - 40, 48, 860, { rot: 0.012, tape: false, fill: inh ? '#e3f3ee' : '#fff1d6' });
+}
+
+/* ── 地球（④ 吐：拉遠）── */
+function g_globe() {
+  ctx.fillStyle = '#141c40'; ctx.fillRect(0, 0, W, H);
+  const R = RNG('sky'); for (let i = 0; i < 120; i++) sparkle(R.r(0, W), R.r(0, 1480), R.r(2, 6), 'rgba(255,246,200,0.7)');
+  const gx = 540, gy = 900, gr = 400;
+  cut(ellipsePts(gx, gy, gr, gr, 0, 64), '#26457a', { key: 'globe', sb: 30, shc: 'rgba(120,160,255,0.4)', pat: pat.stripes('rgba(255,255,255,0.05)', 6, 30, 0.3) });
+  ctx.save(); ctx.beginPath(); ctx.arc(gx, gy, gr, 0, TAU); ctx.clip();
+  const lands = [[[300, 620], [470, 560], [520, 700], [430, 820], [320, 760]], [[380, 900], [470, 870], [500, 1060], [440, 1200], [390, 1080]], [[600, 560], [800, 540], [880, 700], [760, 760], [640, 700]], [[620, 800], [740, 790], [760, 980], [680, 1080], [620, 950]], [[820, 1000], [900, 980], [920, 1060], [840, 1080]]];
+  lands.forEach((P, i) => cut(P, '#3f7a5a', { key: 'land' + i, sb: 4, grain: 0.5 }));
+  const RL = RNG('lights'), pts = [];
+  for (let i = 0; i < 260; i++) { const p = lands[i % 5]; const bb = bbox(p); const x = RL.r(bb.x0, bb.x1), y = RL.r(bb.y0, bb.y1); pts.push([x, y]); dot(x, y, RL.r(1.5, 3.2), 'rgba(255,236,160,0.9)'); }
+  ctx.restore();
+  return { gx, gy, gr, me: [430, 1040] };   // 瓦爾帕萊索≈南美西岸
+}
+
+/* ── 每一格 ── */
+function draw() {
+  ctx = V_BG;
+  if (S.k === 'spin' || S.k === 'jackpot') { g_slot(S.k === 'jackpot'); return; }
+  if (S.k === 'card') {
+    g_valpo(LAWS[4], { sunset: true, windowsLit: true });
+    ctx = V_FG; g_lifeMap(10, -1);
+    cut(rect(110, 300, 860, 1100, 30), 'rgba(38,49,95,0.95)', { key: 'cardbg', tear: 2 });
+    V_top.push(`<image href="../品牌/logo-simple-color-whitevisor.svg" x="390" y="330" width="300" height="300"/>`);
+    handText('FeelFul', 540 - handW('FeelFul', 80, 700) / 2, 700, 80, '#fff', { weight: 700, key: 'ff' });
+    const cb = '感恩呼吸 EP03 · 八十億分之一'; handText(cb, 540 - handW(cb, 34) / 2, 760, 34, '#aee6ff', { key: 'c2' });
+    tag('下一集，你想當誰？留言告訴我', 540, 840, 44, { rot: -0.02, fill: '#fff8e6' });
+    [['calmar', '伊基克的小烏賊', 270], ['sereno', '邁阿密的軟絲', 540], ['aire', '里約的小卷', 810]].forEach(([who, s, x], i) => {
+      cut(rect(x - 120, 900, 240, 420, 20), ['#cfe2ee', '#e3d8f6', '#d6f0d8'][i], { key: 'opt' + i, sb: 8 });
+      fam(who, x, 1060, 0.22, { top: true });
+      let sz = 30; while (handW(s, sz) > 220) sz -= 2; handText(s, x - handW(s, sz) / 2, 1290, sz, PAL.ink, { key: 'os' + i });
+      handText(['A', 'B', 'C'][i], x - handW('A', 44, 700) / 2, 950, 44, '#c4542e', { weight: 700, key: 'oa' + i });
+    });
+    const cr = '靈感來自 1in8b.life · 80億分之1 人生模擬'; handText(cr, 540 - handW(cr, 30) / 2, 1375, 30, '#aab4dc', { key: 'credit' });
+    return;
+  }
+  const law = S.law, inh = S.io === 'in', L = LAWS[law];
+  if (law === 3 && !inh) {                // ④ 吐：拉遠到地球，金線連起相遇的人
+    const G = g_globe();
+    octo('out', G.me[0], G.me[1] - 70, 0.12, { pose: 'idle' }, true);
+    ctx = V_FG;
+    ctx.save(); ctx.shadowColor = 'rgba(255,240,170,0.95)'; ctx.shadowBlur = 16;
+    const targets = [[620, 640], [700, 900], [320, 700], [840, 1030], [760, 600], [500, 1180], [880, 820]];
+    targets.forEach((p, i) => { const m = [(G.me[0] + p[0]) / 2, Math.min(G.me[1], p[1]) - 120]; ink([G.me, m, p], { w: 3.5, color: 'rgba(255,236,160,0.95)', key: 'gl' + i, amt: 1 }); sparkle(p[0], p[1], 12, '#fff4c0'); });
+    ctx.restore();
+    fam('calmar', 620, 600, 0.09, { top: true, state: 'out' }); fam('sereno', 840, 990, 0.09, { top: true, state: 'out' }); fam('aire', 320, 660, 0.09, { top: true, state: 'out' });
+    tag('約 82 億個光點', 540, 380, 44, { rot: -0.02 }); tag('你在這裡', 300, 1100, 40, { rot: 0.03, fill: '#fff8e6' });
+    g_thanks(S.thanks[0], 560, 1360, 54, 0.02);
+    g_lifeMap(NLIT, law); g_hud(S); return;
+  }
+  g_valpo(L, { dawn: law === 0, split: law === 2, sunset: law === 4, windowsLit: law === 0 && !inh || law === 4 });
+  const hx = 800, headY = 1100, s7 = 0.42;
+  // 主角與人生的光
+  const lx = hx - 170, ly = 1130;
+  if (law === 0) {
+    if (inh) {
+      octo('in', hx, headY, s7, { pose: 'stretch' });
+      ctx = V_FG;
+      for (let i = 0; i < 4; i++) ink(arcPts(700, 980, 80 + i * 70, 0, TAU, 40), { w: 4, color: `rgba(236,122,79,${0.5 - i * 0.1})`, key: 'beat' + i, amt: 1 });
+      heart(700, 980, 1.6, 'hb', '#ec7a4f');
+      fitTag('世界上每秒約有 4 個寶寶出生', 420, 700, 44, 760, { rot: -0.02, fill: '#fff8e6' });
+    } else {
+      octo('out', hx, headY, s7, { pose: 'wave' });
+      ctx = V_FG; g_lifeLight(lx, ly, GROW, 'life'); g_glowDots(hx - 40, headY + 40, lx, ly - 20, 6, 'l0'); g_thanks(S.thanks[0], 380, 760);
+    }
+  }
+  if (law === 1) {
+    if (inh) { fam('sereno', 520, 1110, 0.3, { state: 'in' }); octo('in', hx, headY, s7, { pose: 'stretch' }); ctx = V_FG; g_lifeLight(560, 1160, GROW, 'life'); heart(520, 900, 1.0, 'hug'); tag('第一個抱過你的人', 420, 760, 44, { rot: -0.03 }); }
+    else { fam('sereno', 520, 1110, 0.3, { state: 'out' }); octo('out', hx, headY, s7, { pose: 'idle' }); ctx = V_FG; g_lifeLight(lx + 30, ly, GROW, 'life'); g_glowDots(hx - 40, headY + 40, 540, 1000, 6, 'l1'); g_thanks(S.thanks[0], 380, 760); }
+  }
+  if (law === 2) {
+    octo(inh ? 'in' : 'out', hx, headY, s7, { pose: inh ? 'stretch' : 'idle' });
+    ctx = V_FG; g_lifeLight(lx, ly, GROW, 'life');
+    // 學會的（黑板 ABC、書）＋跌倒的（ok 繃、掉下的風箏）
+    cut(rect(120, 760, 260, 180, 10), '#3d5a4a', { key: 'board', sb: 8 }); handText('A B C', 150, 840, 50, '#f3ead6', { key: 'abc' }); handText('1+1=2', 150, 910, 40, '#f6cf55', { key: 'math' });
+    books(260, 1150, 0.7, 'bk');
+    cut(rot([[830, 620], [890, 680], [830, 740], [770, 680]], 830, 680, 0.4), '#f3a3bf', { key: 'kite', sb: 6 }); ink([[830, 740], [860, 820], [820, 900], [850, 980]], { w: 3, color: PAL.ink, key: 'ks', amt: 0.8 });
+    cut(rot(rect(900, 1000, 90, 34, 14), 945, 1017, -0.4), '#f3d6b0', { key: 'band', sb: 4, pat: pat.dots('rgba(200,140,90,0.4)', 2.5, 10) });
+    if (inh) { tag('學會的', 250, 700, 40, { rot: -0.04, fill: '#ffe2b8' }); tag('跌倒的', 840, 560, 40, { rot: 0.04, fill: '#d9e2f6' }); }
+    else { g_glowDots(hx - 40, headY + 40, 250, 860, 6, 'l2a'); g_glowDots(hx, headY - 40, 860, 700, 6, 'l2b'); g_thanks(S.thanks[0], 280, 680, 50, -0.05); g_thanks(S.thanks[1], 760, 520, 50, 0.04); }
+  }
+  if (law === 3) {   // ④ 吸：遇見的人沿著階梯走上來
+    octo('in', hx, headY, s7, { pose: 'stretch' });
+    fam('calmar', 560, 1150, 0.24, { state: 'in' }); fam('aire', 430, 1260, 0.22, { state: 'in' }); fam('sereno', 980, 1150, 0.22, { state: 'in' });
+    ctx = V_FG; g_lifeLight(690, 1170, GROW, 'life');
+    heart(560, 990, 0.8, 'm1'); heart(430, 1110, 0.7, 'm2'); heart(980, 1000, 0.7, 'm3');
+    tag('遇見的人', 400, 760, 44, { rot: -0.03 });
+  }
+  if (law === 4) {
+    ctx.save(); ctx.globalAlpha = 0.18; ctx.fillStyle = '#ff9a5c'; ctx.fillRect(0, 0, W, 1480); ctx.restore();
+    octo(inh ? 'in' : 'out', hx, headY, s7, { pose: inh ? 'idle' : 'stretch' });
+    ctx = V_FG; g_lifeLight(lx, ly - 10, GROW, 'life');
+    if (inh) { heart(hx, headY + 120, 0.9, 'self'); tag('你的心口', 420, 760, 44, { rot: -0.03 }); }
+    else { const R = RNG('tw'); ctx.save(); ctx.shadowColor = 'rgba(255,236,150,1)'; ctx.shadowBlur = 14; for (let i = 0; i < 60; i++) sparkle(R.r(20, 1060), R.r(260, 1080), R.r(4, 9), '#fff6c8'); ctx.restore(); g_thanks(S.thanks[0], 300, 720, 50, -0.04); g_thanks(S.thanks[1], 760, 600, 50, 0.04); g_thanks(S.thanks[2], 360, 880, 50, 0.02); }
+  }
+  g_lifeMap(NLIT, law); g_hud(S);
+}
+(async () => {
+  await document.fonts.ready;
+  await new Promise(r => { const im = new Image(); im.onload = im.onerror = r; im.src = '../品牌/logo-simple-color-whitevisor.svg'; });
+  draw(); document.getElementById('oc').innerHTML = V_oc.join(''); document.getElementById('top').innerHTML = V_top.join(''); window.ready = true;
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+1
+00:00:00,100 --> 00:00:02,450
+I bet you can't make it to cup 5. The slower you breathe out, the less you spill.
+
+2
+00:00:02,500 --> 00:00:04,450
+Breathe in 2, step up. Breathe out, pour slowly.
+
+3
+00:00:04,500 --> 00:00:06,450
+Cup 1: breathe in 2, step up
+
+4
+00:00:06,500 --> 00:00:09,500
+Breathe out 3 seconds, pour slowly…
+
+5
+00:00:09,800 --> 00:00:11,750
+Cup 2: breathe in 2, step up
+
+6
+00:00:11,800 --> 00:00:14,800
+Breathe out 3 seconds, pour slowly…
+
+7
+00:00:15,100 --> 00:00:17,050
+Cup 3: breathe in 2, step up
+
+8
+00:00:17,100 --> 00:00:20,600
+Breathe out 3.5 seconds, pour slowly…
+
+9
+00:00:20,900 --> 00:00:22,850
+Cup 4: breathe in 2, step up
+
+10
+00:00:22,900 --> 00:00:26,900
+Breathe out 4 seconds, pour slowly…
+
+11
+00:00:27,200 --> 00:00:29,150
+Cup 5: breathe in 2, step up
+
+12
+00:00:29,200 --> 00:00:33,700
+Breathe out 4.5 seconds, pour slowly…
+
+13
+00:00:34,000 --> 00:00:36,450
+Five cups, no spills! Rainbow drink done.
+
+14
+00:00:36,500 --> 00:00:39,500
+Which cup did you reach? Tell me in the comments.
+Give yourself one minute to breathe.
+

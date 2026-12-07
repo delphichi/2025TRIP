@@ -1,0 +1,202 @@
+{
+ "k": "01",
+ "name": "旋風呼吸艙",
+ "NB": 6,
+ "ph": [
+  [
+   "in",
+   4
+  ],
+  [
+   "out",
+   6
+  ]
+ ],
+ "t0": 9.0,
+ "end0": 69.0,
+ "total": 79.0,
+ "caps": [
+  {
+   "t0": 0.4,
+   "t1": 8.8,
+   "zh": "腦袋停不下來？",
+   "en": "Can't stop overthinking?",
+   "es": "¿No paras de pensar?",
+   "kind": "q"
+  },
+  {
+   "t0": 3.3,
+   "t1": 8.8,
+   "zh": "旋風呼吸：吸氣把念頭轉回來、吐氣甩出去",
+   "en": "Vortex breathing: pull thoughts in, fling them out",
+   "es": "Respiración remolino: atrae y suelta tus pensamientos",
+   "kind": "a"
+  },
+  {
+   "t0": 6.3,
+   "t1": 8.8,
+   "zh": "能甩掉幾個念頭？",
+   "en": "How many thoughts can you fling away?",
+   "es": "¿Cuántos pensamientos puedes soltar?",
+   "kind": "c"
+  },
+  {
+   "t0": 9.0,
+   "t1": 13.0,
+   "zh": "吸氣，讓念頭轉回來",
+   "en": "Breathe in, pull your thoughts back",
+   "es": "Inhala, trae tus pensamientos",
+   "kind": "",
+   "n": 1,
+   "p": "in"
+  },
+  {
+   "t0": 13.0,
+   "t1": 19.0,
+   "zh": "吐氣，把「待辦 12」甩出去",
+   "en": "Breathe out, fling away 12 to-dos",
+   "es": "Exhala, suelta 12 pendientes",
+   "kind": "",
+   "n": 1,
+   "p": "out"
+  },
+  {
+   "t0": 19.0,
+   "t1": 23.0,
+   "zh": "吸氣，讓念頭轉回來",
+   "en": "Breathe in, pull your thoughts back",
+   "es": "Inhala, trae tus pensamientos",
+   "kind": "",
+   "n": 2,
+   "p": "in"
+  },
+  {
+   "t0": 23.0,
+   "t1": 29.0,
+   "zh": "吐氣，把「帳單」甩出去",
+   "en": "Breathe out, fling away the bills",
+   "es": "Exhala, suelta las cuentas",
+   "kind": "",
+   "n": 2,
+   "p": "out"
+  },
+  {
+   "t0": 29.0,
+   "t1": 33.0,
+   "zh": "吸氣，讓念頭轉回來",
+   "en": "Breathe in, pull your thoughts back",
+   "es": "Inhala, trae tus pensamientos",
+   "kind": "",
+   "n": 3,
+   "p": "in"
+  },
+  {
+   "t0": 33.0,
+   "t1": 39.0,
+   "zh": "吐氣，把「沒回的訊息」甩出去",
+   "en": "Breathe out, fling away unanswered messages",
+   "es": "Exhala, suelta mensajes sin responder",
+   "kind": "",
+   "n": 3,
+   "p": "out"
+  },
+  {
+   "t0": 39.0,
+   "t1": 43.0,
+   "zh": "吸氣，讓念頭轉回來",
+   "en": "Breathe in, pull your thoughts back",
+   "es": "Inhala, trae tus pensamientos",
+   "kind": "",
+   "n": 4,
+   "p": "in"
+  },
+  {
+   "t0": 43.0,
+   "t1": 49.0,
+   "zh": "吐氣，把「那句話」甩出去",
+   "en": "Breathe out, fling away that comment",
+   "es": "Exhala, suelta ese comentario",
+   "kind": "",
+   "n": 4,
+   "p": "out"
+  },
+  {
+   "t0": 49.0,
+   "t1": 53.0,
+   "zh": "吸氣，讓念頭轉回來",
+   "en": "Breathe in, pull your thoughts back",
+   "es": "Inhala, trae tus pensamientos",
+   "kind": "",
+   "n": 5,
+   "p": "in"
+  },
+  {
+   "t0": 53.0,
+   "t1": 59.0,
+   "zh": "吐氣，把「睡不著」甩出去",
+   "en": "Breathe out, fling away sleepless nights",
+   "es": "Exhala, suelta el insomnio",
+   "kind": "",
+   "n": 5,
+   "p": "out"
+  },
+  {
+   "t0": 59.0,
+   "t1": 63.0,
+   "zh": "吸氣，讓念頭轉回來",
+   "en": "Breathe in, pull your thoughts back",
+   "es": "Inhala, trae tus pensamientos",
+   "kind": "",
+   "n": 6,
+   "p": "in"
+  },
+  {
+   "t0": 63.0,
+   "t1": 69.0,
+   "zh": "吐氣……只剩你自己了",
+   "en": "Breathe out… just you now",
+   "es": "Exhala… solo quedas tú",
+   "kind": "",
+   "n": 6,
+   "p": "out"
+  },
+  {
+   "t0": 69.3,
+   "t1": 73.8,
+   "zh": "給自己一分鐘，好好呼吸。",
+   "en": "Give yourself a minute. Breathe well.",
+   "es": "Regálate un minuto. Respira bien.",
+   "kind": "end"
+  },
+  {
+   "t0": 73.9,
+   "t1": 78.6,
+   "zh": "留言：你甩掉了什麼念頭？",
+   "en": "What thought did you let go?",
+   "es": "¿Qué pensamiento soltaste?",
+   "kind": "end2"
+  }
+ ],
+ "tags": [
+  "待辦 12",
+  "帳單",
+  "沒回的訊息",
+  "那句話",
+  "睡不著",
+  "明天的會"
+ ],
+ "names": [
+  "媽媽",
+  "老朋友",
+  "第一個老師",
+  "幫你開門的人",
+  "以前的同事",
+  "今天的自己"
+ ],
+ "who": [
+  "Calmar",
+  "Sereno",
+  "Aire",
+  "小扇貝"
+ ]
+}

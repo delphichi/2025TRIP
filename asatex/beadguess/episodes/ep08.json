@@ -1,0 +1,74 @@
+{
+ "ep": 8,
+ "slug": "bells",
+ "answer": [
+  "聖誕鈴鐺",
+  "Christmas bells",
+  "Campanas navideñas"
+ ],
+ "pattern": "ep08_bells.txt",
+ "table": "#1f3f5c",
+ "board": "#d4dde3",
+ "peg": "#eef2f5",
+ "colors": {
+  "R": "#d9302c",
+  "G": "#3fa34d",
+  "B": "#7a4a2a",
+  "Y": "#f7cf3a"
+ },
+ "order": [
+  "R",
+  "G",
+  "B",
+  "Y"
+ ],
+ "names": {
+  "R": [
+   "紅色",
+   "red",
+   "rojo"
+  ],
+  "G": [
+   "綠色",
+   "green",
+   "verde"
+  ],
+  "B": [
+   "咖啡色",
+   "brown",
+   "marrón"
+  ],
+  "Y": [
+   "黃色",
+   "yellow",
+   "amarillo"
+  ]
+ },
+ "hints": [
+  [
+   "紅色蝴蝶結？",
+   "A red bow?",
+   "¿Un lazo rojo?"
+  ],
+  [
+   "綠色的葉子……",
+   "Green leaves…",
+   "Hojas verdes…"
+  ],
+  [
+   "兩顆咖啡色小點……",
+   "Two brown dots…",
+   "Dos puntos marrones…"
+  ],
+  [
+   "最後一口，揭曉！",
+   "Last one — reveal!",
+   "¡Última: revelación!"
+  ]
+ ],
+ "titles": {
+  "zh": "專注呼吸｜吸4吐6・猜猜我拼什麼？3D 拼豆猜圖 EP8 🔔 🐙 FeelFul",
+  "en": "Focus Breathing | 4-6 — Guess the Bead Picture! 3D Perler Puzzle EP8 🔔 🐙 FeelFul",
+  "es": "Respiración para concentrarse | 4-6: ¡Adivina el dibujo de cuentas! EP8 🔔 🐙 FeelFul"
+ }
+}

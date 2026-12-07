@@ -1,0 +1,139 @@
+<!doctype html><meta charset="utf-8">
+<!-- 麻膠版畫（linocut）試畫01：風雨夜，Awaluz7 划紅船跟燈塔回家（2026-12-07）
+     畫法：深藍底 → 每塊形狀都用「平行刻線」填（線＝刻刀挖掉的地方，露出淺色）→ 只用 深藍／朱紅／奶白＋光束黃
+     ?io=in  吸：光束掃到船上、浪大   ?io=out 吐：光束掃過去、浪壓低、章魚閉眼吹氣 -->
+<style>body{margin:0;background:#000}canvas{display:block}</style>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script src="../品牌/角色標準/awaluz7.js"></script>
+<script>
+const Q = new URLSearchParams(location.search), IO = Q.get('io') || 'in', IN = IO === 'in';
+const W = 1920, H = 1080, g = document.getElementById('c').getContext('2d');
+let seed = 7; const R = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const C = { night: '#111a33', sky: '#18264a', skyL: '#2a3d6e', cut: '#c9d3e6', cream: '#f1e6cc', navy: '#1b2c57', mid: '#2c4683', light: '#6f8fc4',
+            red: '#c4432b', redD: '#7d2418', beam: '#f4dc8e', rock: '#55627a', ink: '#0c1226' };
+
+// ── 工具：在 clip 裡畫平行刻線 ──
+function hatch(pathFn, lines, color, lw) { g.save(); g.beginPath(); pathFn(); g.clip(); g.strokeStyle = color; g.lineWidth = lw; g.lineCap = 'round'; lines(); g.restore(); }
+function wobble(x0, y0, x1, y1, amp, step = 14) { g.moveTo(x0, y0); const n = Math.max(2, Math.hypot(x1 - x0, y1 - y0) / step | 0);
+  for (let i = 1; i <= n; i++) { const t = i / n; g.lineTo(x0 + (x1 - x0) * t + (R() - .5) * amp, y0 + (y1 - y0) * t + (R() - .5) * amp); } }
+
+// ── 1. 天空：深藍＋水平刻線（越往上越暗）──
+g.fillStyle = C.night; g.fillRect(0, 0, W, H);
+for (let y = 0; y < 760; y += 7) { g.beginPath(); g.strokeStyle = `rgba(60,90,150,${0.18 + y / 760 * 0.35})`; g.lineWidth = 1.6 + y / 760 * 1.2;
+  g.moveTo(0, y); for (let x = 0; x <= W; x += 40) g.lineTo(x, y + Math.sin(x * 0.004 + y * 0.03) * 3 + (R() - .5) * 1.2); g.stroke(); }
+
+// ── 2. 雲：圓圈組成的團塊，裡面畫同心圓刻線＋捲曲 ──
+function cloud(cx, cy, s, n) {
+  const bs = []; for (let i = 0; i < n; i++) bs.push([cx + (i - n / 2) * 70 * s + (R() - .5) * 30 * s, cy + (R() - .5) * 40 * s - Math.sin(i / (n - 1) * Math.PI) * 40 * s, (55 + R() * 45) * s]);
+  const path = () => bs.forEach(([x, y, r]) => { g.moveTo(x + r, y); g.arc(x, y, r, 0, 7); });
+  g.fillStyle = C.skyL; g.beginPath(); path(); g.fill();
+  hatch(path, () => bs.forEach(([x, y, r]) => { for (let k = r - 8; k > 6; k -= 9) { g.beginPath(); g.arc(x, y + k * .15, k, Math.PI * 1.05, Math.PI * 1.95 + R() * .4); g.stroke(); } }), 'rgba(150,175,215,.75)', 2.2);
+  // 下緣捲曲（版畫雲的招牌）
+  g.strokeStyle = C.cut; g.lineWidth = 3.2; bs.forEach(([x, y, r], i) => { if (i % 2) return; g.beginPath(); for (let a = 0; a < 9; a += .2) { const rr = r * .55 * (1 - a / 10); g.lineTo(x + Math.cos(a + 1) * rr, y + r * .35 + Math.sin(a + 1) * rr * .7); } g.stroke(); });
+}
+cloud(260, 150, 1.25, 6); cloud(820, 90, 1.0, 5); cloud(1350, 170, 1.1, 5); cloud(1780, 70, .9, 4); cloud(560, 330, .7, 4);
+
+// ── 3. 懸崖＋燈塔（右邊）──
+const cliff = () => { g.moveTo(1480, 760); g.lineTo(1520, 640); g.lineTo(1580, 600); g.lineTo(1640, 560); g.lineTo(1720, 545); g.lineTo(1800, 560); g.lineTo(1880, 520); g.lineTo(1920, 530); g.lineTo(1920, 760); g.closePath(); };
+g.fillStyle = C.rock; g.beginPath(); cliff(); g.fill();
+hatch(cliff, () => { for (let i = 0; i < 260; i++) { const x = 1480 + R() * 440, y = 520 + R() * 240; g.beginPath(); g.moveTo(x, y); g.lineTo(x + 14 + R() * 10, y - 6 - R() * 6); g.stroke(); } }, 'rgba(210,218,232,.55)', 2);
+g.strokeStyle = C.ink; g.lineWidth = 4; g.beginPath(); cliff(); g.stroke();
+// 燈塔塔身
+const LX = 1705, LT = 300, LB = 552;
+const tower = () => { g.moveTo(LX - 40, LT); g.lineTo(LX + 40, LT); g.lineTo(LX + 58, LB); g.lineTo(LX - 58, LB); g.closePath(); };
+g.fillStyle = C.cream; g.beginPath(); tower(); g.fill();
+hatch(tower, () => { for (let x = LX + 8; x < LX + 70; x += 7) { g.beginPath(); g.moveTo(x, LT); g.lineTo(x + 6, LB); g.stroke(); } }, 'rgba(60,70,100,.55)', 2.4);  // 右側陰影刻線
+g.fillStyle = C.red; [[380, 410], [470, 500]].forEach(([a, b]) => { g.save(); g.beginPath(); tower(); g.clip(); g.fillRect(LX - 70, a, 140, b - a); g.restore(); });
+g.strokeStyle = C.ink; g.lineWidth = 4; g.beginPath(); tower(); g.stroke();
+// 窗＋陽台＋燈室＋紅頂
+g.fillStyle = C.ink; g.fillRect(LX - 9, 430, 18, 26);
+g.fillStyle = C.ink; g.fillRect(LX - 56, LT - 6, 112, 12);
+g.strokeStyle = C.cream; g.lineWidth = 2; for (let x = LX - 50; x <= LX + 50; x += 10) { g.beginPath(); g.moveTo(x, LT - 6); g.lineTo(x, LT - 22); g.stroke(); }
+g.fillStyle = C.beam; g.fillRect(LX - 30, LT - 62, 60, 56); g.strokeStyle = C.ink; g.lineWidth = 3; g.strokeRect(LX - 30, LT - 62, 60, 56);
+for (let x = LX - 15; x <= LX + 15; x += 15) { g.beginPath(); g.moveTo(x, LT - 62); g.lineTo(x, LT - 6); g.stroke(); }
+g.fillStyle = C.red; g.beginPath(); g.moveTo(LX - 40, LT - 62); g.quadraticCurveTo(LX, LT - 120, LX + 40, LT - 62); g.closePath(); g.fill(); g.stroke();
+g.beginPath(); g.arc(LX, LT - 104, 7, 0, 7); g.fillStyle = C.ink; g.fill();
+
+// ── 4. 光束（吸：掃到船上；吐：掃到左上方）＋光暈 ──
+const BX = LX, BY = LT - 34, ang = IN ? Math.PI - 0.40 : Math.PI - 0.12, len = 1150, spread = IN ? 0.085 : 0.075;
+const beam = () => { g.moveTo(BX, BY); g.lineTo(BX + Math.cos(ang - spread) * len, BY - Math.sin(ang - spread) * len * -1);
+  g.lineTo(BX + Math.cos(ang + spread) * len, BY - Math.sin(ang + spread) * len * -1); g.closePath(); };
+const grd = g.createLinearGradient(BX, BY, BX + Math.cos(ang) * len, BY + Math.sin(ang) * len);
+grd.addColorStop(0, 'rgba(244,220,142,.95)'); grd.addColorStop(.7, 'rgba(244,220,142,.55)'); grd.addColorStop(1, 'rgba(244,220,142,0)');
+g.fillStyle = grd; g.beginPath(); beam(); g.fill();
+hatch(beam, () => { for (let k = -12; k <= 12; k++) { const a = ang + k * spread / 12; g.beginPath(); g.moveTo(BX, BY); g.lineTo(BX + Math.cos(a) * len, BY + Math.sin(a) * len); g.stroke(); } }, 'rgba(160,120,40,.35)', 1.6);
+const halo = g.createRadialGradient(BX, BY, 10, BX, BY, 110); halo.addColorStop(0, 'rgba(255,236,170,.9)'); halo.addColorStop(1, 'rgba(255,236,170,0)'); g.fillStyle = halo; g.beginPath(); g.arc(BX, BY, 110, 0, 7); g.fill();
+
+// ── 5. 浪：一層一層，每層 = 深藍填色＋順著浪形往下的平行刻線＋奶白浪頭捲 ──
+const AMP = IN ? 1 : 0.62;
+function crestFn(base, amp, ph, k) { return x => base - amp * AMP * (Math.pow(Math.abs(Math.sin(x * k + ph)), 1.8) * 1.0 + Math.sin(x * k * 2.3 + ph * 1.7) * .18); }
+function waveLayer(base, amp, ph, k, fill, lineCol, foam = true) {
+  const cf = crestFn(base, amp, ph, k);
+  const path = () => { g.moveTo(-10, H + 10); for (let x = -10; x <= W + 10; x += 6) g.lineTo(x, cf(x)); g.lineTo(W + 10, H + 10); g.closePath(); };
+  g.fillStyle = fill; g.beginPath(); path(); g.fill();
+  hatch(path, () => { for (let d = 10; d < 420; d += 9 + d * .02) { g.beginPath(); for (let x = -10; x <= W + 10; x += 8) { const y = cf(x) + d * (1 + .25 * Math.sin(x * .006 + d * .05)); x < 0 ? g.moveTo(x, y) : g.lineTo(x, y); } g.lineWidth = Math.max(1.2, 3.2 - d * .006); g.stroke(); } }, lineCol, 2.4);
+  if (!foam) return cf;
+  // 浪頭：沿著浪峰畫奶白粗線，峰頂往前捲一圈；再往下甩幾根「泡沫指」
+  for (let x0 = -40; x0 < W + 40; x0 += 4) {}
+  const peaks = []; for (let x = 0; x < W; x += 3) { if (cf(x) < cf(x - 3) && cf(x) <= cf(x + 3)) peaks.push(x); }
+  peaks.forEach(px => {
+    const py = cf(px), r = 16 + amp * AMP * .14;
+    g.strokeStyle = C.cream; g.lineCap = 'round';
+    g.lineWidth = 7; g.beginPath(); for (let x = px - 160; x <= px + 40; x += 6) g.lineTo(x, cf(x) + 2); g.stroke();
+    g.lineWidth = 5; g.beginPath(); for (let a = 0; a < 5.2; a += .15) { const rr = r * (1 - a / 6.5); g.lineTo(px + 30 + Math.cos(-Math.PI / 2 + a) * rr * 1.25, py + r * .9 + Math.sin(-Math.PI / 2 + a) * rr); } g.stroke();
+    g.lineWidth = 3; for (let i = 0; i < 7; i++) { const fx = px - 150 + i * 22 + R() * 8, fy = cf(fx) + 4; g.beginPath(); g.moveTo(fx, fy); g.quadraticCurveTo(fx + 8, fy + 14, fx + 2 + R() * 8, fy + 22 + R() * 24); g.stroke(); }
+  });
+  return cf;
+}
+waveLayer(700, 60, 0.4, 0.0062, '#16244a', 'rgba(70,100,165,.55)');
+waveLayer(760, 90, 2.1, 0.0050, C.navy, 'rgba(100,135,200,.6)');
+const boatWave = waveLayer(850, 130, 1.0, 0.0041, '#213a73', 'rgba(130,160,215,.65)');
+
+// ── 6. 紅船＋Awaluz7（船跟著浪傾斜；章魚坐在船艙前，臉露在船舷上）──
+const SX = 640, SY = boatWave(SX) - 10, tilt = Math.atan2(boatWave(SX + 40) - boatWave(SX - 40), 80) * .45;
+function awImg(state, s) { return new Promise(res => { const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="700" height="800" viewBox="-350 -360 700 800">${awaluz7({ state, s: 1, f: IN ? 3 : 9, fill: IN ? .8 : .3, pose: IN ? 'stretch' : 'sit' })}</svg>`;
+  const im = new Image(); im.onload = () => res(im); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); }); }
+(async () => {
+  const oct = await awImg(IN ? 'in' : 'out');
+  g.save(); g.translate(SX, SY); g.rotate(tilt);
+  // 桅杆＋帆＋旗
+  g.strokeStyle = C.ink; g.lineWidth = 7; g.beginPath(); g.moveTo(-70, -10); g.lineTo(-70, -270); g.stroke();
+  const sail = () => { g.moveTo(-64, -255); g.quadraticCurveTo(10, -170, -64, -40); g.closePath(); };
+  const sail2 = () => { g.moveTo(-76, -250); g.quadraticCurveTo(-170, -150, -76, -50); g.closePath(); };
+  [sail, sail2].forEach(p => { g.fillStyle = C.cream; g.beginPath(); p(); g.fill(); hatch(p, () => { for (let y = -260; y < -30; y += 9) { g.beginPath(); g.moveTo(-180, y); g.lineTo(20, y + 6); g.stroke(); } }, 'rgba(120,100,70,.45)', 2); g.strokeStyle = C.ink; g.lineWidth = 3.5; g.beginPath(); p(); g.stroke(); });
+  g.fillStyle = C.red; g.beginPath(); g.moveTo(-70, -270); g.quadraticCurveTo(-20, -290 + (IN ? -10 : 6), 30, -262); g.quadraticCurveTo(-20, -255, -70, -245); g.fill(); g.strokeStyle = C.ink; g.lineWidth = 3; g.stroke();
+  // 船艙（在章魚後面）
+  const cab = () => { g.rect(60, -120, 120, 100); };
+  g.fillStyle = C.cream; g.beginPath(); cab(); g.fill(); hatch(cab, () => { for (let x = 60; x < 190; x += 8) { g.beginPath(); g.moveTo(x, -125); g.lineTo(x, -15); g.stroke(); } }, 'rgba(110,90,60,.4)', 2);
+  g.fillStyle = C.beam; [[78, -100], [128, -100]].forEach(([x, y]) => { g.fillRect(x, y, 34, 30); g.strokeStyle = C.ink; g.lineWidth = 3; g.strokeRect(x, y, 34, 30); });
+  g.fillStyle = C.red; g.fillRect(50, -136, 140, 18); g.strokeStyle = C.ink; g.lineWidth = 3.5; g.strokeRect(50, -136, 140, 18); g.strokeRect(60, -120, 120, 100);
+  // Awaluz7（頭寬約 130px，觸手會被船身蓋住）
+  const s = .26; g.drawImage(oct, -30 - 350 * s, -95 - 360 * s, 700 * s, 800 * s);
+  // 船身（前景，蓋住觸手）
+  const hull = () => { g.moveTo(-230, -20); g.lineTo(250, -40); g.quadraticCurveTo(230, 40, 170, 80); g.lineTo(-150, 80); g.quadraticCurveTo(-200, 40, -230, -20); g.closePath(); };
+  g.fillStyle = C.red; g.beginPath(); hull(); g.fill();
+  hatch(hull, () => { for (let y = -40; y < 90; y += 8) { g.beginPath(); g.moveTo(-240, y + 10); g.quadraticCurveTo(0, y + 22, 260, y - 6); g.stroke(); } }, 'rgba(90,20,15,.55)', 2.4);
+  g.strokeStyle = C.cream; g.lineWidth = 9; g.beginPath(); g.moveTo(-228, -18); g.lineTo(248, -38); g.stroke();
+  g.fillStyle = C.cream; g.fillRect(-150, 30, 300, 9);
+  g.strokeStyle = C.ink; g.lineWidth = 5; g.beginPath(); hull(); g.stroke();
+  // 吐氣泡泡（吐的版本）
+  if (!IN) { g.strokeStyle = C.cream; g.lineWidth = 3; [[40, -150, 9], [62, -180, 6], [80, -205, 4]].forEach(([x, y, r]) => { g.beginPath(); g.arc(x - 50, y, r, 0, 7); g.stroke(); }); }
+  g.restore();
+
+  // ── 7. 最前面一層浪（蓋住船底）──
+  waveLayer(985, 120, 3.2, 0.0036, '#1a3164', 'rgba(140,170,222,.7)');
+  waveLayer(1075, 70, 0.2, 0.0058, '#142650', 'rgba(110,140,200,.6)');
+
+  // ── 8. 雨：斜線，部分斷開 ──
+  g.strokeStyle = 'rgba(214,224,240,.55)'; g.lineCap = 'round';
+  for (let i = 0; i < 420; i++) { const x = R() * (W + 300) - 150, y = R() * H, l = 18 + R() * 26; g.lineWidth = 1.4 + R() * 1.2; g.beginPath(); g.moveTo(x, y); g.lineTo(x - l * .32, y + l); g.stroke(); }
+
+  // ── 9. 版畫質感：沒吃到墨的白點＋紙紋＋邊框 ──
+  const id = g.getImageData(0, 0, W, H), d = id.data;
+  for (let i = 0; i < d.length; i += 4) { const n = (R() - .5) * 18; d[i] += n; d[i + 1] += n; d[i + 2] += n * .8; }
+  g.putImageData(id, 0, 0);
+  for (let i = 0; i < 900; i++) { g.fillStyle = `rgba(241,230,204,${.15 + R() * .25})`; g.beginPath(); g.arc(R() * W, R() * H, .6 + R() * 1.6, 0, 7); g.fill(); }
+  g.strokeStyle = C.ink; g.lineWidth = 18; g.strokeRect(9, 9, W - 18, H - 18);
+  document.title = 'ready';
+})();
+</script>

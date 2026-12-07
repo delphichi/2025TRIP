@@ -1,0 +1,67 @@
+[
+ {
+  "id": "p01",
+  "seg": "0:06",
+  "who": "Emily",
+  "sub": "Let's focus for twenty-five minutes. I'll stay right here with you.",
+  "say": "Let's focus for twenty-five minutes. I'll stay right here with you.",
+  "tag": "",
+  "watch": [],
+  "audio": "public/feelful/pomo/long/p01.wav",
+  "duration": 3.98,
+  "status": "通過",
+  "heard": "Let's focus for 25 minutes. I'll stay right here with you."
+ },
+ {
+  "id": "p02",
+  "seg": "12:46",
+  "who": "Emily",
+  "sub": "Halfway there. Keep going.",
+  "say": "Halfway there. Keep going.",
+  "tag": "",
+  "watch": [],
+  "audio": "public/feelful/pomo/long/p02.wav",
+  "duration": 1.9,
+  "status": "通過",
+  "heard": "Halfway there, keep going."
+ },
+ {
+  "id": "p03",
+  "seg": "25:17",
+  "who": "Emily",
+  "sub": "You did it! Here's a shell for you. Look, a new rug.",
+  "say": "You did it! Here's a shell for you. Look, a new rug.",
+  "tag": "",
+  "watch": [],
+  "audio": "public/feelful/pomo/long/p03.wav",
+  "duration": 4.61,
+  "status": "通過",
+  "heard": "You did it. Here's a shell for you. Look, a new rug."
+ },
+ {
+  "id": "p04",
+  "seg": "25:35",
+  "who": "Emily",
+  "sub": "Close the laptop. Breathe with me. In for four, out for six.",
+  "say": "Close the laptop. Breathe with me. In for four, out for six.",
+  "tag": "",
+  "watch": [],
+  "audio": "public/feelful/pomo/long/p04.wav",
+  "duration": 4.79,
+  "status": "通過",
+  "heard": "Close the laptop. Breathe with me, in for four, out for six."
+ },
+ {
+  "id": "p05",
+  "seg": "30:34",
+  "who": "Emily",
+  "sub": "Ready for another round? Comment your name, and I'll put it on the wall.",
+  "say": "Ready for another round? Comment your name, and I'll put it on the wall.",
+  "tag": "",
+  "watch": [],
+  "audio": "public/feelful/pomo/long/p05.wav",
+  "duration": 4.35,
+  "status": "通過",
+  "heard": "Ready for another round? Comment your name and I'll put it on the wall."
+ }
+]

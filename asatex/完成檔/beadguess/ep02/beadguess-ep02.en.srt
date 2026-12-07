@@ -1,0 +1,44 @@
+1
+00:00:00,200 --> 00:00:04,000
+In: pick a color. Out: place it. Guess!
+
+2
+00:00:04,000 --> 00:00:08,000
+Breath 1 · In — pick pink
+
+3
+00:00:08,000 --> 00:00:14,000
+Out — place them. Two pairs of pink dots…?
+
+4
+00:00:14,000 --> 00:00:18,000
+Breath 2 · In — pick black
+
+5
+00:00:18,000 --> 00:00:24,000
+Out — place them. Pointy black bits…
+
+6
+00:00:24,000 --> 00:00:28,000
+Breath 3 · In — pick white
+
+7
+00:00:28,000 --> 00:00:34,000
+Out — place them. A white face?
+
+8
+00:00:34,000 --> 00:00:38,000
+Last breath · In — pick orange
+
+9
+00:00:38,000 --> 00:00:44,000
+Out — place them. Last one — reveal!
+
+10
+00:00:44,000 --> 00:00:49,000
+A little fox! Which breath gave it away?
+
+11
+00:00:49,000 --> 00:00:53,000
+New picture next time — guess with us
+

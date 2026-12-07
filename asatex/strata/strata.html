@@ -1,0 +1,194 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- 地層八畫風（2026-12-01）：往下挖一層土，換一種畫風。靜態 1080×1920，全程式畫、不用圖片。
+     地表＝剪紙天空；①表土 剪紙 ②腐葉土 點點畫 ③黏土 厚塗 ④沙層 網版印刷 ⑤礫石 鉛筆排線 ⑥岩層 像素 ⑦地下水 水彩 ⑧基岩 木刻版畫（菊石＝章魚的祖先）
+     光一律從右上來（逼真度七線索①）；Awaluz7 用原本 2D（固定 IP） -->
+<style>html,body{margin:0;background:#222}canvas{display:block}</style>
+<script src="../品牌/角色標準/awaluz7.js"></script>
+</head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+const W = 1080, H = 1920, c = document.getElementById('c').getContext('2d');
+let seed = 11; const R = () => (seed = (seed * 16807) % 2147483647) / 2147483647, rr = (a, b) => a + (b - a) * R();
+const hsl = (h, s, l, a = 1) => `hsla(${h},${s}%,${l}%,${a})`;
+const TOP = 360, LH = (H - TOP) / 8;
+// 層界線：每層上緣是一條起伏線
+const bnd = (k, x) => k === 0 ? TOP + 6 * Math.sin(x * .012) : k === 8 ? H + 40 : TOP + k * LH + 14 * Math.sin(x * .007 + k * 1.7) + 7 * Math.sin(x * .023 + k * 3.1);
+function clipLayer(k) { c.beginPath(); c.moveTo(-10, bnd(k, -10)); for (let x = 0; x <= W + 10; x += 10) c.lineTo(x, bnd(k, x)); for (let x = W + 10; x >= -10; x -= 10) c.lineTo(x, bnd(k + 1, x)); c.closePath(); c.clip(); }
+const mid = (k) => (bnd(k, 540) + (k === 7 ? H : bnd(k + 1, 540))) / 2;
+const inLayer = (k, x, y, m = 0) => y > bnd(k, x) + m && y < bnd(k + 1, x) - m;
+const ptIn = (k, m = 20) => { for (;;) { const x = rr(0, W), y = rr(bnd(k, x), bnd(k + 1, x)); if (inLayer(k, x, y, m)) return [x, y]; } };
+function blob(x, y, r, n = 9, j = .25) { c.beginPath(); const ph = R() * 6; for (let i = 0; i <= n * 3; i++) { const t = i / (n * 3) * 6.283, q = r * (1 + j * Math.sin(t * 2 + ph) * .6 + j * .4 * Math.sin(t * 5 + ph * 2)); i ? c.lineTo(x + Math.cos(t) * q, y + Math.sin(t) * q * .8) : c.moveTo(x + Math.cos(t) * q, y + Math.sin(t) * q * .8); } c.closePath(); }
+
+// ================= 地表：剪紙天空＋草 =================
+c.fillStyle = '#a8d8ea'; c.fillRect(0, 0, W, TOP + 30);
+function paper(fill, path, sh = 1) { c.save(); c.shadowColor = 'rgba(40,25,10,.35)'; c.shadowOffsetX = -6 * sh; c.shadowOffsetY = 9 * sh; c.shadowBlur = 8 * sh; c.fillStyle = '#fbf6ec'; path(3); c.fill(); c.restore(); c.fillStyle = fill; path(0); c.fill(); }
+const torn = (y0, amp, bottom, f, ph) => (g) => { c.beginPath(); c.moveTo(-20, bottom); for (let x = -20; x <= W + 20; x += 9) c.lineTo(x, y0 - g - amp * Math.sin(x * f + ph) - 3 * Math.sin(x * .3 + ph * 5) + (R() - .5) * 2); c.lineTo(W + 20, bottom); c.closePath(); };
+paper('#c4e6f2', torn(150, 8, 400, .01, 1), .6);
+// 太陽（右上）
+for (let i = 0; i < 12; i++) { const a = i / 12 * 6.283, sx = 900, sy = 110; paper(i % 2 ? '#f6a531' : '#f8c03c', (g) => { c.beginPath(); c.moveTo(sx + Math.cos(a - .1) * 60, sy + Math.sin(a - .1) * 60); c.lineTo(sx + Math.cos(a) * (100 + g), sy + Math.sin(a) * (100 + g)); c.lineTo(sx + Math.cos(a + .1) * 60, sy + Math.sin(a + .1) * 60); c.closePath(); }, .5); }
+paper('#fcd04f', (g) => { c.beginPath(); c.arc(900, 110, 64 + g, 0, 6.283); }, .6);
+for (const [x, y, k] of [[200, 120, 1], [560, 70, .7]]) paper('#fffdf7', (g) => { c.beginPath(); for (const [a, b, r] of [[-60, 10, 40], [-15, -14, 52], [40, -2, 44], [80, 14, 32], [0, 20, 46]]) { c.moveTo(x + a * k + r * k + g, y + b * k); c.arc(x + a * k, y + b * k, r * k + g, 0, 6.283); } }, .5);
+paper('#8cc68a', torn(270, 26, 420, .006, 2), .8);
+paper('#5da35c', torn(318, 14, 420, .011, 4), 1);
+// 草：鋸齒綠紙條，蓋在第一層上緣
+paper('#4f9a52', (g) => { c.beginPath(); c.moveTo(-20, TOP + 30); for (let x = -20; x <= W + 20; x += 22) c.lineTo(x, TOP - (x / 22 % 2 ? 30 : 4) * rr(.6, 1.15) - g); c.lineTo(W + 20, TOP + 30); c.closePath(); }, 1);
+
+// ================= ① 表土：剪紙 =================
+c.save(); clipLayer(0);
+c.fillStyle = '#6b4226'; c.fillRect(0, 0, W, H);
+for (let i = 0; i < 4; i++) { const y = TOP + 20 + i * 42; paper(['#7c4d2c', '#5e3a20', '#86573a', '#6a4126'][i], torn(y, 6, TOP + LH + 40, .015 + i * .004, i * 2), .7); }
+// 草根：米色紙條往下彎
+for (let i = 0; i < 9; i++) { const x0 = 60 + i * 120 + rr(-30, 30), L = rr(90, 170), bend = rr(-40, 40);
+  paper('#e9d3a6', (g) => { c.beginPath(); c.moveTo(x0 - 7 - g, TOP + 8); c.quadraticCurveTo(x0 + bend - 3 - g, TOP + L * .6, x0 + bend * 1.3, TOP + L + g); c.quadraticCurveTo(x0 + bend + 3 + g, TOP + L * .6, x0 + 7 + g, TOP + 8); c.closePath(); }, .6);
+  for (let j = 0; j < 3; j++) { const t = rr(.3, .8), bx = x0 + bend * t, by = TOP + L * t, s = R() < .5 ? -1 : 1;
+    paper('#e9d3a6', (g) => { c.beginPath(); c.moveTo(bx, by - 3 - g); c.quadraticCurveTo(bx + s * 25, by + 10, bx + s * 40 + g, by + 36); c.quadraticCurveTo(bx + s * 22, by + 14, bx, by + 3 + g); c.closePath(); }, .4); } }
+// 一顆發芽的種子
+paper('#b07a3c', (g) => { c.beginPath(); c.ellipse(760, mid(0) + 20, 26 + g, 18 + g, .4, 0, 6.283); }, .7);
+paper('#7cc36a', (g) => { c.beginPath(); c.moveTo(770, mid(0) + 4); c.quadraticCurveTo(790 + g, mid(0) - 60, 760, TOP + 6); c.lineTo(752, TOP + 8); c.quadraticCurveTo(775, mid(0) - 50, 760 - g, mid(0) + 6); c.closePath(); }, .6);
+c.restore();
+
+// ================= ② 腐葉土：點點畫 =================
+function dot(x, y, r, h, s, l, a = 1) {
+  c.save(); c.globalAlpha = a; blob(x, y, r, 7, .12); c.fillStyle = hsl(h, s, l); c.fill(); c.clip();
+  const g = c.createRadialGradient(x + r * .3, y - r * .3, r * .2, x, y, r * 1.1);   // 亮面朝右上
+  g.addColorStop(0, hsl(h + 4, s, l + 12, .55)); g.addColorStop(.7, hsl(h, s, l, 0)); g.addColorStop(1, hsl(h - 6, s, l - 14, .7));
+  c.fillStyle = g; c.fillRect(x - r * 1.3, y - r * 1.3, r * 2.6, r * 2.6);
+  for (let i = 0; i < r * 1.4; i++) { const a2 = R() * 6.283, d = Math.sqrt(R()) * r; c.fillStyle = R() < .5 ? hsl(h + 6, s - 10, l + 16, .35) : hsl(h - 8, s, l - 12, .3); c.beginPath(); c.arc(x + Math.cos(a2) * d, y + Math.sin(a2) * d, .8 + R() * r * .08, 0, 6.283); c.fill(); }
+  c.restore();
+}
+c.save(); clipLayer(1);
+c.fillStyle = '#3e2a1e'; c.fillRect(0, 0, W, H);
+const pts2 = []; for (let t = 0; t < 4000 && pts2.length < 240; t++) { const [x, y] = ptIn(1, -10), r = rr(9, 26); if (pts2.every(p => Math.hypot(p[0] - x, p[1] - y) > (p[2] + r) * .95)) pts2.push([x, y, r]); }
+const PAL2 = [[18, 60, 30], [28, 70, 38], [36, 75, 46], [12, 55, 26], [45, 70, 50], [8, 50, 34]];
+pts2.forEach(([x, y, r]) => { const p = PAL2[(R() * PAL2.length) | 0]; dot(x, y, r, p[0], p[1], p[2]); });
+c.restore();
+
+// ================= ③ 黏土：厚塗筆觸 =================
+c.save(); clipLayer(2);
+c.fillStyle = '#a6522f'; c.fillRect(0, 0, W, H);
+function stroke(x, y, len, ang, w, h, s, l) {
+  const dx = Math.cos(ang), dy = Math.sin(ang), nx = -dy, ny = dx;
+  for (let i = 0; i < 7; i++) {   // 一筆＝一串重疊橢圓（顏料堆）
+    const t = i / 6, px = x + dx * len * t, py = y + dy * len * t, ww = w * (1 - .5 * Math.abs(t - .4));
+    c.fillStyle = hsl(h + rr(-3, 3), s, l + rr(-4, 4)); c.beginPath(); c.ellipse(px, py, len / 5, ww / 2, ang, 0, 6.283); c.fill();
+  }
+  // 顏料的厚邊：上緣（朝光）亮、下緣暗
+  c.lineCap = 'round'; c.lineWidth = Math.max(1.5, w * .12);
+  c.strokeStyle = hsl(h + 6, s - 10, l + 20, .75); c.beginPath(); c.moveTo(x - nx * w * .35, y - ny * w * .35); c.lineTo(x + dx * len - nx * w * .3, y + dy * len - ny * w * .3); c.stroke();
+  c.strokeStyle = hsl(h - 6, s, l - 18, .6); c.beginPath(); c.moveTo(x + nx * w * .4, y + ny * w * .4); c.lineTo(x + dx * len + nx * w * .35, y + dy * len + ny * w * .35); c.stroke();
+}
+for (let i = 0; i < 900; i++) { const [x, y] = ptIn(2, -20); stroke(x, y, rr(30, 70), rr(-.25, .15), rr(12, 22), rr(10, 24), rr(50, 65), rr(34, 50)); }
+// 蚯蚓（厚塗粉紅）
+{ const y0 = mid(2); for (let i = 0; i < 24; i++) { const t = i / 23, x = 250 + t * 260, y = y0 + 22 * Math.sin(t * 7); stroke(x, y, 16, Math.cos(t * 7) * .6, 20, 350, 55, 66); } }
+c.restore();
+
+// ================= ④ 沙層：網版印刷（黃＋青兩色、網點、套印偏移）=================
+c.save(); clipLayer(3);
+c.fillStyle = '#f4ead2'; c.fillRect(0, 0, W, H);
+c.globalCompositeOperation = 'multiply';
+const nz = (x, y) => .5 + .25 * Math.sin(x * .02 + y * .013) + .25 * Math.sin(x * .007 - y * .03 + 2);
+// 黃版網點
+for (let y = bnd(3, 0) - 20; y < bnd(4, 0) + 30; y += 12) for (let x = (y / 12 % 2) * 6; x < W; x += 12) { const r = 5.6 * Math.sqrt(nz(x, y)) * .95; c.fillStyle = '#ffc93c'; c.beginPath(); c.arc(x, y, r, 0, 6.283); c.fill(); }
+// 青版：貝殼與小石（故意偏移 5px＝套印不準）
+const OFF = [5, -4];
+for (let i = 0; i < 26; i++) { const [x, y] = ptIn(3, 26), r = rr(10, 26); c.fillStyle = R() < .3 ? '#ff5e8a' : '#2fa6a1';
+  if (R() < .35) { c.beginPath(); c.moveTo(x - r, y + r * .4); c.quadraticCurveTo(x, y - r * 1.2, x + r, y + r * .4); c.closePath(); c.fill(); c.globalCompositeOperation = 'source-over'; c.strokeStyle = '#f4ead2'; c.lineWidth = 2.5; for (let k = -2; k <= 2; k++) { c.beginPath(); c.moveTo(x, y + r * .35); c.lineTo(x + k * r * .38, y - r * .55 + Math.abs(k) * r * .2); c.stroke(); } c.globalCompositeOperation = 'multiply'; }
+  else { blob(x + OFF[0], y + OFF[1], r, 6, .2); c.fill(); } }
+// 青版網點陰影（右上光 → 物件左下）
+for (let y = bnd(3, 0); y < bnd(4, 0) + 30; y += 9) for (let x = 0; x < W; x += 9) { if (nz(x * 1.7, y * 1.3) > .62) { c.fillStyle = 'rgba(47,166,161,.55)'; c.beginPath(); c.arc(x + 3, y, 2.2, 0, 6.283); c.fill(); } }
+c.globalCompositeOperation = 'source-over';
+for (let i = 0; i < 9000; i++) { c.fillStyle = `rgba(255,255,255,${rr(.1, .35)})`; c.fillRect(rr(0, W), rr(bnd(3, 0) - 20, bnd(4, 0) + 20), 1.5, 1.5); }   // 紙的白點（沒吃到墨）
+c.restore();
+
+// ================= ⑤ 礫石：鉛筆排線 =================
+c.save(); clipLayer(4);
+c.fillStyle = '#efeae0'; c.fillRect(0, 0, W, H);
+const pencil = (x1, y1, x2, y2, a = .55, w = 1.2) => { c.strokeStyle = `rgba(55,55,60,${a})`; c.lineWidth = w; c.beginPath(); c.moveTo(x1 + rr(-1, 1), y1 + rr(-1, 1)); c.quadraticCurveTo((x1 + x2) / 2 + rr(-2, 2), (y1 + y2) / 2 + rr(-2, 2), x2 + rr(-1, 1), y2 + rr(-1, 1)); c.stroke(); };
+for (let y = bnd(4, 0) - 30; y < bnd(5, 0) + 40; y += 7) pencil(0, y, W, y + 18, .12, 1);   // 底色輕排線
+const peb = []; for (let t = 0; t < 3000 && peb.length < 55; t++) { const [x, y] = ptIn(4, 18), r = rr(14, 40); if (peb.every(p => Math.hypot(p[0] - x, p[1] - y) > p[2] + r + 6)) peb.push([x, y, r]); }
+for (const [x, y, r] of peb) {
+  c.save(); blob(x, y, r, 6, .22); c.fillStyle = '#f7f4ee'; c.fill(); c.clip();
+  // 暗面在左下（光從右上）：兩個方向交叉排線，越左下越密
+  for (let k = -r * 1.5; k < r * 1.5; k += 4) { const dark = (k + r * 1.5) / (r * 3); if (R() > 1 - dark * .9) pencil(x - r * 1.2, y + k, x + r * 1.2, y + k - r * .9, .5); }
+  for (let k = -r * 1.5; k < 0; k += 5) pencil(x - r * 1.2, y + k + r * .6, x + r * .4, y + k + r * 1.4, .45);
+  c.restore();
+  c.save(); blob(x, y, r, 6, .22); c.restore(); c.strokeStyle = 'rgba(40,40,45,.8)'; c.lineWidth = 2; blob(x, y, r, 6, .22); c.stroke(); blob(x + rr(-1.5, 1.5), y + rr(-1.5, 1.5), r, 6, .22); c.lineWidth = 1; c.stroke();
+  // 投影：左下一片排線
+  for (let k = 0; k < 6; k++) pencil(x - r * 1.1 - k * 2, y + r * .75 + k * 2, x - r * .1 - k * 2, y + r * .95 + k * 2, .35);
+}
+c.restore();
+
+// ================= ⑥ 岩層：像素畫（12px 一格、8 色、抖動）=================
+c.save(); clipLayer(5);
+const PX = 12, P6 = ['#2b2a35', '#3a3946', '#4b4a58', '#5d5c6c', '#727184'];
+for (let gy = Math.floor((bnd(5, 0) - 40) / PX); gy * PX < bnd(6, 0) + 40; gy++) for (let gx = 0; gx * PX < W; gx++) {
+  const x = gx * PX, y = gy * PX, n = nz(x * 2.2, y * 2.8) + .25 * Math.sin(gx * 1.7 + gy * 2.3);
+  let i = Math.max(0, Math.min(4, Math.floor(n * 4.2))); if ((gx + gy) % 2 && R() < .25) i = Math.max(0, i - 1);   // 抖動
+  c.fillStyle = P6[i]; c.fillRect(x, y, PX, PX);
+}
+// 水晶簇：像素格子畫的六角柱
+function crystal(cx, cy, hgt, col, hi, lo) { for (let j = 0; j < hgt; j++) for (let i = -2; i <= 2; i++) { if (j > hgt - 3 && Math.abs(i) > hgt - 1 - j) continue; c.fillStyle = i > 0 ? hi : i < 0 ? lo : col; c.fillRect(cx + i * PX, cy - j * PX, PX, PX); } c.fillStyle = '#ffffff'; c.fillRect(cx + PX, cy - (hgt - 2) * PX, PX, PX); }
+for (const [x, k] of [[120, 0], [360, 1], [600, 2]]) { const y = Math.floor((mid(5) + 40) / PX) * PX, X = Math.floor(x / PX) * PX;
+  const C = [['#8fd3ff', '#d8f2ff', '#3f7fc8'], ['#c08cff', '#ead6ff', '#6a3fb8'], ['#ff9fb5', '#ffe0e8', '#c04a6c']][k];
+  crystal(X, y, 6, ...C); crystal(X + 4 * PX, y + PX, 4, ...C); crystal(X - 4 * PX, y + PX, 3, ...C); }
+c.restore();
+
+// ================= ⑦ 地下水：水彩（暈染、水痕積色、留白）=================
+c.save(); clipLayer(6);
+c.fillStyle = '#eef3f2'; c.fillRect(0, 0, W, H);
+for (let i = 0; i < 140; i++) { const [x, y] = ptIn(6, -30), r = rr(30, 110), h = rr(190, 215), l = rr(48, 66);
+  c.fillStyle = hsl(h, 55, l, .10); blob(x, y, r, 8, .35); c.fill();
+  c.strokeStyle = hsl(h, 60, l - 14, .16); c.lineWidth = rr(1.5, 3.5); c.stroke(); }   // 水痕：邊緣積色
+for (let i = 0; i < 26000; i++) { const x = rr(0, W), y = rr(bnd(6, 0) - 30, bnd(7, 0) + 30); c.fillStyle = `rgba(40,80,120,${rr(0, .07)})`; c.fillRect(x, y, 1.6, 1.6); }   // 顏料沉澱顆粒
+// 水滴：留白高光
+for (let i = 0; i < 14; i++) { const [x, y] = ptIn(6, 30), r = rr(10, 20);
+  c.fillStyle = hsl(205, 70, 48, .35); c.beginPath(); c.moveTo(x, y - r * 1.6); c.bezierCurveTo(x + r, y - r * .4, x + r, y + r, x, y + r); c.bezierCurveTo(x - r, y + r, x - r, y - r * .4, x, y - r * 1.6); c.fill();
+  c.fillStyle = 'rgba(255,255,255,.85)'; c.beginPath(); c.ellipse(x + r * .3, y - r * .1, r * .18, r * .3, -.4, 0, 6.283); c.fill(); }
+c.restore();
+
+// ================= ⑧ 基岩：木刻版畫（平塗＋刻刀白線＋粗輪廓），菊石＝章魚的祖先 =================
+c.save(); clipLayer(7);
+c.fillStyle = '#2d3a5a'; c.fillRect(0, 0, W, H);
+c.strokeStyle = '#e9dcc0'; c.lineCap = 'round';
+for (let k = 0; k < 26; k++) { const y0 = bnd(7, 0) + 8 + k * 9; c.lineWidth = rr(1.5, 3.5); c.beginPath(); let started = false;   // 刻刀線：順著地層，一段一段斷開
+  for (let x = 0; x < W; x += 6) { const y = y0 + 10 * Math.sin(x * .006 + k * .5) + 4 * Math.sin(x * .03 + k); const on = Math.sin(x * .021 + k * 2.3) + Math.sin(x * .05 + k) > -.3; if (on) { started ? c.lineTo(x, y) : c.moveTo(x, y); started = true; } else started = false; }
+  c.stroke(); }
+// 菊石（螺旋殼）
+{ const cx = 540, cy = mid(7) + 10, Rr = 70;
+  c.fillStyle = '#d6a04a'; c.beginPath(); for (let t = 0; t <= 6.283 * 3; t += .05) { const r = Rr * Math.exp(-.155 * t), x = cx + Math.cos(t) * r, y = cy + Math.sin(t) * r * .92; t ? c.lineTo(x, y) : c.moveTo(x, y); } c.lineTo(cx + Rr, cy); c.fill();
+  c.strokeStyle = '#1b1b22'; c.lineWidth = 5; c.stroke();
+  c.lineWidth = 3; for (let t = 0; t < 6.283 * 2.6; t += .33) { const r1 = Rr * Math.exp(-.155 * t), r2 = Rr * Math.exp(-.155 * (t + 6.283)); c.beginPath(); c.moveTo(cx + Math.cos(t) * r1, cy + Math.sin(t) * r1 * .92); c.lineTo(cx + Math.cos(t) * r2, cy + Math.sin(t) * r2 * .92); c.stroke(); }
+  c.strokeStyle = '#fff1d2'; c.lineWidth = 2; for (let t = .15; t < 6.283 * 2.4; t += .33) { const r1 = Rr * Math.exp(-.155 * t) * .93, r2 = Rr * Math.exp(-.155 * (t + 6.283)) * 1.1; c.beginPath(); c.moveTo(cx + Math.cos(t) * r1, cy + Math.sin(t) * r1 * .92); c.lineTo(cx + Math.cos(t) * (r1 * .6 + r2 * .4), cy + Math.sin(t) * (r1 * .6 + r2 * .4) * .92); c.stroke(); } }
+// 木紋：整層淡淡的直紋
+for (let i = 0; i < 160; i++) { const y = rr(bnd(7, 0), H); c.strokeStyle = 'rgba(0,0,0,.12)'; c.lineWidth = 1; c.beginPath(); c.moveTo(0, y); c.bezierCurveTo(300, y + rr(-6, 6), 700, y + rr(-6, 6), W, y + rr(-4, 4)); c.stroke(); }
+c.restore();
+
+// ================= 層界線：一條細暗線 =================
+for (let k = 1; k < 8; k++) { c.strokeStyle = 'rgba(20,12,6,.45)'; c.lineWidth = 3; c.beginPath(); for (let x = -10; x <= W + 10; x += 10) x < 0 ? c.moveTo(x, bnd(k, x)) : c.lineTo(x, bnd(k, x)); c.stroke(); }
+
+// ================= 標籤 =================
+const NAMES = [['表土', '剪紙'], ['腐葉土', '點點畫'], ['黏土', '厚塗'], ['沙層', '網版印刷'], ['礫石', '鉛筆排線'], ['岩層', '像素畫'], ['地下水', '水彩'], ['基岩', '木刻版畫']];
+c.textBaseline = 'middle';
+NAMES.forEach(([a, b], k) => {
+  const y = k === 0 ? mid(0) + 22 : mid(k), x = 1050;
+  c.font = '700 40px "PingFang TC","Noto Sans TC",sans-serif'; const t1 = `${'①②③④⑤⑥⑦⑧'[k]} ${b}`, w1 = c.measureText(t1).width;
+  c.font = '500 26px "PingFang TC","Noto Sans TC",sans-serif'; const w2 = c.measureText(a).width;
+  const bw = Math.max(w1, w2) + 40;
+  c.fillStyle = 'rgba(255,250,240,.92)'; c.beginPath(); c.roundRect(x - bw, y - 46, bw, 92, 14); c.fill();
+  c.fillStyle = '#2b2420'; c.textAlign = 'right'; c.font = '700 40px "PingFang TC","Noto Sans TC",sans-serif'; c.fillText(t1, x - 20, y - 12);
+  c.fillStyle = '#7a6a5a'; c.font = '500 26px "PingFang TC","Noto Sans TC",sans-serif'; c.fillText(a, x - 20, y + 26);
+});
+c.textAlign = 'left'; c.fillStyle = '#20343c'; c.font = '800 70px "PingFang TC","Noto Sans TC",sans-serif'; c.fillText('往下挖一層', 60, 76);
+c.font = '600 40px "PingFang TC","Noto Sans TC",sans-serif'; c.fillText('換一種畫風', 64, 140);
+
+// ================= Awaluz7（原本 2D）站在草地上往下看 =================
+const gsv = awaluz7({ state: 'happy', x: 0, y: 0, s: 1, f: 0, lively: .6 });
+const tmp = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); tmp.style.position = 'absolute'; tmp.innerHTML = gsv; document.body.appendChild(tmp); const bb = tmp.getBBox(); tmp.remove();
+const pad = 20, vw = bb.width + pad * 2, vh = bb.height + pad * 2, img = new Image();
+img.onload = () => {
+  const sc = .3, dw = vw * sc, dh = vh * sc, ox = 520 - dw / 2, oy = TOP + 10 - dh;
+  c.fillStyle = 'rgba(30,50,20,.35)'; c.beginPath(); c.ellipse(508, TOP - 2, dw * .42, 10, 0, 0, 6.283); c.fill();   // 腳下陰影（偏左＝背著太陽）
+  c.drawImage(img, ox, oy, dw, dh);
+  document.title = 'done';
+};
+img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${bb.x - pad} ${bb.y - pad} ${vw} ${vh}" width="${vw}" height="${vh}">${gsv}</svg>`);
+</script></body></html>

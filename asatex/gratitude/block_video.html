@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>感恩呼吸方塊小島影片</title>
+<style>
+  html, body { margin: 0; background: #1b1714; }
+  #wrap { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+  #wrap canvas, #wrap svg { position: absolute; left: 0; top: 0; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="bg" width="1080" height="1920"></canvas>
+  <svg id="oc" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <canvas id="fg" width="1080" height="1920"></canvas>
+  <svg id="top" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+</div>
+<!-- 感恩呼吸〈方塊小島 · 第一天〉影片頁（2026-11-24）：window.setFrame(t)；?lang=en；?t=秒
+     分鏡＝block25d.html。0–5 秒遠景片頭 → 5 個任務 × 2 口 × 吸4吐6（成功／失敗都說謝謝）→ 結尾 → 片尾（第二天蓋什麼 A/B/C）。
+     鏡頭：每口氣從遠景開始，吸氣推到中景、吐氣切近景、吐氣最後 1.2 秒拉回遠景。世界（島、章魚、世界特效）跟鏡頭縮放；介面不動。
+     只借方塊建造／生存第一天的玩法，畫面、介面、角色全部原創；沒有怪物、不扣血。window.EXPORT 給配樂／字幕。 -->
+<script>
+const FPS = 24, W = 1080, H = 1920;
+const SAFE = { top: 240, bottom: 420, right: 140 };
+const HAND = '"Hiragino Maru Gothic ProN", "Chalkboard SE", "PingFang TC", sans-serif';
+const CX = 470;
+</script>
+<script src="vendor/core.js"></script>
+<script src="vendor/cutpaper.js"></script>
+<script src="../品牌/角色標準/awaluz7.js"></script>
+<script>
+"use strict";
+const V_Q = new URLSearchParams(location.search), V_EN = V_Q.get('lang') === 'en';
+const V_BG = document.getElementById('bg').getContext('2d'), V_FG = document.getElementById('fg').getContext('2d');
+const V_OC = document.getElementById('oc'), V_TOP = document.getElementById('top');
+
+/* ── 時間軸 ── */
+const T = { B0: 5, BR: 10, NL: 5, NB: 2 };
+T.TW = T.B0 + T.NL * T.NB * T.BR; T.RS = T.TW; T.CA = T.RS + 4; T.TOTAL = T.CA + 3.5;   // 105 / 109 / 112.5
+window.TOTAL = T.TOTAL;
+const PH = [];
+for (let k = 0; k < T.NL; k++) for (let j = 0; j < T.NB; j++) { const t0 = T.B0 + (k * T.NB + j) * T.BR; PH.push({ k, j, io: 0, t0, t1: t0 + 4 }); PH.push({ k, j, io: 1, t0: t0 + 4, t1: t0 + 10 }); }
+const phaseAt = t => PH.find(p => t >= p.t0 && t < p.t1);
+const tIn = (k, j) => T.B0 + (k * T.NB + j) * T.BR, tOut = (k, j) => tIn(k, j) + 4;
+const bIdx = (k, j) => k * 2 + j;
+const OUTS = PH.filter(p => p.io), GEM_T = OUTS.map(p => p.t0 + 2.2);
+const RESULT = ['S', 'S', 'F', 'S', 'F', 'S', 'F', 'S', 'S', 'S'];
+
+/* ── 文字 ── */
+const TXT = V_EN ? {
+  tasks: ['① Gather', '② Craft', '③ Build', '④ Farm', '⑤ First Night'], quest: 'Quest', breath: (n) => `Breath ${n} / 10`,
+  capIn: ['In 4 · Knock the tree three times', 'In 4 · Tap the stone', 'In 4 · Put materials in the grid', 'In 4 · Try a new layout', 'In 4 · Stack it block by block',
+          'In 4 · Add a pillar, put the roof back', 'In 4 · Till the soil, dig a channel', 'In 4 · Fix the channel, sow seeds', 'In 4 · Night falls, set a lamp', 'In 4 · Sit down, look at your island'],
+  res: ['Got wood', 'Got stone', 'Failed · wrong recipe', 'Made a little shovel', 'A roof corner fell', 'The hut is done', 'Water ran wild, field flooded', 'Seeds sprouted', 'First lamp is lit', 'Made it through the first night'],
+  thanks: [['Thank you, tree'], ['Thank you, stone'], ['Thank you, failure', 'for showing me the recipe'], ['Thank you, me, for trying again'], ['Thank you for showing me', 'where it was weak'],
+           ['Thank you, every block'], ['Thank you, water', 'for reminding me to slow down'], ['Thank you, soil and water'], ['Thank you, light'], ['Thank you, me', 'Thank you, today’s wins', 'and thank you, failures']],
+  outW: 'Out 6 · ', inW: 'In', outR: 'Out', knock: 'knock · knock · knock', tap: 'tap · tap · tap', dig: 'dig · dig · dig', stack: 'one, two, three…', pillar: 'add a pillar', dark: 'Night falls',
+  bag: 'Thank-you bag', legend: (n) => `Gold = success   Blue = failure (${n})`, crafting: 'Crafting',
+  ep: 'Gratitude Breathing', title: 'Block Island · Day 1', q1: 'Today’s quest: make it through your first night', q2: 'Win or fail, say thank you',
+  done1: '10 breaths · 10 thank-yous · 3 failures', done2: 'Day one, thank you', cardB: 'Gratitude Breathing · Block Island Day 1', ask: 'Day 2: what should we build?', opts: ['Dock', 'Garden', 'Lighthouse'], cm: 'Comment A, B or C',
+} : {
+  tasks: ['① 採集', '② 合成', '③ 蓋屋', '④ 種田', '⑤ 第一晚'], quest: '任務', breath: (n) => `第 ${n} / 10 口氣`,
+  capIn: ['吸 4 · 對著樹敲三下', '吸 4 · 敲一敲石頭', '吸 4 · 把材料放進合成格', '吸 4 · 換個擺法再試一次', '吸 4 · 一塊一塊往上疊',
+          '吸 4 · 補一根柱子、放回屋頂', '吸 4 · 翻土、挖一條水道', '吸 4 · 修好水道、撒下種子', '吸 4 · 天黑了，放一盞燈', '吸 4 · 坐下來，看看今天的小島'],
+  res: ['任務完成 · 拿到木頭', '任務完成 · 拿到石頭', '失敗了 · 配方不對', '任務完成 · 做出小鏟子', '屋頂塌了一角', '任務完成 · 小屋蓋好了', '水亂流，淹了田', '任務完成 · 種子發芽了', '點亮第一盞燈', '過了第一晚'],
+  thanks: [['謝謝這棵樹'], ['謝謝石頭'], ['謝謝失敗', '讓我看清楚配方'], ['謝謝再試一次的自己'], ['謝謝它告訴我', '哪裡不穩'],
+           ['謝謝每一塊磚'], ['謝謝水', '提醒我慢一點'], ['謝謝土和水'], ['謝謝光'], ['謝謝自己', '謝謝今天的成功', '也謝謝失敗']],
+  outW: '吐 6 · ', inW: '吸', outR: '吐', knock: '敲・敲・敲', tap: '敲・敲・敲', dig: '挖・挖・挖', stack: '一塊、兩塊、三塊…', pillar: '補一根柱子', dark: '天黑了',
+  bag: '謝謝背包', legend: (n) => `金色＝成功　藍色＝失敗（${n} 次）`, crafting: '合成格',
+  ep: '感恩呼吸', title: '方塊小島 · 第一天', q1: '今日任務：在小島上過第一晚', q2: '成功、失敗，都說一句謝謝',
+  done1: '10 口氣 · 10 句謝謝 · 3 次失敗', done2: '第一天，謝謝', cardB: '感恩呼吸 · 方塊小島 第一天', ask: '第二天，島上要蓋什麼？', opts: ['碼頭', '花園', '燈塔'], cm: '留言 A、B 或 C',
+};
+const CAP_OUT = (V_EN ? ['Thank you, tree', 'Thank you, stone', 'Thank you, failure', 'Thank you for trying again', 'Thank you for showing me', 'Thank you, every block', 'Thank you, water', 'Thank you, soil and water', 'Thank you, light', 'Thank you, wins and fails']
+  : ['謝謝這棵樹', '謝謝石頭', '謝謝失敗，讓我看清楚配方', '謝謝再試一次的自己', '謝謝它告訴我哪裡不穩', '謝謝每一塊磚', '謝謝水，提醒我慢一點', '謝謝土和水', '謝謝光', '謝謝自己，成功和失敗都謝謝']).map(c => TXT.outW + c);   // 字幕條一句短句；完整謝謝在字卡上
+
+let V_oc = [], V_top = [];
+
+/* ── 等角方塊 ── */
+const TW = 124, TH = 62, BH = 66, OX = 540, OY = 780, N = 8;
+function g_p(i, j, k) { return [OX + (i - j) * TW / 2, OY + (i + j) * TH / 2 - k * BH]; }
+const BLK = {
+  grass: ['#b4dc8e', '#e6bd84', '#cf9f66'], sand: ['#f6e3b0', '#ebcf94', '#d9b77a'], dirt: ['#d79c6a', '#c08048', '#a86c3c'],
+  wood: ['#c99266', '#a8734c', '#8c5e3c'], leaf: ['#86c97a', '#62ad62', '#4f9456'], stone: ['#e3ded3', '#c6bfb2', '#aaa294'],
+  plank: ['#f6cf55', '#ecb83f', '#d79e2e'], roof: ['#ef7a5f', '#d95f48', '#bf4b38'], farm: ['#9a6644', '#86553a', '#704630'],
+  water: ['#8fd0ee', '#6cb6dc', '#5aa0c8'], table: ['#f3a3bf', '#dc86a4', '#c4708e'], lamp: ['#fff1a8', '#f6cf55', '#e9b23a'],
+};
+const BASE = { shadow: false, tear: 0.5, amt: 0.35, grain: 0.5 };
+function g_box(i0, j0, k0, i1, j1, k1, type, key, o = {}) {
+  const c = BLK[type], P = g_p;
+  const top = [P(i0, j0, k1), P(i1, j0, k1), P(i1, j1, k1), P(i0, j1, k1)];
+  const L = [P(i0, j1, k1), P(i1, j1, k1), P(i1, j1, k0), P(i0, j1, k0)];
+  const R = [P(i1, j0, k1), P(i1, j1, k1), P(i1, j1, k0), P(i1, j0, k0)];
+  cut(L, c[1], { ...BASE, key: key + 'L' }); cut(R, c[2], { ...BASE, key: key + 'R' }); cut(top, c[0], { ...BASE, key: key + 'T', pat: o.pat });
+  if (o.glow) { ctx.save(); ctx.shadowColor = 'rgba(255,230,120,1)'; ctx.shadowBlur = 50 * o.glow; ctx.globalAlpha = o.glow; cut(top, c[0], { ...BASE, key: key + 'G', grain: false }); ctx.restore(); }
+}
+function g_block(i, j, k, type, key, o) { g_box(i, j, k, i + 1, j + 1, k + 1, type, key, o); }
+function g_faceL(i, j, k, u0, u1, v0, v1) { return [g_p(i + u0, j + 1, k + v1), g_p(i + u1, j + 1, k + v1), g_p(i + u1, j + 1, k + v0), g_p(i + u0, j + 1, k + v0)]; }
+function g_faceR(i, j, k, u0, u1, v0, v1) { return [g_p(i + 1, j + u0, k + v1), g_p(i + 1, j + u1, k + v1), g_p(i + 1, j + u1, k + v0), g_p(i + 1, j + u0, k + v0)]; }
+function g_cube(x, y, r, type, key, a = 0) {
+  const c = BLK[type], h = r * 0.5, d = r * 1.05;
+  const Tp = [[x, y - h], [x + r, y], [x, y + h], [x - r, y]], Lf = [[x - r, y], [x, y + h], [x, y + h + d], [x - r, y + d]], Rf = [[x, y + h], [x + r, y], [x + r, y + d], [x, y + h + d]];
+  const o = { shadow: false, tear: 0.3, amt: 0.25, grain: false };
+  [[Lf, c[1], 'L'], [Rf, c[2], 'R'], [Tp, c[0], 'T']].forEach(([P, col, s]) => cut(a ? rot(P, x, y + d / 2, a) : P, col, { ...o, key: key + s }));
+}
+const PAT = { farm: () => pat.stripes('rgba(60,30,15,0.35)', 3, 14, 0.46), water: () => pat.stripes('rgba(255,255,255,0.35)', 3, 18, 0) };
+function g_top(i, j, type, key, a = 1) {
+  if (a <= 0.01) return; ctx.save(); ctx.globalAlpha = a;
+  cut([g_p(i, j, 1), g_p(i + 1, j, 1), g_p(i + 1, j + 1, 1), g_p(i, j + 1, 1)], BLK[type][0], { ...BASE, key: key, pat: PAT[type] ? PAT[type]() : undefined });
+  ctx.restore();
+}
+
+/* ── 鏡頭 ── */
+const CAMZ = { mid: 1.55, close: 2.2 }, S7 = 0.27;
+const OCT_CELL = [[2, 3], [2, 3], [3, 5], [3, 5], [6, 4], [6, 4], [5, 6], [5, 6], [5, 7], [5, 7]], INTRO_CELL = [4, 6];
+const OBJ = [[1.5, 1.5, 1.6], [1.5, 3.5, 1.3], [4.5, 4.5, 1.5], [4.5, 4.5, 1.5], [6, 2, 2.4], [6, 2, 2.4], [3, 6, 1], [3, 6, 1], [6.5, 6.5, 2], [6, 6.6, 1.5]];
+function octoCell(t) {      // 世界座標（格子）＋跳躍高度
+  let prev = INTRO_CELL;
+  for (let b = 0; b < 10; b++) {
+    const ts = T.B0 + b * T.BR, c = OCT_CELL[b];
+    if (t < ts - 1.2) return [prev[0], prev[1], 0];
+    if (t < ts + 0.6) { const u = smooth(ts - 1.2, ts + 0.6, t), same = prev[0] === c[0] && prev[1] === c[1]; return [lerp(prev[0], c[0], u), lerp(prev[1], c[1], u), same ? 0 : Math.abs(Math.sin(u * Math.PI * 3)) * 0.45 * (1 - u * 0.3)]; }
+    prev = c;
+  }
+  return [prev[0], prev[1], 0];
+}
+function headAt(t) { const [i, j, hop] = octoCell(t), [x, y] = g_p(i + 0.5, j + 0.5, 1 + hop); return [x, y - 330 * S7]; }
+function camAt(t) {
+  const p = phaseAt(t); if (!p) return [1, 0, 0];
+  const b = bIdx(p.k, p.j), tl = t - T.B0 - b * T.BR;
+  const [hx, hy] = headAt(Math.max(t, T.B0 + b * T.BR + 0.7)), [ox, oy] = g_p(...OBJ[b]);
+  const mid = [lerp(hx, ox, 0.5), lerp(hy, oy, 0.5)], cls = [lerp(hx, ox, 0.3), lerp(hy, oy, 0.3)];
+  const uM = smooth(0.4, 3.6, tl), uC = smooth(4.0, 4.6, tl), uW = smooth(8.8, 10, tl);
+  let z = lerp(1, CAMZ.mid, uM), fx = lerp(540, mid[0], uM), fy = lerp(1000, mid[1], uM), ay = 1000;
+  if (tl >= 4) { z = lerp(CAMZ.mid, CAMZ.close, uC); fx = lerp(mid[0], cls[0], uC); fy = lerp(mid[1], cls[1], uC); ay = lerp(1000, 1030, uC); }
+  if (tl >= 8.8) { z = lerp(CAMZ.close, 1, uW); fx = lerp(cls[0], 540, uW); fy = lerp(cls[1], 1000, uW); ay = lerp(1030, 1000, uW); }
+  return [z, 540 - fx * z, ay - fy * z];
+}
+let CAM = [1, 0, 0];
+function camOn() { ctx.setTransform(CAM[0], 0, 0, CAM[0], CAM[1], CAM[2]); }
+function g_s(x, y) { return [x * CAM[0] + CAM[1], y * CAM[0] + CAM[2]]; }
+function UI(fn) { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); const r = fn(); ctx.restore(); return r; }
+const V_ui = f => (...a) => UI(() => f(...a));
+const V_tag = V_ui(tag);
+
+/* ── 天色 ── */
+function hexc(h) { return [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)); }
+function mixc(a, b, u) { const A = hexc(a), B2 = hexc(b); return `rgb(${A.map((v, i) => Math.round(lerp(v, B2[i], u))).join(',')})`; }
+function skyState(t) {
+  const dawn = 1 - smooth(3.5, 6.5, t), dusk = smooth(tOut(3, 1), tIn(4, 0) + 0.5, t), night = smooth(tIn(4, 0) + 0.3, tIn(4, 0) + 3.2, t);
+  return { dawn, dusk, night };
+}
+function skyCol(s, day, dawnC, duskC, nightC) { let c = mixc(day, dawnC, s.dawn); if (s.dusk > 0) c = mixc(day, duskC, s.dusk); if (s.night > 0) c = mixc(duskC, nightC, s.night); return c; }
+function g_sky(t, s) {
+  ctx.fillStyle = skyCol(s, '#cfe9f2', '#f8d7b8', '#f4b48a', '#26315f'); ctx.fillRect(0, 0, W, H);
+  const band = skyCol(s, '#e3f2f6', '#fbe0c4', '#fbd0a8', '#2e3a6e'), R0 = RNG('band');
+  for (let i = 0; i < 4; i++) cut(rect(-40, 300 + i * 140 + R0.n(20), W + 80, 60, 0), band, { key: 'band' + i, shadow: false, tear: 2.2, grain: 0.5, shade: false });
+  if (s.night > 0) { const R = RNG('st'); ctx.save(); ctx.globalAlpha = s.night; for (let i = 0; i < 46; i++) sparkle(R.r(20, 1060), R.r(260, 900), R.r(4, 9) * (0.6 + 0.4 * Math.sin(t * 2 + i)), '#fff6c8'); ctx.restore();
+    ctx.save(); ctx.globalAlpha = s.night; const my = lerp(620, 470, s.night); cut(ellipsePts(880, my, 56, 56, 0, 32), '#f6efc9', { key: 'moon' }); cut(ellipsePts(905, my - 12, 48, 48, 0, 28), mixc('#f4b48a', '#26315f', s.night), { key: 'moonc', shadow: false, shade: false, grain: 0.4 }); ctx.restore(); }
+  if (s.night < 1) {
+    const sx = lerp(lerp(900, 250, s.dawn), 230, s.dusk), sy = lerp(lerp(500, 620, s.dawn), 820, s.dusk) + s.night * 300;
+    ctx.save(); ctx.globalAlpha = 1 - s.night;
+    for (let i = 0; i < 12; i++) { const a = i / 12 * TAU + t * 0.05; cut(capsulePts(sx + Math.cos(a) * 80, sy + Math.sin(a) * 80, sx + Math.cos(a) * 108, sy + Math.sin(a) * 108, 14), '#f3b84a', { key: 'ray' + i, sb: 5, sy: 3, tear: 0.6, grain: 0.4 }); }
+    cut(ellipsePts(sx, sy, 68, 68, 0, 40), s.dusk > 0.5 ? '#f7a04a' : '#f6cf55', { key: 'sun', crayon: '#e9a93a', crAl: 0.35 }); ctx.restore();
+  }
+  // 海（螢幕座標，從地平線往下蓋滿）
+  const hy = Math.max(0, 880 * CAM[0] + CAM[2]);
+  ctx.fillStyle = skyCol(s, '#7cc4d8', '#8cc4d0', '#8a9cc0', '#33457e'); ctx.fillRect(0, hy, W, H - hy);
+  ctx.save(); ctx.globalAlpha = 0.16; ctx.strokeStyle = '#fff'; ctx.lineWidth = 4; for (let x = -40 + mod(t * 6, 40); x < W; x += 40) { ctx.beginPath(); ctx.moveTo(x, hy); ctx.lineTo(x, H); ctx.stroke(); } ctx.restore();
+}
+
+/* ── 島（地面快取 2 倍解析度，鏡頭推近也清楚）── */
+const FIELD = [[1, 5], [2, 5], [3, 5], [1, 6], [2, 6], [3, 6]], CHAN = [[4, 7], [4, 6], [4, 5]];
+let V_ground = null;
+function groundCache() {
+  if (V_ground) return V_ground;
+  const c = document.createElement('canvas'); c.width = 2160; c.height = 3000; const save = ctx, sb = B; ctx = c.getContext('2d'); B = 0; ctx.setTransform(2, 0, 0, 2, 0, 0);
+  const cells = []; for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) cells.push([i, j]);
+  cells.sort((a, b) => (a[0] + a[1]) - (b[0] + b[1]));
+  for (const [i, j] of cells) { const edge = i === 0 || j === 0 || i === N - 1 || j === N - 1; if (i === N - 1 || j === N - 1) g_block(i, j, -1, 'dirt', `d${i}_${j}`); g_block(i, j, 0, edge ? 'sand' : 'grass', `g${i}_${j}`); }
+  ctx = save; B = sb; V_ground = c; return c;
+}
+// 田和水道：每一格隨時間換表面
+const PLOW = n => tIn(3, 0) + 0.5 + n * 0.33, DIG = c => tIn(3, 0) + 3.0 + c * 0.3, GUSH = c => tOut(3, 0) + 0.3 + c * 0.2, FLOOD = n => tOut(3, 0) + 0.8 + n * 0.15, RECEDE = n => tIn(3, 1) + 0.5 + n * 0.33;
+const SEED = n => tIn(3, 1) + 2.6 + n * 0.15, SPROUT = n => tOut(3, 1) + 0.4 + n * 0.25;
+function fieldTops(t) {
+  FIELD.forEach(([i, j], n) => {
+    if (t < PLOW(n)) return;
+    g_top(i, j, 'farm', `f${n}`, smooth(PLOW(n), PLOW(n) + 0.25, t));
+    if (t >= FLOOD(n)) g_top(i, j, 'water', `fw${n}`, smooth(FLOOD(n), FLOOD(n) + 0.3, t) * (1 - smooth(RECEDE(n), RECEDE(n) + 0.3, t)));
+    if (t >= SEED(n)) { const [x, y] = g_p(i + 0.5, j + 0.5, 1); const g = smooth(SPROUT(n), SPROUT(n) + 0.6, t);
+      if (g < 0.05) dot(x, y, 5 * popS(SEED(n)), '#f3e3b0');
+      else { ink([[x, y], [x + 2, y - 26 * g]], { w: 4, color: '#4f9456', key: 'sp' + n, amt: 0.3 }); cut(rot(ellipsePts(x - 12 * g, y - 26 * g, 13 * g, 6 * g, 0, 10), x - 12 * g, y - 26 * g, -0.5 + Math.sin(t * 2 + n) * 0.1), '#86c97a', { key: 'spl' + n, sb: 3, grain: false }); cut(rot(ellipsePts(x + 14 * g, y - 30 * g, 13 * g, 6 * g, 0, 10), x + 14 * g, y - 30 * g, 0.5 + Math.sin(t * 2 + n) * 0.1), '#62ad62', { key: 'spr' + n, sb: 3, grain: false }); } }
+  });
+  CHAN.forEach(([i, j], c) => { if (t < DIG(c)) return; g_top(i, j, 'dirt', `c${c}`, smooth(DIG(c), DIG(c) + 0.25, t)); if (t >= GUSH(c)) g_top(i, j, 'water', `cw${c}`, smooth(GUSH(c), GUSH(c) + 0.3, t)); });
+  // 淹出來的水
+  const pud = smooth(tOut(3, 0) + 1.0, tOut(3, 0) + 2.2, t) * (1 - smooth(tIn(3, 1) + 0.5, tIn(3, 1) + 2.5, t));
+  if (pud > 0.02) [[0.4, 4.6, 1.6, 1.0], [1.5, 7.2, 1.2, 0.8], [3.2, 4.4, 1.0, 0.8]].forEach(([i, j, a, b], n) => { const [x, y] = g_p(i + a / 2, j, 1); cut(ellipsePts(x, y, a * 60 * pud, b * 24 * pud, 0, 20), 'rgba(143,208,238,0.9)', { key: 'pud' + n, shadow: false, grain: false }); });
+}
+// 小屋：8 塊牆＋4 塊屋頂，吸氣時一塊一塊放
+const WALL = [[5, 1, 1], [6, 1, 1], [5, 2, 1], [6, 2, 1], [5, 1, 2], [6, 1, 2], [5, 2, 2], [6, 2, 2]], ROOF = [[5, 1, 3], [6, 1, 3], [5, 2, 3], [6, 2, 3]];
+const PLACE = [...WALL, ...ROOF].map((_, n) => tIn(2, 0) + 0.4 + n * (n < 8 ? 0.38 : 0.2) + (n >= 8 ? 0.0 : 0));
+const ROOF_FALL = tOut(2, 0) + 0.5, ROOF_BACK = tIn(2, 1) + 3.0, PILLAR = [tIn(2, 1) + 1.0, tIn(2, 1) + 2.0], DOOR = tOut(2, 1) + 0.4;
+const LAMP_POST = tIn(4, 0) + 1.5, LANTERN = tIn(4, 0) + 2.5, LAMP_LIT = tOut(4, 0) + 0.3;
+const KNOCK = [0.8, 2.0, 3.2].map(d => tIn(0, 0) + d), TAPS = [0.8, 2.0, 3.2].map(d => tIn(0, 1) + d);
+function g_world(t, s) {
+  camOn();
+  ctx.save(); ctx.setTransform(CAM[0] / 2, 0, 0, CAM[0] / 2, CAM[1], CAM[2]); ctx.drawImage(groundCache(), 0, 0); ctx.restore();
+  fieldTops(t);
+  const obj = [], add = (d, fn) => obj.push([d, fn]);
+  // 樹（敲的時候晃一下）
+  const shake = KNOCK.reduce((a, k) => a + (t > k ? Math.exp(-(t - k) * 10) * Math.sin((t - k) * 60) : 0), 0) * 0.04;
+  for (let k = 1; k <= 3; k++) add(2 + k * 0.01, () => g_box(1 + shake, 1, k, 2 + shake, 2, k + 1, 'wood', 'tr' + k));
+  for (let i = 0; i <= 2; i++) for (let j = 0; j <= 2; j++) add(i + j + 0.5, () => g_box(i + shake * 2, j, 4, i + 1 + shake * 2, j + 1, 5, 'leaf', `lf${i}_${j}`));
+  add(2.6, () => g_box(1 + shake * 2, 1, 5, 2 + shake * 2, 2, 6, 'leaf', 'lftop'));
+  const rs = TAPS.reduce((a, k) => a + (t > k ? Math.exp(-(t - k) * 10) * Math.sin((t - k) * 60) : 0), 0) * 0.03;
+  add(4.1, () => g_box(1.1 + rs, 3.1, 1, 1.9 + rs, 3.9, 1.6, 'stone', 'rock'));
+  add(8.1, () => g_block(4, 4, 1, 'table', 'table', { pat: pat.stripes('rgba(255,255,255,0.4)', 3, 18, 0) }));
+  // 小屋
+  [...WALL, ...ROOF].forEach(([i, j, k], n) => {
+    const tp = PLACE[n]; if (t < tp) return;
+    if (n === 11 && t >= ROOF_FALL && t < ROOF_BACK + 0.35) return;    // 掉下來的那塊另外畫
+    const drop = (1 - smooth(tp, tp + 0.25, t)) * 0.9, type = n >= 8 ? 'roof' : (i === 6 && j === 2 && (k === 1 ? t >= PILLAR[0] : t >= PILLAR[1])) ? 'wood' : 'plank';
+    add(i + j + k * 0.1, () => g_box(i, j, k + drop, i + 1, j + 1, k + 1 + drop, type, `hb${n}`));
+  });
+  if (t >= DOOR) add(8.9, () => { const a = popS(DOOR); ctx.save(); ctx.globalAlpha = clamp(a); cut(g_faceL(5, 2, 1, 0.3, 0.75, 0, 0.85 * clamp(a)), '#8c5e3c', { key: 'door', shadow: false, tear: 0.3, amt: 0.2 }); cut(g_faceR(6, 1, 2, 0.25, 0.75, 0.2, 0.75), '#cfe9f2', { key: 'win', shadow: false, tear: 0.3, amt: 0.2 }); ctx.restore(); });
+  // 燈
+  if (t >= LAMP_POST) { const u = smooth(LAMP_POST, LAMP_POST + 0.6, t); add(12.5, () => g_box(6.4, 6.4, 1, 6.6, 6.6, 1 + u, 'wood', 'post')); }
+  if (t >= LANTERN) { const d = (1 - smooth(LANTERN, LANTERN + 0.25, t)) * 0.6; add(12.6, () => g_box(6.25, 6.25, 2.0 + d, 6.75, 6.75, 2.5 + d, 'lamp', 'lamp')); }
+  obj.sort((a, b) => a[0] - b[0]).forEach(o => o[1]());
+  // 掉下來的屋頂
+  if (t >= ROOF_FALL && t < ROOF_BACK + 0.35) {
+    const [ax, ay] = g_p(6.5, 2.5, 3.5), [bx, by] = g_p(7.6, 3.4, 1.05);
+    let u = smooth(ROOF_FALL, ROOF_FALL + 0.7, t), back = smooth(ROOF_BACK, ROOF_BACK + 0.35, t);
+    const x = lerp(lerp(ax, bx, u), ax, back), y = lerp(lerp(ay, by, u * u), ay, back) - Math.sin(back * Math.PI) * 80, a = lerp(0.6 * u, 0, back);
+    g_cube(x, y - 30, 40, 'roof', 'fall', a);
+    if (t > ROOF_FALL + 0.7 && t < ROOF_FALL + 1.6) { const q = (t - ROOF_FALL - 0.7) / 0.9; for (let n = 0; n < 6; n++) dot(bx - 50 + n * 22, by + 10 - q * 30 * (1 + n % 2), 8 * (1 - q), 'rgba(230,200,160,0.9)'); }
+  }
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  // 夜色只壓世界，燈和窗戶接著再點亮
+  if (s.night > 0) { ctx.save(); ctx.globalAlpha = 0.35 * s.night; ctx.fillStyle = '#141c40'; ctx.fillRect(0, 0, W, H); ctx.restore(); }
+  camOn();
+  const lit = smooth(LAMP_LIT, LAMP_LIT + 1.0, t);
+  if (lit > 0) { g_box(6.25, 6.25, 2.0, 6.75, 6.75, 2.5, 'lamp', 'lampN', { glow: lit }); const [lx, ly] = g_p(6.5, 6.5, 2.3); const g = ctx.createRadialGradient(lx, ly, 10, lx, ly, 330); g.addColorStop(0, `rgba(255,230,140,${0.45 * lit})`); g.addColorStop(1, 'rgba(255,230,140,0)'); ctx.fillStyle = g; ctx.fillRect(lx - 340, ly - 340, 680, 680); }
+  if (t >= DOOR && s.night > 0.3) { ctx.save(); ctx.globalAlpha = smooth(0.3, 0.8, s.night); ctx.shadowColor = 'rgba(255,220,120,1)'; ctx.shadowBlur = 40; cut(g_faceR(6, 1, 2, 0.25, 0.75, 0.2, 0.75), '#fff1a8', { key: 'winN', shadow: false, grain: false }); ctx.restore(); }
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+}
+
+/* ── 介面 ── */
+function g_thanks(str, x, y, s, size = 52, r = -0.04) {
+  if (s <= 0.01) return; let sz = size; while (handW(str, sz) > 760 && sz > 26) sz -= 2; const w = handW(str, sz); x = clamp(x, w / 2 + 70, W - SAFE.right - w / 2 - 20);
+  tag(str, x, y, sz, { rot: r, fill: '#fff8e6', s }); ctx.save(); ctx.shadowColor = 'rgba(255,200,90,0.9)'; ctx.shadowBlur = 20; sparkle(x + (w / 2 + 30) * s, y - sz * 0.7 * s, 16 * s, '#ffe27a'); ctx.restore();
+}
+function fitTag(str, x, y, size, maxW, o) { let sz = size; while (handW(str, sz) + sz * 0.9 > maxW && sz > 22) sz -= 2; tag(str, x, y, sz, o); }
+function centerText(str, y, size, maxW, color, o = {}) { let sz = size; while (handW(str, sz, o.weight) > maxW && sz > 20) sz -= 2; handText(str, 540 - handW(str, sz, o.weight) / 2, y, sz, color, { key: o.key ?? str, weight: o.weight }); }
+function g_result(ok, txt, x, y, s) {
+  if (s <= 0.01) return;
+  let sz = 44; while (handW(txt, sz) > 600 && sz > 26) sz -= 2; const w = handW(txt, sz) + 130; x = clamp(x, w / 2 + 50, W - w / 2 - 50);
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.translate(-x, -y);
+  cut(rect(x - w / 2, y - 50, w, 92, 46), ok ? '#5aa05a' : '#ec7a4f', { key: 'res' + ok, sb: 10 });
+  const cx = x - w / 2 + 52; cut(ellipsePts(cx, y - 4, 30, 30, 0, 24), '#fff8e6', { key: 'resC', shadow: false, grain: false });
+  if (ok) ink([[cx - 14, y - 4], [cx - 3, y + 8], [cx + 15, y - 16]], { w: 7, color: '#3f8a4a', key: 'ck', amt: 0.3 });
+  else { ink([[cx - 12, y - 16], [cx + 12, y + 8]], { w: 7, color: '#c4542e', key: 'x1', amt: 0.3 }); ink([[cx + 12, y - 16], [cx - 12, y + 8]], { w: 7, color: '#c4542e', key: 'x2', amt: 0.3 }); }
+  handText(txt, cx + 44, y + sz * 0.34, sz, '#fff8e6', { key: 'rt' + txt, weight: 700 });
+  ctx.restore();
+}
+function gem(x, y, r, c, key) {
+  if (r <= 0.5) return;
+  const P = [[x, y - r], [x + r * 0.85, y - r * 0.2], [x, y + r], [x - r * 0.85, y - r * 0.2]];
+  ctx.save(); ctx.shadowColor = c === 'S' ? 'rgba(255,220,100,0.95)' : 'rgba(140,200,255,0.95)'; ctx.shadowBlur = 20;
+  cut(P, c === 'S' ? '#f6cf55' : '#8cc8f0', { key, shadow: false, tear: 0.2, amt: 0.2, grain: false });
+  cut([[x, y - r], [x + r * 0.85, y - r * 0.2], [x, y - r * 0.05], [x - r * 0.85, y - r * 0.2]], c === 'S' ? '#fff1a8' : '#d6ecfb', { key: key + 'h', shadow: false, tear: 0.2, amt: 0.2, grain: false });
+  ctx.restore();
+}
+const SLOT = i => [70 + (i % 5) * 192 + 85, 1590 + Math.floor(i / 5) * 140 + 58];
+let V_bagC = null;
+function g_bag(t) {
+  if (!V_bagC) { const c = document.createElement('canvas'); c.width = W; c.height = H; const save = ctx, sb = B; ctx = c.getContext('2d'); B = 0;
+    cut(rect(30, 1500, 1020, 400, 12), '#3b2f52', { key: 'bagF', sb: 10 }); handText(TXT.bag, 70, 1560, 36, '#fff1d6', { key: 'bt', weight: 700 });
+    for (let i = 0; i < 10; i++) { const x = 70 + (i % 5) * 192, y = 1590 + Math.floor(i / 5) * 140; cut(rect(x, y, 170, 118, 14), '#4a3d63', { key: 'slot' + i, sb: 4, grain: 0.4 }); }
+    ctx = save; B = sb; V_bagC = c; }
+  ctx.drawImage(V_bagC, 0, 0);
+  const n = GEM_T.filter(g => t >= g).length, fails = RESULT.slice(0, n).filter(r => r === 'F').length;
+  const cnt = `${n} / 10`; handText(cnt, 1010 - handW(cnt, 34), 1560, 34, '#f6cf55', { key: 'bc' + n });
+  for (let i = 0; i < n; i++) { const [x, y] = SLOT(i), s = popS(GEM_T[i]); gem(x, y + Math.sin(t * 2 + i) * 2, 38 * s, RESULT[i], 'gem' + i); }
+  const lg = TXT.legend(fails); handText(lg, 540 - handW(lg, 26) / 2, 1888, 26, '#c9bde6', { key: 'lg' + fails });
+}
+function g_hud(t, p) {
+  const b = bIdx(p.k, p.j), tl = t - p.t0, inh = !p.io;
+  const lt = `${TXT.quest} ${TXT.tasks[p.k]}`, night = skyState(t).night;
+  tag(lt, 80 + handW(lt, 48) / 2 + 26, SAFE.top + 70, 48, { rot: -0.035 });
+  const sub = TXT.breath(b + 1); handText(sub, 106, SAFE.top + 160, 32, night > 0.5 ? '#e3e8ff' : '#4a3d63', { key: 'sub' + b });
+  const x = 860, y = SAFE.top + 110, r = 80, u = inh ? tl / 4 : tl / 6;
+  cut(ellipsePts(x, y, r * (inh ? 1 + 0.08 * smooth(0, 4, tl) : 1.08 - 0.08 * smooth(0, 6, tl)), r * (inh ? 1 + 0.08 * smooth(0, 4, tl) : 1.08 - 0.08 * smooth(0, 6, tl)), 0, 36), '#fbf6ea', { key: 'ring', sb: 10 });
+  ctx.lineCap = 'round'; ctx.lineWidth = 14; ctx.strokeStyle = 'rgba(42,29,24,0.12)'; ctx.beginPath(); ctx.arc(x, y, r - 20, 0, TAU); ctx.stroke();
+  ctx.strokeStyle = inh ? '#3f9f9a' : '#e9a93a'; ctx.beginPath(); ctx.arc(x, y, r - 20, -Math.PI / 2, -Math.PI / 2 + TAU * clamp(u)); ctx.stroke();
+  const big = inh ? TXT.inW : TXT.outR, num = String(Math.max(1, Math.ceil((inh ? 4 : 6) - tl)));
+  handText(big, x - handW(big, V_EN ? 36 : 48) / 2, y + 4, V_EN ? 36 : 48, PAL.ink, { key: 'rb' + big }); handText(num, x - handW(num, 30) / 2, y + 42, 30, 'rgba(42,29,24,0.7)', { key: 'rn' + num });
+  fitTag(inh ? TXT.capIn[b] : CAP_OUT[b], CX, H - SAFE.bottom - 40, 48, 860, { rot: 0.012, tape: false, fill: inh ? '#e3f3ee' : '#fff1d6' });
+}
+// 合成格
+const CRAFT_IN = [0.8, 1.8, 2.8];
+function g_craft(t) {
+  const a0 = tIn(1, 0) + 0.2, a1 = tOut(1, 1) + 5.6;
+  if (t < a0 || t > a1 + 0.3) return;
+  const s = popS(a0) * (1 - smooth(a1, a1 + 0.3, t)); if (s <= 0.01) return;
+  const x0 = 610, y0 = 470, cs = 74;
+  ctx.save(); ctx.translate(800, 590); ctx.scale(s, s); ctx.translate(-800, -590);
+  cut(rect(x0 - 24, y0 - 60, 3 * cs + 48 + 150, 3 * cs + 84, 22), '#fbf6ea', { key: 'cp', sb: 12 });
+  handText(TXT.crafting, x0, y0 - 16, 30, '#4a3d63', { key: 'cpt' });
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) cut(rect(x0 + c * cs, y0 + r * cs, cs - 8, cs - 8, 8), '#e9dfcb', { key: `cg${r}${c}`, shadow: false, grain: 0.4 });
+  ink([[x0 + 3 * cs + 10, y0 + cs * 1.5 - 4], [x0 + 3 * cs + 50, y0 + cs * 1.5 - 4]], { w: 6, color: '#4a3d63', key: 'arr', amt: 0.3 }); ink([[x0 + 3 * cs + 38, y0 + cs * 1.5 - 18], [x0 + 3 * cs + 52, y0 + cs * 1.5 - 4], [x0 + 3 * cs + 38, y0 + cs * 1.5 + 10]], { w: 6, color: '#4a3d63', key: 'arr2', amt: 0.3 });
+  const ox = x0 + 3 * cs + 64, oy = y0 + cs - 6;
+  const ok = t >= tOut(1, 1) + 0.4;
+  cut(rect(ox, oy, 90, 90, 12), ok ? '#d6f0d8' : '#e9dfcb', { key: 'out' + ok, shadow: false });
+  const second = t >= tIn(1, 1);
+  const want = second ? [[1, 0, 'stone'], [1, 1, 'wood'], [1, 2, 'wood']] : [[0, 0, 'stone'], [1, 1, 'wood'], [2, 2, 'wood']];
+  const tin = second ? tIn(1, 1) : tIn(1, 0), fail = tOut(1, 0) + 0.4;
+  want.forEach(([c, r, ty], n) => {
+    const tp = tin + CRAFT_IN[n]; if (t < tp) return;
+    const sx = x0 + c * cs + 33, sy = y0 + r * cs + 22;
+    if (!second && t >= fail) {   // 材料彈出來，落到合成格下面再淡掉
+      const u = smooth(fail, fail + 0.8, t), ex = sx - 150 + n * 120, ey = y0 + 3 * cs + 150 + n * 30, fade = 1 - smooth(tIn(1, 1) - 1, tIn(1, 1), t);
+      if (fade < 0.02) return; ctx.save(); ctx.globalAlpha = fade; g_cube(lerp(sx, ex, u), lerp(sy, ey, u) - Math.sin(u * Math.PI) * 120, 22, ty, 'fly' + n, u * (n - 1) * 0.8); ctx.restore(); return;
+    }
+    const d = 1 - smooth(tp, tp + 0.2, t); g_cube(sx, sy - d * 30, 22, ty, 'ci' + n);
+  });
+  if (!second && t >= fail) handText('?', ox + 30, oy + 64, 56 * popS(fail), '#c4542e', { key: 'q', weight: 700 });
+  if (ok) { const ss = popS(tOut(1, 1) + 0.4); ctx.save(); ctx.translate(ox + 45, oy + 45); ctx.scale(ss, ss); ctx.translate(-ox - 45, -oy - 45); ctx.shadowColor = 'rgba(255,230,120,1)'; ctx.shadowBlur = 24; ink([[ox + 22, oy + 70], [ox + 58, oy + 30]], { w: 9, color: '#a8734c', key: 'sh1', amt: 0.2 }); cut(rot([[ox + 52, oy + 14], [ox + 78, oy + 14], [ox + 80, oy + 36], [ox + 64, oy + 46], [ox + 50, oy + 34]], ox + 64, oy + 30, 0.2), '#c6bfb2', { key: 'sh2', sb: 3, grain: false }); ctx.restore(); sparkle(ox + 84, oy + 8, 14 * (0.6 + 0.4 * Math.sin(t * 6)), '#ffe27a'); }
+  ctx.restore();
+}
+function g_stream(x0, y0, x1, y1, tl, key, c = '#fff3b0') {
+  if (tl < 0.6 || tl > 2.4) return;
+  const R = RNG('gs', key); ctx.save(); ctx.shadowColor = 'rgba(255,230,120,0.95)'; ctx.shadowBlur = 18;
+  for (let i = 0; i < 8; i++) { const u = clamp((tl - 0.6) / 1.6 - i * 0.05); if (u <= 0 || u >= 1) continue; const x = lerp(x0, x1, u) + Math.sin(u * 9 + R.f() * 6) * 20, y = lerp(y0, y1, u) - Math.sin(u * Math.PI) * 160; sparkle(x, y, 8 + 10 * Math.sin(u * Math.PI), c); }
+  ctx.restore();
+}
+
+/* ── 章魚 ── */
+function octoState(t, p) {
+  const tl = t - p.t0, b = bIdx(p.k, p.j), ok = RESULT[b] === 'S';
+  if (!p.io) {
+    const pose = [['push', 'push'], ['push', 'push'], ['stretch', 'push'], ['stretch', 'stretch'], ['push', 'push']][p.k][p.j];
+    const hit = p.k === 0 ? (p.j ? TAPS : KNOCK).some(k => t > k - 0.25 && t < k + 0.15) : p.k === 2 && p.j === 0 ? Math.sin(tl * 8) > 0.3 : false;
+    if (b === 9) return { st: 'in', pose: aw7Tween('idle', 'sit', smooth(0.5, 2.5, tl)), fill: 0.3 + 0.6 * smooth(0, 4, tl) };
+    return { st: 'in', pose: p.k === 0 ? (hit ? 'push' : 'stretch') : pose, fill: 0.3 + 0.65 * smooth(0, 4, tl) };
+  }
+  const fill = 0.95 - 0.7 * smooth(0, 6, tl);
+  if (b === 9) return { st: tl < 1.2 ? 'happy' : 'out', pose: 'sit', fill };
+  if (b === 8) return { st: tl < 1.2 ? 'happy' : 'out', pose: 'idle', fill };
+  if (tl < 1.3) return { st: ok ? 'happy' : 'shock', pose: ok ? aw7Tween('idle', 'jump', Math.sin(clamp(tl / 1.0) * Math.PI)) : 'idle', fill: 0.6 };
+  return { st: 'out', pose: 'idle', fill };
+}
+function octo(t, st, pose, fill, flip) {
+  const [i, j, hop] = octoCell(t), [x, y] = g_p(i + 0.5, j + 0.5, 1 + hop), s = S7;
+  V_oc.push(`<g transform="matrix(${CAM[0]} 0 0 ${CAM[0]} ${CAM[1]} ${CAM[2]})"><g style="filter:drop-shadow(4px 10px 8px rgba(35,20,10,.35))">` + awaluz7({ state: st, x, y: y - 330 * s + Math.sin(t * 1.6) * 3, s, f: t * 30, fill, pose, flip, lively: 0.6 }) + '</g></g>');
+  return [x, y - 330 * s];
+}
+
+/* ── 每一格 ── */
+function frame(t) {
+  TT = t; B = Math.floor(t * 12); F = Math.round(t * FPS); V_oc = []; V_top = [];
+  for (const c of [V_BG, V_FG]) { c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.clearRect(0, 0, W, H); }
+  CAM = camAt(t); const s = skyState(t);
+  ctx = V_BG; g_sky(t, s); g_world(t, s);
+  if (t < T.B0) return intro(t);
+  if (t >= T.RS) { finale(t); if (t >= T.CA) card(t); return; }
+  const p = phaseAt(t), b = bIdx(p.k, p.j), tl = t - p.t0, inh = !p.io, ok = RESULT[b] === 'S';
+  const os = octoState(t, p), flip = p.k === 0 || p.k === 3;
+  const head = octo(t, os.st, os.pose, os.fill, flip);
+  ctx = V_FG; camOn();
+  // 世界特效（跟鏡頭）
+  if (p.k === 0) {
+    const [cx, cy] = p.j ? g_p(1.9, 3.5, 1.3) : g_p(2, 1.5, 1.5), hits = (p.j ? TAPS : KNOCK).filter(k => t >= k).length;
+    const cr = [[cx - 4, cy - 26], [cx + 8, cy - 6], [cx - 6, cy + 8], [cx + 6, cy + 26]].slice(0, hits + 1);
+    if (inh && hits) ink(cr, { w: 4, color: '#4a2e1e', key: 'crk' + p.j, amt: 0.3 });
+    (p.j ? TAPS : KNOCK).forEach((k, n) => { if (t > k && t < k + 0.4) { const u = (t - k) / 0.4; for (let q = 0; q < 4; q++) sparkle(cx + 10 + Math.cos(q * 1.6) * 40 * u, cy - 10 + Math.sin(q * 1.6) * 40 * u, 14 * (1 - u), '#fff3b0'); } });
+    if (!inh) { const tp = p.t0 + 0.4, u = smooth(tp, tp + 0.5, t), fade = 1 - smooth(p.t0 + 5.0, p.t0 + 5.6, t); if (fade > 0.02) { ctx.save(); ctx.globalAlpha = fade; g_cube(lerp(cx, cx + 70, u), lerp(cy, cy + 60, u) - Math.sin(u * Math.PI) * 70 + Math.sin(t * 3) * 4 * u, 22, p.j ? 'stone' : 'wood', 'drop' + p.j); ctx.restore(); } }
+  }
+  if (p.k === 2 && inh && p.j === 1) { const [px, py] = g_p(7, 3, 1.5); PILLAR.forEach(k => { if (t > k && t < k + 0.6) { const u = (t - k) / 0.6; ctx.save(); ctx.shadowColor = 'rgba(255,230,120,1)'; ctx.shadowBlur = 20; sparkle(px - 20, py - 60 * (k === PILLAR[1] ? 1.9 : 1), 18 * (1 - u), '#fff3b0'); ctx.restore(); } }); }
+  if (p.k === 2 && !inh && p.j === 1) { const [dx, dy] = g_p(6, 3, 1.6); for (let q = 0; q < 6; q++) { const a = q / 6 * TAU + t; sparkle(dx + Math.cos(a) * 120, dy - 60 + Math.sin(a) * 60, 12 * smooth(0.4, 0.8, tl) * (1 - smooth(3, 4, tl)), '#fff3b0'); } }
+  if (p.k === 3 && inh && p.j === 0) { const [x, y] = g_p(4.5, 5.6, 1); const sw = Math.sin(tl * 7) * 0.35; ctx.save(); ctx.translate(x, y); ctx.rotate(sw); ink([[-30, 30], [10, -20]], { w: 6, color: '#a8734c', key: 'dig1', amt: 0.2 }); cut([[4, -34], [24, -34], [26, -16], [14, -8], [2, -18]], '#c6bfb2', { key: 'dig2', sb: 3, grain: false }); ctx.restore(); for (let n = 0; n < 4; n++) { const u = mod(tl * 1.4 + n / 4, 1); dot(x + 30 + n * 10, y - 10 - u * 40, 5 * (1 - u), 'rgba(160,110,70,0.8)'); } }
+  if (p.k === 3 && !inh && p.j === 0) { const [x, y] = g_p(4.5, 8, 1); for (let n = 0; n < 8; n++) { const u = mod(tl * 0.9 + n / 8, 1); if (tl > 0.3 && tl < 3) dot(x + (n % 3 - 1) * 20, y - u * 60, 6 * (1 - u), 'rgba(200,235,255,0.9)'); } }
+  if (p.k === 4 && inh && p.j === 0 && t > LANTERN) { const [lx, ly] = g_p(6.5, 6.5, 2.3); sparkle(lx, ly - 50, 16 * (0.5 + 0.5 * Math.sin(t * 5)), '#fff3b0'); }
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  // 介面（螢幕座標）
+  if (inh) {
+    const TAGS = [[TXT.knock, TXT.tap], [null, null], [TXT.stack, TXT.pillar], [TXT.dig, null], [TXT.dark, null]][p.k][p.j];
+    if (TAGS) fitTag(TAGS, 320, 560, 44, 560, { rot: -0.04, fill: p.k === 4 ? '#d9e2f6' : '#ffe2b8', s: popS(p.t0 + 0.5) * (1 - smooth(3.6, 4, tl)) });
+  }
+  g_craft(t);
+  if (!inh) {
+    const fade = 1 - smooth(5.5, 6, tl), [hx, hy] = g_s(...head);
+    g_stream(hx, hy + 40, ...SLOT(b), tl, 's' + b, ok ? '#fff3b0' : '#d6ecfb');
+    const ths = TXT.thanks[b];
+    if (b === 9) { g_result(true, TXT.res[b], 360, 470, popS(p.t0 + 0.4) * fade); ths.forEach((s2, n) => g_thanks(s2, [320, 640, 360][n], [590, 700, 810][n], popS(p.t0 + 1.0 + n * 1.3) * fade, 48, [-0.04, 0.03, -0.02][n])); }
+    else { g_result(ok, TXT.res[b], p.k === 3 ? 400 : 330, 520, popS(p.t0 + 0.4) * fade); ths.forEach((s2, n) => g_thanks(s2, (p.k === 3 ? 340 : 300) + n * 40, 650 + n * 100, popS(p.t0 + 1.0 + n * 1.2) * fade, 50, n ? 0.03 : -0.04)); }
+  }
+  g_bag(t); g_hud(t, p);
+}
+function intro(t) {
+  const [i, j] = octoCell(t), st = t < 3.6 ? 'happy' : 'rest';
+  octo(t, st, t < 3.6 ? 'wave' : 'idle', 0.5, false);
+  ctx = V_FG;
+  const out = 1 - smooth(3.8, 4.6, t);
+  fitTag(TXT.ep, 540, SAFE.top + 60, 60, 900, { rot: -0.02, fill: '#ffe2b8', s: popS(0.2) * out });
+  fitTag(TXT.title, 540, SAFE.top + 170, 64, 940, { rot: 0.015, fill: '#fff8e6', s: popS(0.6) * out });
+  const qa = clamp((t - 1.2) / 0.4) * out;
+  if (qa > 0.01) { ctx.save(); ctx.globalAlpha = qa; cut(rect(110, 1330, 860, 120, 24), 'rgba(59,47,82,0.92)', { key: 'quest', sb: 8 }); centerText(TXT.q1, 1380, 38, 820, '#fff1d6', { key: 'q1', weight: 700 }); centerText(TXT.q2, 1428, 32, 820, '#f6cf55', { key: 'q2' }); ctx.restore(); }
+  g_bag(t);
+}
+function finale(t) {
+  const tl = t - T.RS;
+  octo(t, 'happy', 'sit', 0.6, false);
+  ctx = V_FG;
+  if (t < T.CA) { fitTag(TXT.done1, 540, 520, V_EN ? 52 : 60, 940, { rot: -0.03, fill: '#fff8e6', s: popS(T.RS + 0.2) }); fitTag(TXT.done2, 540, 660, 64, 800, { rot: 0.02, s: popS(T.RS + 0.8) }); }
+  const R = RNG('tw'); ctx.save(); ctx.shadowColor = 'rgba(255,236,150,1)'; ctx.shadowBlur = 14; for (let i = 0; i < 30; i++) sparkle(R.r(20, 1060), R.r(260, 900), R.r(4, 9) * (0.5 + 0.5 * Math.sin(t * 2.2 + i * 1.3)) * smooth(0, 1, tl), '#fff6c8'); ctx.restore();
+  g_bag(t);
+}
+function card(t) {
+  V_oc = []; ctx = V_FG; const s = popS(T.CA);
+  ctx.save(); ctx.translate(540, 850); ctx.scale(s, s); ctx.translate(-540, -850);
+  cut(rect(110, 300, 860, 1100, 30), 'rgba(38,49,95,0.96)', { key: 'cardbg', tear: 2 }); ctx.restore();
+  const a = clamp((t - T.CA - 0.2) / 0.4);
+  V_top = [`<image href="../品牌/logo-simple-color-whitevisor.svg" x="390" y="330" width="300" height="300" opacity="${a}"/>`];
+  ctx.globalAlpha = a; centerText('FeelFul', 700, 80, 600, '#fff', { weight: 700, key: 'ff' }); centerText(TXT.cardB, 760, 34, 760, '#aee6ff', { key: 'c2' }); ctx.globalAlpha = 1;
+  fitTag(TXT.ask, 540, 860, 46, 820, { rot: -0.02, fill: '#fff8e6', s: popS(T.CA + 0.4) });
+  [['wood', 270], ['leaf', 540], ['lamp', 810]].forEach(([ty, x], i) => {
+    const sc = popS(T.CA + 0.7 + i * 0.25); if (sc < 0.01) return;
+    ctx.save(); ctx.translate(x, 1095); ctx.scale(sc, sc); ctx.translate(-x, -1095);
+    cut(rect(x - 120, 930, 240, 330, 20), ['#cfe2ee', '#d6f0d8', '#fdf0c2'][i], { key: 'opt' + i, sb: 8 });
+    handText(['A', 'B', 'C'][i], x - handW('A', 44, 700) / 2, 990, 44, '#c4542e', { weight: 700, key: 'oa' + i });
+    const bob = Math.sin(t * 2 + i) * 4; g_cube(x - 34, 1080 + bob, 34, ty, 'oc' + i); g_cube(x + 34, 1080 + bob, 34, ty, 'od' + i); g_cube(x, 1040 + bob, 34, ty, 'oe' + i);
+    const s2 = TXT.opts[i]; let sz = 40; while (handW(s2, sz) > 220) sz -= 2; handText(s2, x - handW(s2, sz) / 2, 1225, sz, PAL.ink, { key: 'os' + i });
+    ctx.restore();
+  });
+  ctx.globalAlpha = a; centerText(TXT.cm, 1340, 34, 820, '#fff1d6', { key: 'cm' }); ctx.globalAlpha = 1;
+}
+
+/* ── 給配樂／字幕 ── */
+window.EXPORT = {
+  T, phases: PH.map(p => { const b = bIdx(p.k, p.j); return { k: p.k, j: p.j, b, io: p.io, t0: p.t0, t1: p.t1, cap: p.io ? CAP_OUT[b] : TXT.capIn[b], ok: RESULT[b] === 'S', res: TXT.res[b], thanks: p.io ? TXT.thanks[b] : [] }; }),
+  task: TXT.tasks, knock: KNOCK, taps: TAPS, itemPop: [tOut(0, 0) + 0.4, tOut(0, 1) + 0.4],
+  craftIn: [0, 1].flatMap(j => CRAFT_IN.map(d => tIn(1, j) + d)), craftFail: tOut(1, 0) + 0.4, shovel: tOut(1, 1) + 0.4, craftPanel: tIn(1, 0) + 0.2,
+  blocks: PLACE.slice(), roofFall: ROOF_FALL, roofLand: ROOF_FALL + 0.7, pillar: PILLAR, roofBack: ROOF_BACK, door: DOOR,
+  plow: FIELD.map((_, n) => PLOW(n)), dig: CHAN.map((_, c) => DIG(c)), gush: GUSH(0), recede: RECEDE(0), seeds: FIELD.map((_, n) => SEED(n)), sprouts: FIELD.map((_, n) => SPROUT(n)),
+  lampPost: LAMP_POST, lantern: LANTERN, lampLit: LAMP_LIT, dusk: tOut(3, 1), night: tIn(4, 0) + 0.3,
+  hops: OCT_CELL.map((c, b) => { const pc = b ? OCT_CELL[b - 1] : INTRO_CELL; return pc[0] === c[0] && pc[1] === c[1] ? null : T.B0 + b * T.BR - 1.2; }).filter(x => x != null),
+  results: OUTS.map((p, i) => ({ t: p.t0 + 0.4, ok: RESULT[i] === 'S' })), gems: GEM_T, thanks: OUTS.flatMap((p, i) => TXT.thanks[i].map((_, n) => p.t0 + 1.0 + n * (i === 9 ? 1.3 : 1.2))),
+};
+window.setFrame = async function (t) {
+  frame(t);
+  V_OC.innerHTML = V_oc.join(''); V_TOP.innerHTML = V_top.join('');
+  await new Promise(r => requestAnimationFrame(() => r()));
+};
+(async () => {
+  await document.fonts.ready;
+  await new Promise(r => { const im = new Image(); im.onload = im.onerror = r; im.src = '../品牌/logo-simple-color-whitevisor.svg'; });
+  await window.setFrame(+(V_Q.get('t') || 0));
+  window.ready = true;
+})();
+</script>
+</body>
+</html>

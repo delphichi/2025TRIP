@@ -1,0 +1,106 @@
+<!doctype html><meta charset="utf-8">
+<!-- A/B 呼吸比較 EP01：🅰 衝浪 吸4吐4 vs 🅱 滑雪 吸4吐8（2026-12-03，五階段：問題→摸心跳→A→B→再摸心跳＋留言 A/B）
+     逐格：window.setFrame(i)；?t=秒 可直接看單格 -->
+<style>body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000}svg{position:fixed;inset:0}</style>
+<script src="../品牌/角色標準/awaluz7.js"></script>
+<svg id="sv" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script>
+const FPS=30,F="'PingFang TC','Noto Sans TC',sans-serif",INK='#3b2466';
+// 時間軸
+const T_HOOK=3,T_HEART=4.5,T_RULE=6.5,A0=6.5,AB=4,A_IN=4,A_OUT=4,A_N=2,A1=A0+A_N*(A_IN+A_OUT),SW=A1+1.5,B0=SW,B_IN=4,B_OUT=8,B_N=2,B1=B0+B_N*(B_IN+B_OUT),FIND=B1+3.5,TOTAL=FIND+4.5;
+window.TL={FPS,TOTAL,A0,A1,B0,B1,A_IN,A_OUT,B_IN,B_OUT,A_N,B_N,FIND};
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ez=u=>{u=cl(u);return u*u*(3-2*u)},mix=(a,b,u)=>a+(b-a)*u,bk=u=>{u=cl(u);const c=1.9;return 1+(c+1)*Math.pow(u-1,3)+c*Math.pow(u-1,2)},R=v=>Math.round(v*10)/10;
+const tx=(s,x,y,z,c='#fff',w=900,a='middle',o=1)=>`<text x="${x}" y="${y}" font-family="${F}" font-size="${z}" font-weight="${w}" fill="${c}" text-anchor="${a}" opacity="${o}">${s}</text>`;
+const st=(s,x,y,z,c='#fff',o=1)=>`<text x="${x}" y="${y}" font-family="${F}" font-size="${z}" font-weight="900" text-anchor="middle" fill="${c}" stroke="rgba(13,40,50,.85)" stroke-width="${z*.17}" paint-order="stroke" stroke-linejoin="round" opacity="${o}">${s}</text>`;
+const bar=(s,c='rgba(13,52,66,.9)',y=110)=>`<rect x="${540-s.length*28-50}" y="${y}" width="${s.length*56+100}" height="100" rx="34" fill="${c}" stroke="#fff" stroke-width="5"/>${tx(s,540,y+70,54)}`;
+const ring=(n,p,c)=>`<circle cx="540" cy="1700" r="116" fill="rgba(255,253,248,.96)"/><circle cx="540" cy="1700" r="104" fill="none" stroke="${c}" stroke-width="20" stroke-dasharray="${R(654*p)} 654" transform="rotate(-90 540 1700)"/>${tx(n,540,1734,96,INK)}`;
+const heart=(x,y,s,bt)=>`<g transform="translate(${x},${y}) scale(${R(s*(1+.12*Math.pow(Math.max(0,Math.sin(bt)),8))*100)/100})"><path d="M0,30 C-60,-10 -70,-60 -35,-75 C-15,-83 0,-70 0,-55 C0,-70 15,-83 35,-75 C70,-60 60,-10 0,30Z" fill="#ff5a6e" stroke="#fff" stroke-width="6"/></g>`;
+const badge=(L,x,y,s,c)=>`<g transform="translate(${x},${y}) scale(${s})"><circle r="62" fill="${c}" stroke="#fff" stroke-width="8"/>${tx(L,0,30,84,'#fff')}</g>`;
+const CA='#ff8a3d',CB='#2a9fd6';
+// 角色（含板子）
+const octo=(o)=>window.awaluz7(o);
+// 呼吸狀態
+function breath(t,t0,IN,OUT,N){const L=t-t0,per=IN+OUT;if(L<0||L>=N*per)return null;const k=Math.floor(L/per),p=L-k*per,inn=p<IN;return{k,p,inn,u:inn?p/IN:(p-IN)/OUT,left:inn?IN-p:IN+OUT-p}}
+
+// ===== 🅰 衝浪場景 =====
+function surf(t,lt){ // lt＝場景內時間；回傳 SVG（全畫面座標）
+  const b=breath(lt+A0,A0,A_IN,A_OUT,A_N)||{k:0,p:0,inn:true,u:0};
+  // 浪高：吸氣長大，吐氣滑下時維持再慢慢退
+  const H=b.inn?mix(.25,1,ez(b.u)):mix(1,.35,ez((b.u-.55)/.45));
+  const y0=1180,cx=610+40*Math.sin(lt*.4),Hp=430*H;
+  const wy=x=>{const d=(x-cx)/(x<cx?300:170);return y0-Hp*Math.exp(-d*d)};
+  let s=`<defs><linearGradient id="skyA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6cc8ef"/><stop offset=".55" stop-color="#bfe9fa"/><stop offset="1" stop-color="#fff3d6"/></linearGradient><linearGradient id="seaA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fc1c9"/><stop offset=".5" stop-color="#1f8fb0"/><stop offset="1" stop-color="#0d5d84"/></linearGradient></defs>`;
+  s+=`<rect width="1080" height="1920" fill="url(#skyA)"/><circle cx="830" cy="430" r="95" fill="#fff0b3"/><circle cx="830" cy="430" r="140" fill="#fff6cc" opacity=".35"/>`;
+  for(let i=0;i<3;i++){const x=((i*420+lt*26)%1500)-200,y=300+i*130;s+=`<g fill="#fff" opacity=".9"><ellipse cx="${R(x)}" cy="${y}" rx="110" ry="34"/><ellipse cx="${R(x+60)}" cy="${y-22}" rx="70" ry="38"/><ellipse cx="${R(x-55)}" cy="${y-10}" rx="60" ry="28"/></g>`}
+  s+=`<rect y="820" width="1080" height="1100" fill="#2aa5c4"/>`;
+  for(let i=0;i<9;i++){const y=840+i*i*6.5,o=((lt*40*(1+i*.3))%160);s+=`<path d="M${R(-160+o)},${R(y)} q40,-10 80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0" fill="none" stroke="#bff3f5" stroke-width="${2+i*.6}" opacity="${.5-i*.03}"/>`}
+  // 主浪
+  let d=`M0,1920 L0,${R(wy(0))}`;for(let x=0;x<=1080;x+=12)d+=` L${x},${R(wy(x))}`;d+=` L1080,1920Z`;
+  s+=`<path d="${d}" fill="url(#seaA)"/>`;
+  let f='';for(let x=0;x<=1080;x+=12){const y=wy(x);f+=(x?' L':'M')+x+','+R(y)}s+=`<path d="${f}" fill="none" stroke="#e9ffff" stroke-width="${R(10+10*H)}" stroke-linecap="round" opacity=".95"/>`;
+  // 浪唇捲曲＋泡沫
+  if(H>.55){const k=(H-.55)/.45,lx=cx+40,ly=wy(cx)+8;s+=`<path d="M${R(lx-30)},${R(ly)} q${R(70*k)},${R(-40*k)} ${R(120*k)},${R(30*k)} q${R(-30*k)},${R(-6*k)} ${R(-50*k)},${R(16*k)}" fill="#e9ffff" opacity="${R(k)}"/>`}
+  for(let i=0;i<26;i++){const x=(i*41.3+lt*60)%1080,y=wy(x)+20+((i*37)%120);s+=`<circle cx="${R(x)}" cy="${R(y)}" r="${3+i%4}" fill="#e9ffff" opacity=".55"/>`}
+  // 角色位置：吸＝划上浪面，吐＝從浪頭滑下
+  let px,tilt,pose,state,fill;
+  if(b.inn){const u=ez(b.u);px=mix(280,cx-40,u);tilt=mix(-4,-14,u);pose=window.aw7Tween('idle','crouch',u);state='in';fill=u}
+  else{const u=ez(b.u);px=mix(cx-40,240,u);tilt=mix(-14,16,ez(b.u*1.5));pose=window.aw7Tween('crouch','stretch',ez(b.u*1.4));state='out';fill=1-u}
+  const py=wy(px)-8,sc=.34;
+  // 浪花（吐氣時從板尾噴出）
+  if(!b.inn)for(let i=0;i<16;i++){const q=((lt*2.2+i*.137)%1),x=px+60+q*120*(i%2?1:.7),y=py-q*140+q*q*170;s+=`<circle cx="${R(x)}" cy="${R(y)}" r="${R(9*(1-q)+3)}" fill="#fff" opacity="${R(.85*(1-q))}"/>`}
+  s+=`<g transform="translate(${R(px)},${R(py)}) rotate(${R(tilt)})"><ellipse cx="0" cy="8" rx="150" ry="24" fill="#ff8a3d" stroke="${INK}" stroke-width="6"/><path d="M-130,6 L130,6" stroke="#fff" stroke-width="6"/>${octo({state,pose,x:0,y:-(330*sc)-8,s:sc,f:Math.round(t*FPS),fill,lively:1})}</g>`;
+  return s;
+}
+// ===== 🅱 滑雪場景 =====
+let skiCache=[];function skiD(lt){ // 世界距離（數值積分，可逐格）
+  const n=Math.max(0,Math.floor(lt*FPS));while(skiCache.length<=n){const i=skiCache.length,tt=i/FPS,b=breath(tt+B0,B0,B_IN,B_OUT,B_N);let v=0;if(b&&!b.inn)v=mix(2,9,ez(b.u*2.2))*(1-.25*ez((b.u-.8)/.2));if(b&&b.inn)v=mix(skiCache.length?1.2:0,0,ez(b.u*3));skiCache.push((i?skiCache[i-1]:0)+v)}return skiCache[n]}
+function ski(t,lt){
+  const b=breath(lt+B0,B0,B_IN,B_OUT,B_N)||{k:0,p:0,inn:true,u:0},D=skiD(lt);
+  let s=`<defs><linearGradient id="skyB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5aa7e0"/><stop offset=".6" stop-color="#cfe8f7"/><stop offset="1" stop-color="#f4f9ff"/></linearGradient><linearGradient id="snowB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dbe9f5"/></linearGradient></defs><rect width="1080" height="1920" fill="url(#skyB)"/>`;
+  const mt=(off,base,h,col,cap,seed)=>{let d=`M-100,1920 L-100,${base}`;for(let i=-1;i<9;i++){const x=i*180+((off)%180)-180+((seed*i*53)%60),y=base-h*(.6+.4*Math.abs(Math.sin(i*1.7+seed+Math.floor(off/180)*1.7)));d+=` L${R(x)},${R(base)} L${R(x+90)},${R(y)}`}d+=` L1180,${base} L1180,1920Z`;return `<path d="${d}" fill="${col}"/>`};
+  s+=mt(D*.05,860,330,'#a9c6e3','#fff',1)+mt(D*.12,980,300,'#8fb2d6','#fff',2.3);
+  // 雪坡（右上到左下的大斜面）
+  s+=`<path d="M-50,1920 L-50,1050 Q540,820 1130,700 L1130,1920Z" fill="url(#snowB)"/>`;
+  for(let i=0;i<14;i++){const q=(((i*.071-D*.0025)%1)+1)%1,y=mix(760,1920,q),x=mix(1080,-100,q);s+=`<path d="M${R(x-120)},${R(y+60)} L${R(x+180)},${R(y-40)}" stroke="#c8dcee" stroke-width="${R(2+q*5)}" opacity=".7"/>`}
+  // 樹（往右上流過）
+  for(let i=0;i<18;i++){const dd=i*140+(D%(18*140)),q=dd/(18*140);let qq=((q%1)+1)%1;const x=mix(-80,1180,qq)+(i%2?160:-140)*(1-qq)*.4+(i%3)*30,y=mix(1900,760,qq)+(i%2?-220:200)*(1-qq),sz=mix(1.5,.45,qq);if(Math.abs(x-540)<120&&Math.abs(y-1180)<160)continue;s+=`<g transform="translate(${R(x)},${R(y)}) scale(${R(sz*100)/100})"><rect x="-8" y="-10" width="16" height="40" fill="#7a5a3a"/><path d="M0,-150 L-60,-10 L60,-10Z" fill="#2f8a6a"/><path d="M0,-150 L-30,-80 L30,-80Z" fill="#fff"/></g>`}
+  // 角色：吸＝站高停住，吐＝蹲低滑行左右刻雪
+  let px=540,py=1180,tilt=0,pose,state,fill;
+  if(b.inn){const u=ez(b.u);pose=window.aw7Tween('crouch','stretch',u);state='in';fill=u;py-=10*u}
+  else{const u=b.u;pose=window.aw7Tween('stretch','crouch',ez(u*3));state='out';fill=1-ez(u);px+=70*Math.sin(lt*1.6);tilt=-14*Math.cos(lt*1.6)}
+  // 雪痕
+  if(D>0){let tr='';for(let q=0;q<26;q++){const lq=lt-q*.08;if(lq<0)break;const Dq=skiD(lq),dx=(D-Dq)*.9,bq=breath(lq+B0,B0,B_IN,B_OUT,B_N),sx=(bq&&!bq.inn)?70*Math.sin(lq*1.6):0;tr+=(q?' L':'M')+R(540+sx+dx*.74)+','+R(1190-dx*.67)}s+=`<path d="${tr}" fill="none" stroke="#b9d3ea" stroke-width="22" stroke-linecap="round" opacity=".9"/>`}
+  if(!b.inn)for(let i=0;i<12;i++){const q=((lt*2.4+i*.17)%1);s+=`<circle cx="${R(px+40+q*110*(i%2?1:-.6))}" cy="${R(py+20-q*70+q*q*90)}" r="${R(8*(1-q)+2)}" fill="#fff" opacity="${R(.9*(1-q))}"/>`}
+  // 12/03 用戶：看起來像往上划 → 整個場景左右翻，改成左上往右下滑
+  s=`<g transform="translate(1080,0) scale(-1,1)">${s}</g>`;px=1080-px;tilt=-tilt;
+  const sc=.34;s+=`<g transform="translate(${R(px)},${R(py)}) rotate(${R(tilt)})"><rect x="-150" y="-6" width="300" height="16" rx="8" fill="${CB}" stroke="${INK}" stroke-width="5" transform="rotate(24)"/><rect x="-140" y="14" width="300" height="16" rx="8" fill="${CB}" stroke="${INK}" stroke-width="5" transform="rotate(24)"/>${octo({state,pose,x:0,y:-(330*sc)-4,s:sc,f:Math.round(t*FPS),fill,lively:1})}</g>`;
+  return s;
+}
+// ===== 合成 =====
+const split=(t)=>`<defs><clipPath id="ct"><rect width="1080" height="960"/></clipPath><clipPath id="cb"><rect y="960" width="1080" height="960"/></clipPath></defs><g clip-path="url(#ct)"><g transform="translate(0,-560)">${surf(t,2.2)}</g></g><g clip-path="url(#cb)"><g transform="translate(0,230)">${ski(t,4.6)}</g></g><rect y="950" width="1080" height="20" fill="#fff"/>`;
+window.EV=[];
+window.setFrame=i=>{const t=i/FPS;let h='';
+  if(t<T_RULE){ // 開場：上下分割
+    h+=split(t);h+=badge('A',120,110,1,CA)+badge('B',120,1810,1,CB);
+    h+=st('衝浪',300,145,96,'#fff')+st('滑雪',300,1845,96,'#fff');
+    if(t<T_HOOK){const k=bk((t-.3)/.4);h+=`<g transform="translate(540,960) scale(${R(k*100)/100})"><rect x="-430" y="-120" width="860" height="240" rx="60" fill="rgba(13,52,66,.93)" stroke="#fff" stroke-width="6"/>${tx('衝浪還是滑雪？',0,-10,96)}${tx('兩種呼吸做完再選',0,80,52,'#ffe3a8',800)}</g>`}
+    else if(t<T_HEART){const w=t-T_HOOK;h+=`<rect x="90" y="700" width="900" height="520" rx="60" fill="rgba(255,250,240,.96)" opacity="${R(ez(w/.25))}"/>`+heart(540,900,1.5,w*Math.PI*2*1.3)+tx('先摸一下心跳',540,1060,84,INK)+tx('記住它跳多快',540,1150,50,'#c73b35',800)}
+    else{const w=t-T_HEART;h+=`<rect x="70" y="640" width="940" height="640" rx="60" fill="rgba(255,250,240,.97)" opacity="${R(ez(w/.25))}"/>`+badge('A',210,800,.8,CA)+tx('衝浪',300,825,70,INK,900,'start')+tx('吸 4 · 吐 4',990,825,70,CA,900,'end')+badge('B',210,990,.8,CB)+tx('滑雪',300,1015,70,INK,900,'start')+tx('吸 4 · 吐 8',990,1015,70,CB,900,'end')+tx('比比看，哪個讓你更平靜',540,1190,50,'#4a606b',800)}
+  }else if(t<A1){const lt=t-A0,b=breath(t,A0,A_IN,A_OUT,A_N);h+=surf(t,lt)+badge('A',120,160,.75,CA)+bar(`衝浪 · 第 ${b.k+1}／${A_N} 口`,'rgba(13,52,66,.9)',110);
+    h+=st(b.inn?'吸 4　划上浪頭':'吐 4　順著浪滑下',540,1530,66,b.inn?'#ffd9a8':'#b8fff4')+ring(b.inn?Math.min(A_IN,Math.floor(b.p)+1):Math.max(1,A_OUT-Math.floor(b.p-A_IN)),b.inn?b.u:1-b.u,b.inn?'#ff9a4d':'#25b8b0');
+  }else if(t<B0){const w=t-A1;h+=surf(t,A1-A0)+`<rect width="1080" height="1920" fill="rgba(13,52,66,${R(.85*ez(w/.3))})"/>`+badge('B',540,820,bk(w/.4),CB)+st('換 🅱 滑雪',540,1020,96,'#fff',ez((w-.2)/.3))+st('吐氣更長，數到 8',540,1130,56,'#cfeeff',ez((w-.4)/.3));
+  }else if(t<B1){const lt=t-B0,b=breath(t,B0,B_IN,B_OUT,B_N);h+=ski(t,lt)+badge('B',120,160,.75,CB)+bar(`滑雪 · 第 ${b.k+1}／${B_N} 口`,'rgba(13,52,66,.9)',110);
+    h+=st(b.inn?'吸 4　站高看坡':'吐 8　蹲低慢慢滑',540,1530,66,b.inn?'#ffd9a8':'#b8fff4')+ring(b.inn?Math.min(B_IN,Math.floor(b.p)+1):Math.max(1,B_OUT-Math.floor(b.p-B_IN)),b.inn?b.u:1-b.u,b.inn?'#ff9a4d':'#25b8b0');
+  }else if(t<FIND){const w=t-B1;h+=split(t)+badge('A',120,110,1,CA)+badge('B',120,1810,1,CB)+st('衝浪 4-4',350,140,80)+st('滑雪 4-8',350,1840,80);
+    h+=`<g transform="translate(540,960) scale(${R(bk(w/.4)*100)/100})"><rect x="-440" y="-170" width="880" height="340" rx="60" fill="rgba(255,250,240,.97)" stroke="#fff" stroke-width="6"/>${heart(0,-70,.8,w*Math.PI*2*1.1)}${tx('再摸一下心跳',0,40,72,INK)}${tx('哪一個讓你比較平靜？',0,120,52,'#c73b35',800)}</g>`;
+  }else{const w=t-FIND,jp=n=>-Math.abs(Math.sin(w*4.2+n*.7))*40;h+=`<rect width="1080" height="1920" fill="#0a404e"/><image href="../品牌/logo-simple-color-whitevisor.svg" x="430" y="110" width="220" height="220"/>`;
+    h+=`<g transform="translate(540,560) scale(${R(bk((w-.2)/.4)*100)/100})">${tx('留言告訴我',0,0,104,'#ffd15c')}</g>`+badge('A',330,800+jp(0),1.3,CA)+badge('B',750,800+jp(1),1.3,CB)+tx('還是',540,830,60,'#cfeeff',800);
+    h+=octo({state:'happy',pose:window.aw7Tween('idle','stretch',.5+.5*Math.sin(w*4.2)),x:540,y:1150+jp(2),s:.5,f:i,fill:.6,lively:1});
+    h+=tx('給自己一分鐘，好好呼吸。',540,1560,58,'#cfeeff',800,'middle',ez((w-.6)/.4))+tx('訂閱 FeelFul',540,1690,60,'#ffd15c')+tx('深呼吸，用遊戲學習',540,1765,40,'#cfeeff',700);
+  }
+  let fd=0;[T_RULE,A1,B0,B1,FIND].forEach(c=>fd=Math.max(fd,.7-Math.abs(t-c)/.2));if(fd>0)h+=`<rect width="1080" height="1920" fill="#fff" opacity="${R(fd)}"/>`;
+  document.getElementById('sv').innerHTML=h};
+// 事件（給配樂）
+(()=>{const ev=(t,k,v=0)=>EV.push([+t.toFixed(3),k,v]);for(let k=0;k<A_N;k++){const t=A0+k*(A_IN+A_OUT);ev(t,'in',A_IN);ev(t+A_IN,'out',A_OUT);ev(t+A_IN,'whoosh',0)}for(let k=0;k<B_N;k++){const t=B0+k*(B_IN+B_OUT);ev(t,'in',B_IN);ev(t+B_IN,'out',B_OUT);ev(t+B_IN,'glide',0)}ev(T_HOOK,'beat');ev(B1+.2,'beat');ev(.3,'pop');ev(A1,'swap');ev(FIND,'fan')})();
+window.READY=1;const q=new URLSearchParams(location.search).get('t');if(q!=null)setFrame(Math.round(+q*FPS));
+</script>

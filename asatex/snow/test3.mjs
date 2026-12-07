@@ -1,0 +1,4 @@
+import {createRequire} from 'module';const rq=createRequire(new URL('../tropical-jetlag/package.json',import.meta.url));const{chromium}=rq('playwright');
+const b=await chromium.launch({channel:'chrome',headless:true,args:['--use-angle=metal','--enable-gpu','--ignore-gpu-blocklist']});
+for(const[n,w,h]of[['p',390,844]]){const p=await b.newPage({viewport:{width:w,height:h},hasTouch:true,isMobile:true});p.on('pageerror',e=>console.log('ERR',e.message));await p.goto(new URL('呼吸滑雪.html',import.meta.url).href);await p.waitForFunction('window.__g&&__g.ready');await p.waitForTimeout(500);await p.screenshot({path:`shots/${n}0.png`});await p.tap('#go');await p.waitForTimeout(1500);await p.screenshot({path:`shots/${n}1.png`});await p.tap('#skip');await p.waitForTimeout(2000);await p.screenshot({path:`shots/${n}2.png`});console.log(n,await p.evaluate('__g.state'))}
+await b.close();

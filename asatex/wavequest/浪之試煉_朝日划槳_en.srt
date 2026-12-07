@@ -1,0 +1,55 @@
+1
+00:00:00,000 --> 00:00:04,000
+Wave Quest STAGE 2 · Row to the Sunrise | Inhale 4 to lift the oars, exhale 6 to row
+
+2
+00:00:04,000 --> 00:00:08,000
+Inhale 4s: lift the oars, reach forward (breath 1/6)
+
+3
+00:00:08,000 --> 00:00:14,000
+Exhale 6s: pull the oars, glide toward the sun
+
+4
+00:00:14,000 --> 00:00:18,000
+Inhale 4s: lift the oars, reach forward (breath 2/6)
+
+5
+00:00:18,000 --> 00:00:24,000
+Exhale 6s: pull the oars, glide toward the sun
+
+6
+00:00:24,000 --> 00:00:28,000
+Inhale 4s: lift the oars, reach forward (breath 3/6)
+
+7
+00:00:28,000 --> 00:00:34,000
+Exhale 6s: pull the oars, glide toward the sun
+
+8
+00:00:34,000 --> 00:00:38,000
+Inhale 4s: lift the oars, reach forward (breath 4/6)
+
+9
+00:00:38,000 --> 00:00:44,000
+Exhale 6s: pull the oars, glide toward the sun
+
+10
+00:00:44,000 --> 00:00:48,000
+Inhale 4s: lift the oars, reach forward (breath 5/6)
+
+11
+00:00:48,000 --> 00:00:54,000
+Exhale 6s: pull the oars, glide toward the sun
+
+12
+00:00:54,000 --> 00:00:58,000
+Inhale 4s: lift the oars, reach forward (breath 6/6)
+
+13
+00:00:58,000 --> 00:01:04,000
+Exhale 6s: pull the oars, glide toward the sun
+
+14
+00:01:04,000 --> 00:01:12,000
+STAGE CLEAR | 6 breaths, you reached the sun

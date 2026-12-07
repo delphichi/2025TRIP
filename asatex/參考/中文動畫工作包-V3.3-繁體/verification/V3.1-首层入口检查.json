@@ -1,0 +1,40 @@
+{
+  "date": "2026-10-22",
+  "pass": true,
+  "packages": [
+    {
+      "package": "中文动画工作包-简体输出",
+      "movedFolder": true,
+      "rootShowsFullPage": true,
+      "visualCount": 32,
+      "imageCount": 32,
+      "downloadLinks": 37,
+      "porcelainFilter": true,
+      "detailLink": true,
+      "mobileNoOverflow": true,
+      "paletteCount": 16,
+      "motionCount": 124,
+      "playback": {
+        "width": 1920,
+        "time": 1.130759,
+        "paused": false
+      },
+      "internalFallback": true
+    },
+    {
+      "package": "中文动画工作包-繁体输出",
+      "movedFolder": true,
+      "rootShowsFullPage": true,
+      "visualCount": 32,
+      "imageCount": 32,
+      "downloadLinks": 37,
+      "porcelainFilter": true,
+      "detailLink": true,
+      "mobileNoOverflow": true,
+      "paletteCount": 16,
+      "motionCount": 124,
+      "internalFallback": true
+    }
+  ],
+  "errors": []
+}

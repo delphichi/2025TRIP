@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><title>章魚漫遊・台北 02 西門紅樓 Short（影片）</title>
+<!-- 〈章魚漫遊・台北〉第 2 枚郵票 西門紅樓・上午 —— 直式 Short（2026-11-27）?lang=zh|en&shot=秒（只看一格）
+     玩法：每吐一口氣吹一顆泡泡，泡泡飄上去圍住八角樓的一面（8 面）；正午前圍滿郵戳才蓋。
+     3-5-20-60：規則→目標→伏筆（泡泡攤小黑板「吐得越慢，泡泡越大」＋鴿子）→卡關（還差 2 面只剩 1 口）→救局（最慢最長的一口吹出巨大泡泡包住整棟）→郵票裡紅樓在泡泡裡、鴿子坐在上面。
+     2.5D：八角樓／十字樓／廣場／泡泡攤＝3D，章魚、鴿子＝2D 貼片，泡泡＝3D 淡球＋2D 彩虹邊高光。92 BPM 一步一拍：開場 2 拍＋7 口（每口 10 拍）＋結尾 18 拍＝90 拍。
+     渲染：node ~/.cache/crucible/lsrender.mjs zh out.mp4（PAGE=ximen_video.html）；配樂 music/roam_taipei_ximen_music.py；收尾 finish_ximen_short.py -->
+<style>html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000}canvas,svg{display:block;position:absolute;left:0;top:0}</style>
+<script src="../品牌/角色標準/awaluz7.js"></script>
+<script src="taipei_stamps.js"></script>
+</head><body>
+<svg id="ov" xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920" style="z-index:2"></svg>
+<script type="module">
+import * as THREE from '../park/vendor/three.module.js';
+const VW = 1080, VH = 1920, Q = new URLSearchParams(location.search), EN = Q.get('lang') === 'en';
+const BPM = 92, BEAT = 60 / BPM, TB = 90; window.TOTAL = TB * BEAT;
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(VW, VH); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; document.body.prepend(renderer.domElement);
+const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(52, VW / VH, 0.05, 400);
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+const tex = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
+const mat = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.8, flatShading: true, ...o });
+const sh = m => { m.castShadow = true; m.receiveShadow = true; return m; };
+const add = (m, p) => { (p || scene).add(m); return m; };
+const box = (w, h, d, c, x, y, z) => { const m = sh(new THREE.Mesh(new THREE.BoxGeometry(w, h, d), typeof c === 'object' ? c : mat(c))); m.position.set(x, y, z); return add(m); };
+const cyl = (rt, rb, h, c, x, y, z, seg = 16) => { const m = sh(new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, seg), typeof c === 'object' ? c : mat(c))); m.position.set(x, y, z); return add(m); };
+const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), ease = u => (u = cl(u), u < .5 ? 2 * u * u : 1 - (-2 * u + 2) ** 2 / 2), lerp = (a, b, u) => a + (b - a) * u;
+const win = (t, a, b, fi = .4, fo = .4) => cl((t - a) / fi) * cl((b - t) / fo);
+// ── 天空＋光（上午→正午）──
+scene.background = tex(4, 512, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); [[0, '#5fa2e6'], [.55, '#a9d3f2'], [1, '#e6f1f6']].forEach(([o, c]) => gr.addColorStop(o, c)); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+scene.fog = new THREE.Fog(0xdfeef5, 50, 140);
+const hemi = add(new THREE.HemisphereLight(0xffffff, 0x9a8a7a, 1.2));
+const sun = new THREE.DirectionalLight(0xfff0d8, 2.6); sun.position.set(-14, 26, 18); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -22, right: 22, top: 22, bottom: -22, far: 90 }); add(sun);
+// ── 廣場地磚 ──
+const PAVE = tex(512, 512, (g, w, h) => { g.fillStyle = '#b9aaa0'; g.fillRect(0, 0, w, h); for (let y = 0; y < h; y += 32) for (let x = 0; x < w; x += 64) { const o = (y / 32) % 2 ? 32 : 0; g.fillStyle = `hsl(${8 + Math.random() * 10},${18 + Math.random() * 10}%,${58 + Math.random() * 10}%)`; g.fillRect(x + o + 1, y + 1, 62, 30); } });
+PAVE.wrapS = PAVE.wrapT = THREE.RepeatWrapping; PAVE.repeat.set(14, 14);
+const ground = add(new THREE.Mesh(new THREE.PlaneGeometry(100, 100), new THREE.MeshStandardMaterial({ map: PAVE, roughness: .95 }))); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true;
+// ── 八角樓：紅磚、白色拱窗、米色腰帶，八角屋頂＋頂上小八角亭 ──
+const R8 = 5, FACE = 2 * R8 * Math.sin(Math.PI / 8);
+const BRICK = (floors) => tex(512, 768, (g, w, h) => {
+  g.fillStyle = '#b5452f'; g.fillRect(0, 0, w, h);
+  for (let y = 0; y < h; y += 16) { const o = (y / 16) % 2 ? 24 : 0; for (let x = -24; x < w; x += 48) { g.fillStyle = `hsl(${8 + Math.random() * 6},${55 + Math.random() * 10}%,${38 + Math.random() * 8}%)`; g.fillRect(x + o + 2, y + 2, 44, 12); } }
+  const arch = (cx, top, aw, ah) => { g.fillStyle = '#f1e4c8'; g.beginPath(); g.moveTo(cx - aw / 2 - 12, top + ah); g.lineTo(cx - aw / 2 - 12, top + aw / 2); g.arc(cx, top + aw / 2, aw / 2 + 12, Math.PI, 0); g.lineTo(cx + aw / 2 + 12, top + ah); g.fill();
+    g.fillStyle = '#2f3a44'; g.beginPath(); g.moveTo(cx - aw / 2, top + ah); g.lineTo(cx - aw / 2, top + aw / 2); g.arc(cx, top + aw / 2, aw / 2, Math.PI, 0); g.lineTo(cx + aw / 2, top + ah); g.fill();
+    g.strokeStyle = '#f1e4c8'; g.lineWidth = 5; g.beginPath(); g.moveTo(cx, top + 10); g.lineTo(cx, top + ah); g.moveTo(cx - aw / 2, top + ah * .55); g.lineTo(cx + aw / 2, top + ah * .55); g.stroke(); };
+  if (floors === 'low') { arch(256, 200, 150, 420); g.fillStyle = '#f1e4c8'; g.fillRect(0, h - 40, w, 40); }
+  else { arch(150, 160, 110, 330); arch(362, 160, 110, 330); g.fillStyle = '#f1e4c8'; g.fillRect(0, 0, w, 50); g.fillRect(0, h - 60, w, 24); }
+  for (let x = 0; x <= w; x += w) { g.fillStyle = '#f1e4c8'; g.fillRect(x - 14, 0, 28, h); } });
+const ring8 = (r, h, y, map, color) => { const T = map; if (T) { T.wrapS = THREE.RepeatWrapping; T.repeat.set(8, 1); } const m = sh(new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 8, 1, false), new THREE.MeshStandardMaterial(T ? { map: T, roughness: .85 } : { color, roughness: .8, flatShading: true }))); m.rotation.y = Math.PI / 8; m.position.y = y; return add(m); };
+ring8(R8 + .2, .5, .25, null, 0xd8cdb6);                    // 基座
+ring8(R8, 5.4, 3.2, BRICK('low'));                            // 一樓
+ring8(R8 + .25, .5, 6.15, null, 0xf1e4c8);                    // 腰帶
+ring8(R8 - .1, 3.6, 8.2, BRICK('up'));                         // 二樓
+ring8(R8 + .35, .35, 10.15, null, 0xf1e4c8);                  // 簷口
+const roof8 = add(sh(new THREE.Mesh(new THREE.CylinderGeometry(1.6, R8 + .5, 1.8, 8), mat(0x5a5f66)))); roof8.rotation.y = Math.PI / 8; roof8.position.y = 11.2;
+ring8(1.5, 1.4, 12.8, BRICK('up'));                            // 頂上小八角亭
+const cap8 = add(sh(new THREE.Mesh(new THREE.CylinderGeometry(.15, 1.9, 1.1, 8), mat(0x5a5f66)))); cap8.rotation.y = Math.PI / 8; cap8.position.y = 14.05; cyl(.06, .06, 1, 0x333333, 0, 15.1, 0, 6);
+// 正門門廊（朝 +z）：山牆＋「紅樓」
+const front = R8 * Math.cos(Math.PI / 8);
+const PORCH = tex(512, 512, (g, w, h) => { g.fillStyle = '#b5452f'; g.fillRect(0, 0, w, h); g.fillStyle = '#f1e4c8'; g.fillRect(0, 0, w, 30); g.fillRect(0, 0, 30, h); g.fillRect(w - 30, 0, 30, h);
+  g.beginPath(); g.moveTo(w / 2 - 110, h); g.lineTo(w / 2 - 110, 260); g.arc(w / 2, 260, 110, Math.PI, 0); g.lineTo(w / 2 + 110, h); g.fill(); g.fillStyle = '#3b2a22'; g.beginPath(); g.moveTo(w / 2 - 90, h); g.lineTo(w / 2 - 90, 265); g.arc(w / 2, 265, 90, Math.PI, 0); g.lineTo(w / 2 + 90, h); g.fill();
+  g.fillStyle = '#f1e4c8'; g.font = '900 92px PingFang TC'; g.textAlign = 'center'; g.fillText('紅 樓', w / 2, 140); });
+const porch = box(3.6, 6.4, 1.4, new THREE.MeshStandardMaterial({ map: PORCH, roughness: .85 }), 0, 3.2, front + .5);
+const gable = add(sh(new THREE.Mesh(new THREE.CylinderGeometry(0, 2.3, 1.4, 3), mat(0xf1e4c8)))); gable.rotation.set(Math.PI / 2, 0, Math.PI); gable.scale.set(1, .35, 1); gable.position.set(0, 7.0, front + .55);
+// 十字樓（後方）
+const BR = BRICK('up'); BR.wrapS = THREE.RepeatWrapping; BR.repeat.set(4, 1);
+[[0, -12, 7, 26], [0, -14, 22, 7]].forEach(([x, z, w, d]) => { box(w, 6.5, d, new THREE.MeshStandardMaterial({ map: BR, roughness: .85 }), x, 3.25, z); const rf = add(sh(new THREE.Mesh(new THREE.CylinderGeometry(0, 1, 1, 4), mat(0x5a5f66)))); rf.rotation.y = Math.PI / 4; rf.scale.set(w * .75, 2.4, d * .75); rf.position.set(x, 7.7, z); });
+// 樹、路燈、遠方大樓
+[[-9, 6], [9.5, 5], [-11, 12], [11.5, 13]].forEach(([x, z]) => { cyl(.3, .38, 3, 0x6b4a2a, x, 1.5, z); const tr = sh(new THREE.Mesh(new THREE.IcosahedronGeometry(2.4, 1), mat(0x4f8a3e))); tr.position.set(x, 4.6, z); add(tr); });
+[[-8, 4], [8, 4]].forEach(([x, z]) => { cyl(.08, .1, 4, 0x2e3a40, x, 2, z, 8); const l = cyl(.3, .3, .5, mat(0xfff2c8, { emissive: 0xffe9a0, emissiveIntensity: .4 }), x, 4.2, z, 8); });
+for (let k = 0; k < 12; k++) { const x = -45 + k * 8, h = 12 + (k * 53 % 17); box(6.5, h, 6, k % 3 ? 0xc5c9cf : 0xd9d2c6, x, h / 2, -40 - (k % 2) * 6); }
+// 泡泡攤：推車＋水桶＋小黑板（A 字立牌）
+const CART = V(-3.2, 0, 11.5);
+box(1.8, .9, 1.0, 0x3fa596, CART.x, .9, CART.z); [-.7, .7].forEach(dx => { const w = cyl(.3, .3, .1, 0x333333, CART.x + dx, .3, CART.z + .55, 14); w.rotation.x = Math.PI / 2; }); cyl(.35, .3, .5, 0xffd166, CART.x - .3, 1.6, CART.z, 14);
+const BOARD = tex(512, 640, (g, w, h) => { g.fillStyle = '#6b4a2a'; g.fillRect(0, 0, w, h); g.fillStyle = '#23302b'; g.fillRect(24, 24, w - 48, h - 48);
+  g.fillStyle = '#fff6e0'; g.textAlign = 'center'; g.font = '900 64px PingFang TC'; g.fillText(EN ? 'BUBBLES' : '泡泡', w / 2, 120);
+  g.font = '800 46px PingFang TC'; (EN ? ['breathe out', 'slower =', 'bigger bubble'] : ['吐得越慢', '泡泡越大']).forEach((l, i) => g.fillText(l, w / 2, 260 + i * 80));
+  g.strokeStyle = '#8cd3ff'; g.lineWidth = 6; [[130, 500, 50], [260, 470, 70], [400, 520, 40]].forEach(([x, y, r]) => { g.beginPath(); g.arc(x, y, r, 0, 7); g.stroke(); }); });
+const brd = box(1.3, 1.6, .08, new THREE.MeshStandardMaterial({ map: BOARD, roughness: .9 }), CART.x + 1.7, .95, CART.z + .4); brd.rotation.set(-.15, .35, 0);
+// ── 2D 貼片：章魚（每格重畫）、鴿子 ──
+const svgImg = (inner, vb, w, h) => new Promise(res => { const img = new Image(); img.onload = () => res(img); img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" width="${w}" height="${h}">${inner}</svg>`); });
+const AWC = document.createElement('canvas'); AWC.width = 700; AWC.height = 760; const AWT = new THREE.CanvasTexture(AWC); AWT.colorSpace = THREE.SRGBColorSpace;
+const AW = add(new THREE.Mesh(new THREE.PlaneGeometry(700 / 760, 1), new THREE.MeshBasicMaterial({ map: AWT, transparent: true, alphaTest: .05, toneMapped: false })));
+const INK = '#2b2a35';
+function pigeon(peck) {   // 側面灰鴿：脖子綠紫光、橘眼、粉腳
+  const head = peck ? 'translate(150,120) rotate(40)' : 'translate(150,-10)';
+  return `<g><ellipse cx="0" cy="250" rx="200" ry="30" fill="rgba(0,0,0,.18)"/><path d="M-200,120 Q-260,80 -300,90 Q-250,140 -190,170 Z" fill="#7d8492" stroke="${INK}" stroke-width="10" stroke-linejoin="round"/>
+    <ellipse cx="-20" cy="120" rx="200" ry="110" fill="#a3a9b5" stroke="${INK}" stroke-width="12"/><path d="M-120,90 Q-20,40 80,90 Q-10,150 -120,90 Z" fill="#8a909c"/><path d="M-90,70 l40,60 M-40,60 l40,60" stroke="#5d6370" stroke-width="10"/>
+    <g transform="${head}"><path d="M-60,40 Q-40,-40 20,-60 Q70,-40 60,40 Z" fill="#6fae8f" stroke="${INK}" stroke-width="10"/><path d="M-50,30 Q-30,-20 10,-40" stroke="#a080c8" stroke-width="14" fill="none"/>
+      <circle cx="20" cy="-70" r="55" fill="#a3a9b5" stroke="${INK}" stroke-width="10"/><circle cx="34" cy="-80" r="12" fill="#ff9a3a" stroke="${INK}" stroke-width="5"/><circle cx="36" cy="-80" r="5" fill="${INK}"/><path d="M70,-70 l40,12 l-40,10 Z" fill="#f1c9a0" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/></g>
+    <path d="M-40,220 l-10,30 M0,220 l10,30" stroke="#e8869a" stroke-width="12" stroke-linecap="round"/></g>`;
+}
+async function spriteMesh(inner, vb, h) { const [, , vw, vh] = vb.split(' ').map(Number); const img = await svgImg(inner, vb, vw * 2, vh * 2); const c = document.createElement('canvas'); c.width = vw * 2; c.height = vh * 2; c.getContext('2d').drawImage(img, 0, 0);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; const m = add(new THREE.Mesh(new THREE.PlaneGeometry(h * vw / vh, h), new THREE.MeshBasicMaterial({ map: t, transparent: true, alphaTest: .05, toneMapped: false, side: THREE.DoubleSide }))); m.visible = false; m.userData.h = h; return m; }
+const PG_PECK = await spriteMesh(pigeon(true), '-320 -150 640 430', .62), PG_STAND = await spriteMesh(pigeon(false), '-320 -150 640 430', .62), PG_RIDE = await spriteMesh(pigeon(false), '-320 -150 640 430', 1.8);
+const place = (m, p, flip = false) => { const h = m.userData.h; m.position.set(p[0], p[1] + h / 2, p[2]); m.quaternion.copy(camera.quaternion); m.scale.set(flip ? -1 : 1, 1, 1); m.visible = true; };
+// ── 泡泡（3D 淡球；高光在 2D 疊層畫）──
+const BMAT = new THREE.MeshStandardMaterial({ color: 0xdff6ff, transparent: true, opacity: .16, roughness: .05, metalness: .2, depthWrite: false });
+const BUB = [...Array(8)].map(() => add(new THREE.Mesh(new THREE.SphereGeometry(1, 32, 20), BMAT))), GIANT = add(new THREE.Mesh(new THREE.SphereGeometry(1, 48, 32), BMAT));
+// 郵票（灰／彩／彩＋泡泡＋鴿子）
+async function raster(inner, w, h) { const img = await svgImg(`<defs>${DEFS}</defs>${inner}`, `0 0 ${w} ${h}`, w, h); const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(img, 0, 0); return c.toDataURL('image/png'); }
+function stampSVG(gray, twist) {
+  let s = `<rect width="540" height="460" fill="${gray ? '#efe9dc' : CREAM}"/>`;
+  for (let k = 0; k <= 27; k++) s += `<circle cx="${k * 20}" cy="0" r="9" fill="#e7dcc4"/><circle cx="${k * 20}" cy="460" r="9" fill="#e7dcc4"/>`;
+  for (let k = 0; k <= 23; k++) s += `<circle cx="0" cy="${k * 20}" r="9" fill="#e7dcc4"/><circle cx="540" cy="${k * 20}" r="9" fill="#e7dcc4"/>`;
+  s += `<g transform="translate(30,30) scale(1.6)"><clipPath id="sc"><rect width="300" height="240"/></clipPath><g clip-path="url(#sc)" ${gray ? 'filter="url(#gray)" opacity=".7"' : ''}>${ART[1]()}`;
+  if (twist) s += `<circle cx="150" cy="140" r="112" fill="#dff6ff" fill-opacity=".18" stroke="#fff" stroke-width="5"/><path d="M80,80 a90,90 0 0 1 60,-40" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="150" cy="140" r="112" fill="none" stroke="#c9a0ff" stroke-width="2" opacity=".7"/><g transform="translate(150,22) scale(.1)">${pigeon(false)}</g>`;
+  s += `</g><rect width="300" height="240" fill="none" stroke="${K}" stroke-width="3"/></g>`;
+  s += txt(40, 446, '02', 28, gray ? '#9a9286' : '#b8312a', 'start', 900) + txt(500, 446, EN ? 'Ximen Red House' : '西門紅樓', EN ? 24 : 28, gray ? '#9a9286' : K, 'end', 800);
+  return s;
+}
+const STAMP = { g: await raster(stampSVG(true, false), 540, 460), c: await raster(stampSVG(false, false), 540, 460), k: await raster(stampSVG(false, true), 540, 460) };
+// ── 時間軸（拍）──
+const B0 = 2, bs = k => B0 + 10 * k, REL = [0, 1, 2, 3, 4, 5].map(k => bs(k) + 9.6), GIANT_AT = bs(6) + 9.6;   // 泡泡離手、飄上去
+const AWP = V(.9, 0, 12.2), WAND = () => V(AWP.x - .1, 1.75, AWP.z - .3);
+const SLOT = (i, b) => { const a = i / 8 * Math.PI * 2 + b * .035 + Math.PI / 8; return V(Math.sin(a) * (R8 + 1.3), 9.4 + .25 * Math.sin(b * .7 + i), Math.cos(a) * (R8 + 1.3)); };
+const TXT = EN ? {
+  place: '02 Ximen Red House · Late morning', bub: 'BUBBLES', noon: 'NOON', left: n => `${n} breath${n === 1 ? '' : 's'} left`, rang: "Noon · stamped ✓", IN: 'IN', OUT: 'OUT', pin: n => `Breathe in · step ${n}`, pout: n => `Breathe out · step ${n}`,
+  caps: [[0, 6, 'At Ximen Red House,', 'every breath out blows a bubble'], [6, 14, 'Ring all 8 sides of the tower by noon', 'and the stamp is yours'], [22, 32, 'The bubble stand sign says…', 'breathe out slower = bigger bubble'],
+    [40, 50, 'Walk with me:', 'in for 4 steps, out for 6'], [62, 66, '2 sides to go,', 'only one breath left'], [66, 72, 'Slow… long… breathe out…', ''], [72, 77, "It's noon", ''], [78, 84, 'Thank you', 'for breathing slowly with me'], [84, 90, 'Next stop:', 'CKS Memorial Hall']]
+} : {
+  place: '02 西門紅樓・上午', bub: '泡泡', noon: '正午', left: n => `還剩 ${n} 口`, rang: '正午 · 郵戳 ✓', IN: '吸', OUT: '吐', pin: n => `吸氣・第 ${n} 步`, pout: n => `吐氣・第 ${n} 步`,
+  caps: [[0, 6, '在西門紅樓，', '每吐一口氣，就吹出一顆泡泡'], [6, 14, '正午前圍滿八角樓 8 面，', '郵戳才會蓋下來'], [22, 32, '泡泡攤的小黑板寫著……', '吐得越慢，泡泡越大'],
+    [40, 50, '跟著走：', '吸 4 步，吐 6 步'], [62, 66, '還差 2 面，', '只剩最後一口氣'], [66, 72, '慢——慢——吐——', ''], [72, 77, '正午了', ''], [78, 84, '謝謝你，', '陪我慢慢吐氣'], [84, 90, '下一站：', '中正紀念堂']]
+};
+window.CAPS = TXT.caps.map(([a, b, x, y]) => [a * BEAT, b * BEAT, y ? `${x}${EN ? ' ' : ''}${y}` : x]);
+// 鏡頭：A 斜角看八角樓／B 仰看屋頂泡泡圈／C 泡泡攤小黑板＋鴿子／D 正面全景／E 主觀仰看泡泡圈／F 巨大泡泡（拉遠）
+const CAM = { A: [[6, 1.7, 28], [.4, 4.4, 4]], B: [[3, 1.5, 21], [0, 8.2, 0]], C: [[.3, 1.7, 18], [-1.6, 1.1, 11.6]], D: [[0, 1.7, 29], [0, 4.6, 0]], E: [[1, 1.5, 20], [0, 10, 0]], F: [[0, 1.8, 29], [0, 4.6, 0]] };
+function shot(b) {
+  const mix = (P, Qq, u) => P.map((v, i) => v.map((x, j) => lerp(x, Qq[i][j], u)));
+  const drift = (c, dz, u) => [[c[0][0], c[0][1], c[0][2] - dz * u], c[1]];
+  if (b < 12) return [drift(CAM.A, 2, b / 12), 'back'];
+  if (b < 22) { const u = ease((b - 12) / 3); return [mix(CAM.A, CAM.B, u), 'back']; }
+  if (b < 32) return [drift(CAM.C, .6, (b - 22) / 10), 'front'];
+  if (b < 62) return [drift(CAM.D, 4, (b - 32) / 30), 'back'];
+  if (b < 66) return [drift(CAM.E, .3, (b - 62) / 4), null];
+  if (b < 76) { const u = ease((b - 70) / 5); return [mix([[0, 1.8, 29], [0, 4.6, 0]], [[0, 2.2, 36], [0, 7, 0]], u), 'back']; }
+  return [[[0, 2.2, 36], [0, 7, 0]], 'front'];
+}
+const SANS = 'PingFang TC, sans-serif', HUDC = '#8cf0ff', HUDB = 'rgba(8,30,70,.62)';
+const t2 = (x, y, s, size, c = '#fff', a = 'middle', wt = 800, extra = '') => `<text x="${x}" y="${y}" font-family="${SANS}" font-size="${size}" font-weight="${wt}" fill="${c}" text-anchor="${a}" ${extra}>${s}</text>`;
+const prj = v => { const p = v.clone().project(camera); return [(p.x + 1) / 2 * VW, (1 - p.y) / 2 * VH, p.z]; };
+const pxR = (v, r) => { const d = camera.position.distanceTo(v); return r / d / Math.tan(camera.fov * Math.PI / 360) * VH / 2; };
+const DEFS2 = `<defs><linearGradient id="rb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb3e6"/><stop offset=".33" stop-color="#9fe8ff"/><stop offset=".66" stop-color="#c9ffb3"/><stop offset="1" stop-color="#ffe0a0"/></linearGradient>
+  <radialGradient id="noon" cx=".75" cy="0"><stop offset="0" stop-color="#fffbe6" stop-opacity=".8"/><stop offset="1" stop-color="#fffbe6" stop-opacity="0"/></radialGradient></defs>`;
+const bubble2D = (c, r, op = 1) => { const [x, y, z] = prj(c); if (z > 1 || r < 2) return ''; return `<g opacity="${op}"><circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="url(#rb)" stroke-width="${Math.max(2, r * .06)}" opacity=".85"/><circle cx="${x}" cy="${y}" r="${r}" fill="#ffffff" opacity=".06"/>
+  <path d="M${x - r * .62},${y - r * .18} a${r * .66},${r * .66} 0 0 1 ${r * .45},-${r * .45}" stroke="#fff" stroke-width="${Math.max(2, r * .09)}" fill="none" stroke-linecap="round" opacity=".9"/><circle cx="${x + r * .38}" cy="${y + r * .42}" r="${r * .07}" fill="#fff" opacity=".7"/></g>`; };
+window.setFrame = async (t) => {
+  const b = t / BEAT;
+  const k = Math.floor((b - B0) / 10), kb = b - B0 - 10 * k, breathing = b >= B0 && k < 7;
+  const inn = breathing && kb < 4, step = breathing ? Math.floor(inn ? kb : kb - 4) + 1 : 0;
+  const fill = !breathing ? .3 : inn ? .3 + .7 * ease(kb / 4) : 1 - .7 * ease((kb - 4) / 6);
+  const got = REL.filter(x => b >= x + 2.5).length + (b >= GIANT_AT ? 2 : 0), done = Math.max(0, Math.min(7, Math.floor((b - B0) / 10))), left = 7 - done;
+  const [[cp, lk], view] = shot(b);
+  camera.position.set(...cp); camera.lookAt(...lk); camera.updateMatrixWorld();
+  if (view) { const bob = breathing ? Math.abs(Math.sin(b * Math.PI)) * .05 : Math.sin(b * .8) * .015, h = 1.7;
+    const g = AWC.getContext('2d'), img = await svgImg(window.awaluz7({ view, state: b >= 72 ? 'happy' : inn ? 'in' : breathing ? 'out' : 'in', fill, pose: 'idle', f: b * 6, lively: .8 }), '-350 -330 700 760', 700, 760);
+    g.clearRect(0, 0, 700, 760); g.drawImage(img, 0, 0); AWT.needsUpdate = true; AW.visible = true; AW.scale.set(h, h, 1); AW.position.set(AWP.x, h / 2 + bob, AWP.z); AW.quaternion.copy(camera.quaternion);
+  } else AW.visible = false;
+  // 鴿子：前段在泡泡攤旁啄地，最後坐上巨大泡泡
+  PG_PECK.visible = PG_STAND.visible = PG_RIDE.visible = false;
+  if (b < 66) { const pk = Math.floor(b * 1.5) % 3 === 0; place(pk ? PG_STAND : PG_PECK, [CART.x + .9 + .15 * Math.sin(b * .3), 0, CART.z + 1.4], true); }
+  // 泡泡：吐氣時在章魚前面長大，吐完離手飄到八角樓的位置
+  const bub3 = []; let curR = 0;
+  BUB.forEach((m, i) => { m.visible = false; });
+  for (let i = 0; i < 6; i++) { const s0 = bs(i) + 4, rel = REL[i];
+    if (b < s0) continue;
+    const r = .25 + .3 * ease((Math.min(b, rel) - s0) / 5.6) + (i === 2 ? .05 : 0);
+    let c;
+    if (b < rel) { c = WAND().add(V(0, r * .9, 0)); curR = r; }
+    else { const u = ease((b - rel) / 2.5), w = WAND().add(V(0, r * .9, 0)), s = SLOT(i, b); c = w.lerp(s, u); c.y += Math.sin(u * Math.PI) * 1.2; }
+    const rr = b < rel ? r : lerp(r, .85, ease((b - rel) / 2.5)); const m = BUB[i]; m.visible = true; m.position.copy(c); m.scale.setScalar(rr); bub3.push([c, rr]); }
+  // 巨大泡泡：第 7 口吐氣慢慢長大 → 離手飄上去包住整棟
+  GIANT.visible = false; let giant = null;
+  { const s0 = bs(6) + 4; if (b >= s0) { let c, r;
+      if (b < GIANT_AT) { r = .3 + 2.2 * ease((b - s0) / 5.6); c = WAND().add(V(0, r * .9, 0)); }
+      else { const u = ease((b - GIANT_AT) / 3); r = lerp(2.5, 8.6, u); c = WAND().add(V(0, 2.25, 0)).lerp(V(0, 6.6, 0), u); }
+      GIANT.visible = true; GIANT.position.copy(c); GIANT.scale.setScalar(r); giant = [c, r];
+      if (b >= GIANT_AT + 1) place(PG_RIDE, [c.x - .2, c.y + r - .15, c.z + .1], true); } }
+  renderer.render(scene, camera);
+  // ── 疊層 ──
+  let o = DEFS2;
+  if (b > 70) o += `<rect width="1080" height="1100" fill="url(#noon)" opacity="${ease((b - 70) / 4)}"/>`;
+  if (b >= 12 && b < 74) { const fa = cl((b - 12) / 2) * (1 - cl((b - 72) / 2)); for (let i = 0; i < 8; i++) { const filled = i < 6 ? b >= REL[i] + 2.5 : b >= GIANT_AT; if (filled) continue; const c = SLOT(i, b), [x, y, z] = prj(c); if (z > 1) continue; const r = pxR(c, .85), hot = i >= 6 && b >= 62 && b < 72;
+    o += `<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${hot ? '#ffb86b' : '#ffffff'}" stroke-width="${hot ? 4 : 3}" stroke-dasharray="6 7" opacity="${fa * (hot ? .5 + .5 * Math.abs(Math.sin(b * 2)) : .55)}"/>`; } }
+  bub3.forEach(([c, r]) => o += bubble2D(c, pxR(c, r)));
+  if (giant) o += bubble2D(giant[0], pxR(giant[0], giant[1]), .95);
+  // 正午：泡泡圈一圈光
+  if (b >= 72 && b < 78) for (let j = 0; j < 3; j++) { const u = cl((b - 72 - j * .6) / 3); if (u > 0 && u < 1) o += `<circle cx="540" cy="760" r="${80 + 700 * u}" fill="none" stroke="#fffbe6" stroke-width="${10 * (1 - u)}" opacity="${.7 * (1 - u)}"/>`; }
+  // HUD
+  o += `<g><rect x="36" y="118" width="${EN ? 520 : 380}" height="54" rx="27" fill="${HUDB}" stroke="${HUDC}" stroke-opacity=".6" stroke-width="2"/><circle cx="66" cy="145" r="8" fill="${inn ? '#7dd3ff' : breathing ? '#ffb86b' : '#7dff9a'}"/>${t2(84, 156, TXT.place, EN ? 22 : 28, '#fff', 'start')}</g>`;
+  const hx = EN ? 576 : 560, hw = 1044 - hx;
+  o += `<g><rect x="${hx}" y="118" width="${hw}" height="54" rx="27" fill="${HUDB}" stroke="${HUDC}" stroke-opacity=".6" stroke-width="2"/>${t2(hx + 24, 156, TXT.bub, EN ? 18 : 24, 'rgba(255,255,255,.8)', 'start')}`;
+  for (let i = 0; i < 8; i++) { const on = i < got; o += `<circle cx="${EN ? 734 + i * 27 : 668 + i * 33}" cy="145" r="12" fill="${on ? 'rgba(159,232,255,.35)' : 'rgba(255,255,255,.08)'}" stroke="${on ? '#9fe8ff' : 'rgba(140,240,255,.4)'}" stroke-width="${on ? 3 : 2}"/>${on ? `<path d="M${(EN ? 734 + i * 27 : 668 + i * 33) - 6},140 a7,7 0 0 1 5,-5" stroke="#fff" stroke-width="3" fill="none"/>` : ''}`; }
+  o += t2(1022, 157, `${got}/8`, 28, '#9fe8ff', 'end', 900) + '</g>';
+  const rang = b >= 72;
+  o += `<g><rect x="${hx}" y="182" width="${hw}" height="46" rx="23" fill="${HUDB}" stroke="${HUDC}" stroke-opacity=".6" stroke-width="2"/>${t2(hx + 24, 214, TXT.noon, EN ? 18 : 22, 'rgba(255,255,255,.8)', 'start')}`;
+  for (let i = 0; i < 7; i++) o += `<circle cx="${(EN ? 684 : 664) + i * 26}" cy="205" r="9" fill="${i < left && !rang ? (left === 1 ? '#ffb86b' : '#ffd77a') : 'rgba(255,255,255,.12)'}"/>`;
+  o += t2(1022, 214, rang ? TXT.rang : TXT.left(left), EN ? 18 : 22, rang ? '#7dff9a' : left === 1 ? '#ffb86b' : '#ffd77a', 'end', 800) + '</g>';
+  // 呼吸面板
+  const pa = b < B0 ? cl(b / 1) : b < 72 ? 1 : 1 - cl((b - 72) / 1);
+  if (pa > 0) { const y0 = 1370, ph = breathing ? (inn ? 'in' : 'out') : 'in', st = breathing ? step : 0, gauge = breathing ? (inn ? kb / 4 : 1 - (kb - 4) / 6) : 0;
+    o += `<g opacity="${pa}"><rect x="140" y="${y0}" width="800" height="160" rx="44" fill="${HUDB}" stroke="${HUDC}" stroke-opacity=".7" stroke-width="3"/>`;
+    [['in', 236, TXT.IN, '#7dd3ff'], ['out', 844, TXT.OUT, '#ffb86b']].forEach(([kk, x, l, c]) => { const on = breathing && ph === kk; o += `<circle cx="${x}" cy="${y0 + 80}" r="${on ? 56 : 48}" fill="${on ? c : 'rgba(255,255,255,.08)'}" stroke="${c}" stroke-width="4"/>${t2(x, y0 + 80 + (EN ? 10 : 13), l, EN ? 30 : 36, on ? '#1c2540' : c, 'middle', 900)}`; });
+    for (let i = 0; i < 10; i++) { const x = 340 + i * 40 + (i >= 4 ? 20 : 0), litd = ph === 'in' ? i < st : i < 4 + st, col = i < 4 ? '#7dd3ff' : '#ffb86b', cur = (ph === 'in' ? i === st - 1 : i === 3 + st); o += `<circle cx="${x}" cy="${y0 + 58}" r="${cur ? 15 : 12}" fill="${litd ? col : 'rgba(255,255,255,.12)'}" stroke="${col}" stroke-width="2"/>`; }
+    o += `<rect x="330" y="${y0 + 94}" width="420" height="14" rx="7" fill="rgba(255,255,255,.12)"/><rect x="330" y="${y0 + 94}" width="${420 * gauge}" height="14" rx="7" fill="${ph === 'in' ? '#7dd3ff' : '#ffb86b'}"/>`;
+    o += t2(540, y0 + 140, breathing ? (inn ? TXT.pin(st) : TXT.pout(st)) : '', 26, '#fff') + '</g>'; }
+  // 字幕
+  for (const [a, e, c1, c2] of TXT.caps) { const op = win(b, a, e, .4, .4); if (op <= 0) continue; const cy0 = 250, big = a === 66;
+    o += `<g opacity="${op}"><rect x="90" y="${cy0}" width="900" height="${c2 ? 160 : 110}" rx="30" fill="rgba(255,255,255,.93)"/>${t2(540, cy0 + (c2 ? 66 : 76), c1, big ? (EN ? 50 : 60) : EN ? 40 : 48, '#2b2150', 'middle', 900)}${c2 ? t2(540, cy0 + 130, c2, EN ? 32 : 38, '#b8312a', 'middle', 900) : ''}</g>`; }
+  // 郵票：74 落下（灰）→ 76.3 印章 → 77 蓋上變彩 → 78 郵票裡紅樓包進泡泡、鴿子坐上去
+  if (b >= 74) { const u = ease((b - 74) / 1.4), y = lerp(-520, 440, u), col = cl((b - 77) / .5), twist = b >= 78, out = cl((b - 88.5) / 1.5);
+    o += `<g opacity="${1 - out}" transform="translate(324,${y}) scale(.8) rotate(-3,270,230)" style="filter:drop-shadow(6px 12px 10px rgba(0,0,0,.35))"><image href="${STAMP.g}" width="540" height="460"/><image href="${twist ? STAMP.k : STAMP.c}" width="540" height="460" opacity="${col}"/>`;
+    if (twist) o += `<circle cx="270" cy="254" r="${200 + 40 * Math.exp(-(b - 78) * 3)}" fill="none" stroke="#fff" stroke-width="${10 * Math.exp(-(b - 78) * 2)}" opacity=".8"/>`;
+    if (b >= 77) o += `<g transform="rotate(-14,440,90)" opacity="${.9 * cl((b - 77) / .15)}"><g transform="translate(440,90) scale(${1 + .4 * (1 - cl((b - 77) / .3))}) translate(-440,-90)"><circle cx="440" cy="90" r="80" fill="none" stroke="#6b3a6a" stroke-width="6"/>${t2(440, 82, 'TAIPEI', 26, '#6b3a6a', 'middle', 900)}${t2(440, 116, '2026.12', 22, '#6b3a6a', 'middle', 800)}</g></g>`;
+    const sb = b - 76.3; if (sb > 0 && sb < 2) { const drop = sb < .7 ? -120 * (1 - ease(sb / .7)) : -100 * ease((sb - .7) / 1.1), op = cl(sb / .2) * cl((2 - sb) / .4);
+      o += `<g opacity="${op}" transform="translate(450,${-10 + drop}) rotate(12)"><rect x="-30" y="-14" width="60" height="80" rx="14" fill="#c8553d" stroke="${K}" stroke-width="4"/><rect x="-46" y="64" width="92" height="24" rx="5" fill="#6b3a26" stroke="${K}" stroke-width="4"/><circle cx="0" cy="-26" r="24" fill="#e8b13a" stroke="${K}" stroke-width="4"/></g>`; }
+    if (b >= 77 && b < 78) for (let j = 0; j < 8; j++) { const a = j / 8 * 6.283, r0 = 100 + 60 * cl((b - 77) / .6); o += `<path d="M${440 + Math.cos(a) * r0},${90 + Math.sin(a) * r0} l${Math.cos(a) * 26},${Math.sin(a) * 26}" stroke="#ffd77a" stroke-width="8" stroke-linecap="round" opacity="${1 - cl((b - 77) / 1)}"/>`; }
+    o += '</g>'; }
+  const fade = Math.max(1 - cl(b / .6), cl((b - 88.6) / 1.4));
+  o += `<rect width="1080" height="1920" fill="#000" opacity="${fade}"/>`;
+  document.getElementById('ov').innerHTML = o;
+};
+await window.setFrame(+(Q.get('shot') || 0));
+window.ready = true;
+</script></body></html>

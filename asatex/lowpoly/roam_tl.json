@@ -1,0 +1,273 @@
+{
+ "bpm": 92,
+ "beat": 0.6521739130434783,
+ "fps": 30,
+ "aEnd": 32.608695652173914,
+ "total": 101.73913043478261,
+ "end0": 92.60869565217392,
+ "shops": [
+  {
+   "id": "frutas",
+   "who": "scallop",
+   "x": 1.8,
+   "greet": 41.73913043478261
+  },
+  {
+   "id": "flores",
+   "who": "aire",
+   "x": -5.6,
+   "greet": 56.08695652173913
+  },
+  {
+   "id": "ropa",
+   "who": "sereno",
+   "x": -16.6,
+   "greet": 70.43478260869566
+  },
+  {
+   "id": "cafe",
+   "who": "calmar",
+   "x": -27.6,
+   "greet": 84.78260869565217
+  }
+ ],
+ "walkStart": 36.52173913043478,
+ "breaths": [
+  {
+   "t0": 7.826086956521739,
+   "tin": 2.608695652173913,
+   "tout": 3.9130434782608696,
+   "where": "map"
+  },
+  {
+   "t0": 14.347826086956522,
+   "tin": 2.608695652173913,
+   "tout": 3.9130434782608696,
+   "where": "map"
+  },
+  {
+   "t0": 20.869565217391305,
+   "tin": 2.608695652173913,
+   "tout": 3.9130434782608696,
+   "where": "map"
+  },
+  {
+   "t0": 43.04347826086956,
+   "tin": 2.608695652173913,
+   "tout": 3.9130434782608696,
+   "where": "frutas"
+  },
+  {
+   "t0": 57.391304347826086,
+   "tin": 2.608695652173913,
+   "tout": 3.9130434782608696,
+   "where": "flores"
+  },
+  {
+   "t0": 71.73913043478261,
+   "tin": 2.608695652173913,
+   "tout": 3.9130434782608696,
+   "where": "ropa"
+  },
+  {
+   "t0": 86.08695652173913,
+   "tin": 2.608695652173913,
+   "tout": 3.9130434782608696,
+   "where": "cafe"
+  }
+ ],
+ "caps": [
+  {
+   "t0": 0.0,
+   "t1": 3.9130434782608696,
+   "zh": "地圖漫遊・伊基克",
+   "en": "Map Walk · Iquique, Chile",
+   "es": "Paseo por el mapa · Iquique",
+   "kind": "title"
+  },
+  {
+   "t0": 3.9130434782608696,
+   "t1": 7.826086956521739,
+   "zh": "跟著小章魚，一步一呼吸",
+   "en": "Follow the little octopus — one step, one breath",
+   "es": "Sigue al pulpito: un paso, una respiración",
+   "kind": ""
+  },
+  {
+   "t0": 7.826086956521739,
+   "t1": 10.434782608695652,
+   "zh": "吸氣……城市長出來",
+   "en": "Breathe in… the city rises",
+   "es": "Inhala… la ciudad crece",
+   "kind": ""
+  },
+  {
+   "t0": 10.434782608695652,
+   "t1": 14.347826086956522,
+   "zh": "吐氣，往前走",
+   "en": "Breathe out, walk on",
+   "es": "Exhala, sigue caminando",
+   "kind": ""
+  },
+  {
+   "t0": 14.347826086956522,
+   "t1": 16.956521739130434,
+   "zh": "吸氣，再長高一點",
+   "en": "Breathe in, a little taller",
+   "es": "Inhala, un poco más alto",
+   "kind": ""
+  },
+  {
+   "t0": 16.956521739130434,
+   "t1": 20.869565217391305,
+   "zh": "吐氣，肩膀放下來",
+   "en": "Breathe out, drop your shoulders",
+   "es": "Exhala, baja los hombros",
+   "kind": ""
+  },
+  {
+   "t0": 20.869565217391305,
+   "t1": 23.47826086956522,
+   "zh": "吸氣，整座城醒來了",
+   "en": "Breathe in, the whole city wakes up",
+   "es": "Inhala, toda la ciudad despierta",
+   "kind": ""
+  },
+  {
+   "t0": 23.47826086956522,
+   "t1": 27.391304347826086,
+   "zh": "吐氣，走進去吧",
+   "en": "Breathe out, let's go in",
+   "es": "Exhala, entremos",
+   "kind": ""
+  },
+  {
+   "t0": 32.608695652173914,
+   "t1": 36.52173913043478,
+   "zh": "早安，伊基克！",
+   "en": "Good morning, Iquique!",
+   "es": "¡Buenos días, Iquique!",
+   "kind": ""
+  },
+  {
+   "t0": 36.52173913043478,
+   "t1": 41.08695652173913,
+   "zh": "沿著街慢慢走，一步一拍",
+   "en": "Walk slowly, one step per beat",
+   "es": "Camina despacio, un paso por tiempo",
+   "kind": ""
+  },
+  {
+   "t0": 41.73913043478261,
+   "t1": 43.04347826086956,
+   "zh": "水果攤・小扇貝",
+   "en": "Fruit stand · Little Scallop",
+   "es": "Frutería · Conchita",
+   "kind": "shop"
+  },
+  {
+   "t0": 43.04347826086956,
+   "t1": 45.65217391304348,
+   "zh": "吸氣，聞聞橘子香",
+   "en": "Breathe in the smell of oranges",
+   "es": "Inhala el aroma a naranja",
+   "kind": ""
+  },
+  {
+   "t0": 45.65217391304348,
+   "t1": 49.56521739130435,
+   "zh": "吐氣，說聲早安",
+   "en": "Breathe out, say good morning",
+   "es": "Exhala, di buenos días",
+   "kind": ""
+  },
+  {
+   "t0": 56.08695652173913,
+   "t1": 57.391304347826086,
+   "zh": "花店・Aire",
+   "en": "Flower shop · Aire",
+   "es": "Florería · Aire",
+   "kind": "shop"
+  },
+  {
+   "t0": 57.391304347826086,
+   "t1": 60.0,
+   "zh": "吸氣，聞一朵花",
+   "en": "Breathe in, smell a flower",
+   "es": "Inhala, huele una flor",
+   "kind": ""
+  },
+  {
+   "t0": 60.0,
+   "t1": 63.91304347826087,
+   "zh": "吐氣，讓花瓣慢慢打開",
+   "en": "Breathe out, let the petals open",
+   "es": "Exhala, deja que se abran los pétalos",
+   "kind": ""
+  },
+  {
+   "t0": 70.43478260869566,
+   "t1": 71.73913043478261,
+   "zh": "服飾店・Sereno",
+   "en": "Clothes shop · Sereno",
+   "es": "Tienda de ropa · Sereno",
+   "kind": "shop"
+  },
+  {
+   "t0": 71.73913043478261,
+   "t1": 74.34782608695652,
+   "zh": "吸氣，挑一個今天的顏色",
+   "en": "Breathe in, pick today's color",
+   "es": "Inhala, elige el color de hoy",
+   "kind": ""
+  },
+  {
+   "t0": 74.34782608695652,
+   "t1": 78.26086956521739,
+   "zh": "吐氣，把舊心情掛回去",
+   "en": "Breathe out, hang up the old mood",
+   "es": "Exhala, cuelga el ánimo viejo",
+   "kind": ""
+  },
+  {
+   "t0": 84.78260869565217,
+   "t1": 86.08695652173913,
+   "zh": "咖啡店・小花枝",
+   "en": "Café · Calmar",
+   "es": "Café · Calmar",
+   "kind": "shop"
+  },
+  {
+   "t0": 86.08695652173913,
+   "t1": 88.69565217391305,
+   "zh": "吸氣，咖啡香",
+   "en": "Breathe in the coffee smell",
+   "es": "Inhala el aroma del café",
+   "kind": ""
+  },
+  {
+   "t0": 88.69565217391305,
+   "t1": 92.60869565217392,
+   "zh": "吐氣，坐下來休息",
+   "en": "Breathe out, sit down and rest",
+   "es": "Exhala, siéntate a descansar",
+   "kind": ""
+  },
+  {
+   "t0": 92.60869565217392,
+   "t1": 97.17391304347827,
+   "zh": "給自己一分鐘，好好呼吸。",
+   "en": "Give yourself a minute. Breathe well.",
+   "es": "Regálate un minuto. Respira bien.",
+   "kind": "end"
+  },
+  {
+   "t0": 97.17391304347827,
+   "t1": 101.73913043478261,
+   "zh": "你最想在哪家店停下來？留言告訴我",
+   "en": "Which shop would you stop at? Tell me in the comments",
+   "es": "¿En qué tienda te detendrías? Cuéntame en los comentarios",
+   "kind": "end"
+  }
+ ]
+}

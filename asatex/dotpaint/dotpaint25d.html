@@ -1,0 +1,237 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- 點點畫法 2.5D 版（2026-12-01）：同一張銀杏小路（同構圖、同種子），補「逼真度七線索」的 1、2、3、5：
+     ① 一個太陽（右上、偏後）→ 圓點亮面、樹幹亮側、地上影子方向全部一致
+     ② 接觸陰影：樹根、Awaluz7 腳下最暗；樹冠在地上投出圓點斑駁影子
+     ③ 遠近：越遠越淡越偏天空色＋地平線霧帶
+     ⑤ 鏡頭：每棵樹依距離模糊、地面依深度分條模糊、Awaluz7 那排最清楚；前景大落葉散景；暗角＋顆粒
+     舊版 dotpaint.html 不動（做好的不要再動）。檢查表：asatex/FeelFul-逼真度七線索.md -->
+<style>html,body{margin:0;background:#222}canvas{display:block}</style>
+<script src="../品牌/角色標準/awaluz7.js"></script>
+</head><body><canvas id="out" width="1080" height="1920"></canvas>
+<script>
+const W = 1080, H = 1920;
+const OUT = document.getElementById('out').getContext('2d');
+const layer = () => { const cv = document.createElement('canvas'); cv.width = W; cv.height = H; return cv };
+let c; // 目前畫在哪一層
+let seed = 7; const R = () => (seed = (seed * 16807) % 2147483647) / 2147483647;          // 原構圖用（跟舊版同順序）
+let seed2 = 99; const R2 = () => (seed2 = (seed2 * 16807) % 2147483647) / 2147483647;    // 新增效果用，不打亂構圖
+const hsl = (h, s, l, a = 1) => `hsla(${h},${s}%,${l}%,${a})`;
+
+// ★ 線索①：唯一光源。太陽在右上、稍微偏後 → 亮面朝右上，影子往左、略朝鏡頭
+const SUN = { x: 930, y: 520 };          // 畫面上太陽光暈位置
+const LX = .72, LY = -.69;               // 光從哪個方向來（畫面座標，右上）
+const SHADOW = { dx: -1, dy: .2 };       // 地上影子方向（往左、略往下＝朝鏡頭）
+const FOCUS_Y = 1552;                    // Awaluz7 腳下＝清楚帶
+
+// ---- 2. 海綿圓點（亮面跟著太陽）
+function dot(x, y, r, h, s, l, a = 1) {
+  const n = 22, ph = R() * 6;
+  const path = () => { c.beginPath(); for (let i = 0; i <= n; i++) { const t = i / n * 6.283, rr = r * (1 + .07 * Math.sin(t * 3 + ph) + .05 * (R() - .5)); i ? c.lineTo(x + Math.cos(t) * rr, y + Math.sin(t) * rr) : c.moveTo(x + Math.cos(t) * rr, y + Math.sin(t) * rr) } c.closePath() };
+  c.save(); c.globalAlpha = a;
+  path(); c.fillStyle = hsl(h, s, l); c.fill();
+  c.clip();
+  const rg = c.createRadialGradient(x + r * .3 * LX / .7, y + r * .3 * LY / .7, r * .2, x, y, r * 1.1);
+  rg.addColorStop(0, hsl(h + 4, s, l + 11, .6)); rg.addColorStop(.7, hsl(h, s, l, 0)); rg.addColorStop(1, hsl(h - 6, s + 5, l - 16, .75));
+  c.fillStyle = rg; c.fillRect(x - r * 1.2, y - r * 1.2, r * 2.4, r * 2.4);
+  for (let i = 0; i < r * 1.6; i++) {
+    const a2 = R() * 6.283, d = Math.sqrt(R()) * r;
+    c.fillStyle = R() < .5 ? hsl(h + 6, s - 10, l + 16, .35) : hsl(h - 8, s, l - 12, .3);
+    c.beginPath(); c.arc(x + Math.cos(a2) * d, y + Math.sin(a2) * d, .8 + R() * r * .08, 0, 6.283); c.fill();
+  }
+  c.restore();
+}
+
+// ---- 3. 乾刷樹幹：亮側改成右邊（朝太陽）
+function trunk(x, yb, yt, w, lean, fog = 0) {
+  const steps = 90;
+  for (let k = 0; k < w * 2.2; k++) {
+    const u = R(), hue = 22 + R() * 10, lt = 14 + u * 26 + R() * 10;
+    c.strokeStyle = hsl(hue, 45 - fog * 30, lt + fog * 45, .6); c.lineWidth = 1 + R() * 2.2;
+    c.beginPath();
+    for (let i = 0; i <= steps; i++) {
+      const t = i / steps, ww = w * (1 - t * .45) * (t < .08 ? 1 + (.08 - t) * 9 : 1);
+      const cx = x + lean * t * t * 200 + Math.sin(t * 5 + x) * 6;
+      const px = cx + (u - .5) * ww + Math.sin(t * 40 + k) * .8, py = yb - (yb - yt) * t;
+      i ? c.lineTo(px, py) : c.moveTo(px, py);
+    }
+    c.stroke();
+  }
+}
+
+// ---- 4. 樹冠：圓點依位置分亮暗面（朝太陽那側亮、背光側暗）
+const PAL = [[48, 88, 56], [42, 86, 52], [36, 82, 50], [54, 80, 60], [30, 75, 46]];
+function crown(cx, cy, rx, ry, rMax, count, fog = 0) {
+  const pts = [];
+  for (let tries = 0; tries < count * 30 && pts.length < count; tries++) {
+    const a = R() * 6.283, d = Math.sqrt(R()), x = cx + Math.cos(a) * rx * d, y = cy + Math.sin(a) * ry * d;
+    const r = rMax * (.45 + R() * .55) * (1 - d * .35);
+    if (pts.every(p => Math.hypot(p[0] - x, p[1] - y) > (p[2] + r) * .92)) pts.push([x, y, r]);
+  }
+  pts.sort((a, b) => a[1] - b[1]).forEach(p => {
+    const P = PAL[(R() * PAL.length) | 0];
+    const lit = ((p[0] - cx) / rx * LX + (p[1] - cy) / ry * LY);        // -1 背光 … +1 迎光
+    dot(p[0], p[1], p[2], P[0] + (R() - .5) * 6 + lit * 3, P[1] - fog * 45, P[2] + (R() - .5) * 8 + fog * 22 + lit * 9 * (1 - fog));
+  });
+}
+
+// 影子：樹冠在地上投一片圓點斑駁（線索①②）
+function treeShadow(bx, by, s, side, fog) {
+  const a = .24 * (1 - fog * .8);
+  c.save(); c.globalCompositeOperation = 'multiply';
+  // 樹幹影：從根部往影子方向
+  const len = 520 * s, ex = bx + SHADOW.dx * len, ey = by + SHADOW.dy * len * .5;
+  c.strokeStyle = hsl(275, 14, 50, a * 1.2); c.lineWidth = 30 * s; c.lineCap = 'round';
+  c.beginPath(); c.moveTo(bx, by); c.lineTo(ex, ey); c.stroke();
+  // 樹冠影：壓扁的橢圓（地面透視）裡撒半透明圓點，中間留縫＝陽光漏下來
+  const rx = 270 * s, ry = 70 * s, cx = ex + SHADOW.dx * rx * .5, cy = ey;
+  for (let i = 0; i < 55; i++) {
+    const t = R2() * 6.283, d = Math.sqrt(R2());
+    const x = cx + Math.cos(t) * rx * d, y = cy + Math.sin(t) * ry * d, r = (20 + R2() * 34) * s;
+    c.fillStyle = hsl(275, 14, 50, a * (.5 + R2() * .4));
+    c.beginPath(); c.ellipse(x, y, r, r * .38, 0, 0, 6.283); c.fill();
+  }
+  // 接觸陰影：根部最暗、最小
+  const g = c.createRadialGradient(bx, by, 0, bx, by, 60 * s);
+  g.addColorStop(0, hsl(250, 25, 25, .55 * (1 - fog))); g.addColorStop(1, hsl(250, 25, 25, 0));
+  c.fillStyle = g; c.beginPath(); c.ellipse(bx, by, 60 * s, 18 * s, 0, 0, 6.283); c.fill();
+  c.restore();
+}
+
+// =================== 地面層（天空＋路＋影子＋落葉）===================
+const ground = layer(); c = ground.getContext('2d');
+const g = c.createLinearGradient(0, 0, 0, H);
+g.addColorStop(0, '#cfdde0'); g.addColorStop(.45, '#f1e6cf'); g.addColorStop(1, '#f3d9b4');
+c.fillStyle = g; c.fillRect(0, 0, W, H);
+for (let i = 0; i < 900; i++) {
+  const y = R() * H, x = R() * W, L = 120 + R() * 380, t = y / H;
+  c.strokeStyle = hsl(t < .45 ? 195 - t * 120 : 36, 30 + R() * 20, 78 + R() * 12, .10);
+  c.lineWidth = 14 + R() * 40; c.lineCap = 'round';
+  c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + L / 2, y + (R() - .5) * 20, x + L, y + (R() - .5) * 14); c.stroke();
+}
+const VX = 560, VY = 820;
+const pathL = y => VX - (y - VY) * .78 - 18, pathR = y => VX + (y - VY) * .72 + 18;
+c.fillStyle = '#ead7b0'; c.beginPath(); c.moveTo(pathL(VY), VY); c.lineTo(pathR(VY), VY); c.lineTo(pathR(H + 200), H + 200); c.lineTo(pathL(H + 200), H + 200); c.fill();
+for (let i = 0; i < 400; i++) { const y = VY + Math.pow(R(), .6) * (H - VY), x = pathL(y) + R() * (pathR(y) - pathL(y)); c.strokeStyle = hsl(34, 40, 76 + R() * 10, .25); c.lineWidth = 2 + (y - VY) * .02; c.beginPath(); c.moveTo(x, y); c.lineTo(x + 20 + (y - VY) * .08, y + (R() - .5) * 3); c.stroke() }
+// 太陽在天上的暖光暈（線索①：看得到光從哪來）
+{ const sg = c.createRadialGradient(SUN.x, SUN.y, 0, SUN.x, SUN.y, 620);
+  sg.addColorStop(0, 'rgba(255,244,214,.95)'); sg.addColorStop(.25, 'rgba(255,228,170,.45)'); sg.addColorStop(1, 'rgba(255,228,170,0)');
+  c.fillStyle = sg; c.fillRect(0, 0, W, H); }
+
+// 樹的位置（跟舊版同一組亂數）
+const trees = [];
+for (let i = 0; i < 6; i++) {
+  const depth = i / 5, y = VY + 20 + Math.pow(depth, 1.7) * 1050, sc = .16 + Math.pow(depth, 2.2) * 1.9;
+  trees.push({ side: -1, y, sc, x: pathL(y) - 70 * sc - 40 * sc * R() }, { side: 1, y: y + 30 * sc, sc, x: pathR(y + 30 * sc) + 70 * sc + 40 * sc * R() });
+}
+trees.sort((a, b) => a.y - b.y);
+const fogOf = s => Math.min(.92, Math.pow(Math.max(0, 1 - s / 1.1), .8) * .9);   // 線索③ 比舊版更強一點
+{ const sh = layer(); c = sh.getContext('2d');
+  for (const t of trees) treeShadow(t.x, t.y, t.sc, t.side, fogOf(t.sc));
+  c = ground.getContext('2d'); c.save(); c.filter = 'blur(3px)'; c.drawImage(sh, 0, 0); c.restore(); }
+
+// =================== 每棵樹一層（之後依距離模糊）===================
+for (const t of trees) {
+  t.cv = layer(); c = t.cv.getContext('2d');
+  const s = t.sc, top = t.y - 640 * s, fog = fogOf(s);
+  trunk(t.x, t.y, top + 120 * s, 46 * s, t.side * .05, fog);
+  crown(t.x + t.side * -30 * s, top, 270 * s, 240 * s, 46 * s, 75, fog);
+}
+
+// 地上落葉點（畫在地面層＝在樹幹後面也合理）
+c = ground.getContext('2d');
+for (let i = 0; i < 520; i++) {
+  const y = VY + Math.pow(R(), .7) * (H - VY), k = (y - VY) / (H - VY);
+  const x = R() < .6 ? (R() < .5 ? pathL(y) + R() * 90 * (k + .2) : pathR(y) - R() * 90 * (k + .2)) : R() * W;
+  const P = PAL[(R() * PAL.length) | 0]; dot(x, y, (2 + k * 13) * (.6 + R() * .6), P[0], P[1] - (1 - k) * 25, P[2] + 4 + (1 - k) * 14);
+}
+
+// =================== 合成：線索⑤ 景深 ===================
+// 距離清楚帶越遠越糊：後面溫和、前面（離鏡頭近）糊得快
+const blurAt = y => y < FOCUS_Y ? Math.min(1.6, (FOCUS_Y - y) / 300) : Math.min(4, (y - FOCUS_Y) / 80);
+// 地面：先做 0–7px 八個模糊版本，再依每一條的 y 取對應版本（不會有接縫）
+function stripDOF(src, depthYOf) {
+  const lv = [0, 1, 2, 3, 4, 5, 6, 7].map(b => { const cv = layer(), x = cv.getContext('2d'); x.filter = b ? `blur(${b}px)` : 'none'; x.drawImage(src, 0, 0); return cv });
+  for (let y = 0; y < H; y += 8) {
+    const b = blurAt(depthYOf(y)), i0 = Math.floor(b), f = b - i0;
+    OUT.globalAlpha = 1; OUT.drawImage(lv[i0], 0, y, W, 8, 0, y, W, 8);
+    if (f > 0 && i0 < 7) { OUT.globalAlpha = f; OUT.drawImage(lv[i0 + 1], 0, y, W, 8, 0, y, W, 8) }
+  }
+  OUT.globalAlpha = 1;
+}
+// 天空（地平線以上）當作很遠
+stripDOF(ground, y => y < VY ? VY : y);
+
+// 地平線霧帶（線索③）
+{ const hg = OUT.createLinearGradient(0, VY - 260, 0, VY + 220);
+  hg.addColorStop(0, 'rgba(222,232,230,0)'); hg.addColorStop(.55, 'rgba(232,236,226,.35)'); hg.addColorStop(1, 'rgba(232,236,226,0)');
+  OUT.fillStyle = hg; OUT.fillRect(0, VY - 260, W, 480); }
+
+for (const t of trees) {
+  OUT.filter = `blur(${blurAt(t.y).toFixed(2)}px)`;
+  OUT.drawImage(t.cv, 0, 0); OUT.filter = 'none';
+  if (t.y < 1100) { // 遠樹前面再罩一層薄霧
+    OUT.save(); OUT.globalAlpha = .10 * (1 - (t.y - VY) / 280); OUT.globalCompositeOperation = 'screen';
+    OUT.drawImage(t.cv, 0, 0); OUT.restore();
+  }
+}
+
+// 太陽光暈補在樹上面（逆光穿過樹葉）
+{ OUT.save(); OUT.globalCompositeOperation = 'screen';
+  const sg = OUT.createRadialGradient(SUN.x, SUN.y, 0, SUN.x, SUN.y, 520);
+  sg.addColorStop(0, 'rgba(255,240,200,.75)'); sg.addColorStop(.3, 'rgba(255,220,150,.28)'); sg.addColorStop(1, 'rgba(255,220,150,0)');
+  OUT.fillStyle = sg; OUT.fillRect(0, 0, W, H); OUT.restore(); }
+// 陽光光束：從右上斜射進來（screen 疊加）
+{ const rays = layer(), x = rays.getContext('2d');
+  for (let i = 0; i < 7; i++) {
+    const a = 2.35 + (R2() - .5) * .55, w = .025 + R2() * .05, L = 2600;
+    x.fillStyle = `rgba(255,232,180,${.10 + R2() * .10})`;
+    x.beginPath(); x.moveTo(SUN.x, SUN.y);
+    x.lineTo(SUN.x + Math.cos(a - w) * L, SUN.y + Math.sin(a - w) * L);
+    x.lineTo(SUN.x + Math.cos(a + w) * L, SUN.y + Math.sin(a + w) * L); x.fill();
+  }
+  OUT.save(); OUT.filter = 'blur(14px)'; OUT.globalCompositeOperation = 'screen'; OUT.drawImage(rays, 0, 0); OUT.restore(); }
+
+// =================== Awaluz7（原本 2D，不改）===================
+const gsv = awaluz7({ state: 'out', pose: 'stretch', x: 0, y: 0, s: 1, f: 0, fill: .3, lively: .6 });
+const tmp = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); tmp.style.position = 'absolute'; tmp.innerHTML = gsv; document.body.appendChild(tmp); const bb = tmp.getBBox(); tmp.remove();
+const pad = 30, vw = bb.width + pad * 2, vh = bb.height + pad * 2;
+const img = new Image();
+img.onload = () => {
+  c = OUT;
+  const sc = .5, dw = vw * sc, dh = vh * sc, ox = 560 - dw / 2, oy = 1560 - dh;
+  // 投影（往左、跟樹影同方向）＋接觸陰影（腳下最暗）
+  OUT.save(); OUT.globalCompositeOperation = 'multiply';
+  OUT.filter = 'blur(6px)'; OUT.fillStyle = 'rgba(150,100,60,.32)';
+  OUT.beginPath(); OUT.ellipse(560 - dw * .45, 1556, dw * .62, 20, -.06, 0, 6.283); OUT.fill();
+  OUT.filter = 'blur(3px)'; OUT.fillStyle = 'rgba(90,55,30,.5)';
+  OUT.beginPath(); OUT.ellipse(552, 1553, dw * .3, 9, 0, 0, 6.283); OUT.fill();
+  OUT.restore();
+  // 逆光暖邊（畫在身後，不改她本身）
+  OUT.save(); OUT.globalCompositeOperation = 'screen'; OUT.filter = 'blur(18px)'; OUT.globalAlpha = .45;
+  OUT.drawImage(img, ox + 10, oy - 6, dw, dh); OUT.restore();
+  OUT.drawImage(img, ox, oy, dw, dh);
+  [[720, oy + 20, 10], [770, oy - 50, 8], [805, oy - 130, 6]].forEach(([x, y, r]) => dot(x, y, r, 46, 88, 60, .9));
+  // 空中飄落的葉點：依遠近大小／模糊不同
+  for (let i = 0; i < 40; i++) {
+    const P = PAL[(R() * PAL.length) | 0], x = R() * W, y = 300 + R() * 1200, r = 4 + R() * 7;
+    const fl = layer(); c = fl.getContext('2d'); dot(x, y, r, P[0], P[1], P[2] + 6, .9); c = OUT;
+    OUT.filter = `blur(${(r < 7 ? 1.2 : 0)}px)`; OUT.drawImage(fl, 0, 0); OUT.filter = 'none';
+  }
+  // 前景散景大落葉（離鏡頭很近 → 很糊，線索⑤）
+  { const fg = layer(); c = fg.getContext('2d');
+    [[40, 1860, 110], [1040, 1800, 120], [1000, 90, 80]].forEach(([x, y, r]) => { const P = PAL[(R2() * PAL.length) | 0]; dot(x, y, r, P[0] - 6, P[1], P[2] - 12, .6) });
+    c = OUT; OUT.filter = 'blur(12px)'; OUT.drawImage(fg, 0, 0); OUT.filter = 'none'; }
+  // 暗角
+  { const vg = OUT.createRadialGradient(W / 2, H * .55, H * .28, W / 2, H * .55, H * .78);
+    vg.addColorStop(0, 'rgba(60,40,20,0)'); vg.addColorStop(1, 'rgba(60,40,20,.38)');
+    OUT.save(); OUT.globalCompositeOperation = 'multiply'; OUT.fillStyle = vg; OUT.fillRect(0, 0, W, H); OUT.restore(); }
+  // 紙紋顆粒
+  const id = OUT.getImageData(0, 0, W, H), d = id.data;
+  for (let i = 0; i < d.length; i += 4) { const n = (R() - .5) * 14; d[i] += n; d[i + 1] += n; d[i + 2] += n }
+  OUT.putImageData(id, 0, 0);
+  OUT.fillStyle = '#5b4a36'; OUT.font = '600 84px "Noto Serif TC","Songti TC",serif'; OUT.fillText('慢慢走', 96, 250);
+  OUT.fillStyle = '#b8862e'; OUT.font = 'italic 40px Georgia,serif'; OUT.fillText('one breath, one leaf', 100, 312);
+  document.title = 'done';
+};
+img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${bb.x - pad} ${bb.y - pad} ${vw} ${vh}" width="${vw}" height="${vh}">${gsv}</svg>`);
+</script></body></html>

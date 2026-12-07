@@ -1,0 +1,349 @@
+{
+ "id": "skate01",
+ "series": {
+  "zh": "呼吸滑板",
+  "en": "Breathing Skate",
+  "es": "Skate respirando"
+ },
+ "ep": 1,
+ "name": {
+  "zh": "滑板長征 Iquique 5K",
+  "en": "Iquique 5K Skate",
+  "es": "Iquique 5K Skate"
+ },
+ "tech": "4-6-hold",
+ "voices": {
+  "zh": {
+   "sys": "a71c7dc48a9f4dc3b69df54f63769d63",
+   "awa": "e855dc04a51f48549b484e41c4d4d4cc"
+  },
+  "en": {
+   "sys": "say:Daniel",
+   "awa": "a325095a7cc049cebf39b1de9464fc73"
+  }
+ },
+ "versions": {
+  "long": {
+   "w": 1920,
+   "h": 1080,
+   "intro": 15,
+   "end": 9,
+   "steps": [
+    [
+     "in",
+     4
+    ],
+    [
+     "out",
+     6
+    ],
+    [
+     "hold",
+     3
+    ]
+   ],
+   "rounds": 12,
+   "stages": [
+    [
+     0,
+     4,
+     [
+      [
+       "in",
+       4
+      ],
+      [
+       "out",
+       6
+      ],
+      [
+       "hold",
+       2
+      ]
+     ]
+    ],
+    [
+     4,
+     8,
+     [
+      [
+       "in",
+       4
+      ],
+      [
+       "out",
+       6
+      ],
+      [
+       "hold",
+       3
+      ]
+     ]
+    ],
+    [
+     8,
+     12,
+     [
+      [
+       "in",
+       4
+      ],
+      [
+       "out",
+       6
+      ],
+      [
+       "hold",
+       4
+      ]
+     ]
+    ]
+   ],
+   "note": "steps 是平均（總長剛好 180 秒）；真正每段停氣看 stages。台詞全用 at 絕對秒數。"
+  }
+ },
+ "banners": [],
+ "labels": {},
+ "lines": [
+  {
+   "v": "long",
+   "id": "o1",
+   "who": "awa",
+   "at": 0.8,
+   "zh": "Iquique 海邊，5 公里滑板道！",
+   "en": "Iquique beach! Five kilometers of skate park!",
+   "es": "¡Playa de Iquique! ¡Cinco kilómetros de skatepark!",
+   "zh_say": "伊基克海邊，五公里滑板道！",
+   "tag": "[excited] "
+  },
+  {
+   "v": "long",
+   "id": "o2",
+   "who": "sys",
+   "at": 4.8,
+   "zh": "規則只有三個：平台吸氣、往下滑吐氣、衝上去停住。",
+   "en": "Three rules. Platform: breathe in. Downhill: breathe out. Up and over: hold.",
+   "es": "Tres reglas. Plataforma: inhala. Bajada: exhala. Subida: aguanta.",
+   "tag": "[calm] "
+  },
+  {
+   "v": "long",
+   "id": "o3",
+   "who": "awa",
+   "at": 11.0,
+   "zh": "先吐一口氣……衝下去！",
+   "en": "One breath out… drop in!",
+   "es": "Suelto el aire… ¡allá voy!",
+   "tag": "[excited] "
+  },
+  {
+   "v": "long",
+   "id": "a1i",
+   "who": "sys",
+   "at": 15.15,
+   "zh": "吸氣 4 秒。",
+   "en": "Breathe in, four.",
+   "es": "Inhala, cuatro.",
+   "zh_say": "吸氣四秒。",
+   "tag": "[calm] "
+  },
+  {
+   "v": "long",
+   "id": "a1o",
+   "who": "sys",
+   "at": 19.15,
+   "zh": "吐氣 6 秒，慢慢滑下去。",
+   "en": "Breathe out, six. Slide on down.",
+   "es": "Exhala, seis. Desliza suave.",
+   "zh_say": "吐氣六秒，慢慢滑下去。",
+   "tag": "[calm] "
+  },
+  {
+   "v": "long",
+   "id": "a1h",
+   "who": "sys",
+   "at": 25.15,
+   "zh": "停。",
+   "en": "Hold.",
+   "es": "Aguanta.",
+   "tag": "[calm] "
+  },
+  {
+   "v": "long",
+   "id": "a2i",
+   "who": "awa",
+   "at": 27.15,
+   "zh": "平台上收星星！",
+   "en": "Catching stars!",
+   "es": "¡Atrapo estrellas!",
+   "tag": "[excited] "
+  },
+  {
+   "v": "long",
+   "id": "a2o",
+   "who": "sys",
+   "at": 31.15,
+   "zh": "吐越慢，滑越穩。",
+   "en": "Slower out, smoother ride.",
+   "es": "Más lento, más estable.",
+   "tag": "[calm] "
+  },
+  {
+   "v": "long",
+   "id": "a2h",
+   "who": "awa",
+   "at": 37.15,
+   "zh": "飛起來了！",
+   "en": "I'm flying!",
+   "es": "¡Estoy volando!",
+   "tag": "[excited] "
+  },
+  {
+   "v": "long",
+   "id": "a4o",
+   "who": "sys",
+   "at": 55.15,
+   "zh": "一公里，節奏抓到了。",
+   "en": "One kilometer. You've got the rhythm.",
+   "es": "Un kilómetro. Ya tienes el ritmo.",
+   "zh_say": "一公里，節奏抓到了。",
+   "tag": "[calm] "
+  },
+  {
+   "v": "long",
+   "id": "b1i",
+   "who": "sys",
+   "at": 63.15,
+   "zh": "Cavancha 海灘，停氣加到 3 秒。",
+   "en": "Cavancha Beach. Hold goes up to three.",
+   "es": "Playa Cavancha. Aguanta hasta tres.",
+   "zh_say": "卡萬查海灘，停氣加到三秒。",
+   "tag": "[calm] "
+  },
+  {
+   "v": "long",
+   "id": "b1o",
+   "who": "awa",
+   "at": 67.15,
+   "zh": "海風好舒服……",
+   "en": "Feel that sea breeze…",
+   "es": "Qué rica la brisa del mar…",
+   "tag": "[soft] ",
+   "zh_say": "海風好舒福……"
+  },
+  {
+   "v": "long",
+   "id": "b1h",
+   "who": "sys",
+   "at": 73.15,
+   "zh": "停，1、2、3。",
+   "en": "Hold. One, two, three.",
+   "es": "Aguanta. Uno, dos, tres.",
+   "zh_say": "停，一、二、三。",
+   "tag": "[calm] "
+  },
+  {
+   "v": "long",
+   "id": "b2i",
+   "who": "awa",
+   "at": 76.15,
+   "zh": "鵜鶘也跟我一起飛！",
+   "en": "Pelicans are flying with me!",
+   "es": "¡Los pelícanos vuelan conmigo!",
+   "tag": "[excited] "
+  },
+  {
+   "v": "long",
+   "id": "b2o",
+   "who": "sys",
+   "at": 80.15,
+   "zh": "往下滑，長長吐氣。",
+   "en": "Downhill. Long breath out.",
+   "es": "Bajada. Exhala largo.",
+   "tag": "[calm] "
+  },
+  {
+   "v": "long",
+   "id": "c1i",
+   "who": "sys",
+   "at": 115.15,
+   "zh": "最後一段，沙丘夕陽。停 4 秒。",
+   "en": "Last stretch. Dunes at sunset. Hold for four.",
+   "es": "Último tramo. Dunas al atardecer. Aguanta cuatro.",
+   "zh_say": "最後一段，沙丘夕陽。停四秒。",
+   "tag": "[calm] "
+  },
+  {
+   "v": "long",
+   "id": "c1o",
+   "who": "awa",
+   "at": 119.15,
+   "zh": "越滑越快，心卻越來越靜。",
+   "en": "Faster and faster, but calmer inside.",
+   "es": "Cada vez más rápido, pero más tranquila por dentro.",
+   "tag": "[soft] "
+  },
+  {
+   "v": "long",
+   "id": "c1h",
+   "who": "sys",
+   "at": 125.15,
+   "zh": "不舒服就跳過停氣，照常呼吸。",
+   "en": "If holding feels hard, skip it. Just breathe.",
+   "es": "Si aguantar cuesta, sáltalo. Solo respira.",
+   "tag": "[calm] "
+  },
+  {
+   "v": "long",
+   "id": "c4i",
+   "who": "sys",
+   "at": 157.15,
+   "zh": "最後一口。",
+   "en": "Last breath.",
+   "es": "Última respiración.",
+   "tag": "[calm] "
+  },
+  {
+   "v": "long",
+   "id": "c4o",
+   "who": "awa",
+   "at": 161.15,
+   "zh": "全部吐完……",
+   "en": "All the way out…",
+   "es": "Suéltalo todo…",
+   "tag": "[soft] "
+  },
+  {
+   "v": "long",
+   "id": "e1",
+   "who": "sys",
+   "at": 171.3,
+   "zh": "5 公里，完成。",
+   "en": "Five kilometers. Complete.",
+   "es": "Cinco kilómetros. Completado.",
+   "zh_say": "五公里，完成。",
+   "tag": "[calm] "
+  },
+  {
+   "v": "long",
+   "id": "e2",
+   "who": "awa",
+   "at": 174.0,
+   "zh": "急速滑行，平衡能量！下次見！",
+   "en": "Full speed, calm energy! See you next ride!",
+   "es": "¡A toda velocidad, energía en calma! ¡Nos vemos!",
+   "tag": "[excited] "
+  }
+ ],
+ "meta": {},
+ "titles": {
+  "en": "3-Minute Breathing Exercise for Stress 🛹 Skate 5 km in Iquique, Chile with a Tiny Octopus",
+  "zh": "3 分鐘呼吸練習｜減壓放鬆 🛹 跟小章魚在智利 Iquique 海邊滑板 5 公里 · 呼吸電玩 FeelFul",
+  "es": "Ejercicio de respiración de 3 min para el estrés 🛹 Skate 5 km en Iquique con un pulpito · FeelFul"
+ },
+ "desc": {
+  "zh": "🫁 這是教呼吸練習的電玩影片。規則只有三個：平台上吸氣 4 秒、往下滑吐氣 6 秒、衝上去飛起來時停住（2 → 3 → 4 秒慢慢加）。\n\n小章魚 Awaluz7 沿著智利 Iquique 海岸滑 5 公里：港口木棧道 → Cavancha 海灘 → Cerro Dragón 沙丘夕陽。跟著地形呼吸，越滑越快，心卻越來越靜。\n\n0:00 開場：三個規則\n0:15 第 1 段 港口木棧道（停 2 秒）\n1:03 第 2 段 Cavancha 海灘（停 3 秒）\n1:55 第 3 段 Cerro Dragón 夕陽（停 4 秒）\n2:51 5 公里完成\n\n⚠ 停氣時不舒服就跳過，照常呼吸就好。\n※ 本影片幫助放鬆，不是醫療。\n\n👉 訂閱 FeelFul，深呼吸，用遊戲學習：https://www.youtube.com/@FeelFul?sub_confirmation=1\n\n#呼吸練習 #呼吸遊戲 #滑板 #Iquique #智利 #FeelFul",
+  "en": "🫁 A breathing-exercise game video. Three rules: on the platform, breathe in for 4. Downhill, breathe out for 6. Up and into the air, hold (2 → 3 → 4 seconds).\n\nAwaluz7 the tiny octopus skates 5 km along the coast of Iquique, Chile: Harbor Boardwalk → Cavancha Beach → Cerro Dragón at sunset. Breathe with the terrain — faster and faster, calmer and calmer.\n\n0:00 Intro: three rules\n0:15 Stage 1 Harbor Boardwalk (hold 2)\n1:03 Stage 2 Cavancha Beach (hold 3)\n1:55 Stage 3 Cerro Dragón Sunset (hold 4)\n2:51 5 km complete\n\n⚠ If holding feels uncomfortable, skip it and just breathe.\nFor relaxation only, not medical advice.\n\n👉 Subscribe to FeelFul – breathe deep, learn through play: https://www.youtube.com/@FeelFul?sub_confirmation=1\n\n#breathingexercise #breathinggame #skateboarding #Iquique #Chile #FeelFul",
+  "es": "🫁 Un videojuego para practicar la respiración. Tres reglas: en la plataforma, inhala 4. En la bajada, exhala 6. Al subir y volar, aguanta (2 → 3 → 4 segundos).\n\nAwaluz7, el pulpito, patina 5 km por la costa de Iquique, Chile: muelle → Playa Cavancha → Cerro Dragón al atardecer.\n\n0:00 Inicio: tres reglas\n0:15 Tramo 1 Muelle (aguanta 2)\n1:03 Tramo 2 Playa Cavancha (aguanta 3)\n1:55 Tramo 3 Cerro Dragón al atardecer (aguanta 4)\n2:51 5 km completados\n\n⚠ Si aguantar cuesta, sáltalo y solo respira.\nSolo para relajarse, no es consejo médico.\n\n👉 Suscríbete a FeelFul: https://www.youtube.com/@FeelFul?sub_confirmation=1\n\n#respiracion #skate #Iquique #Chile #FeelFul"
+ }
+}

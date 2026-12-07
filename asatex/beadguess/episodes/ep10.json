@@ -1,0 +1,30 @@
+{
+ "ep": 10,
+ "slug": "skull",
+ "answer": ["亡靈節糖骷髏", "A sugar skull", "Una calaverita"],
+ "pattern": "ep10_skull.txt",
+ "table": "#2c2350",
+ "board": "#c9b8e8",
+ "peg": "#d7c9f0",
+ "colors": {"T": "#2bb3a8", "P": "#f0609a", "O": "#f39a1e", "K": "#3a2140", "H": "#fbf6ee"},
+ "order": ["T", "P", "O", "K", "H"],
+ "names": {
+  "T": ["青綠色", "teal", "verde azulado"],
+  "P": ["粉紅色", "pink", "rosa"],
+  "O": ["橘色", "orange", "naranja"],
+  "K": ["深紫色", "dark purple", "morado oscuro"],
+  "H": ["白色", "white", "blanco"]
+ },
+ "hints": [
+  ["青綠色的小點點……？", "Little teal dots…?", "¿Puntitos verdes…?"],
+  ["粉紅色，像小花……", "Pink, like tiny flowers…", "Rosa, como florecitas…"],
+  ["兩個橘色的圈圈……", "Two orange circles…", "Dos círculos naranjas…"],
+  ["深紫色填進圈圈裡……", "Dark purple fills the circles…", "Morado llena los círculos…"],
+  ["最後一口，揭曉！", "Last one — reveal!", "¡Última: revelación!"]
+ ],
+ "titles": {
+  "zh": "專注呼吸｜吸4吐6・猜猜我拼什麼？3D 拼豆猜圖 EP10 🐙 FeelFul",
+  "en": "Focus Breathing | 4-6 — Guess the Bead Picture! 3D Perler Puzzle EP10 🐙 FeelFul",
+  "es": "Respiración para concentrarse | 4-6: ¡Adivina el dibujo de cuentas! EP10 🐙 FeelFul"
+ }
+}

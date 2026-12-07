@@ -1,0 +1,59 @@
+1
+00:00:00,400 --> 00:00:04,800
+Carrera de cápsulas voladoras
+
+2
+00:00:04,900 --> 00:00:08,200
+Inhala para subir, exhala para avanzar
+
+3
+00:00:08,500 --> 00:00:12,500
+Inhala — las hélices aceleran, sube
+
+4
+00:00:12,500 --> 00:00:18,500
+Exhala — ¡vamos! Por el aro 1
+
+5
+00:00:18,500 --> 00:00:22,500
+Inhala, más y más alto
+
+6
+00:00:22,500 --> 00:00:28,500
+Exhala lento, velocidad estable
+
+7
+00:00:28,500 --> 00:00:32,500
+Inhala, mira el aro
+
+8
+00:00:32,500 --> 00:00:38,500
+Exhala, atraviésalo
+
+9
+00:00:38,500 --> 00:00:42,500
+Curva del faro — llénate de aire
+
+10
+00:00:42,500 --> 00:00:48,500
+Exhala más largo — ¡adelanta!
+
+11
+00:00:48,500 --> 00:00:52,500
+Último aro, inhala
+
+12
+00:00:52,500 --> 00:00:58,500
+Exhala — ¡a la meta!
+
+13
+00:00:58,800 --> 00:01:04,000
+¡Cinco respiraciones, una vuelta!
+
+14
+00:01:04,100 --> 00:01:09,000
+Regálate un minuto. Respira bien.
+
+15
+00:01:09,100 --> 00:01:14,200
+¿Cuántos segundos dura tu exhalación? Cuéntame

@@ -1,0 +1,239 @@
+{
+  "errors": [],
+  "visualCount": 32,
+  "groups": [
+    {
+      "name": "Shotcraft · 演示外观",
+      "count": 8
+    },
+    {
+      "name": "Shotcraft · 模板主题",
+      "count": 9
+    },
+    {
+      "name": "knowledge-video · 案例方向",
+      "count": 6
+    },
+    {
+      "name": "工作包 · 精选示例",
+      "count": 9
+    }
+  ],
+  "downloads": [
+    "jpg/全部视觉选项-32项总览.jpg",
+    "jpg/演示外观-8组总览.jpg",
+    "jpg/风格-L01-深蓝夜.jpg",
+    "jpg/风格-L02-极光紫.jpg",
+    "jpg/风格-L03-余烬橙.jpg",
+    "jpg/风格-L04-石墨.jpg",
+    "jpg/风格-L05-酸柠.jpg",
+    "jpg/风格-L06-暖纸.jpg",
+    "jpg/风格-L07-瓷白.jpg",
+    "jpg/风格-L08-沙色.jpg",
+    "jpg/模板主题-9套总览.jpg",
+    "jpg/风格-H00-纸质印刷-Ink Press.jpg",
+    "jpg/风格-H01-现代浅色.jpg",
+    "jpg/风格-H02-午夜青蓝.jpg",
+    "jpg/风格-H03-清新鼠尾草.jpg",
+    "jpg/风格-H04-珊瑚点缀.jpg",
+    "jpg/风格-H05-柔和鸢尾.jpg",
+    "jpg/风格-H06-深海蓝.jpg",
+    "jpg/风格-H07-黑曜紫.jpg",
+    "jpg/风格-H08-复古牛皮纸.jpg",
+    "jpg/科普案例-6种总览.jpg",
+    "jpg/风格-K01-拼贴纪录片.jpg",
+    "jpg/风格-K02-星空粒子.jpg",
+    "jpg/风格-K03-纪录片.jpg",
+    "jpg/风格-K04-大字海报.jpg",
+    "jpg/风格-K05-课堂笔记.jpg",
+    "jpg/风格-K06-色卡风.jpg",
+    "jpg/精选示例-9张总览.jpg",
+    "jpg/风格-01-手绘关系图.jpg",
+    "jpg/风格-02-暖纸手绘.jpg",
+    "jpg/风格-03-红黑几何.jpg",
+    "jpg/风格-04-简洁产品卡片.jpg",
+    "jpg/风格-05-浅紫知识卡片.jpg",
+    "jpg/风格-06-漫画情景.jpg",
+    "jpg/风格-07-纸艺立体书.jpg",
+    "jpg/风格-08-真实照片＋标注.jpg",
+    "jpg/风格-09-网页与产品展示.jpg"
+  ],
+  "images": [
+    {
+      "src": "previews/L01.jpg",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "src": "previews/L02.jpg",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "src": "previews/L03.jpg",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "src": "previews/L04.jpg",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "src": "previews/L05.jpg",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "src": "previews/L06.jpg",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "src": "previews/L07.jpg",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "src": "previews/L08.jpg",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "src": "previews/H00.jpg",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "src": "previews/H01.jpg",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "src": "previews/H02.jpg",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "src": "previews/H03.jpg",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "src": "previews/H04.jpg",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "src": "previews/H05.jpg",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "src": "previews/H06.jpg",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "src": "previews/H07.jpg",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "src": "previews/H08.jpg",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "src": "previews/K01.jpg",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "src": "previews/K02.jpg",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "src": "previews/K03.jpg",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "src": "previews/K04.jpg",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "src": "previews/K05.jpg",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "src": "previews/K06.jpg",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "src": "previews/01.png",
+      "width": 1344,
+      "height": 757
+    },
+    {
+      "src": "previews/02.png",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "src": "previews/03.png",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "src": "previews/04.png",
+      "width": 1344,
+      "height": 757
+    },
+    {
+      "src": "previews/05.png",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "src": "previews/06.png",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "src": "previews/07.png",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "src": "previews/08.png",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "src": "previews/09.png",
+      "width": 1920,
+      "height": 1080
+    }
+  ],
+  "filters": true,
+  "mobile": {
+    "width": 390,
+    "scrollWidth": 390
+  },
+  "paletteCount": 16,
+  "motionCount": 124,
+  "playback": {
+    "width": 1920,
+    "time": 1.242083,
+    "paused": false
+  },
+  "rapidTabSwitch": true,
+  "catalogCount": 32,
+  "uniqueIds": 32,
+  "pass": true
+}

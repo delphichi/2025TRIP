@@ -1,0 +1,93 @@
+{
+ "_說明": "EP03 四支 Shorts。每支是獨立小故事：鉤子卡 → 情境卡（給沒看過完整集的人）→ 台詞段（可多段）→ 收尾卡。做影片時用獨立 Composition 渲染（cut_shorts.sh 只能切一段連續、不能加卡）。秒數為估計（每秒 4.95 字＋句間 0.9 秒），配音後以 lines.json duration 為準。",
+ "shorts": [
+  {
+   "id": "s1",
+   "name": "被裁員三小時",
+   "est_sec": 49,
+   "hook": "下班後，你在腦子裡被裁員了三個小時",
+   "context": "星期天深夜，公司群組在傳縮編。",
+   "ranges": [
+    [
+     "b02",
+     "a05"
+    ]
+   ],
+   "pause_after": {
+    "a05": 1.5
+   },
+   "ending_card": "你是在解決問題，<br>還是在重播災難？",
+   "cta": "完整版：他後來怎麼走出這個迴圈",
+   "title": {
+    "zh-TW": "下班後，我在腦子裡被裁員了三個小時｜書情對談 #shorts",
+    "en": "I got laid off in my head for 3 hours after work #shorts",
+    "es": "Me despidieron en mi cabeza durante 3 horas #shorts"
+   }
+  },
+  {
+   "id": "s2",
+   "name": "準備失敗",
+   "est_sec": 50,
+   "hook": "他每天都在排練：還不出錢時，要怎麼解釋",
+   "context": "一本 1925 年的書，第二章〈繁榮法則〉。",
+   "ranges": [
+    [
+     "a06",
+     "a10"
+    ]
+   ],
+   "ending_card": "把「災難想像」和「真正的備案」分開",
+   "cta": "完整版有他今晚挖的第一條溝",
+   "title": {
+    "zh-TW": "整天排練還不出錢的台詞，就是在準備失敗？｜書情對談 #shorts",
+    "en": "Rehearsing how you'll explain the debt is preparing to fail #shorts",
+    "es": "Ensayar cómo explicarás la deuda es prepararse para fallar #shorts"
+   }
+  },
+  {
+   "id": "s3",
+   "name": "沒下雨先挖溝",
+   "est_sec": 60,
+   "hook": "好的溝，就算沒下雨，也不會白挖",
+   "context": null,
+   "ranges": [
+    [
+     "a18",
+     "a19"
+    ],
+    [
+     "b17",
+     "a27"
+    ]
+   ],
+   "bridge_card": "書裡的故事：紐約租屋荒那年，她還沒租到房子，先買了新毯子。",
+   "ending_card": "今天就能開始的<br>一條溝，是什麼？",
+   "cta": "留言寫下你今天要挖的那一條",
+   "title": {
+    "zh-TW": "還沒下雨，先挖溝｜書情對談 #shorts",
+    "en": "Dig the ditches before the rain #shorts",
+    "es": "Cava las zanjas antes de que llueva #shorts"
+   }
+  },
+  {
+   "id": "s4",
+   "name": "預備金算不算準備失敗",
+   "est_sec": null,
+   "hook": "存預備金，不就是在準備失敗？",
+   "context": "他怕被裁員，想先報一堂很貴的課「表現信心」。雨婷拿出一本講錢的書。",
+   "ranges": [
+    [
+     "a29",
+     "a32"
+    ]
+   ],
+   "ending_card": "預備金是風險管理，不是悲觀",
+   "cta": "完整版 9 分鐘：三本書怎麼看這件事",
+   "title": {
+    "zh-TW": "存預備金，算不算在準備失敗？｜書情對談 #shorts",
+    "en": "Is an emergency fund just preparing to fail? #shorts",
+    "es": "¿Un fondo de emergencia es prepararse para fallar? #shorts"
+   }
+  }
+ ]
+}

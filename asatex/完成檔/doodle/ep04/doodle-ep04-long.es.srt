@@ -1,0 +1,204 @@
+1
+00:00:00,500 --> 00:00:10,200
+Toma un lápiz: cuatro minutos
+
+2
+00:00:10,500 --> 00:00:14,500
+Inhala: la cabeza
+
+3
+00:00:14,500 --> 00:00:20,500
+Exhala: se vuelve tinta
+
+4
+00:00:20,500 --> 00:00:24,500
+Inhala: visera y ojos
+
+5
+00:00:24,500 --> 00:00:30,500
+Exhala: se vuelve tinta
+
+6
+00:00:30,500 --> 00:00:34,500
+Inhala: tentáculo 1: ventosas
+
+7
+00:00:34,500 --> 00:00:40,500
+Exhala: se vuelve tinta
+
+8
+00:00:40,500 --> 00:00:44,500
+Inhala: tentáculo 1: rayas
+
+9
+00:00:44,500 --> 00:00:50,500
+Exhala: se vuelve tinta
+
+10
+00:00:50,500 --> 00:00:54,500
+Inhala: tentáculo 2: escamas
+
+11
+00:00:54,500 --> 00:01:00,500
+Exhala despacio
+
+12
+00:01:00,500 --> 00:01:04,500
+Inhala: tentáculo 2: olas
+
+13
+00:01:04,500 --> 00:01:10,500
+Exhala despacio
+
+14
+00:01:10,500 --> 00:01:14,500
+Inhala: tentáculo 3: espirales
+
+15
+00:01:14,500 --> 00:01:20,500
+Exhala despacio
+
+16
+00:01:20,500 --> 00:01:24,500
+Inhala: tentáculo 3: cuadros
+
+17
+00:01:24,500 --> 00:01:30,500
+Exhala despacio
+
+18
+00:01:30,500 --> 00:01:34,500
+Inhala: tentáculo 4: gotas
+
+19
+00:01:34,500 --> 00:01:40,500
+Exhala despacio
+
+20
+00:01:40,500 --> 00:01:44,500
+Inhala: tentáculo 4: puntos
+
+21
+00:01:44,500 --> 00:01:50,500
+Exhala despacio
+
+22
+00:01:50,500 --> 00:01:54,500
+Inhala: tentáculo 5: rayas
+
+23
+00:01:54,500 --> 00:02:00,500
+Exhala despacio
+
+24
+00:02:00,500 --> 00:02:04,500
+Inhala: tentáculo 5: escamas
+
+25
+00:02:04,500 --> 00:02:10,500
+Exhala despacio
+
+26
+00:02:10,500 --> 00:02:14,500
+Inhala: tentáculo 6: olas
+
+27
+00:02:14,500 --> 00:02:20,500
+Exhala despacio
+
+28
+00:02:20,500 --> 00:02:24,500
+Inhala: tentáculo 6: ventosas
+
+29
+00:02:24,500 --> 00:02:30,500
+Exhala despacio
+
+30
+00:02:30,500 --> 00:02:34,500
+Inhala: tentáculo 7: cuadros
+
+31
+00:02:34,500 --> 00:02:40,500
+Exhala despacio
+
+32
+00:02:40,500 --> 00:02:44,500
+Inhala: tentáculo 7: gotas
+
+33
+00:02:44,500 --> 00:02:50,500
+Exhala despacio
+
+34
+00:02:50,500 --> 00:02:54,500
+Inhala: tentáculo 8: puntos
+
+35
+00:02:54,500 --> 00:03:00,500
+Exhala despacio
+
+36
+00:03:00,500 --> 00:03:04,500
+Inhala: tentáculo 8: espirales
+
+37
+00:03:04,500 --> 00:03:10,500
+Exhala despacio
+
+38
+00:03:10,500 --> 00:03:14,500
+Inhala: escamas
+
+39
+00:03:14,500 --> 00:03:20,500
+Exhala despacio
+
+40
+00:03:20,500 --> 00:03:24,500
+Inhala: alga izquierda
+
+41
+00:03:24,500 --> 00:03:30,500
+Exhala despacio
+
+42
+00:03:30,500 --> 00:03:34,500
+Inhala: alga derecha
+
+43
+00:03:34,500 --> 00:03:40,500
+Exhala: se vuelve tinta
+
+44
+00:03:40,500 --> 00:03:44,500
+Inhala: burbujas
+
+45
+00:03:44,500 --> 00:03:50,500
+Exhala: se vuelve tinta
+
+46
+00:03:50,500 --> 00:03:54,500
+Inhala: olas
+
+47
+00:03:54,500 --> 00:04:00,500
+Exhala: se vuelve tinta
+
+48
+00:04:00,500 --> 00:04:04,500
+Inhala: marco de cuentas
+
+49
+00:04:04,500 --> 00:04:10,500
+Exhala: se vuelve tinta
+
+50
+00:04:10,500 --> 00:04:14,500
+Sombrea. ¿Cuál es tu favorito? 🐙
+
+51
+00:04:14,500 --> 00:04:18,000
+Otro dibujo la próxima vez
+

@@ -1,0 +1,89 @@
+1
+00:00:00,100 --> 00:00:02,950
+¿Tu hijo no quiere hacer la tarea? Primero adivinen un color. ¿Cuántas aciertan?
+
+2
+00:00:03,000 --> 00:00:04,950
+Inhala: sirve un color. Exhala: descansa.
+
+3
+00:00:05,000 --> 00:00:07,950
+Pregunta 1: inhala 3, sirve rojo
+
+4
+00:00:08,000 --> 00:00:10,950
+Exhala 3, descansa…
+
+5
+00:00:11,000 --> 00:00:13,950
+Inhala 3, sirve amarillo
+
+6
+00:00:14,000 --> 00:00:17,450
+¿rojo más amarillo da qué color? A naranja, B verde, C morado. ¡Pausa y adivina!
+
+7
+00:00:17,500 --> 00:00:19,850
+¡Agítalo!
+
+8
+00:00:19,900 --> 00:00:20,300
+Respuesta: ¡naranja!
+
+9
+00:00:20,300 --> 00:00:23,250
+Pregunta 2: inhala 3, sirve amarillo
+
+10
+00:00:23,300 --> 00:00:26,250
+Exhala 3, descansa…
+
+11
+00:00:26,300 --> 00:00:29,250
+Inhala 3, sirve azul
+
+12
+00:00:29,300 --> 00:00:32,750
+¿amarillo más azul da qué color? A naranja, B verde, C morado. ¡Pausa y adivina!
+
+13
+00:00:32,800 --> 00:00:35,150
+¡Agítalo!
+
+14
+00:00:35,200 --> 00:00:35,600
+Respuesta: ¡verde!
+
+15
+00:00:35,600 --> 00:00:38,550
+Pregunta 3: inhala 3, sirve rojo
+
+16
+00:00:38,600 --> 00:00:41,550
+Exhala 3, descansa…
+
+17
+00:00:41,600 --> 00:00:44,550
+Inhala 3, sirve azul
+
+18
+00:00:44,600 --> 00:00:48,050
+¿rojo más azul da qué color? A naranja, B verde, C morado. ¡Pausa y adivina!
+
+19
+00:00:48,100 --> 00:00:50,450
+¡Agítalo!
+
+20
+00:00:50,500 --> 00:00:50,900
+Respuesta: ¡morado!
+
+21
+00:00:50,900 --> 00:00:54,350
+Naranja, verde, morado. ¿Acertaron las tres? Soltemos el aire largo, juntos.
+
+22
+00:00:54,400 --> 00:00:57,900
+¿Cuántas acertó tu hijo? Cuéntame en los comentarios.
+Date un minuto para respirar.
+

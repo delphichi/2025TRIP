@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><title>彩色貝殼溜滑梯 影片</title>
+<style>
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#9fe0f0;font-family:'PingFang TC',sans-serif}
+canvas,svg{display:block;position:absolute;left:0;top:0}
+</style></head>
+<body>
+<svg id="v" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../品牌/角色標準/awaluz7.js"></script>
+<script type="module">
+// 運動呼吸 EP05〈彩色貝殼溜滑梯〉影片頁（2026-11-20）：window.setFrame(t)；?lang=en；?t=秒。世界＝shell25d.html 分鏡 v4（全溜滑梯＋3 座珊瑚拱門），一次建好。
+// 8 段 × 10 秒（吸 4＋吐 6）溜下來 → 吸 4 ＋ 吐 8 把貝殼一顆顆吐出來堆塔 → 結算 → 片尾。時間→位置用 PCHIP 平滑；每段動作由轉彎／坡度自動判斷；拱門段＝雙手畫大圓。
+// 貝殼：經過時同色＝吃到（+1、變大）、別色＝被推開（不扣分）。window.EXPORT 給配樂／字幕用。
+import * as THREE from '../park/vendor/three.module.js';
+const W = 1080, H = 1920, QS = new URLSearchParams(location.search), EN = QS.get('lang') === 'en';
+const T = { B0: 5, SEG: 10, N: 8 }; T.TW = T.B0 + T.SEG * T.N; T.SP = T.TW + 4; T.RS = T.SP + 8; T.CA = T.RS + 4; T.TOTAL = T.CA + 3.5;
+window.TOTAL = T.TOTAL;
+const fr = x => x - Math.floor(x), R = i => fr(Math.sin(i * 12.9898 + 4.1) * 43758.5453);
+const lerp = (a, b, u) => a + (b - a) * u, clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), sm = u => u * u * (3 - 2 * u);
+const nz = (a, b) => Math.sin(a * 1.3 + b * .7) * .5 + Math.sin(a * 2.9 - b * 1.7) * .25 + Math.sin(a * .37 + b * 2.3) * .35;
+const V3 = THREE.Vector3;
+
+const COL = { pink: [0xff8fb8, '#ff8fb8', 0], gold: [0xffc23a, '#ffc23a', 78], aqua: [0x3fd6e0, '#3fd6e0', 205], purple: [0xb58bff, '#b58bff', 300], orig: [0xe89ae0, '#e89ae0', 0] };
+const KEYS = ['pink', 'gold', 'aqua', 'purple'];
+const L = EN ? {
+  pill: 'Breath Fitness', now: 'Collect', tower: 'Height', io: ['In', 'Out'], cname: { gold: 'Gold', aqua: 'Aqua', orig: 'Pink-purple' },
+  mv: { reach: 'Reach up', L: 'Left turn', R: 'Right turn', drop: 'Steep drop', circle: 'Coral arch', slide: 'Big final drop!', gather: 'Fill up', push: 'Spit & stack!' },
+  sub: { reach: 'Arms straight up · grab same-color shells', L: 'Lean left into the turn', R: 'Lean right into the turn', drop: 'Bend your knees a little', slide: 'Arms up · whoosh to the bottom', gather: 'One big breath in', push: 'Slowly out · shells stack one by one' },
+  arch: c => ({ gold: 'Arm circles · turn gold', aqua: 'Arm circles · turn aqua', orig: 'Arm circles · back to my own color' }[c]), pop: c => c === 'orig' ? 'Back to my color!' : `Now ${({ gold: 'gold', aqua: 'aqua' })[c]}!`,
+  lab: { reach: 'Reach up · In', L: 'Lean left · Out', R: 'Lean right · Out', drop: 'Half squat · Out', circle: 'Arm circles · In', slide: 'Arms up · Out', gather: 'Breathe in', push: 'Slow out' }, labfs: 26, tfs: 50,
+  ep: 'BREATH FITNESS · EP05', title: 'SHELL SLIDE', tsz: 100, sub0: 'One long water slide · same-color shells · 3 coral arches · spit & stack', sfs: 24,
+  ic: [['Straight · in 4', 'reach up'], ['Turn · out 6', 'lean'], ['Arch · in 4', 'arm circles'], ['Drop · out 6', 'half squat'], ['End · out 8', 'spit & stack']], ifs: 22, ifs2: 20,
+  safe: 'Lean the way the screen turns · other colors just get nudged away · no breath holding', safefs: 21,
+  done: (n, h) => [`${n} shells · ${h} m tall!`, 'The longer you breathe out, the higher it stacks'], cardA: 'Breathe in · Dream out', cardB: 'Breath Fitness · Shell Slide', ask: 'How tall was your tower? Tell me!', askfs: 40,
+} : {
+  pill: '運動呼吸 · 貝殼', now: '現在收', tower: '塔高', io: ['吸', '吐'], cname: { gold: '金色', aqua: '水藍色', orig: '粉紫色' },
+  mv: { reach: '雙手往上伸', L: '左彎', R: '右彎', drop: '陡坡', circle: '珊瑚拱門', slide: '最後大陡坡！', gather: '吸飽一口', push: '吐出來堆高！' },
+  sub: { reach: '撞到同色貝殼 +1 · 越吃越大', L: '身體往左靠過去 · 慢慢側彎', R: '換邊 · 往右側彎', drop: '微微蹲低 · 抓緊一點', slide: '雙手舉高 · 咻——衝到底', gather: '準備把貝殼全部吐出來', push: '慢慢吐 · 一顆一顆疊上去' },
+  arch: c => ({ gold: '雙手畫大圓 · 穿過去變金色', aqua: '雙手畫大圓 · 變成水藍色', orig: '雙手畫大圓 · 變回原來的顏色' }[c]), pop: c => c === 'orig' ? '變回原來的顏色！' : `變成${({ gold: '金色', aqua: '水藍色' })[c]}！`,
+  lab: { reach: '雙手往上伸 · 吸', L: '往左側彎 · 吐', R: '往右側彎 · 吐', drop: '微蹲 · 吐', circle: '雙手畫大圓 · 吸', slide: '雙手舉高 · 吐', gather: '吸飽 · 吸', push: '慢慢吐 · 吐' }, labfs: 28, tfs: 54,
+  ep: '運動呼吸 · EP05', title: '彩色貝殼溜滑梯', tsz: 100, sub0: '整條都是溜滑梯 · 吃同色貝殼變大 · 穿過 3 座拱門換顏色 · 吐出來堆高', sfs: 28,
+  ic: [['直道 吸 4', '雙手往上伸'], ['彎道 吐 6', '往那側側彎'], ['拱門 吸 4', '雙手畫大圓'], ['陡坡 吐 6', '微微蹲低'], ['終點 吐 8', '吐出來堆高']], ifs: 28, ifs2: 24,
+  safe: '左右跟著畫面方向做 · 別的顏色撞到只會被推開 · 全程不憋氣', safefs: 25,
+  done: (n, h) => [`${n} 顆貝殼 · 塔高 ${h} m！`, '吐得越慢越長 · 疊得越高'], cardA: '深呼吸，用遊戲學習', cardB: '運動呼吸 · 彩色貝殼溜滑梯', ask: '你的貝殼塔有多高？留言告訴我', askfs: 44,
+};
+
+// ═════ 路線（全溜滑梯）═════
+const P_ = [[0, 8, 14], [0, -12, 13], [-1, -16, 12.6], [-5, -19, 12.2], [-12, -20, 11.8], [-16, -23, 11.4], [-17, -28, 11], [-17, -32, 10.6], [-17, -40, 8.2], [-15, -44, 7.9], [-10, -46, 7.7], [-2, -46, 7.5], [2, -49, 7.3], [3, -54, 7], [3, -66, 6.2], [2, -70, 6], [-3, -72, 5.8], [-9, -73, 5.6], [-12, -77, 5.3], [-12, -82, 5],
+  [-12, -86, 4], [-10.5, -90, 2.4], [-7.5, -93, 1.2], [-7.5, -98, .5], [-10.5, -102, .2], [-12, -106, 0], [-12, -116, 0]];
+const C = new THREE.CatmullRomCurve3(P_.map(([x, z, y]) => new V3(x, y, z)), false, 'centripetal'), TWD = 3.0;
+const near = (x, z) => { let best = 0, bd = 1e9; for (let i = 0; i <= 2000; i++) { const p = C.getPointAt(i / 2000), d = (p.x - x) ** 2 + (p.z - z) ** 2; if (d < bd) { bd = d; best = i / 2000; } } return best; };
+const ARCH = [{ u: near(-17, -29.5), col: 'gold' }, { u: near(3, -59), col: 'aqua' }, { u: near(-12, -79.5), col: 'orig' }];
+const US1 = near(-12, -106.5), TOWER = new V3(-12, 0, -111), SPOT = new V3(TOWER.x - 1.2, .8, TOWER.z + 2.4);
+const KU = [0, near(0, -12), near(-12, -20), near(-16, -23), near(-17, -27), near(-17, -31.8), near(-17, -41), near(-15.6, -43.6), near(-4, -46), near(0, -47.4), near(3, -56), near(3, -62), near(1.2, -70.4), near(-4, -72.2), near(-12, -77.5), near(-12, -82.5), US1];
+const KT = KU.map((_, i) => T.B0 + Math.floor(i / 2) * T.SEG + (i % 2 ? 4 : 0));     // 每個關鍵點的時間：吸開始／吐開始
+// PCHIP：時間 → u（速度連續、不倒退）
+const pch = (() => { const n = KT.length, d = [], m = []; for (let i = 0; i < n - 1; i++) d.push((KU[i + 1] - KU[i]) / (KT[i + 1] - KT[i]));
+  m[0] = d[0]; m[n - 1] = d[n - 2]; for (let i = 1; i < n - 1; i++) m[i] = d[i - 1] * d[i] <= 0 ? 0 : 2 / (1 / d[i - 1] + 1 / d[i]);
+  return t => { if (t <= KT[0]) return KU[0]; if (t >= KT[n - 1]) return KU[n - 1]; let i = 0; while (KT[i + 1] < t) i++; const h = KT[i + 1] - KT[i], s = (t - KT[i]) / h, s2 = s * s, s3 = s2 * s;
+    return (2 * s3 - 3 * s2 + 1) * KU[i] + (s3 - 2 * s2 + s) * h * m[i] + (-2 * s3 + 3 * s2) * KU[i + 1] + (s3 - s2) * h * m[i + 1]; }; })();
+const UP = new V3(0, .8, 0);
+function posAt(t) {
+  if (t < T.TW) return C.getPointAt(clamp(pch(t), 0, 1)).add(UP);
+  const end = C.getPointAt(US1).add(UP); if (t < T.SP) { const u = sm(clamp((t - T.TW) / 2.4)); return end.clone().lerp(SPOT, u); } return SPOT.clone();
+}
+const uAt = t => t < T.TW ? clamp(pch(t), 0, 1) : US1;
+const archCross = ARCH.map(a => { let t = T.B0; while (t < T.TW && uAt(t) < a.u) t += .01; return t; });
+const colorAt = t => t < archCross[0] ? 'pink' : t < archCross[1] ? 'gold' : t < archCross[2] ? 'aqua' : 'orig';
+// 每一段的動作
+const PHASES = [];
+for (let k = 0; k < T.N; k++) for (let io = 0; io < 2; io++) {
+  const t0 = T.B0 + k * T.SEG + (io ? 4 : 0), t1 = t0 + (io ? 6 : 4); let move, sub;
+  const arch = !io ? ARCH.findIndex((_, i) => archCross[i] >= t0 && archCross[i] < t1) : -1;
+  if (arch >= 0) { move = 'circle'; sub = L.arch(ARCH[arch].col); }
+  else if (io && k === T.N - 1) move = 'slide';
+  else if (!io) move = 'reach';
+  else { let turn = 0, prev = null; for (let t = t0; t < t1; t += .1) { const d = posAt(t + .1).sub(posAt(t)); d.y = 0; if (d.length() < 1e-4) continue; d.normalize(); if (prev) turn += prev.x * d.z - prev.z * d.x; prev = d; }
+    move = Math.abs(turn) > .45 ? (turn > 0 ? 'R' : 'L') : 'drop'; }
+  PHASES.push({ k, io, t0, t1, move, sub: sub || L.sub[move], arch });
+}
+PHASES.push({ k: 8, io: 0, t0: T.TW, t1: T.SP, move: 'gather', sub: L.sub.gather }, { k: 8, io: 1, t0: T.SP, t1: T.RS, move: 'push', sub: L.sub.push });
+const phaseAt = t => PHASES.find(p => t >= p.t0 && t < p.t1);
+
+// ═════ 3D 世界 ═════
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(W, H); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.1; renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; document.body.prepend(renderer.domElement);
+const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(55, W / H, .1, 600);
+const tex = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; };
+const M = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: .8, ...o });
+const scr = v => { const p = v.clone().project(camera); return [(p.x + 1) / 2 * W, (1 - p.y) / 2 * H, p.z]; };
+const cast = m => { m.castShadow = m.receiveShadow = true; return m; };
+scene.background = tex(4, 512, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#6ab8f0'); gr.addColorStop(.32, '#bfe6ff'); gr.addColorStop(.44, '#ffe0c0'); gr.addColorStop(.5, '#ffd0a8'); gr.addColorStop(1, '#ffd0a8'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+scene.fog = new THREE.Fog(0xffe4d0, 60, 200);
+scene.add(new THREE.HemisphereLight(0xeaf8ff, 0x7fd0d0, 1.35));
+const sun = new THREE.DirectionalLight(0xfff0d8, 2.3); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -30, right: 30, top: 30, bottom: -30, near: 1, far: 140 }); scene.add(sun); scene.add(sun.target);
+const waterTex = tex(512, 512, (g, w, h) => { g.fillStyle = '#4fd0d8'; g.fillRect(0, 0, w, h); g.strokeStyle = 'rgba(255,255,255,.35)'; g.lineWidth = 3; for (let i = 0; i < 80; i++) { const x = R(i) * w, y = R(i + 5) * h, r = 20 + 30 * R(i + 9); g.beginPath(); g.arc(x, y, r, Math.PI * 1.1, Math.PI * 1.9); g.stroke(); } });
+waterTex.wrapS = waterTex.wrapT = THREE.RepeatWrapping; waterTex.repeat.set(24, 24);
+{ const m = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), M(0xffffff, { map: waterTex, roughness: .25, metalness: .1 })); m.rotation.x = -Math.PI / 2; m.position.set(0, -.55, -60); m.receiveShadow = true; scene.add(m);
+  for (let i = 0; i < 40; i++) { const s = new THREE.Mesh(new THREE.CircleGeometry(3 + 6 * R(i), 20), new THREE.MeshBasicMaterial({ color: 0xbff0e0, transparent: true, opacity: .45 })); s.rotation.x = -Math.PI / 2; s.position.set((R(i + 2) - .5) * 90, -.5, 10 - R(i + 4) * 140); scene.add(s); } }
+for (let i = 0; i < 18; i++) { const s = 2 + 4 * R(i), x = (i % 2 ? 1 : -1) * (16 + 30 * R(i + 1)), z = 10 - 140 * R(i + 3), g = new THREE.Group();
+  const geo = new THREE.DodecahedronGeometry(1, 1), P = geo.attributes.position; for (let j = 0; j < P.count; j++) { const v = new V3(P.getX(j), P.getY(j), P.getZ(j)); v.multiplyScalar(1 + .2 * nz(v.x * 2 + i, v.z * 2)); P.setXYZ(j, v.x, Math.max(v.y, -.4), v.z); } geo.computeVertexNormals();
+  const rock = cast(new THREE.Mesh(geo, M(0xc8b49a, { flatShading: true }))); rock.scale.set(s * 1.3, s * .8, s); g.add(rock);
+  const top = new THREE.Mesh(new THREE.SphereGeometry(s * .9, 10, 6, 0, 6.3, 0, 1.2), M(0x7fd07a, { flatShading: true })); top.scale.y = .5; top.position.y = s * .55; g.add(top);
+  g.position.set(x, -.4, z); scene.add(g); }
+// 溜滑梯：藍白條紋＋高邊牆；水面流動用貼圖位移
+const flowTex = tex(64, 256, (g, w, h) => { for (let y = 0; y < h; y += 32) { g.fillStyle = (y / 32) % 2 ? 'rgba(255,255,255,.0)' : 'rgba(255,255,255,.35)'; g.fillRect(0, y, w, 32); } g.strokeStyle = 'rgba(255,255,255,.6)'; g.lineWidth = 3; for (let i = 0; i < 14; i++) { g.beginPath(); const x = R(i) * w, y = R(i + 3) * h; g.moveTo(x, y); g.lineTo(x + 6, y + 30); g.stroke(); } });
+flowTex.wrapS = flowTex.wrapT = THREE.RepeatWrapping;
+{ const N = Math.round(C.getLength() * 3), pos = [], col = [], uv = [], idx = [];
+  const push = (v, c, a, b) => { pos.push(v.x, v.y, v.z); col.push(c.r, c.g, c.b); uv.push(a, b); };
+  for (let i = 0; i <= N; i++) { const u = i / N, p = C.getPointAt(u), t = C.getTangentAt(u), n = new V3(-t.z, 0, t.x).normalize(), sl = u < US1 ? 1 : 0, st = Math.floor(u * C.getLength() / 1.4) % 2, L0 = u * C.getLength() / 3;
+    const c = new THREE.Color(sl ? (st ? 0x6fd8ff : 0xffffff) : (st ? 0xfff6ea : 0xffe6dc)), cS = new THREE.Color(sl ? 0x3a9fe0 : 0x9fe8f0), cU = new THREE.Color(sl ? 0x2a7ac0 : 0xe8c8a8), wall = sl ? .9 : .12;
+    const Lp = p.clone().addScaledVector(n, -TWD / 2), Rr = p.clone().addScaledVector(n, TWD / 2);
+    push(Lp, c, 0, L0); push(Rr, c, 1, L0); push(Lp.clone().add(new V3(0, wall, 0)).addScaledVector(n, -.25), cS, 0, L0); push(Rr.clone().add(new V3(0, wall, 0)).addScaledVector(n, .25), cS, 1, L0); push(Lp.clone().add(new V3(0, -.6, 0)), cU, 0, L0); push(Rr.clone().add(new V3(0, -.6, 0)), cU, 1, L0); }
+  for (let i = 0; i < N; i++) { const a = i * 6, b = a + 6; const q = (p0, p1) => idx.push(a + p0, b + p0, a + p1, b + p0, b + p1, a + p1); q(0, 1); q(2, 0); q(1, 3); q(4, 2); q(3, 5); q(5, 4); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
+  scene.add(cast(new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .55, side: THREE.DoubleSide, flatShading: true }))));
+  // 一層薄薄流動的水
+  const wpos = [], wuv = [], widx = []; for (let i = 0; i <= N; i++) { const u = i / N; if (u > US1) break; const p = C.getPointAt(u), t = C.getTangentAt(u), n = new V3(-t.z, 0, t.x).normalize(), L0 = u * C.getLength() / 3;
+    for (const s of [-1, 1]) { const q = p.clone().addScaledVector(n, s * TWD * .46).add(new V3(0, .04, 0)); wpos.push(q.x, q.y, q.z); wuv.push(s < 0 ? 0 : 1, L0); } }
+  for (let i = 0; i < wpos.length / 6 - 1; i++) { const a = i * 2; widx.push(a, a + 2, a + 1, a + 2, a + 3, a + 1); }
+  const wg = new THREE.BufferGeometry(); wg.setAttribute('position', new THREE.Float32BufferAttribute(wpos, 3)); wg.setAttribute('uv', new THREE.Float32BufferAttribute(wuv, 2)); wg.setIndex(widx); wg.computeVertexNormals();
+  scene.add(new THREE.Mesh(wg, new THREE.MeshBasicMaterial({ map: flowTex, transparent: true, color: 0xbff4ff, depthWrite: false, side: THREE.DoubleSide })));
+  for (let u = 0; u < US1; u += .01) { const p = C.getPointAt(u); if (p.y < .5) continue; const hh = p.y + .5, post = new THREE.Mesh(new THREE.CylinderGeometry(.16, .22, hh, 8), M(0xfff0e0)); post.position.set(p.x, p.y - .6 - hh / 2 + .5, p.z); scene.add(post); } }
+// 起點高台
+{ const p = C.getPointAt(0), g = new THREE.Group(); const deck = cast(new THREE.Mesh(new THREE.BoxGeometry(4.6, .5, 4.6), M(0xfff0e0))); deck.position.y = -.25; g.add(deck);
+  for (const [sx, sz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) { const leg = cast(new THREE.Mesh(new THREE.CylinderGeometry(.22, .28, p.y + .6, 10), M(0x3a9fe0))); leg.position.set(sx * 2, -p.y / 2 - .5, sz * 2); g.add(leg); const pp = cast(new THREE.Mesh(new THREE.CylinderGeometry(.1, .1, 3.3, 8), M(0xffffff))); pp.position.set(sx * 2, 1.6, sz * 2); g.add(pp); }
+  for (const s of [-1, 1]) { const rail = cast(new THREE.Mesh(new THREE.BoxGeometry(.15, 1, 4.4), M(0xff8fb8))); rail.position.set(s * 2.25, .5, 0); g.add(rail); }
+  const roof = cast(new THREE.Mesh(new THREE.ConeGeometry(3.4, 1.6, 4), M(0xff8fb8, { flatShading: true }))); roof.position.y = 4; roof.rotation.y = Math.PI / 4; g.add(roof);
+  g.position.set(p.x, p.y, p.z + 1.5); scene.add(g); }
+// 扇貝
+function shellGeo() { const g = new THREE.CircleGeometry(.36, 28, 0, Math.PI), P = g.attributes.position;
+  for (let i = 0; i < P.count; i++) { const x = P.getX(i), y = P.getY(i), r = Math.hypot(x, y), a = Math.atan2(y, x), k = 1 + .07 * Math.abs(Math.sin(a * 7)) * (r / .36); P.setXYZ(i, x * k, y * k, -.18 * (r / .36) ** 2 + .03 * Math.cos(a * 14) * (r / .36)); }
+  g.computeVertexNormals(); return g; }
+const SG = shellGeo(), SMAT = {}; for (const k of Object.keys(COL)) SMAT[k] = M(COL[k][0], { roughness: .35, side: THREE.DoubleSide, emissive: COL[k][0], emissiveIntensity: .15 });
+function shell(key) { const g = new THREE.Group(); g.add(cast(new THREE.Mesh(SG, SMAT[key]))); const hinge = new THREE.Mesh(new THREE.BoxGeometry(.2, .1, .08), SMAT[key]); hinge.position.y = -.02; g.add(hinge); scene.add(g); return g; }
+// 路上的貝殼＋被吃到／被推開的時間
+const SHELLS = [];
+{ const len = C.getLength(), uEnd = near(-12, -84.5); for (let s = 5; s < uEnd * len; s += 1.7) { const u = s / len; if (ARCH.some(a => Math.abs(u - a.u) * len < 2.4)) continue; const p = C.getPointAt(u), t = C.getTangentAt(u), n = new V3(-t.z, 0, t.x).normalize();
+  let tu = T.B0; while (tu < T.TW && uAt(tu) < u) tu += .01; const cur = colorAt(tu);
+  for (let l = -1; l <= 1; l++) { if (R(s * 3 + l) < .25) continue; const key = R(s * 7 + l * 3) < .62 ? cur : KEYS[Math.floor(R(s * 11 + l) * 4)];
+    const q = { u, key, n, pos: p.clone().addScaledVector(n, l * .9).add(new V3(0, .42, 0)), rot: (R(s * 50 + l) - .5) * .6, side: l === 0 ? (R(s) < .5 ? -1 : 1) : l, tp: tu };
+    q.hit = key === cur ? 'eat' : 'push'; q.m = shell(key); q.m.position.copy(q.pos); q.m.rotation.set(-.35, q.rot + Math.atan2(t.x, t.z), 0); SHELLS.push(q); } } }
+const EAT_T = SHELLS.filter(q => q.hit === 'eat').map(q => q.tp).sort((a, b) => a - b), NE = EAT_T.length;
+const countAt = t => { let n = 0; for (const x of EAT_T) if (x <= t) n++; return n; };
+// ★彩色珊瑚拱門
+function coralArch(a) { const p = C.getPointAt(a.u), t = C.getTangentAt(a.u), g = new THREE.Group(), c = COL[a.col][0], mat = M(c, { roughness: .6, emissive: c, emissiveIntensity: .25, flatShading: true });
+  g.add(cast(new THREE.Mesh(new THREE.TorusGeometry(2.3, .38, 10, 36, Math.PI), mat)));
+  for (let i = 0; i < 22; i++) { const ang = i / 21 * Math.PI, bx = Math.cos(ang) * 2.3, by = Math.sin(ang) * 2.3; const len = .4 + .6 * R(i + 3), br = cast(new THREE.Mesh(new THREE.CylinderGeometry(.05, .1, len, 6), mat));
+    const dir = new V3(Math.cos(ang), Math.sin(ang), (R(i) - .5) * .6).normalize(); br.position.set(bx + dir.x * len / 2, by + dir.y * len / 2, dir.z * len / 2); br.quaternion.setFromUnitVectors(new V3(0, 1, 0), dir); g.add(br);
+    if (i % 3 === 0) { const b = new THREE.Mesh(new THREE.SphereGeometry(.16, 10, 8), M(0xffffff, { emissive: 0xffffff, emissiveIntensity: .4 })); b.position.set(bx + dir.x * len, by + dir.y * len, dir.z * len); g.add(b); } }
+  for (const s of [-1, 1]) for (let j = 0; j < 4; j++) { const h = .8 + .9 * R(j + s * 5), br = cast(new THREE.Mesh(new THREE.CylinderGeometry(.08, .16, h, 7), mat)); br.position.set(s * (2.6 + .3 * j), h / 2, (R(j) - .5) * .8); br.rotation.z = s * (.2 + .2 * R(j)); g.add(br); }
+  g.position.copy(p); g.rotation.y = Math.atan2(t.x, t.z); scene.add(g); }
+ARCH.forEach(coralArch);
+// 底部堆塔區
+{ const plat = cast(new THREE.Mesh(new THREE.CylinderGeometry(4.5, 4.8, .5, 32), M(0xfff0d8))); plat.position.set(TOWER.x, -.25, TOWER.z); scene.add(plat);
+  const pole = cast(new THREE.Mesh(new THREE.BoxGeometry(.3, 11, .3), M(0xffffff))); pole.position.set(TOWER.x + 2.2, 5.5, TOWER.z); scene.add(pole);
+  for (let i = 1; i <= 10; i++) { const m = new THREE.Mesh(new THREE.BoxGeometry(.6, .08, .32), M(i % 2 ? 0xff7aa8 : 0x3a9fe0)); m.position.set(TOWER.x + 2.2, i, TOWER.z); scene.add(m); } }
+// 塔：吃到的貝殼依吃的順序吐出來（顏色＝當時收的顏色），最後一層粉紫
+const STACK_H = .1, EATEN = SHELLS.filter(q => q.hit === 'eat').sort((a, b) => a.tp - b.tp).map(q => q.key);
+const TOWERS = EATEN.map((key, i) => { const m = shell(key); m.scale.setScalar(1.15); m.visible = false; const a = i * 2.4, r = .55 + .15 * R(i); return { m, key, land: T.SP + .3 + 7.2 * i / NE, x: TOWER.x + Math.cos(a) * r * .5, z: TOWER.z + Math.sin(a) * r * .5, y: .12 + i * STACK_H, a }; });
+const HEIGHT = (NE * STACK_H).toFixed(1);
+window.EXPORT = { phases: PHASES.map(({ k, io, t0, t1, move, sub, arch }) => ({ k, io, t0, t1, move, sub, arch })), eat: EAT_T, push: SHELLS.filter(q => q.hit === 'push').map(q => q.tp).sort((a, b) => a - b), archT: archCross, archCol: ARCH.map(a => a.col), land: TOWERS.map(s => s.land), n: NE, height: HEIGHT, T };
+
+// ═════ 鏡頭 ═════
+function camSet(t) {
+  const O = posAt(t);
+  const tc = [new V3(TOWER.x + 2.4, 4.2, TOWER.z + 15.5), new V3(TOWER.x - .4, 2.6, TOWER.z)];
+  if (t >= T.TW + 1.2) { const w = sm(clamp((t - T.TW - 1.2) / 2)), Pb = posAt(T.TW + 1.2), ch = chase(T.TW + 1.2); camera.position.copy(ch[0].lerp(tc[0], w)); camera.lookAt(ch[1].lerp(tc[1], w)); return; }
+  const [cp, lk] = chase(t);
+  const wc = t < T.B0 ? 1 : 1 - sm(clamp((t - T.B0) / 1.6));
+  if (wc > 0) { cp.lerp(O.clone().add(new V3(2.4, 1.8, 7.5)), wc); lk.lerp(O.clone().add(new V3(-.6, 3.2, -6)), wc); }
+  camera.position.copy(cp); camera.lookAt(lk);
+}
+function chase(t) { const O = posAt(t); let Pb = O; for (let s = .05; s < 5; s += .05) { const q = posAt(Math.max(0, t - s)), d = Math.hypot(q.x - O.x, q.z - O.z); Pb = q; if (d >= 7 || t - s <= 0) break; }
+  if (Math.hypot(Pb.x - O.x, Pb.z - O.z) < 6.5) { const d = posAt(t + .6).sub(O); d.y = 0; if (d.length() > 1e-3) { d.normalize(); Pb = O.clone().addScaledVector(d, -7); } else Pb = O.clone().add(new V3(0, 0, 7)); }
+  const ahead = posAt(Math.min(T.TW, t + 1.2)); return [new V3(Pb.x, Math.max(Pb.y, O.y - .8) + 5.0, Pb.z), O.clone().lerp(ahead, .45).add(new V3(0, .2, 0))]; }
+
+// ═════ 2D ═════
+let out = ''; const add = s => out += s;
+const txt = (x, y, s, fs, col = '#2b2150', w = 900) => `<text x="${x}" y="${y}" text-anchor="middle" font-size="${fs}" font-weight="${w}" fill="${col}">${s}</text>`;
+const DEFS = `<defs><linearGradient id="cb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fb8d8"/><stop offset="1" stop-color="#3a2a7a"/></linearGradient></defs>`;
+const shellIcon = (x, y, r, fill) => { let d = `M${x},${y + r * .55} `; for (let i = 0; i <= 14; i++) { const a = Math.PI + i * Math.PI / 14, rr = r * (1 + .08 * Math.abs(Math.sin(i * Math.PI / 2))); d += `L${(x + Math.cos(a) * rr).toFixed(1)},${(y + r * .2 + Math.sin(a) * rr).toFixed(1)} `; } d += 'Z';
+  return `<path d="${d}" fill="${fill}" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>${[-.6, -.3, 0, .3, .6].map(k => `<line x1="${x}" y1="${y + r * .55}" x2="${x + k * r}" y2="${y + r * .2 - r * .8 * Math.cos(k)}" stroke="#fff" stroke-width="2" opacity=".8"/>`).join('')}`; };
+const RUN = { a0: [44, 10, 26, 4, 36, 22], curl: [210, 120, 190, 110, 200, 150], len: [.95, 1.05, .9, 1.05, .95, 1], dy: -10, sq: 1, rot: 0 };
+const CIRCLE = { a0: [150, 120, 30, 30, 120, 150], curl: [80, 70, 160, 160, 70, 80], len: [1.15, 1.1, 1, 1, 1.1, 1.15], dy: -20, sq: 1.03, rot: 0 };
+const SLIDE = { a0: [165, 150, 60, 60, 150, 165], curl: [60, 50, 120, 120, 50, 60], len: [1.2, 1.15, 1, 1, 1.15, 1.2], dy: 10, sq: .96, rot: 0 };
+const REACH = { ...SLIDE, a0: [170, 160, 40, 40, 160, 170], dy: 0 };
+const SIT = { ...SLIDE, a0: [120, 100, 40, 40, 100, 120] };
+const PUSH = { a0: [70, 50, 16, 16, 50, 70], curl: [150, 140, 180, 180, 140, 150], len: [1, 1, 1, 1, 1, 1], dy: -6, sq: .97, rot: 0 };
+function turnRate(t) { const a = posAt(t - .25), b = posAt(t), c = posAt(t + .25); const d1 = b.clone().sub(a), d2 = c.clone().sub(b); d1.y = d2.y = 0; if (d1.length() < 1e-3 || d2.length() < 1e-3) return 0; d1.normalize(); d2.normalize(); return d1.x * d2.z - d1.z * d2.x; }
+function hueAt(t) { const H = ['pink', 'gold', 'aqua', 'orig'].map(k => COL[k][2]); let h = H[0]; archCross.forEach((tc, i) => { const u = sm(clamp((t - tc + .2) / .5)); h = lerp(h, H[i + 1], u); }); return h; }
+function world2d(t) {
+  const O = posAt(t), ph = phaseAt(t), move = ph ? ph.move : 'reach', cur = colorAt(t);
+  // 貝殼：吃到（縮小飛向章魚＋「+1」）／被推開（往旁邊滑）
+  for (const q of SHELLS) { const a = (t - q.tp) / .45;
+    if (q.hit === 'eat') { q.m.visible = a < 1 && t < T.TW + 1; if (a >= 0 && a < 1) { q.m.position.copy(q.pos.clone().lerp(O, sm(a))); q.m.scale.setScalar(1 - a * .8); const [x, y, z] = scr(q.pos); if (z < 1) add(`<text x="${x}" y="${y - 40 - 90 * a}" text-anchor="middle" font-size="42" font-weight="900" fill="#fff" opacity="${1 - a}" style="paint-order:stroke" stroke="${COL[q.key][1]}" stroke-width="8">+1</text>`); } else { q.m.position.copy(q.pos); q.m.scale.setScalar(1); } }
+    else { const b = sm(clamp((t - q.tp + .1) / .4)); q.m.position.copy(q.pos).addScaledVector(q.n, q.side * .7 * b); q.m.position.y = q.pos.y + .25 * Math.sin(Math.PI * b); q.m.visible = t < T.TW + 1; } }
+  if (ph && (ph.move === 'L' || ph.move === 'R') && t < ph.t0 + 2.5) { const sg = ph.move === 'R' ? -1 : 1, q = posAt(Math.min(ph.t1 - .1, t + 1.6)).add(new V3(0, 1.6, 0)), [x, y] = scr(q), k = 26 / q.distanceTo(camera.position), a = clamp((t - ph.t0) / .3) * clamp((ph.t0 + 2.5 - t) / .4);
+    add(`<g transform="translate(${x} ${y}) scale(${k})" opacity="${a}"><rect x="-70" y="-50" width="140" height="100" rx="26" fill="#ffffff"/><path d="M${sg * 26},-30 L${-sg * 18},0 L${sg * 26},30" stroke="#ff5a8a" stroke-width="20" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`); }
+  const [fx, fy] = scr(O), ppu = fy - scr(O.clone().add(new V3(0, 1, 0)))[1], grow = 1 + countAt(Math.min(t, T.SP)) * .010 * (t < T.SP ? 1 : 1 - sm(clamp((t - T.SP) / 7.5)) * .8), s7 = ppu / 147 * .3 * grow;
+  const [hx, hy] = scr(O.clone().add(new V3(0, -.78, 0)));
+  add(`<ellipse cx="${hx}" cy="${hy + 4}" rx="${120 * s7 / .42}" ry="${22 * s7 / .42}" fill="#2a6a7a" opacity=".3"/>`);
+  if (t >= T.B0 && t < T.TW + 1.5) { const sp = move === 'slide' || move === 'drop' ? 1.6 : 1; for (let i = 0; i < 12; i++) { const age = fr(t * 2.2 * sp + i / 12); add(`<circle cx="${hx + (R(i + 30) - .5) * 240 * (1 + age)}" cy="${hy + 4 + age * 50 - 30 * Math.sin(Math.PI * age)}" r="${(4 + 8 * R(i + 50)) * (1 - .4 * age)}" fill="#e8fbff" stroke="#fff" stroke-width="2" opacity="${.85 * (1 - age)}"/>`); } }
+  if (move === 'slide' || move === 'drop') { const n = move === 'slide' ? 13 : 8; for (let i = 0; i < n; i++) { const x = fx - 330 + i * (660 / n) + 20 * R(i), dy = fr(t * 2.6 + R(i)) * 160; add(`<line x1="${x}" y1="${fy - 330 - 100 * R(i) + dy}" x2="${x}" y2="${fy + 40 - 60 * R(i) + dy}" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".5"/>`); } }
+  // 穿過拱門：彩色光點散開＋換色標籤
+  archCross.forEach((tc, i) => { const a = (t - tc) / 1.6; if (a < 0 || a >= 1) return; const c = COL[ARCH[i].col][1];
+    for (let j = 0; j < 18; j++) { const an = j / 18 * 6.28, r = (120 + 380 * sm(a)) * s7 / .42; add(`<circle cx="${fx + Math.cos(an) * r}" cy="${fy - 60 + Math.sin(an) * r * .8}" r="${(10 + 8 * R(j)) * (1 - a)}" fill="${j % 2 ? c : '#fff'}" opacity="${1 - a}"/>`); }
+    const lab = L.pop(ARCH[i].col), w = lab.length * 34 + 70; add(`<g transform="translate(${fx} ${Math.max(420, fy - 470 * s7 / .42)}) scale(${.8 + .2 * sm(clamp(a * 5))})" opacity="${clamp((1 - a) * 3)}"><rect x="${-w / 2}" y="-50" width="${w}" height="76" rx="38" fill="${c}" stroke="#fff" stroke-width="5"/><text y="2" text-anchor="middle" font-size="40" font-weight="900" fill="#fff">${lab}</text></g>`); });
+  const lean = t >= T.B0 && t < T.TW ? clamp(-turnRate(t) * 170, -16, 16) : 0;
+  let pose, st, fill;
+  if (t < T.B0) { pose = aw7PoseAt([[0, 'idle'], [1, 'wave'], [2.6, 'wave'], [3.4, 'idle']], t); st = 'happy'; fill = .5; }
+  else if (t >= T.RS) { pose = aw7PoseAt([[0, 'idle'], [.4, 'jump'], [.9, 'wave'], [3, 'wave']], t - T.RS); st = 'happy'; fill = .5; }
+  else { const tl = t - ph.t0, du = ph.t1 - ph.t0, sw = .5 + .5 * Math.sin(t * Math.PI * 1.6); st = ph.io ? 'out' : 'in'; fill = ph.io ? lerp(1, .15, sm(clamp(tl / (du - .5)))) : lerp(.3, 1, sm(clamp(tl / 4)));
+    if (move === 'circle') pose = aw7Tween(REACH, CIRCLE, .5 + .5 * Math.sin(t * Math.PI * 1.2));
+    else if (move === 'reach') pose = aw7Tween(REACH, { ...REACH, a0: [160, 150, 50, 50, 150, 160] }, sw);
+    else if (move === 'drop') pose = aw7Tween('crouch', SIT, .3);
+    else if (move === 'slide') pose = SLIDE;
+    else if (move === 'gather') pose = aw7Tween(SIT, 'stretch', sm(clamp(tl / 3)));
+    else if (move === 'push') { const p = fr((t - T.SP) * NE / 7.5); pose = aw7Tween(PUSH, { ...PUSH, sq: .92, dy: 4 }, p < .3 ? p / .3 : 1 - (p - .3) / .7); }
+    else pose = { ...SIT, rot: lean * .8 }; }
+  if (move === 'push' && t < T.RS) for (let i = 0; i < 8; i++) { const a = -1.2 - .4 * R(i), age = fr(t * 1.5 + i / 8), r = 40 + 200 * age; add(`<circle cx="${hx + 30 - r * .25}" cy="${hy - 200 * s7 / .42 + Math.sin(a) * r}" r="${(5 + 7 * R(i + 6)) * (1 - age)}" fill="#e8fbff" stroke="#fff" stroke-width="2" opacity="${.9 * (1 - age)}"/>`); }
+  add(`<g filter="url(#hue)"><g transform="rotate(${lean} ${hx} ${hy})">` + awaluz7({ state: st, view: 'front', x: hx, y: hy - 335 * s7, s: s7, f: t * 30, fill, pose }) + '</g></g>');
+  if (t >= T.RS) { const [tx, ty] = scr(new V3(TOWER.x, NE * STACK_H + 1, TOWER.z)); for (let i = 0; i < 24; i++) { const a = R(i + 7) * 6.28, v = 200 + 380 * R(i + 9), tt = t - T.RS; if (tt > 2.6) continue; add(`<circle cx="${tx + Math.cos(a) * v * tt * .7}" cy="${ty + Math.sin(a) * v * tt * .5 - 200 * tt + 260 * tt * tt}" r="${(8 + 10 * R(i)) * (1 + .3 * tt)}" fill="${COL[['pink', 'gold', 'aqua', 'orig'][i % 4]][1]}" stroke="#fff" stroke-width="3" opacity="${1 - tt / 2.6}"/>`); } }
+  if (t >= T.TW + 1) for (let i = 1; i <= 10; i++) { const [x, y] = scr(new V3(TOWER.x + 2.6, i, TOWER.z)); add(`<text x="${x}" y="${y + 10}" font-size="28" font-weight="900" fill="#fff" style="paint-order:stroke" stroke="#2b5a7a" stroke-width="6">${i} m</text>`); }
+}
+function stick(pose, x, y, col, k = 1, wob = 0) {
+  const J = {
+    reach: { h: [0, -172], legs: [[[0, -58], [-12, -8], [-14, 40], [8, 40]], [[0, -58], [12, -8], [14, 40], [36, 40]]], arms: [[[0, -136], [-10, -190], [-14, -244]], [[0, -136], [10, -190], [14, -244]]], body: [[0, -146], [0, -58]] },
+    drop: { h: [10, -136], legs: [[[0, -42], [30, -20], [10, 40], [32, 40]], [[0, -42], [26, -14], [4, 40], [26, 40]]], arms: [[[4, -106], [44, -104], [84, -108]], [[4, -106], [42, -96], [80, -98]]], body: [[4, -116], [0, -42]] },
+    L: { h: [-44, -158], legs: [[[0, -58], [-16, -8], [-20, 40], [-2, 40]], [[0, -58], [18, -8], [22, 40], [44, 40]]], arms: [[[-24, -128], [-2, -176], [-52, -214]], [[-24, -128], [-44, -96], [-44, -64]]], body: [[-30, -136], [0, -58]] },
+    circle: { h: [0, -168], legs: [[[0, -58], [-14, -8], [-16, 40], [6, 40]], [[0, -58], [14, -8], [16, 40], [38, 40]]], arms: [[[0, -132], [-40 + wob * 30, -170], [-20 + wob * 50, -214]], [[0, -132], [40 + wob * 30, -170], [20 + wob * 50, -214]]], body: [[0, -142], [0, -58]] },
+    slide: { h: [0, -168], legs: [[[0, -58], [-14, -8], [-16, 40], [6, 40]], [[0, -58], [14, -8], [16, 40], [38, 40]]], arms: [[[0, -132], [-30, -180], [-46, -226]], [[0, -132], [30, -180], [46, -226]]], body: [[0, -142], [0, -58]] },
+    push: { h: [8, -168], legs: [[[0, -58], [-14, -8], [-16, 40], [6, 40]], [[0, -58], [14, -8], [16, 40], [38, 40]]], arms: [[[2, -132], [40, -128], [80, -132]], [[2, -132], [42, -120], [82, -122]]], body: [[2, -142], [0, -58]] },
+  };
+  J.R = { h: [44, -158], legs: J.L.legs.map(l => l.map(([a, b]) => [-a, b])), arms: J.L.arms.map(l => l.map(([a, b]) => [-a, b])), body: J.L.body.map(([a, b]) => [-a, b]) };
+  J.gather = J.reach;
+  const j = J[pose], P = ([a, b]) => `${x + a * k},${y + b * k}`, pl = pts => `<polyline points="${pts.map(P).join(' ')}"/>`;
+  let extra = ''; if (pose === 'circle') extra = `<circle cx="${x}" cy="${y - 170 * k}" r="${70 * k}" fill="none" stroke="${col}" stroke-width="${5 * k}" stroke-dasharray="${10 * k} ${8 * k}" opacity=".6"/>`;
+  if (pose === 'push') extra = [0, 1, 2].map(i => `<path d="M${x + (100 + i * 22) * k},${y - (150 - i * 6) * k} q${10 * k},${12 * k} 0,${24 * k}" stroke="${col}" stroke-width="${5 * k}" fill="none" opacity="${.7 - i * .2}"/>`).join('');
+  return `<g stroke="${col}" stroke-width="${12 * k}" stroke-linecap="round" stroke-linejoin="round" fill="none">${pl(j.body)}${j.legs.map(pl).join('')}${j.arms.map(pl).join('')}</g><circle cx="${x + j.h[0] * k}" cy="${y + j.h[1] * k}" r="${22 * k}" fill="${col}"/>${extra}`;
+}
+function hud(t) {
+  const ph = phaseAt(t), cur = colorAt(t), c = COL[cur][1], n = t >= T.SP ? NE : countAt(t);
+  add(`<rect x="40" y="64" width="300" height="64" rx="32" fill="#ffffff" opacity=".9"/>${txt(190, 108, L.pill, 32)}`);
+  if (t < T.B0) return;
+  const tower = t >= T.SP, landed = TOWERS.filter(s => t >= s.land).length, pop = EAT_T.some(x => t - x >= 0 && t - x < .2) ? 1.08 : 1;
+  add(`<rect x="300" y="150" width="480" height="190" rx="40" fill="rgba(20,60,90,.38)"/>${shellIcon(400, 250, 52, c)}<text x="468" y="280" font-size="${96 * pop}" font-weight="900" fill="#fff" style="paint-order:stroke" stroke="rgba(20,40,80,.5)" stroke-width="10">${n}</text>
+    <text x="690" y="214" text-anchor="middle" font-size="26" font-weight="800" fill="#fff4d8">${tower ? L.tower : L.now}</text>${tower ? `<text x="700" y="278" text-anchor="middle" font-size="44" font-weight="900" fill="#fff">${(landed * STACK_H).toFixed(1)} m</text>` : `<circle cx="690" cy="262" r="30" fill="${c}" stroke="#fff" stroke-width="5"/>`}`);
+  const pr = t >= T.TW ? 1 : uAt(t) / US1;
+  add(`<rect x="350" y="304" width="380" height="14" rx="7" fill="rgba(255,255,255,.35)"/><rect x="350" y="304" width="${380 * pr}" height="14" rx="7" fill="${c}"/>`);
+  if (t >= T.RS) { const [a, b] = L.done(NE, HEIGHT), ca = clamp((t - T.RS) / .4); add(`<g opacity="${ca}"><rect x="110" y="1600" width="860" height="200" rx="40" fill="#ffffff" opacity=".95"/>${txt(540, 1690, a, 58)}${txt(540, 1752, b, 30, '#6b6190', 700)}</g>`); return; }
+  const tl = t - ph.t0, du = ph.t1 - ph.t0, k = Math.min(du, Math.floor(tl) + 1), col = ph.io ? '#ff9a5c' : '#5fb8ff';
+  const nm = ph.move === 'circle' ? `${L.cname[ARCH[ph.arch].col]}${EN ? ' arch' : '拱門'}` : L.mv[ph.move];
+  const title = `${L.io[ph.io]} ${k} · ${nm}`, ca = ph.k === 0 && ph.io === 0 ? clamp(tl / .3) : 1;
+  add(`<g opacity="${ca}"><rect x="110" y="1600" width="860" height="200" rx="40" fill="#ffffff" opacity=".94"/>${txt(540, 1680, title, title.length > 14 ? L.tfs - 6 : L.tfs, ph.io ? '#c25a1e' : '#2b62a8')}${txt(540, 1732, ph.sub, 30, '#6b6190', 700)}
+    <rect x="200" y="1760" width="680" height="16" rx="8" fill="#e6e2f2"/><rect x="200" y="1760" width="${680 * clamp(tl / du)}" height="16" rx="8" fill="${col}"/>
+    <rect x="806" y="1270" width="234" height="292" rx="34" fill="#ffffff" opacity=".9"/>${stick(ph.move, 916, 1462, col, ph.move === 'drop' ? .9 : .8, Math.sin(t * Math.PI * 1.2))}${txt(923, 1542, L.lab[ph.move], L.labfs)}</g>`);
+}
+function intro(t) {
+  const a = clamp(t / .4) * clamp((T.B0 - .1 - t) / .5), xs = [140, 335, 540, 745, 935], cols = ['#5fb8ff', '#ff9a5c', '#5fb8ff', '#ff9a5c', '#ff9a5c'], poses = ['reach', Math.floor(t / 1.2) % 2 ? 'R' : 'L', 'circle', 'drop', 'push'];
+  add(`<g opacity="${a}"><rect x="50" y="300" width="980" height="730" rx="48" fill="#ffffff" opacity=".95"/>
+    ${txt(540, 395, L.ep, 36, '#6b6190', 700).replace('<text', '<text letter-spacing="8"')}${txt(540, 505, L.title, L.tsz)}${txt(540, 568, L.sub0, L.sfs, '#6b6190', 700)}
+    ${poses.map((p, i) => stick(p, xs[i], 780, cols[i], p === 'drop' ? .6 : p === 'reach' ? .5 : .55, Math.sin(t * 3))).join('')}
+    ${L.ic.map(([a1, a2], i) => txt(xs[i], 850, a1, L.ifs, cols[i]) + txt(xs[i], 886, a2, L.ifs2, cols[i], 700)).join('')}
+    <g>${['pink', 'gold', 'aqua', 'orig'].map((k, i) => shellIcon(390 + i * 100, 940, 30, COL[k][1])).join('')}</g>
+    ${txt(540, 1005, L.safe, L.safefs, '#8a80a8', 700)}</g>`);
+}
+function card(t) {
+  const a = clamp((t - T.CA) / .5);
+  add(`<g opacity="${a}"><rect width="1080" height="1920" fill="url(#cb)"/><image href="../品牌/logo-simple-color-whitevisor.svg" x="260" y="420" width="560" height="560"/>
+    ${txt(540, 1100, 'FeelFul', 96, '#fff')}${txt(540, 1180, L.cardA, 44, '#d8f6ff', 700)}${txt(540, 1250, L.cardB, 34, '#aee6ff', 700)}
+    <rect x="130" y="1420" width="820" height="130" rx="40" fill="#ffffff" opacity=".94"/>${txt(540, 1505, L.ask, L.askfs)}</g>`);
+}
+
+window.setFrame = async function (t) {
+  out = DEFS + `<defs><filter id="hue" color-interpolation-filters="sRGB"><feColorMatrix type="hueRotate" values="${hueAt(t).toFixed(1)}"/></filter></defs>`;
+  camSet(t); camera.updateMatrixWorld(); flowTex.offset.y = -t * .9; waterTex.offset.x = t * .01;
+  // 塔：落地的貝殼出現、飛行中的貝殼畫拋物線
+  for (const s of TOWERS) { const a = (t - (s.land - .5)) / .5; if (a < 0) { s.m.visible = false; continue; } s.m.visible = true; s.m.rotation.set(-1.2, s.a, 0);
+    if (a >= 1) s.m.position.set(s.x, s.y, s.z); else { const from = SPOT.clone().add(new V3(.2, .9, -.3)); s.m.position.set(lerp(from.x, s.x, a), lerp(from.y, s.y + .3, a) + 2.2 * Math.sin(Math.PI * a), lerp(from.z, s.z, a)); s.m.rotation.set(-1.2 + 6 * a, s.a, 0); } }
+  const O = posAt(t); sun.position.copy(O).add(new V3(-20, 40, -30)); sun.target.position.copy(O);
+  world2d(t); renderer.render(scene, camera);
+  hud(t); if (t < T.B0) intro(t); if (t >= T.CA) card(t);
+  document.getElementById('v').innerHTML = out;
+  await new Promise(r => requestAnimationFrame(() => r()));
+};
+await new Promise(r => { const im = new Image(); im.onload = im.onerror = r; im.src = '../品牌/logo-simple-color-whitevisor.svg'; });
+await window.setFrame(+(QS.get('t') || 0));
+window.ready = true;
+</script>
+</body></html>

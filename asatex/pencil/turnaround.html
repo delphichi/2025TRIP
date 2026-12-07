@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#222}canvas{display:block}</style>
+<script src="ship3d.js"></script></head><body><canvas id="c" width="2000" height="1100"></canvas>
+<script>
+// 帆船轉身設定表：8 個角度（上排色鉛筆、確認一致性）
+const c = document.getElementById('c').getContext('2d');
+c.fillStyle = '#f4eee0'; c.fillRect(0, 0, 2000, 1100);
+const A = [0, 45, 90, 135, 180, 225, 270, 315];
+A.forEach((deg, i) => {
+  const cx = 250 + (i % 4) * 500, cy = 420 + Math.floor(i / 4) * 520;
+  drawShip(c, { x: cx, y: cy, s: 5.2, yaw: deg * Math.PI / 180, pitch: 0.2, color: true, seed: 3 });
+  c.font = '600 26px "PingFang TC",sans-serif'; c.fillStyle = '#3a3530'; c.textAlign = 'center';
+  c.fillText(`${deg}°`, cx, cy + 90);
+});
+document.title = 'done';
+</script></body></html>

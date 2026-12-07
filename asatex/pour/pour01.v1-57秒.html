@@ -1,0 +1,79 @@
+<!doctype html><meta charset="utf-8">
+<!-- 最高倒水挑戰 EP01（2026-12-03）：吸 3＝站台升高一層、吐＝慢慢倒進同一個杯子（吐越慢越不灑）；5 杯 5 色疊成彩虹飲料。
+     需求：Highest Pour Wins 1.2 億、Pour #asmr #sleep 3.2 億。逐格 setFrame(i)；?t=秒 看單格 -->
+<style>body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#fbe9d7}svg{position:fixed;inset:0}</style>
+<script src="../品牌/角色標準/awaluz7.js"></script>
+<svg id="sv" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script>
+const FPS=30,F="'PingFang TC','Noto Sans TC',sans-serif",PINK='#ff86b6',PINKD='#d9789f',INK='#3b2466';
+const COL=['#ff5a5f','#ff9f43','#ffd93d','#4cd97b','#38c6f4'],NAME=['紅','橙','黃','綠','藍'];
+const IN=3,OUTS=[3,4,5,6,7],H=[380,520,660,800,940],INTRO=5.5;
+const RD=[];let t0=INTRO;OUTS.forEach((o,k)=>{RD.push({k,a:t0,p:t0+IN,b:t0+IN+o,o});t0+=IN+o+.4});
+const DONE=t0,END=DONE+4,TOTAL=END+5;
+window.TL={FPS,TOTAL,INTRO,DONE,END};
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ez=u=>{u=cl(u);return u*u*(3-2*u)},mix=(a,b,u)=>a+(b-a)*u,bk=u=>{u=cl(u);const c=1.9;return 1+(c+1)*Math.pow(u-1,3)+c*Math.pow(u-1,2)},R=v=>Math.round(v*10)/10;
+const tx=(s,x,y,z,c=INK,w=900,a='middle',o=1)=>`<text x="${x}" y="${y}" font-family="${F}" font-size="${z}" font-weight="${w}" fill="${c}" text-anchor="${a}" opacity="${R(o)}">${s}</text>`;
+const st=(s,x,y,z,c='#fff',o=1)=>`<text x="${x}" y="${y}" font-family="${F}" font-size="${z}" font-weight="900" text-anchor="middle" fill="${c}" stroke="${INK}" stroke-width="${R(z*.16)}" paint-order="stroke" stroke-linejoin="round" opacity="${R(o)}">${s}</text>`;
+const card=(x,y,w,h,a,b,ca=INK,cb=INK,k=1)=>`<g transform="translate(${x},${y}) scale(${R(k*100)/100})"><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="56" fill="#fffaf2" stroke="${INK}" stroke-width="8"/>${tx(a,0,-16,84,ca)}${b?tx(b,0,78,54,cb,800):''}</g>`;
+const TABLE=1560,GX=540,GW=210,GH=360,LAY=GH*.82/5;
+// 狀態：第幾回合、站台高度、杯中各層高度、正在倒的程度
+function state(t){let h=H[0]*.6,lv=[0,0,0,0,0],pour=0,cur=null,inh=0;
+  for(const r of RD){const prev=r.k?H[r.k-1]:H[0]*.6;
+    if(t<r.a)break;cur=r;
+    if(t<r.p){inh=(t-r.a)/IN;h=mix(prev,H[r.k],ez(inh));pour=0}
+    else{h=H[r.k];inh=0;const u=cl((t-r.p)/r.o);lv[r.k]=ez(u)*LAY;pour=t<r.b?u:0}
+    if(t>=r.b+.4)lv[r.k]=LAY}
+  for(const r of RD)if(t>=r.b)lv[r.k]=LAY;
+  return{h,lv,pour,cur,inh}}
+function scene(t){const S=state(t);let s='';
+  // 背景：暖色牆＋窗戶＋層架
+  s+=`<rect width="1080" height="1920" fill="#fbe9d7"/><rect y="${TABLE+40}" width="1080" height="400" fill="#e7c9a6"/>`;
+  s+=`<rect x="90" y="240" width="300" height="360" rx="24" fill="#cfeeff" stroke="#fff" stroke-width="16"/><line x1="240" y1="240" x2="240" y2="600" stroke="#fff" stroke-width="12"/><line x1="90" y1="420" x2="390" y2="420" stroke="#fff" stroke-width="12"/><circle cx="320" cy="320" r="40" fill="#fff6c8"/>`;
+  for(let i=0;i<6;i++){s+=`<circle cx="${R(140+i*40)}" cy="${R(560-Math.abs(Math.sin(i*1.7))*50)}" r="26" fill="#9fdcb5" opacity=".8"/>`}
+  // 高度刻度（右側）
+  for(let k=0;k<5;k++){const y=TABLE-H[k];s+=`<line x1="985" y1="${y}" x2="1040" y2="${y}" stroke="${COL[k]}" stroke-width="8" stroke-linecap="round"/>`+tx(`${k+1}`,1012,y-14,30,COL[k])}
+  // 桌子
+  s+=`<rect x="40" y="${TABLE}" width="1000" height="44" rx="14" fill="#b98a5e"/><rect x="40" y="${TABLE+30}" width="1000" height="14" fill="#9c7048"/>`;
+  // 站台（疊起的彩色積木，一回合一塊）
+  const PX=810,PW=170;let yy=TABLE;const nb=S.cur?S.cur.k+1:1;
+  for(let k=0;k<5;k++){const top=TABLE-(k<nb?(k===nb-1?S.h:H[k]):0);}
+  const blocks=[TABLE-H[0]*.6];for(let k=0;k<nb;k++)blocks.push(TABLE-(k===nb-1?S.h:H[k]));
+  for(let k=0;k<blocks.length;k++){const y0=k?blocks[k-1]:TABLE,y1=blocks[k];if(y0-y1<2)continue;const c=k?COL[k-1]:'#c9b7e8';s+=`<rect x="${PX-PW/2}" y="${R(y1)}" width="${PW}" height="${R(y0-y1)}" rx="18" fill="${c}" stroke="${INK}" stroke-width="6" opacity=".95"/><rect x="${PX-PW/2+14}" y="${R(y1+12)}" width="${PW-28}" height="12" rx="6" fill="#fff" opacity=".5"/>`}
+  const yTop=TABLE-S.h;
+  // 杯子＋液體層
+  const gx0=GX-GW/2,gy0=TABLE-GH;let base=TABLE-14;
+  s+=`<ellipse cx="${GX}" cy="${TABLE+2}" rx="${GW/2+20}" ry="14" fill="#000" opacity=".12"/>`;
+  for(let k=0;k<5;k++){const hh=S.lv[k];if(hh<.5)continue;const w=Math.sin(t*3+k)*3*(S.pour&&S.cur&&S.cur.k===k?1:0);s+=`<path d="M${gx0+12},${R(base)} L${gx0+12},${R(base-hh+w)} Q${GX},${R(base-hh-w)} ${gx0+GW-12},${R(base-hh+w)} L${gx0+GW-12},${R(base)}Z" fill="${COL[k]}" opacity=".88"/>`;base-=hh}
+  s+=`<path d="M${gx0},${gy0} L${gx0+6},${TABLE-6} Q${GX},${TABLE+6} ${gx0+GW-6},${TABLE-6} L${gx0+GW},${gy0}" fill="rgba(255,255,255,.18)" stroke="${INK}" stroke-width="7"/><path d="M${gx0+24},${gy0+30} L${gx0+28},${TABLE-40}" stroke="#fff" stroke-width="12" stroke-linecap="round" opacity=".7"/>`;
+  // Awaluz7 站在站台上＋水壺
+  const sc=.34,ox=PX+10,feet=yTop,oy=feet-330*sc-10;let pose='idle',stt='happy',fill=.45;
+  if(S.inh>0){pose=window.aw7Tween('idle','stretch',ez(S.inh));stt='in';fill=.3+.6*ez(S.inh)}else if(S.pour>0){stt='out';fill=mix(.9,.2,S.pour)}
+  if(t>=DONE){stt='happy';pose='idle'}
+  const tilt=S.pour>0?mix(0,-62,ez(Math.min(1,S.pour*6))):(t>=DONE?0:0),jx=ox-195,jy=yTop-140;const col=S.cur?COL[S.cur.k]:COL[0];
+  // 觸手抓壺
+  s+=`<path d="M${ox-40},${R(yTop-90)} Q${ox-80},${R(yTop-140)} ${jx+60},${R(jy+10)}" stroke="${PINKD}" stroke-width="26" stroke-linecap="round" fill="none"/><path d="M${ox-40},${R(yTop-90)} Q${ox-80},${R(yTop-140)} ${jx+60},${R(jy+10)}" stroke="${PINK}" stroke-width="18" stroke-linecap="round" fill="none"/>`;
+  s+=window.awaluz7({state:stt,pose,x:ox,y:R(oy),s:sc,f:Math.round(t*FPS),fill,lively:1});
+  // 水壺（以壺嘴為旋轉中心）
+  const spx=jx-62,spy=jy-34,left=S.cur&&S.pour>0?1-S.pour:1;
+  s+=`<g transform="rotate(${R(tilt)},${jx+20},${jy+20})"><path d="M${jx-50},${jy-40} L${jx+70},${jy-40} L${jx+80},${jy+90} Q${jx+10},${jy+108} ${jx-60},${jy+90}Z" fill="rgba(255,255,255,.35)" stroke="${INK}" stroke-width="7"/>`+
+    `<path d="M${jx-52},${R(jy+90-120*left*.8)} L${jx+74},${R(jy+90-120*left*.8)} L${jx+78},${jy+86} Q${jx+10},${jy+102} ${jx-56},${jy+86}Z" fill="${col}" opacity=".85"/>`+
+    `<path d="M${jx-50},${jy-40} L${jx-82},${jy-60} L${jx-60},${jy-14}" fill="#fffaf2" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/><path d="M${jx+70},${jy-20} Q${jx+120},${jy+20} ${jx+76},${jy+60}" fill="none" stroke="${INK}" stroke-width="10"/></g>`;
+  // 水柱：從壺嘴落到杯中液面，吐越慢越細越穩
+  if(S.pour>0&&S.pour<1){const a=tilt*Math.PI/180,cx=jx+20,cy=jy+20,dx=(jx-82)-cx,dy=(jy-60)-cy,sx=cx+dx*Math.cos(a)-dy*Math.sin(a),sy=cy+dx*Math.sin(a)+dy*Math.cos(a);
+    const surf=TABLE-14-S.lv.reduce((p,v)=>p+v,0),wob=Math.sin(t*9)*4,w=9+3*Math.sin(t*5);
+    s+=`<path d="M${R(sx)},${R(sy)} C${R(sx-30)},${R(sy+40)} ${R(GX+wob)},${R(sy+120)} ${R(GX+wob)},${R(surf)}" stroke="${col}" stroke-width="${R(w)}" stroke-linecap="round" fill="none" opacity=".9"/><path d="M${R(sx)},${R(sy)} C${R(sx-30)},${R(sy+40)} ${R(GX+wob-2)},${R(sy+120)} ${R(GX+wob-2)},${R(surf)}" stroke="#fff" stroke-width="3" fill="none" opacity=".6"/>`;
+    for(let q=0;q<5;q++){const u=((t*2.2+q/5)%1);s+=`<circle cx="${R(GX+(q-2)*14*u*2)}" cy="${R(surf-30*u*(1-u)*4)}" r="${R(5*(1-u)+2)}" fill="${col}" opacity="${R(1-u)}"/>`}}
+  // 完成：彩虹飲料閃光
+  if(t>=DONE){const w=t-DONE;for(let k=0;k<8;k++){const a=k/8*Math.PI*2+w,r=170+20*Math.sin(w*3+k);s+=`<text x="${R(GX+Math.cos(a)*r)}" y="${R(TABLE-GH/2+Math.sin(a)*r*.8)}" font-size="44" text-anchor="middle" opacity="${R(ez(w/.5))}">✨</text>`}}
+  return{s,S}}
+window.EV=[[.3,'pop',0]];RD.forEach(r=>{EV.push([+r.a.toFixed(2),'in',IN,r.k]);EV.push([+r.p.toFixed(2),'pour',r.o,r.k]);EV.push([+r.b.toFixed(2),'ding',r.k,0])});EV.push([+DONE.toFixed(2),'done',0]);
+window.setFrame=i=>{const t=i/FPS,{s,S}=scene(t);let h=s;
+  if(t<3)h+=card(540,300,900,290,'我賭你撐不到第 5 杯','吐越慢，越不會灑',INK,'#e0607e',bk((t-.15)/.4));
+  else if(t<INTRO)h+=card(540,300,900,290,'吸 3　站高一層','吐　慢慢倒',INK,'#2a9bd1',bk((t-3.1)/.4));
+  if(S.cur&&t<DONE){const r=S.cur;h+=`<rect x="300" y="80" width="480" height="96" rx="48" fill="#fffaf2" stroke="${INK}" stroke-width="6"/>`+tx(`第 ${r.k+1}／5 杯`,540,146,54,COL[r.k]);
+    h+=t<r.p?st(`吸 3　站高一層`,540,1790,74,'#9ff0c8'):st(`吐 ${r.o}　慢慢倒…`,540,1790,74,'#fff')}
+  if(t>=DONE&&t<END)h+=card(540,300,860,290,'5 杯都沒灑！','彩虹飲料完成 🌈',INK,'#e0607e',bk((t-DONE)/.4));
+  if(t>=END){const o=ez((t-END)/.5);h+=`<g opacity="${R(o)}"><rect width="1080" height="1920" fill="rgba(59,36,102,.92)"/><image href="../品牌/logo-simple-color-whitevisor.svg" x="430" y="140" width="220" height="220"/>`+tx('你撐到第幾杯？',540,580,90,'#ffd93d')+tx('留言告訴我',540,680,56,'#fff',800)+tx('給自己一分鐘，好好呼吸。',540,1400,52,'#cfeeff',800)+tx('訂閱 FeelFul',540,1690,58,'#ffd93d')+tx('深呼吸，用遊戲學習',540,1765,40,'#cfeeff',700)+'</g>'}
+  document.getElementById('sv').innerHTML=h};
+window.READY=1;const q=new URLSearchParams(location.search).get('t');if(q!=null)setFrame(Math.round(+q*FPS));
+</script>

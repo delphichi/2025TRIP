@@ -1,0 +1,200 @@
+[
+  {
+    "id": "01",
+    "name": "手绘关系图",
+    "use": "抽象概念、工作流、知识关系",
+    "design": "粗线图标＋留白；先画关系，再落节点",
+    "motion": "线条沿路径生长，节点小幅错峰；镜头跟随正在解释的关系",
+    "avoid": "全文抖动；无意义画线；所有图标同时弹跳",
+    "colors": [
+      "#f5eee1",
+      "#252322",
+      "#ce4d36"
+    ],
+    "status": "精选示意 · 非完整视频模板",
+    "preview": "previews/01.png",
+    "font": "中文标题用粗体，正文用清晰无衬线；本包预览采用 Noto Sans SC",
+    "recipes": "draw-svg-trace / canvas-materialize-moves",
+    "materials": "独立图标、节点与准确关系",
+    "group": "curated",
+    "key": "curated-01",
+    "sourcePath": "本工作包原创视觉比较",
+    "sourceUrl": ""
+  },
+  {
+    "id": "02",
+    "name": "暖纸手绘",
+    "use": "生活常识、学习方法、日常类比",
+    "design": "暖纸底＋简笔插画；一个镜头一个关键比喻",
+    "motion": "沿笔迹描边，插画轻摆；关键物体跨镜头保留",
+    "avoid": "每页重绘全场；小字过密；用纹理影响阅读",
+    "colors": [
+      "#f2e7d4",
+      "#46392e",
+      "#b96b43"
+    ],
+    "status": "精选示意 · 非完整视频模板",
+    "preview": "previews/02.png",
+    "font": "中文标题用粗体，正文用清晰无衬线；本包预览采用 Noto Sans SC",
+    "recipes": "marker-underline-title / draw-svg-trace",
+    "materials": "手绘图层、关键词、参考材质",
+    "group": "curated",
+    "key": "curated-02",
+    "sourcePath": "本工作包原创视觉比较",
+    "sourceUrl": ""
+  },
+  {
+    "id": "03",
+    "name": "红黑几何",
+    "use": "概念澄清、对比判断、强节奏开场",
+    "design": "红黑白块面＋大标题；对比要一眼看懂",
+    "motion": "块面接力、位置置换、遮罩揭示；动作短、停留清楚",
+    "avoid": "满屏红；频繁闪白；硬切字幕代替解释",
+    "colors": [
+      "#f5f0e6",
+      "#1e1e1e",
+      "#d74935"
+    ],
+    "status": "精选示意 · 非完整视频模板",
+    "preview": "previews/03.png",
+    "font": "中文标题用粗体，正文用清晰无衬线；本包预览采用 Noto Sans SC",
+    "recipes": "text-as-mask / title-demote-to-label",
+    "materials": "简化图形、对比关系、大标题",
+    "group": "curated",
+    "key": "curated-03",
+    "sourcePath": "本工作包原创视觉比较",
+    "sourceUrl": ""
+  },
+  {
+    "id": "04",
+    "name": "简洁产品卡片",
+    "use": "产品概念、流程培训、功能结构",
+    "design": "浅底白卡＋单一强调色；按信息层级排版",
+    "motion": "卡片连续重排，标题让位；焦点跟随说明移动",
+    "avoid": "逐条淡入像幻灯片；一镜多焦点；界面凭空捏造",
+    "colors": [
+      "#f1f5f9",
+      "#1c293a",
+      "#3475e7"
+    ],
+    "status": "精选示意 · 非完整视频模板",
+    "preview": "previews/04.png",
+    "font": "中文标题用粗体，正文用清晰无衬线；本包预览采用 Noto Sans SC",
+    "recipes": "card-stack / product-card-progressive-assemble",
+    "materials": "产品结构、图标或授权界面",
+    "group": "curated",
+    "key": "curated-04",
+    "sourcePath": "本工作包原创视觉比较",
+    "sourceUrl": ""
+  },
+  {
+    "id": "05",
+    "name": "浅紫知识卡片",
+    "use": "提问方法、学习讨论、三步讲解",
+    "design": "浅紫底＋圆角卡片；图示和问题共同推进",
+    "motion": "卡片聚拢展开、对象变位；连线领先目标节点",
+    "avoid": "每镜清空重来；弹簧过猛；装饰压过逻辑",
+    "colors": [
+      "#f0ebff",
+      "#332b4a",
+      "#7759d6"
+    ],
+    "status": "精选示意 · 非完整视频模板",
+    "preview": "previews/05.png",
+    "font": "中文标题用粗体，正文用清晰无衬线；本包预览采用 Noto Sans SC",
+    "recipes": "CardStack / TitleDemoteToLabel / DiagramCascadeBuild",
+    "materials": "书本与习题图示、问题与逻辑线",
+    "group": "curated",
+    "key": "curated-05",
+    "sourcePath": "本工作包原创视觉比较",
+    "sourceUrl": ""
+  },
+  {
+    "id": "06",
+    "name": "漫画情景",
+    "use": "误区、对话、工作与学习中的冲突",
+    "design": "人物＋对话框＋分格；用情境承载抽象结论",
+    "motion": "对话按发言顺序出现，镜头推向问题；动作响应语言",
+    "avoid": "角色和气泡抢读；夸张表情替代证据；对白塞满",
+    "colors": [
+      "#fff6e8",
+      "#293334",
+      "#db6c3c"
+    ],
+    "status": "精选示意 · 非完整视频模板",
+    "preview": "previews/06.png",
+    "font": "中文标题用粗体，正文用清晰无衬线；本包预览采用 Noto Sans SC",
+    "recipes": "card-stack（分格机制，人物需另作）",
+    "materials": "角色分层、场景、对白",
+    "group": "curated",
+    "key": "curated-06",
+    "sourcePath": "本工作包原创视觉比较",
+    "sourceUrl": ""
+  },
+  {
+    "id": "07",
+    "name": "纸艺立体书",
+    "use": "步骤递进、生活类比、多个知识板块",
+    "design": "暖纸、赤陶、鼠尾草；独立板块像纸模型立起",
+    "motion": "书本固定，板块沿底边逐个翻立；薄影随角度收窄",
+    "avoid": "整张页面生硬翻转；块面漂浮；画面出现早于旁白",
+    "colors": [
+      "#f4dfbd",
+      "#a4492e",
+      "#7a8463"
+    ],
+    "status": "精选示意 · 非完整视频模板",
+    "preview": "previews/07.png",
+    "font": "中文标题用粗体，正文用清晰无衬线；本包预览采用 Noto Sans SC",
+    "recipes": "板块翻立机制需按当前素材实现；不附旧案例源码",
+    "materials": "书本背景、独立透明板块、固定光向",
+    "group": "curated",
+    "key": "curated-07",
+    "sourcePath": "本工作包原创视觉比较",
+    "sourceUrl": ""
+  },
+  {
+    "id": "08",
+    "name": "真实照片＋标注",
+    "use": "实物、操作细节、现实案例",
+    "design": "授权照片＋少量指示线；保留真实细节",
+    "motion": "景别由全到局部；标注贴合对象；对照前后状态",
+    "avoid": "照片冒充统计证据；标线乱飞；低清截图强放大",
+    "colors": [
+      "#e9e2d5",
+      "#33312b",
+      "#b35e31"
+    ],
+    "status": "精选示意 · 非完整视频模板",
+    "preview": "previews/08.png",
+    "font": "中文标题用粗体，正文用清晰无衬线；本包预览采用 Noto Sans SC",
+    "recipes": "scanline-annotate-focus / space-camera-moves",
+    "materials": "授权高清照片、标注对象、来源许可",
+    "group": "curated",
+    "key": "curated-08",
+    "sourcePath": "本工作包原创视觉比较",
+    "sourceUrl": ""
+  },
+  {
+    "id": "09",
+    "name": "网页与产品展示",
+    "use": "SaaS、功能发布、公司产品培训",
+    "design": "真实或授权界面＋浏览器画框；示意界面明确标注",
+    "motion": "页面全貌→功能抽出→前后状态；视线始终有落点",
+    "avoid": "伪造成功状态；无关大幅运镜；截图小到无法阅读",
+    "colors": [
+      "#f6f8fc",
+      "#263754",
+      "#355bda"
+    ],
+    "status": "精选示意 · 非完整视频模板",
+    "preview": "previews/09.png",
+    "font": "中文标题用粗体，正文用清晰无衬线；本包预览采用 Noto Sans SC",
+    "recipes": "spotlight-hero-card / type-and-filter",
+    "materials": "授权前后状态、区域坐标、品牌视觉",
+    "group": "curated",
+    "key": "curated-09",
+    "sourcePath": "本工作包原创视觉比较",
+    "sourceUrl": ""
+  }
+]

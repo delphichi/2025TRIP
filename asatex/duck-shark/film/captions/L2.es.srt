@@ -1,0 +1,44 @@
+1
+00:00:01,000 --> 00:00:04,670
+¡Habilidad defensiva! ¡Escudo burbuja!
+
+2
+00:00:04,700 --> 00:00:06,280
+¡ESCUDO ACTIVADO!
+
+3
+00:00:11,000 --> 00:00:12,400
+¡ERROR! ¡Escudo fuera de control!
+
+4
+00:00:13,000 --> 00:00:16,520
+¿¡Esto es defensa o una catapulta!?
+
+5
+00:00:16,500 --> 00:00:20,000
+NUEVO OBJETIVO: Cruza el laberinto de coral
+
+6
+00:00:20,500 --> 00:00:23,960
+¡Nuevo objetivo! ¡Activa los tres mecanismos de corriente!
+
+7
+00:00:26,000 --> 00:00:29,480
+¡No! ¡Dirección equivocada! ¡Reinicia!
+
+8
+00:00:48,000 --> 00:00:49,400
+¡ENERGÍA 100%!
+
+9
+00:00:49,300 --> 00:00:51,390
+¡Sincronía de ocho brazos!
+
+10
+00:00:51,200 --> 00:00:53,660
+¡MOVIMIENTO ESPECIAL: ESTALLIDO DE MAREA!
+
+11
+00:01:00,000 --> 00:01:02,480
+¡COMBO! ¡Escapaste!
+

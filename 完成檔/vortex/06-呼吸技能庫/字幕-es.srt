@@ -1,0 +1,67 @@
+1
+00:00:00,400 --> 00:00:08,800
+¿Sin tiempo para respirar?
+
+2
+00:00:03,300 --> 00:00:08,800
+Guarda una al día: 4 y 6, +1
+
+3
+00:00:06,300 --> 00:00:08,800
+¿Cuántas guardas hoy?
+
+4
+00:00:09,000 --> 00:00:13,000
+Inhala, guarda una más para ti
+
+5
+00:00:13,000 --> 00:00:19,000
+Exhala, guardada
+
+6
+00:00:19,000 --> 00:00:23,000
+Inhala, guarda una más para ti
+
+7
+00:00:23,000 --> 00:00:29,000
+Exhala, guardada
+
+8
+00:00:29,000 --> 00:00:33,000
+Inhala, guarda una más para ti
+
+9
+00:00:33,000 --> 00:00:39,000
+Exhala, guardada
+
+10
+00:00:39,000 --> 00:00:43,000
+Inhala, guarda una más para ti
+
+11
+00:00:43,000 --> 00:00:49,000
+Exhala, guardada
+
+12
+00:00:49,000 --> 00:00:53,000
+Inhala, guarda una más para ti
+
+13
+00:00:53,000 --> 00:00:59,000
+Exhala, guardada
+
+14
+00:00:59,000 --> 00:01:03,000
+Inhala, guarda una más para ti
+
+15
+00:01:03,000 --> 00:01:09,000
+Exhala, 6 guardadas hoy
+
+16
+00:01:09,300 --> 00:01:13,800
+Regálate un minuto. Respira bien.
+
+17
+00:01:13,900 --> 00:01:18,600
+¿Cuántas guardaste hoy?

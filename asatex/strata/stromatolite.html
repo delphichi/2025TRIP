@@ -1,0 +1,41 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- 材質畫風〈疊層石〉：一片切開、磨亮的石頭剖面——一層一層拱起來的細紋，是藍綠菌一年年長出來的。
+     做法：層紋＝「高度 + 拱頂起伏」取等高線（越往上拱越明顯）→ 每層換一個鐵鏽／赭黃／米白／深褐；整片拋光（大片柔亮光＋銳利高光）＋外皮＋細裂。 -->
+<style>html,body{margin:0;background:#111}canvas{display:block}</style>
+<script src="../品牌/角色標準/awaluz7.js"></script><script src="matlib.js"></script>
+</head><body><canvas id="c" width="1080" height="1080"></canvas>
+<script>
+const out = document.getElementById('c').getContext('2d'), R = rng(91), N = noise(33);
+// 背景：深色絨布
+{ const g = out.createRadialGradient(540, 560, 100, 540, 560, 800); g.addColorStop(0, '#2b2622'); g.addColorStop(1, '#0f0d0c'); out.fillStyle = g; out.fillRect(0, 0, W, H); }
+// 石片外形
+const slabM = mk(), sm = slabM.getContext('2d'); sm.fillStyle = '#fff'; sm.beginPath();
+for (let i = 0; i <= 80; i++) { const t = i / 80 * 6.283, r = 1 + .06 * Math.sin(t * 3 + 2) + .04 * Math.sin(t * 8); const x = 520 + Math.cos(t) * 400 * r, y = 620 + Math.sin(t) * 300 * r; i ? sm.lineTo(x, y) : sm.moveTo(x, y); }
+sm.closePath(); sm.fill();
+// 拋光面的高度：中間微微鼓起
+const hm = mk(), h = hm.getContext('2d'); h.filter = 'blur(40px)'; h.drawImage(slabM, 0, 0);
+const M = blurOf(slabM, 1.2), Mi = blurOf(slabM, 0);
+// 拱頂：幾個柱狀小丘並排長高
+const domes = [180, 330, 470, 610, 760, 880];
+const lift = (x, y) => { let v = 0; for (const c of domes) v = Math.max(v, Math.exp(-(((x - c) / 70) ** 2))); const grow = Math.max(0, Math.min(1, (900 - y) / 520)); return v * 90 * grow + 18 * N.fbm(x * .01, y * .01); };
+const PAL = [[150, 70, 40], [196, 120, 60], [226, 190, 140], [110, 60, 40], [238, 220, 190], [170, 95, 55], [90, 50, 35], [214, 160, 100]];
+shade(out, hm, (x, y, s) => {
+  const m = M[s.i] / 255; if (m < .01) return null;
+  const v = y + lift(x, y), band = v / 9 + N.vn(x * .05, y * .05) * .6, k = ((Math.floor(band) % 8) + 8) % 8, f = band - Math.floor(band);
+  const a = PAL[k], b = PAL[(k + 1) % 8], t = Math.max(0, (f - .8) / .2);
+  let c = a.map((q, j) => q + (b[j] - q) * t);
+  c = c.map(q => q * (.85 + .2 * N.fbm(x * .02, y * .03)));                 // 層裡的濃淡
+  const rind = Math.max(0, 1 - Mi[s.i] / 255 * 1.0) + (m < .97 ? (1 - m) * 1.5 : 0);   // 外皮
+  c = c.map((q, j) => q * (1 - Math.min(1, rind) * .6) + [70, 55, 45][j] * Math.min(1, rind) * .6);
+  const gl = s.spec(8) * .25 + s.spec(120) * 1.2;                           // 拋光
+  const sheen = Math.exp(-((((x - 700) * .6 - (y - 380)) / 60) ** 2)) * .22;   // 一道斜斜的反光
+  return c.map(q => Math.min(255, (q * (.82 + .3 * s.dif) + (gl + sheen) * 255) * m + 20 * (1 - m)));
+}, { small: 4, big: 30, bump: 4 });
+// 細裂
+for (let i = 0; i < 6; i++) { let x = R.rr(250, 800), y = R.rr(400, 820), a = R.rr(0, 6.283); out.strokeStyle = 'rgba(40,25,15,.45)'; out.lineWidth = 1.2; out.beginPath(); out.moveTo(x, y); for (let s2 = 0; s2 < R.rr(60, 180); s2 += 5) { a += R.rr(-.25, .25); x += Math.cos(a) * 5; y += Math.sin(a) * 5; out.lineTo(x, y); } out.stroke(); }
+// 石片落在絨布上的影子（左下）
+{ out.save(); out.globalCompositeOperation = 'destination-over'; out.filter = 'blur(18px)'; out.fillStyle = 'rgba(0,0,0,.7)'; out.translate(-18, 22); out.drawImage(slabM, 0, 0); out.restore(); }
+card(out, { title: '疊層石', sub1: '約 35 億年前', sub2: '地球最早的生命痕跡之一', titleCol: '#f2e6d4', subCol: '#e0d2bc', size: 140, ty: 190,
+  cap1: '藍綠菌一層一層長出來的石頭', cap2: '牠們吐出的氧氣，後來讓動物能呼吸', foot: '海底往下挖  ⑧ / 8' });
+awaluz(out, { state: 'happy', x: 930, y: 1000, sc: .24, tint: 'rgba(255,200,140,.3)', side: 'left', shadowCol: 'rgba(0,0,0,.5)' }).then(() => document.title = 'done');
+</script></body></html>

@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><title>跑步跳橋 2.5D 分鏡</title>
+<style>
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#8fc8ff;font-family:'PingFang TC',sans-serif}
+canvas,svg{display:block;position:absolute;left:0;top:0}
+</style></head>
+<body>
+<svg id="v" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../品牌/角色標準/awaluz7.js"></script>
+<script type="module">
+// 運動呼吸 EP02〈跑步跳橋〉2.5D 分鏡（2026-11-20，用戶點子）：吸 4＝橋上跑（原地跑）／停 2＝橋尾站穩蓄力／吐 6＝跳過缺口、觸手張成降落傘慢慢滑到下一座橋。
+// 5 座海蝕柱吊橋 → 燈塔島。只借「跑橋跳缺口」玩法，場景外觀全部原創。環境 3D＋章魚 2D（背影追拍）。?shot=0..7
+import * as THREE from '../park/vendor/three.module.js';
+const W = 1080, H = 1920, QS = new URLSearchParams(location.search), SHOT = +(QS.get('shot') || 0);
+const L = 14, G = 9, DECK = 5, NB = 5;
+const BX = k => [0, 1.2, -.6, 1.0, -.8, 0][k] || 0;                  // 每座橋左右一點錯開
+const Z0 = k => -k * (L + G), Z1 = k => Z0(k) - L;                   // 第 k 座橋起點／終點
+const GLIDE = { a0: [100, 88, 70, 70, 88, 100], curl: [70, 60, 50, 50, 60, 70], len: [1.15, 1.15, 1.1, 1.1, 1.15, 1.15], dy: -30, sq: 1.05, rot: 0 };
+const RUN = { a0: [44, 10, 26, 4, 36, 22], curl: [210, 120, 190, 110, 200, 150], len: [.95, 1.05, .9, 1.05, .95, 1], dy: -10, sq: 1, rot: 0 };
+const SH = {
+  0: { kind: 'intro', rep: 0 },
+  1: { rep: 1, ph: 'in', at: [0, .55], pose: RUN, cap: ['吸 4 秒 · 原地跑', '吊橋上衝刺 · 盡頭有缺口'] },
+  2: { rep: 1, ph: 'hold', at: [0, .985], pose: 'crouch', cap: ['停 2 秒 · 站穩', '橋尾蓄力 · 對準下一座橋'], lock: 1 },
+  3: { rep: 1, ph: 'out', gap: [0, .45], pose: GLIDE, cap: ['吐 6 秒 · 跳！', '觸手張開 · 慢慢滑過去'] },
+  4: { rep: 3, ph: 'in', at: [2, .4], pose: RUN, cap: ['吸 4 秒 · 原地跑', '海鷗跟著你跑'] },
+  5: { rep: 5, ph: 'out', gap: [4, .35], pose: GLIDE, cap: ['最後一跳 · 吐到底', '燈塔島就在前面'] },
+  6: { kind: 'goal', rep: 5, cap: ['5 座橋 全部跳過！', '你跑了 5 口氣 · 跳了 5 次'] },
+  7: { kind: 'card' },
+}[SHOT];
+
+const fr = x => x - Math.floor(x), R = i => fr(Math.sin(i * 12.9898 + 4.1) * 43758.5453);
+const lerp = (a, b, u) => a + (b - a) * u, clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const nz = (a, b) => Math.sin(a * 1.3 + b * .7) * .5 + Math.sin(a * 2.9 - b * 1.7) * .25 + Math.sin(a * .37 + b * 2.3) * .35;
+const V3 = THREE.Vector3;
+let out = ''; const add = s => out += s;
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(W, H); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.1; renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; document.body.prepend(renderer.domElement);
+const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(55, W / H, .1, 600);
+const tex = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; };
+const M = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: .85, ...o });
+const scr = v => { const p = v.clone().project(camera); return [(p.x + 1) / 2 * W, (1 - p.y) / 2 * H]; };
+const cast = m => { m.castShadow = m.receiveShadow = true; return m; };
+
+// ── 天空、海、光 ──
+scene.background = tex(4, 512, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#3f8fe0'); gr.addColorStop(.38, '#8fc8ff'); gr.addColorStop(.5, '#ffe2b4'); gr.addColorStop(.52, '#ffd39a'); gr.addColorStop(1, '#ffd39a'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+scene.fog = new THREE.Fog(0xcfe4f4, 60, 260);
+scene.add(new THREE.HemisphereLight(0xe2f2ff, 0x3a7a8a, 1.25));
+const sun = new THREE.DirectionalLight(0xfff0d0, 2.6); sun.position.set(-30, 40, -60); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -40, right: 40, top: 40, bottom: -40, near: 1, far: 200 }); scene.add(sun); scene.add(sun.target);
+{ const geo = new THREE.PlaneGeometry(700, 700, 220, 220); geo.rotateX(-Math.PI / 2); const P = geo.attributes.position;
+  for (let i = 0; i < P.count; i++) { const x = P.getX(i), z = P.getZ(i); P.setY(i, .18 * Math.sin(x * .6 + z * .25) + .12 * Math.sin(z * .9 - x * .3)); }
+  geo.computeVertexNormals(); const sea = new THREE.Mesh(geo, M(0x1f9fb5, { roughness: .2, metalness: .2 })); sea.position.z = -60; sea.receiveShadow = true; scene.add(sea); }
+
+// ── 海蝕柱：岩石柱身＋草頂 ──
+function stack(x, z, r, top) {
+  const geo = new THREE.CylinderGeometry(r, r * 1.25, top + 3, 14, 10), P = geo.attributes.position;
+  for (let i = 0; i < P.count; i++) { const vx = P.getX(i), vy = P.getY(i), vz = P.getZ(i), k = 1 + .14 * nz(vx * 2 + x, vy * .8 + vz * 2); P.setXYZ(i, vx * k, vy, vz * k); }
+  geo.computeVertexNormals(); const m = cast(new THREE.Mesh(geo, M(0x9a8a78, { flatShading: true }))); m.position.set(x, (top - 3) / 2, z); scene.add(m);
+  const cap = cast(new THREE.Mesh(new THREE.CylinderGeometry(r * 1.08, r * 1.02, .45, 14), M(0x6fbf5a, { flatShading: true }))); cap.position.set(x, top + .05, z); scene.add(cap);
+  for (let i = 0; i < 6; i++) { const a = i * 1.1 + x, t = new THREE.Mesh(new THREE.ConeGeometry(.25, .7, 5), M(0x58a84a, { flatShading: true })); t.position.set(x + Math.cos(a) * r * .8, top + .5, z + Math.sin(a) * r * .8); scene.add(t); }
+}
+// ── 木吊橋：木板＋欄杆柱＋下垂繩 ──
+function bridge(k) {
+  const x = BX(k), z0 = Z0(k), z1 = Z1(k), g = new THREE.Group();
+  for (let z = z0; z > z1; z -= .62) { const p = cast(new THREE.Mesh(new THREE.BoxGeometry(2.4, .16, .52), M(new THREE.Color().setHSL(.08, .5, .42 + .1 * R(z * 7)))));
+    const u = (z0 - z) / L; p.position.set(x, DECK - .35 * Math.sin(Math.PI * u), z); p.rotation.z = .03 * (R(z * 3) - .5); g.add(p); }
+  for (const s of [-1, 1]) { const pts = [];
+    for (let u = 0; u <= 1.001; u += .125) { const z = lerp(z0, z1, u), y = DECK - .35 * Math.sin(Math.PI * u); const post = cast(new THREE.Mesh(new THREE.CylinderGeometry(.07, .08, 1.1, 6), M(0x6b4a2e))); post.position.set(x + s * 1.2, y + .5, z); g.add(post); pts.push(new V3(x + s * 1.2, y + 1.0 - .12 * Math.sin(Math.PI * fr(u * 8)), z)); }
+    g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 80, .045, 5), M(0xe8d6a8))); }
+  scene.add(g); stack(x, z0 - 2.4, 1.0, DECK - .2); stack(x, z1 + 2.4, 1.0, DECK - .2);
+  // 橋尾的黃黑警示條
+  const w = new THREE.Mesh(new THREE.BoxGeometry(2.5, .2, .2), M(0xffc83a, { emissive: 0xffa000, emissiveIntensity: .25 })); w.position.set(x, DECK + .02, z1 + .1); scene.add(w);
+}
+for (let k = 0; k < NB; k++) bridge(k);
+// 起點平台與終點燈塔島
+stack(0, 3.2, 2.6, DECK - .15);
+const GZ = Z0(NB) - 8; stack(0, GZ, 4.2, DECK - .15);
+{ const lh = new THREE.Group(); for (let i = 0; i < 6; i++) { const c = cast(new THREE.Mesh(new THREE.CylinderGeometry(1.0 - i * .07, 1.07 - i * .07, 1.2, 20), M(i % 2 ? 0xe2484a : 0xf6f2ea))); c.position.y = .6 + i * 1.2; lh.add(c); }
+  const lamp = new THREE.Mesh(new THREE.CylinderGeometry(.6, .6, 1, 16), new THREE.MeshStandardMaterial({ color: 0xfff2b0, emissive: 0xffd860, emissiveIntensity: 1.2, toneMapped: false })); lamp.position.y = 7.7; lh.add(lamp);
+  const roof = cast(new THREE.Mesh(new THREE.ConeGeometry(.85, 1, 16), M(0x3b2466))); roof.position.y = 8.7; lh.add(roof); lh.position.set(2.4, DECK, GZ - 2); scene.add(lh); }
+// 遠方的島
+for (let i = 0; i < 10; i++) { const s = 6 + 10 * R(i), x = (i % 2 ? 1 : -1) * (30 + 60 * R(i + 3)), z = -40 - 180 * R(i + 6), geo = new THREE.DodecahedronGeometry(1, 1), P = geo.attributes.position;
+  for (let j = 0; j < P.count; j++) { const v = new V3(P.getX(j), P.getY(j), P.getZ(j)); v.multiplyScalar(1 + .2 * nz(v.x * 2 + i, v.z * 2)); P.setXYZ(j, v.x, Math.max(v.y, -.3), v.z); }
+  geo.computeVertexNormals(); const m = new THREE.Mesh(geo, M(i % 3 ? 0x5f9a60 : 0x8a9a8a, { flatShading: true })); m.scale.set(s * 1.6, s * .8, s); m.position.set(x, 0, z); scene.add(m); }
+
+// ── 章魚位置與鏡頭 ──
+let O, back = true;
+if (SH.at) { const [k, u] = SH.at; O = new V3(BX(k), DECK - .35 * Math.sin(Math.PI * u) + .1, lerp(Z0(k), Z1(k), u)); }
+else if (SH.gap) { const [k, u] = SH.gap, a = new V3(BX(k), DECK, Z1(k)), b = k + 1 < NB ? new V3(BX(k + 1), DECK, Z0(k + 1)) : new V3(0, DECK, Z0(NB) + 1); O = a.clone().lerp(b, u); O.y += 2.2 * Math.sin(Math.PI * u) + .1; }
+else if (SH.kind === 'goal') { O = new V3(0, DECK + .15, GZ + 1.5); back = false; }
+else { O = new V3(0, DECK + .15, 2.2); back = false; }
+if (back && SH.gap) { camera.position.set(O.x * .6 + 2.5, O.y + 4.2, O.z + 8); camera.lookAt(O.x, O.y - 1.2, O.z - 7); }
+else if (back) { camera.position.set(O.x * .6, O.y + 3.0, O.z + 8.5); camera.lookAt(O.x * .8, O.y + 1.4, O.z - 9); }
+else if (SH.kind === 'goal') { camera.position.set(-1.5, O.y + 2.4, O.z - 7); camera.lookAt(O.x, O.y + 1.9, O.z + 4); }
+else { camera.position.set(2.2, O.y + 4.5, O.z + 9); camera.lookAt(O.x - .5, O.y + 3.2, O.z - 6); back = true; }
+sun.target.position.copy(O); sun.position.copy(O).add(new V3(-30, 40, -60));
+if (SH.kind !== 'card') renderer.render(scene, camera); else renderer.domElement.style.display = 'none';
+
+// ═════ 2D 疊層 ═════
+add(`<defs><radialGradient id="glow"><stop offset="0" stop-color="#ffe04a" stop-opacity=".95"/><stop offset=".4" stop-color="#ffe04a" stop-opacity=".45"/><stop offset="1" stop-color="#ffe04a" stop-opacity="0"/></radialGradient>
+  <radialGradient id="sunG"><stop offset="0" stop-color="#fffbe8"/><stop offset=".35" stop-color="#fff0b0" stop-opacity=".7"/><stop offset="1" stop-color="#ffe080" stop-opacity="0"/></radialGradient></defs>`);
+const star = (x, y, r, fill, st = '#fff3b0') => { let d = ''; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * .45 : r; d += `${i ? 'L' : 'M'}${(x + Math.cos(a) * rr).toFixed(1)},${(y + Math.sin(a) * rr).toFixed(1)}`; } return `<path d="${d}Z" fill="${fill}" stroke="${st}" stroke-width="3" stroke-linejoin="round"/>`; };
+function world2d() {
+  // 海鷗（2D）
+  if (SH.rep === 3 || SH.kind === 'intro') [[220, 520, 1], [330, 470, .7], [820, 600, .85]].forEach(([x, y, s]) => add(`<path d="M${x - 40 * s},${y} q${20 * s},${-24 * s} ${40 * s},0 q${20 * s},${-24 * s} ${40 * s},0" stroke="#fff" stroke-width="${7 * s}" fill="none" stroke-linecap="round"/>`));
+  // 下一座橋的落點：停＝鎖定圈、吐＝目標星星
+  if (SH.lock || SH.gap) { const k = (SH.at || SH.gap)[0], tgt = k + 1 < NB ? new V3(BX(k + 1), DECK + .2, Z0(k + 1) - 1) : new V3(0, DECK + .3, Z0(NB) - .5), [x, y] = scr(tgt);
+    if (SH.lock) add(`<g stroke="#ffd76a" stroke-width="7" fill="none" stroke-linecap="round"><ellipse cx="${x}" cy="${y}" rx="90" ry="34" stroke-dasharray="16 12"/><ellipse cx="${x}" cy="${y}" rx="44" ry="16"/></g><text x="${x}" y="${y - 120}" text-anchor="middle" font-size="36" font-weight="900" fill="#ffd76a" style="paint-order:stroke" stroke="rgba(60,30,0,.5)" stroke-width="8">LOCK</text>`);
+    add(`<circle cx="${x}" cy="${y - 60}" r="70" fill="url(#glow)"/>${star(x, y - 60, 30, '#ffd23a')}`); }
+  // 章魚
+  const [fx, fy] = scr(O), ppu = fy - scr(O.clone().add(new V3(0, 1, 0)))[1], s7 = ppu / 147 * .3;
+  if (SH.at || SH.kind) { const [sx, sy] = scr(O.clone().add(new V3(0, -.08, 0))); add(`<ellipse cx="${sx}" cy="${sy}" rx="${120 * s7 / .42}" ry="${22 * s7 / .42}" fill="#2a1a10" opacity=".28"/>`); }
+  if (SH.ph === 'in') for (let i = 0; i < 6; i++) add(`<circle cx="${fx + (R(i) - .5) * 200 * s7 / .42}" cy="${fy + 10 + R(i + 9) * 40}" r="${8 + 14 * R(i + 4)}" fill="#f4e6c8" opacity="${.5 - i * .06}"/>`);
+  if (SH.ph === 'out') { for (let i = 0; i < 7; i++) { const x = fx - 260 + i * 86 + 20 * R(i); add(`<line x1="${x}" y1="${fy - 330 - 80 * R(i)}" x2="${x}" y2="${fy - 120 - 60 * R(i)}" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".5"/>`); }
+    [[60, -250], [100, -300], [140, -270]].forEach(([dx, dy], i) => add(`<circle cx="${fx + dx * s7 / .42}" cy="${fy + dy * s7 / .42}" r="${(10 + i * 4) * s7 / .42}" fill="#e8f7ff" stroke="#fff" stroke-width="3" opacity=".85"/>`)); }
+  const st = SH.ph === 'in' ? 'in' : SH.ph === 'hold' ? 'hold' : SH.ph === 'out' ? 'out' : 'happy';
+  add(awaluz7({ state: st, view: back ? 'back' : 'front', x: fx, y: fy - 335 * s7, s: s7, f: 12, fill: SH.ph === 'in' ? 1 : .5, pose: SH.pose || (SH.kind === 'goal' ? 'wave' : 'idle') }));
+}
+
+// ── 人形示意（側面、臉朝右）：原地跑／站穩／跳 ──
+function stick(pose, x, y, col, k = 1) {
+  const J = {
+    run: { h: [6, -168], legs: [[[0, -58], [36, -52], [30, -4]], [[0, -58], [-6, -10], [-2, 40], [22, 40]]], arms: [[[0, -132], [22, -104], [40, -126]], [[0, -132], [-20, -100], [-12, -78]]], body: [[0, -142], [0, -58]] },
+    hold: { h: [0, -168], legs: [[[0, -58], [-14, -8], [-16, 40], [6, 40]], [[0, -58], [14, -8], [16, 40], [38, 40]]], arms: [[[0, -132], [-28, -96], [-30, -60]], [[0, -132], [28, -96], [30, -60]]], body: [[0, -142], [0, -58]] },
+    jump: { h: [0, -196], legs: [[[0, -86], [-14, -40], [-10, 4], [10, 6]], [[0, -86], [16, -40], [12, 4], [32, 6]]], arms: [[[0, -160], [-34, -196], [-44, -236]], [[0, -160], [34, -196], [44, -236]]], body: [[0, -170], [0, -86]] },
+  }[pose];
+  const P = ([a, b]) => `${x + a * k},${y + b * k}`, pl = pts => `<polyline points="${pts.map(P).join(' ')}"/>`;
+  return `<g stroke="${col}" stroke-width="${12 * k}" stroke-linecap="round" stroke-linejoin="round" fill="none">${pl(J.body)}${J.legs.map(pl).join('')}${J.arms.map(pl).join('')}</g><circle cx="${x + J.h[0] * k}" cy="${y + J.h[1] * k}" r="${22 * k}" fill="${col}"/>`;
+}
+const PH = { in: ['#5fb8ff', 'run', '原地跑 · 吸'], hold: ['#9b7bff', 'hold', '站穩 · 停'], out: ['#ff9a5c', 'jump', '跳 · 吐'] };
+function hud() {
+  const t = (x, y, s, fs, c = '#2b2150', w = 900) => `<text x="${x}" y="${y}" text-anchor="middle" font-size="${fs}" font-weight="${w}" fill="${c}">${s}</text>`;
+  add(`<rect x="40" y="64" width="300" height="64" rx="32" fill="#ffffff" opacity=".9"/>${t(190, 108, '運動呼吸 · 跑跳', 32)}`);
+  if (SH.kind !== 'intro') add(`<text x="540" y="230" text-anchor="middle" font-weight="900" fill="#fff" style="paint-order:stroke" stroke="rgba(0,30,70,.55)" stroke-width="10"><tspan font-size="40">第 </tspan><tspan font-size="92">${SH.rep}</tspan><tspan font-size="44" fill="#fff4d8"> / 5 座橋</tspan></text>`);
+  const got = SH.kind === 'goal' ? 5 : SH.kind === 'intro' ? 0 : SH.rep - 1;
+  for (let i = 0; i < 5; i++) add(i < got ? star(540 + (i - 2) * 64, 290, 24, '#ffd23a') : star(540 + (i - 2) * 64, 290, 22, 'none', 'rgba(255,255,255,.75)'));
+  if (!SH.cap) return;
+  if (SH.kind === 'goal') { add(`<rect x="130" y="1600" width="820" height="200" rx="40" fill="#ffffff" opacity=".94"/>${t(540, 1690, SH.cap[0], 60)}${t(540, 1750, SH.cap[1], 32, '#6b6190', 700)}`); return; }
+  const [col, pose, lab] = PH[SH.ph], prog = { in: .6, hold: .5, out: .45 }[SH.ph];
+  add(`<rect x="130" y="1600" width="820" height="200" rx="40" fill="#ffffff" opacity=".94"/>${t(540, 1680, SH.cap[0], 56)}${t(540, 1732, SH.cap[1], 30, '#6b6190', 700)}
+    <rect x="200" y="1760" width="680" height="16" rx="8" fill="#e6e2f2"/><rect x="200" y="1760" width="${680 * prog}" height="16" rx="8" fill="${col}"/>
+    <rect x="806" y="1270" width="234" height="292" rx="34" fill="#ffffff" opacity=".9"/>${stick(pose, 916, 1462, col, pose === 'jump' ? .72 : .85)}${t(923, 1542, lab, 34)}`);
+}
+function intro() {
+  add(`<rect x="90" y="330" width="900" height="600" rx="48" fill="#ffffff" opacity=".93"/>
+    ${'<text x="540" y="430" text-anchor="middle" font-size="36" font-weight="700" fill="#6b6190" letter-spacing="8">運動呼吸 · EP02</text>'}
+    <text x="540" y="540" text-anchor="middle" font-size="110" font-weight="900" fill="#2b2150">跑步跳橋</text>
+    <text x="540" y="610" text-anchor="middle" font-size="34" font-weight="700" fill="#6b6190">跟著章魚跑過 5 座吊橋 · 跳到燈塔島</text>
+    ${stick('run', 240, 810, '#5fb8ff', .8)}${stick('hold', 540, 810, '#9b7bff', .8)}${stick('jump', 830, 820, '#ff9a5c', .7)}
+    <text x="250" y="860" text-anchor="middle" font-size="34" font-weight="900" fill="#5fb8ff">吸 4 原地跑</text><text x="540" y="860" text-anchor="middle" font-size="34" font-weight="900" fill="#9b7bff">停 2 站穩</text><text x="830" y="860" text-anchor="middle" font-size="34" font-weight="900" fill="#ff9a5c">吐 6 跳</text>
+    <text x="540" y="905" text-anchor="middle" font-size="26" font-weight="700" fill="#8a80a8">不想跳就踮腳舉手 · 停的時候站穩別用力</text>`);
+}
+function card() {
+  add(`<defs><linearGradient id="cb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f8fe0"/><stop offset="1" stop-color="#0b3566"/></linearGradient></defs>
+    <rect width="1080" height="1920" fill="url(#cb)"/><image href="../品牌/logo-simple-color-whitevisor.svg" x="260" y="420" width="560" height="560"/>
+    <text x="540" y="1100" text-anchor="middle" font-size="96" font-weight="900" fill="#fff">FeelFul</text>
+    <text x="540" y="1180" text-anchor="middle" font-size="44" font-weight="700" fill="#d8f6ff">深呼吸，用遊戲學習</text>
+    <text x="540" y="1250" text-anchor="middle" font-size="34" font-weight="700" fill="#aee6ff">運動呼吸 · 跑步跳橋</text>
+    <rect x="160" y="1420" width="760" height="130" rx="40" fill="#ffffff" opacity=".94"/>
+    <text x="540" y="1505" text-anchor="middle" font-size="46" font-weight="900" fill="#2b2150">你跳過幾座橋？留言告訴我</text>`);
+}
+if (SH.kind === 'card') card();
+else { world2d(); hud(); if (SH.kind === 'intro') intro(); }
+document.getElementById('v').innerHTML = out;
+const img = document.querySelector('image');
+await (img ? new Promise(r => { const t = new Image(); t.onload = t.onerror = r; t.src = img.getAttribute('href'); }) : Promise.resolve());
+setTimeout(() => window.ready = true, 200);
+</script>
+</body></html>

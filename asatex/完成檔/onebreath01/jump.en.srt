@@ -1,0 +1,44 @@
+1
+00:00:00,300 --> 00:00:05,000
+Seconds out = meters up
+
+2
+00:00:05,000 --> 00:00:09,000
+Jump 1 · Aire8 · breathe in, crouch
+
+3
+00:00:09,000 --> 00:00:16,000
+Join in: breathe in through your nose, hum “Mmm—” with your mouth closed
+
+4
+00:00:16,000 --> 00:00:20,000
+Jump 2 · Calmar4 · breathe in, crouch
+
+5
+00:00:20,000 --> 00:00:28,000
+6 seconds out — keep up, or pick another octopus
+
+6
+00:00:28,000 --> 00:00:32,000
+Jump 3 · Sereno6 · breathe in, crouch
+
+7
+00:00:32,000 --> 00:00:41,000
+7 seconds — feel dizzy? Stop and breathe normally
+
+8
+00:00:41,000 --> 00:00:45,000
+Jump 4 · Awaluz7 · breathe in, crouch
+
+9
+00:00:45,000 --> 00:00:55,000
+Awaluz7: 8 tentacles, 8 seconds, 8 meters
+
+10
+00:00:55,000 --> 00:00:59,000
+No winners — your height is your score
+
+11
+00:00:59,000 --> 00:01:03,000
+Comment: how many meters did you jump?
+

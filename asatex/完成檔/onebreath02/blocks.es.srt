@@ -1,0 +1,32 @@
+1
+00:00:00,300 --> 00:00:05,000
+Un bloque por cada segundo exhalando
+
+2
+00:00:05,000 --> 00:00:09,000
+Calmar4 · inhala, mira el siguiente bloque
+
+3
+00:00:09,000 --> 00:00:13,500
+3 segundos → 3 bloques
+
+4
+00:00:13,500 --> 00:00:17,500
+Turno de Awaluz7 · inhala 4 segundos
+
+5
+00:00:17,500 --> 00:00:25,000
+5 segundos → ¡listo en una respiración!
+
+6
+00:00:25,000 --> 00:00:29,000
+Calmar4 respira una vez más
+
+7
+00:00:29,000 --> 00:00:34,500
+Las respiraciones cortas también terminan
+
+8
+00:00:34,500 --> 00:00:41,500
+¿Cuántos segundos exhalas? Comenta
+

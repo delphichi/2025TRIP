@@ -1,0 +1,40 @@
+1
+00:00:00,600 --> 00:00:02,000
+TARGET SCAN…
+
+2
+00:00:07,200 --> 00:00:12,040
+Too close! The orb is unstable... adjust the angle!
+
+3
+00:00:13,000 --> 00:00:15,990
+Take your time! I'm not going anywhere!
+
+4
+00:00:15,800 --> 00:00:18,090
+Bullet time, on!
+
+5
+00:00:17,800 --> 00:00:19,200
+BULLET TIME
+
+6
+00:00:19,000 --> 00:00:21,410
+Hold to charge, breathe in!
+
+7
+00:00:23,000 --> 00:00:24,930
+Lock on the duck
+
+8
+00:00:25,000 --> 00:00:29,010
+HEALING BURST! Slowly breathe out
+
+9
+00:00:39,500 --> 00:00:42,590
+Oh! The screen stopped spinning! A bit more!
+
+10
+00:00:45,500 --> 00:00:48,540
+One last stretch, one more round!
+

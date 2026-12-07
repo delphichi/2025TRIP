@@ -1,0 +1,50 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- 畫風〈貝層〉＝考古剖面圖：泛黃方格紙、鉛筆／墨線剖面、點描的貝殼碎片、引線標註、公分比例尺、右上角一顆貝殼的精描。內容換成我們的：珊瑚礁剖面。 -->
+<style>html,body{margin:0;background:#111}canvas{display:block}</style>
+<script src="../品牌/角色標準/awaluz7.js"></script><script src="matlib.js"></script>
+</head><body><canvas id="c" width="1080" height="1080"></canvas>
+<script>
+const c = document.getElementById('c').getContext('2d'), R = rng(8), N = noise(5);
+const INK = 'rgba(40,36,30,.9)';
+// 泛黃方格紙
+c.fillStyle = '#efe6d2'; c.fillRect(0, 0, W, H);
+{ const g = c.createRadialGradient(540, 540, 300, 540, 540, 800); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(120,90,40,.25)'); c.fillStyle = g; c.fillRect(0, 0, W, H); }
+c.strokeStyle = 'rgba(150,120,70,.18)'; c.lineWidth = 1; for (let x = 0; x < W; x += 20) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, H); c.stroke(); } for (let y = 0; y < H; y += 20) { c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke(); }
+const pen = (pts, w = 1.6, a = .9) => { c.strokeStyle = `rgba(40,36,30,${a})`; c.lineWidth = w; c.lineCap = 'round'; c.beginPath(); pts.forEach(([x, y], i) => i ? c.lineTo(x + R.rr(-.5, .5), y + R.rr(-.5, .5)) : c.moveTo(x, y)); c.stroke(); };
+// 剖面框
+const X0 = 110, X1 = 970, Y0 = 330, Y1 = 900;
+pen([[X0, Y0 - 10], [X0, Y1], [X1, Y1], [X1, Y0 - 10]], 2.4);
+const lay = (k, x) => Y0 + [0, 90, 230, 400, 570][k] + (k ? 16 * Math.sin(x * .01 + k * 2) + 7 * Math.sin(x * .04 + k) : 10 * Math.sin(x * .02));
+for (let k = 0; k < 5; k++) pen(Array.from({ length: 90 }, (_, i) => { const x = X0 + i * (X1 - X0) / 89; return [x, lay(k, x)]; }), k ? 1.8 : 2.6);
+// 每層的點描內容
+function inLayer(k, x, y) { return y > lay(k, x) + 4 && y < (k < 4 ? lay(k + 1, x) : Y1) - 4; }
+function rnd(k) { for (;;) { const x = R.rr(X0 + 6, X1 - 6), y = R.rr(Y0, Y1); if (inLayer(k, x, y)) return [x, y]; } }
+// 0：沙＋海草（細點）
+for (let i = 0; i < 2600; i++) { const [x, y] = rnd(0); c.fillStyle = INK; c.fillRect(x, y, 1.2, 1.2); }
+// 1：活珊瑚碎＋貝殼（輪廓＋點）
+const clam = (x, y, r, a) => { c.save(); c.translate(x, y); c.rotate(a); c.beginPath(); c.moveTo(-r, r * .35); c.quadraticCurveTo(0, -r * 1.1, r, r * .35); c.closePath(); c.fillStyle = '#f3ecdc'; c.fill(); c.strokeStyle = INK; c.lineWidth = 1.4; c.stroke(); for (let k = -2; k <= 2; k++) { c.beginPath(); c.moveTo(0, r * .3); c.lineTo(k * r * .38, -r * .55 + Math.abs(k) * r * .18); c.lineWidth = .8; c.stroke(); } c.restore(); };
+for (let i = 0; i < 70; i++) { const [x, y] = rnd(1); clam(x, y, R.rr(7, 14), R.rr(-.8, .8)); }
+for (let i = 0; i < 1400; i++) { const [x, y] = rnd(1); c.fillStyle = INK; c.fillRect(x, y, 1.3, 1.3); }
+// 2：密集的珊瑚枝碎（小短棒）＋貝殼
+for (let i = 0; i < 380; i++) { const [x, y] = rnd(2), a = R.rr(0, 3.14), L = R.rr(6, 18); c.save(); c.translate(x, y); c.rotate(a); c.fillStyle = '#f3ecdc'; c.beginPath(); c.roundRect(-L / 2, -3, L, 6, 3); c.fill(); c.strokeStyle = INK; c.lineWidth = 1.1; c.stroke(); c.restore(); }
+for (let i = 0; i < 40; i++) { const [x, y] = rnd(2); clam(x, y, R.rr(6, 11), R.rr(-1, 1)); }
+// 3：石灰岩（排線＋大塊）
+c.save(); c.beginPath(); c.moveTo(X0, lay(3, X0)); for (let x = X0; x <= X1; x += 10) c.lineTo(x, lay(3, x)); for (let x = X1; x >= X0; x -= 10) c.lineTo(x, lay(4, x)); c.closePath(); c.clip();
+for (let k = 0; k < 120; k++) pen([[X0 + k * 12 - 200, Y0 + 300], [X0 + k * 12, Y0 + 600]], .8, .4); c.restore();
+for (let i = 0; i < 14; i++) { const [x, y] = rnd(3), r = R.rr(14, 30); c.beginPath(); for (let j = 0; j <= 7; j++) { const t = j / 7 * 6.283, q = r * R.rr(.75, 1.1); j ? c.lineTo(x + Math.cos(t) * q, y + Math.sin(t) * q * .7) : c.moveTo(x + Math.cos(t) * q, y + Math.sin(t) * q * .7); } c.closePath(); c.fillStyle = '#efe6d2'; c.fill(); c.strokeStyle = INK; c.lineWidth = 1.5; c.stroke(); }
+// 4：最底的細泥（水平細線）
+for (let y = 0; y < 400; y += 7) pen(Array.from({ length: 30 }, (_, i) => [X0 + i * 30, lay(4, X0 + i * 30) + 8 + y * .3]), .6, .35);
+// 標註引線
+c.font = '400 20px "Songti TC",serif'; c.fillStyle = INK; c.textAlign = 'left';
+[[0, '沙與海草'], [1, '活珊瑚碎、貝殼'], [2, '珊瑚枝堆積'], [3, '石灰岩（老珊瑚變成的）'], [4, '細泥']].forEach(([k, t]) => { const x = X1 - 30, y = (lay(k, x) + (k < 4 ? lay(k + 1, x) : Y1)) / 2; pen([[x, y], [X1 + 18, y - 10]], 1); c.textAlign = 'right'; c.fillText(t, X1 - 40, y - 14); });
+// 比例尺
+pen([[X0, Y1 + 40], [X0 + 200, Y1 + 40]], 2); for (let k = 0; k <= 4; k++) pen([[X0 + k * 50, Y1 + 32], [X0 + k * 50, Y1 + 48]], 1.4);
+c.textAlign = 'left'; c.font = '400 18px "Songti TC",serif'; c.fillText('0', X0 - 4, Y1 + 70); c.fillText('50 公分', X0 + 180, Y1 + 70);
+// 右上：一顆貝殼精描
+{ c.save(); c.translate(850, 170); clam(0, 0, 70, 0); c.restore(); for (let i = 0; i < 300; i++) { const a = R.rr(Math.PI * 1.05, Math.PI * 1.95), r = R.rr(10, 70); c.fillStyle = INK; c.fillRect(850 + Math.cos(a) * r, 175 + Math.sin(a) * r * .9, 1.1, 1.1); } c.font = '400 18px "Songti TC",serif'; c.fillText('碎片放大', 800, 250); }
+// 標題
+c.textAlign = 'left'; c.fillStyle = INK; c.font = '700 96px "Songti TC",serif'; c.fillText('礁岩', 110, 160);
+c.font = '400 28px "Songti TC",serif'; c.fillText('珊瑚礁剖面圖', 112, 214); c.font = '400 22px "Songti TC",serif'; c.fillText('海底往下挖 ・ 畫風：考古剖面圖', 112, 252);
+c.textAlign = 'right'; c.font = '400 22px "Songti TC",serif'; c.fillText('一層層珊瑚碎片，壓久了就變成石灰岩', W - 60, 1030);
+awaluz(c, { state: 'hold', x: 660, y: lay(0, 660) + 4, sc: .24, shadowCol: 'rgba(60,50,30,.35)' }).then(() => document.title = 'done');
+</script></body></html>

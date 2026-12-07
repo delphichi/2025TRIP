@@ -1,0 +1,84 @@
+1
+00:00:00,300 --> 00:00:04,900
+Respiración en movimiento EP04 Pista en el cielo · Subida: inhala 4 · Bajada y curvas: exhala 6 · Huecos: exhala 6 y salta · Sin aguantar el aire
+
+2
+00:00:05,000 --> 00:00:09,000
+Inhala 4 · Subida · rodillas arriba
+
+3
+00:00:09,000 --> 00:00:15,000
+Exhala 6 · Curva a la izquierda · inclínate
+
+4
+00:00:15,000 --> 00:00:19,000
+Inhala 4 · Trote en el sitio
+
+5
+00:00:19,000 --> 00:00:25,000
+Exhala 6 · Bajada · brazos abiertos
+
+6
+00:00:25,000 --> 00:00:29,000
+Inhala 4 · Subida · rodillas arriba
+
+7
+00:00:29,000 --> 00:00:35,000
+Exhala 6 · Curva a la derecha · inclínate
+
+8
+00:00:35,000 --> 00:00:39,000
+Inhala 4 · Subida · rodillas arriba
+
+9
+00:00:39,000 --> 00:00:45,000
+Exhala 6 · ¡Salta a la isla verde!
+
+10
+00:00:45,000 --> 00:00:49,000
+Inhala 4 · Trote en el sitio
+
+11
+00:00:49,000 --> 00:00:55,000
+Exhala 6 · Salta a la siguiente isla
+
+12
+00:00:55,000 --> 00:00:59,000
+Inhala 4 · Trote en el sitio
+
+13
+00:00:59,000 --> 00:01:05,000
+Exhala 6 · ¡Salta a la pista morada y baja!
+
+14
+00:01:05,000 --> 00:01:09,000
+Inhala 4 · Trote en el sitio
+
+15
+00:01:09,000 --> 00:01:15,000
+Exhala 6 · Curva a la izquierda · inclínate
+
+16
+00:01:15,000 --> 00:01:19,000
+Inhala 4 · Trote en el sitio
+
+17
+00:01:19,000 --> 00:01:25,000
+Exhala 6 · Curva a la izquierda · inclínate
+
+18
+00:01:25,000 --> 00:01:29,000
+Inhala 4 · Trote en el sitio
+
+19
+00:01:29,000 --> 00:01:35,000
+Exhala 6 · Curva a la derecha · inclínate
+
+20
+00:01:35,600 --> 00:01:41,000
+¡Pista completa! 9 tramos · 3 saltos · 116 perlas
+
+21
+00:01:41,000 --> 00:01:44,500
+FeelFul · Respira, juega y aprende · ¿Cuántos puntos hiciste?
+

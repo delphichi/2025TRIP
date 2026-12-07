@@ -1,0 +1,32 @@
+1
+00:00:00,600 --> 00:00:02,560
+Perfect drift!
+
+2
+00:00:02,700 --> 00:00:04,700
+Wait... what was that?
+
+3
+00:00:05,300 --> 00:00:08,760
+Whoaaa!
+
+4
+00:00:19,500 --> 00:00:22,180
+WARNING! Large hostile unit approaching!
+
+5
+00:00:23,300 --> 00:00:25,520
+I didn't bring any swim gear!!
+
+6
+00:00:34,200 --> 00:00:38,420
+Distress signal received! New mission: rescue the duck!
+
+7
+00:00:40,500 --> 00:00:42,640
+RESCUE MISSION START!
+
+8
+00:00:47,400 --> 00:00:50,360
+Player One, go!
+

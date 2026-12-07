@@ -1,0 +1,531 @@
+{
+  "pass": true,
+  "visualCount": 32,
+  "jpgCount": 55,
+  "sceneCount": 23,
+  "records": [
+    {
+      "type": "scene",
+      "id": "L01",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "type": "scene",
+      "id": "L02",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "type": "scene",
+      "id": "L03",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "type": "scene",
+      "id": "L04",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "type": "scene",
+      "id": "L05",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "type": "scene",
+      "id": "L06",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "type": "scene",
+      "id": "L07",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "type": "scene",
+      "id": "L08",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "type": "scene",
+      "id": "H00",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "type": "scene",
+      "id": "H01",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "type": "scene",
+      "id": "H02",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "type": "scene",
+      "id": "H03",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "type": "scene",
+      "id": "H04",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "type": "scene",
+      "id": "H05",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "type": "scene",
+      "id": "H06",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "type": "scene",
+      "id": "H07",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "type": "scene",
+      "id": "H08",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "type": "scene",
+      "id": "K01",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "type": "scene",
+      "id": "K02",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "type": "scene",
+      "id": "K03",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "type": "scene",
+      "id": "K04",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "type": "scene",
+      "id": "K05",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "type": "scene",
+      "id": "K06",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "type": "card",
+      "mode": "style-L01",
+      "file": "风格-L01-深蓝夜.jpg",
+      "width": 1920,
+      "height": 1580
+    },
+    {
+      "type": "card",
+      "mode": "style-L02",
+      "file": "风格-L02-极光紫.jpg",
+      "width": 1920,
+      "height": 1580
+    },
+    {
+      "type": "card",
+      "mode": "style-L03",
+      "file": "风格-L03-余烬橙.jpg",
+      "width": 1920,
+      "height": 1580
+    },
+    {
+      "type": "card",
+      "mode": "style-L04",
+      "file": "风格-L04-石墨.jpg",
+      "width": 1920,
+      "height": 1580
+    },
+    {
+      "type": "card",
+      "mode": "style-L05",
+      "file": "风格-L05-酸柠.jpg",
+      "width": 1920,
+      "height": 1580
+    },
+    {
+      "type": "card",
+      "mode": "style-L06",
+      "file": "风格-L06-暖纸.jpg",
+      "width": 1920,
+      "height": 1580
+    },
+    {
+      "type": "card",
+      "mode": "style-L07",
+      "file": "风格-L07-瓷白.jpg",
+      "width": 1920,
+      "height": 1580
+    },
+    {
+      "type": "card",
+      "mode": "style-L08",
+      "file": "风格-L08-沙色.jpg",
+      "width": 1920,
+      "height": 1580
+    },
+    {
+      "type": "card",
+      "mode": "style-H00",
+      "file": "风格-H00-纸质印刷-Ink Press.jpg",
+      "width": 1920,
+      "height": 1580
+    },
+    {
+      "type": "card",
+      "mode": "style-H01",
+      "file": "风格-H01-现代浅色.jpg",
+      "width": 1920,
+      "height": 1580
+    },
+    {
+      "type": "card",
+      "mode": "style-H02",
+      "file": "风格-H02-午夜青蓝.jpg",
+      "width": 1920,
+      "height": 1580
+    },
+    {
+      "type": "card",
+      "mode": "style-H03",
+      "file": "风格-H03-清新鼠尾草.jpg",
+      "width": 1920,
+      "height": 1580
+    },
+    {
+      "type": "card",
+      "mode": "style-H04",
+      "file": "风格-H04-珊瑚点缀.jpg",
+      "width": 1920,
+      "height": 1580
+    },
+    {
+      "type": "card",
+      "mode": "style-H05",
+      "file": "风格-H05-柔和鸢尾.jpg",
+      "width": 1920,
+      "height": 1580
+    },
+    {
+      "type": "card",
+      "mode": "style-H06",
+      "file": "风格-H06-深海蓝.jpg",
+      "width": 1920,
+      "height": 1580
+    },
+    {
+      "type": "card",
+      "mode": "style-H07",
+      "file": "风格-H07-黑曜紫.jpg",
+      "width": 1920,
+      "height": 1580
+    },
+    {
+      "type": "card",
+      "mode": "style-H08",
+      "file": "风格-H08-复古牛皮纸.jpg",
+      "width": 1920,
+      "height": 1580
+    },
+    {
+      "type": "card",
+      "mode": "style-K01",
+      "file": "风格-K01-拼贴纪录片.jpg",
+      "width": 1920,
+      "height": 1580
+    },
+    {
+      "type": "card",
+      "mode": "style-K02",
+      "file": "风格-K02-星空粒子.jpg",
+      "width": 1920,
+      "height": 1580
+    },
+    {
+      "type": "card",
+      "mode": "style-K03",
+      "file": "风格-K03-纪录片.jpg",
+      "width": 1920,
+      "height": 1580
+    },
+    {
+      "type": "card",
+      "mode": "style-K04",
+      "file": "风格-K04-大字海报.jpg",
+      "width": 1920,
+      "height": 1580
+    },
+    {
+      "type": "card",
+      "mode": "style-K05",
+      "file": "风格-K05-课堂笔记.jpg",
+      "width": 1920,
+      "height": 1580
+    },
+    {
+      "type": "card",
+      "mode": "style-K06",
+      "file": "风格-K06-色卡风.jpg",
+      "width": 1920,
+      "height": 1580
+    },
+    {
+      "type": "card",
+      "mode": "style-01",
+      "file": "风格-01-手绘关系图.jpg",
+      "width": 1920,
+      "height": 1580
+    },
+    {
+      "type": "card",
+      "mode": "style-02",
+      "file": "风格-02-暖纸手绘.jpg",
+      "width": 1920,
+      "height": 1580
+    },
+    {
+      "type": "card",
+      "mode": "style-03",
+      "file": "风格-03-红黑几何.jpg",
+      "width": 1920,
+      "height": 1580
+    },
+    {
+      "type": "card",
+      "mode": "style-04",
+      "file": "风格-04-简洁产品卡片.jpg",
+      "width": 1920,
+      "height": 1580
+    },
+    {
+      "type": "card",
+      "mode": "style-05",
+      "file": "风格-05-浅紫知识卡片.jpg",
+      "width": 1920,
+      "height": 1580
+    },
+    {
+      "type": "card",
+      "mode": "style-06",
+      "file": "风格-06-漫画情景.jpg",
+      "width": 1920,
+      "height": 1580
+    },
+    {
+      "type": "card",
+      "mode": "style-07",
+      "file": "风格-07-纸艺立体书.jpg",
+      "width": 1920,
+      "height": 1580
+    },
+    {
+      "type": "card",
+      "mode": "style-08",
+      "file": "风格-08-真实照片＋标注.jpg",
+      "width": 1920,
+      "height": 1580
+    },
+    {
+      "type": "card",
+      "mode": "style-09",
+      "file": "风格-09-网页与产品展示.jpg",
+      "width": 1920,
+      "height": 1580
+    },
+    {
+      "type": "card",
+      "mode": "palette-D01",
+      "file": "配色-D01-深蓝夜.jpg",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "type": "card",
+      "mode": "palette-D02",
+      "file": "配色-D02-极光紫.jpg",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "type": "card",
+      "mode": "palette-D03",
+      "file": "配色-D03-余烬橙.jpg",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "type": "card",
+      "mode": "palette-D04",
+      "file": "配色-D04-石墨.jpg",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "type": "card",
+      "mode": "palette-D05",
+      "file": "配色-D05-酸柠.jpg",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "type": "card",
+      "mode": "palette-D06",
+      "file": "配色-D06-暖纸.jpg",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "type": "card",
+      "mode": "palette-D07",
+      "file": "配色-D07-瓷白.jpg",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "type": "card",
+      "mode": "palette-D08",
+      "file": "配色-D08-沙色.jpg",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "type": "card",
+      "mode": "palette-T01",
+      "file": "配色-T01-复古牛皮纸.jpg",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "type": "card",
+      "mode": "palette-T02",
+      "file": "配色-T02-深海.jpg",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "type": "card",
+      "mode": "palette-T03",
+      "file": "配色-T03-黑曜紫.jpg",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "type": "card",
+      "mode": "palette-T04",
+      "file": "配色-T04-现代浅色.jpg",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "type": "card",
+      "mode": "palette-T05",
+      "file": "配色-T05-午夜青蓝.jpg",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "type": "card",
+      "mode": "palette-T06",
+      "file": "配色-T06-阳光绿.jpg",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "type": "card",
+      "mode": "palette-T07",
+      "file": "配色-T07-珊瑚.jpg",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "type": "card",
+      "mode": "palette-T08",
+      "file": "配色-T08-趣味紫.jpg",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "type": "card",
+      "mode": "styles",
+      "file": "全部视觉选项-32项总览.jpg",
+      "width": 2880,
+      "height": 6943
+    },
+    {
+      "type": "card",
+      "mode": "group-look",
+      "file": "演示外观-8组总览.jpg",
+      "width": 2880,
+      "height": 2501
+    },
+    {
+      "type": "card",
+      "mode": "group-theme",
+      "file": "模板主题-9套总览.jpg",
+      "width": 2880,
+      "height": 2501
+    },
+    {
+      "type": "card",
+      "mode": "group-knowledge",
+      "file": "科普案例-6种总览.jpg",
+      "width": 2880,
+      "height": 1868
+    },
+    {
+      "type": "card",
+      "mode": "group-curated",
+      "file": "精选示例-9张总览.jpg",
+      "width": 2880,
+      "height": 2530
+    },
+    {
+      "type": "card",
+      "mode": "demo-palettes",
+      "file": "演示配色总览.jpg",
+      "width": 2880,
+      "height": 1750
+    },
+    {
+      "type": "card",
+      "mode": "template-palettes",
+      "file": "模板配色总览.jpg",
+      "width": 2880,
+      "height": 1750
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "duration": 2,
+  "frames": 60,
+  "size": [
+    1920,
+    1080
+  ],
+  "fps": "30/1",
+  "audio": false,
+  "errors": [],
+  "timelineDuration": 2,
+  "repeatSeekIdentical": true,
+  "subjectiveListening": false,
+  "imagesLoaded": true,
+  "repeatSeekStateIdentical": true,
+  "pass": true,
+  "warnings": []
+}

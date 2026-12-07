@@ -1,0 +1,449 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style></head><body>
+<script type="module">
+/* 《小鴨修復任務：毒花危機》2D 關鍵畫面（2026-10-26）
+   用法：kf.html?shot=1..9 ；角色：Awaluz7＝品牌呼吸圈版（breathring.html 同一套線稿）、小鴨＝同風格重畫的機器小鴨
+   片中一律叫「小鴨」（Microduck 只放標題／hashtag） */
+const W = 1920, H = 1080, INK = '#3a2464', PINK = '#f3a9cf', PINK2 = '#e58bb9';
+const SHOT = +(new URLSearchParams(location.search).get('shot') || 1);
+const hash = i => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+
+/* ── Awaluz7（品牌版）── */
+function eyes(k) {
+  const out = [];
+  for (const x of [-46, 46]) {
+    const y = -8, rx = k === 'in' ? 27 : 25, ry = k === 'in' ? 31 : 29;
+    const star = (cx, cy, r) => `<path d="M${cx},${cy - r} L${cx + r * 0.28},${cy - r * 0.28} L${cx + r},${cy} L${cx + r * 0.28},${cy + r * 0.28} L${cx},${cy + r} L${cx - r * 0.28},${cy + r * 0.28} L${cx - r},${cy} L${cx - r * 0.28},${cy - r * 0.28} Z" fill="#fff"/>`;
+    if (k === 'rest') { out.push(`<path d="M${x - 22},${y - 2} Q${x},${y + 20} ${x + 22},${y - 2}" fill="none" stroke="${INK}" stroke-width="6.5" stroke-linecap="round"/>`); continue; }
+    const id = `c${k}${x < 0 ? 'L' : 'R'}${Math.random().toString(36).slice(2, 6)}`;
+    const clip = k === 'hold' ? `M${x - 40},${y - 4} Q${x},${y + 2} ${x + 40},${y - 4} L${x + 40},${y + 50} L${x - 40},${y + 50} Z`
+      : k === 'out' ? `M${x - 40},${y + 4} Q${x},${y - 12} ${x + 40},${y + 4} L${x + 40},${y - 50} L${x - 40},${y - 50} Z` : '';
+    const eye = `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="url(#iris)" stroke="${INK}" stroke-width="4"/>
+      <ellipse cx="${x + 7}" cy="${y - 12}" rx="9" ry="7" fill="#fff"/>${star(x - 9, k === 'out' ? y - 6 : y + 6, 8)}`;
+    if (!clip) { out.push(eye); continue; }
+    out.push(`<clipPath id="${id}"><path d="${clip}"/></clipPath><g clip-path="url(#${id})">${eye}</g>`);
+    out.push(k === 'hold' ? `<path d="M${x - rx - 2},${y - 4} Q${x},${y + 2} ${x + rx + 2},${y - 4}" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>`
+      : `<path d="M${x - rx - 2},${y + 4} Q${x},${y - 12} ${x + rx + 2},${y + 4}" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>`);
+  }
+  return out.join('');
+}
+const TENTS_IDLE = ["M-104,56 C-152,50 -182,88 -168,124 C-154,154 -114,148 -120,122", "M104,56 C152,50 182,88 168,124 C154,154 114,148 120,122",
+  "M-62,104 C-70,150 -100,178 -130,170 C-152,164 -152,140 -134,138", "M62,104 C70,150 100,178 130,170 C152,164 152,140 134,138",
+  "M-20,112 C-24,160 -16,190 -2,206", "M20,112 C24,160 16,190 2,206"];
+/* 八觸手圍成圓（蓄力姿勢）：每隻從頭下往外伸、尖端朝中央光球方向彎 */
+const TENTS_RING = [-150, -110, -70, -30, 30, 70, 110, 150].map(a => { const r = a * Math.PI / 180, c = Math.cos(r), s = Math.sin(r);
+  return `M${s * 60},${90} C${s * 150},${120 + c * -10} ${s * 220},${40 - Math.abs(c) * 30} ${s * 190},${-30 - Math.abs(s) * 20}`; });
+/* 往前伸（發射姿勢）：觸手指向右邊 */
+const TENTS_PUSH = ["M80,40 C160,20 230,-10 290,-20", "M84,70 C170,70 240,60 300,40", "M70,100 C150,120 220,120 280,100",
+  "M-90,60 C-150,90 -160,150 -130,180", "M-40,110 C-50,170 -30,200 0,210", "M20,112 C30,170 60,195 90,205"];
+const TENTS_SIT = ["M-104,56 C-170,70 -200,110 -230,120", "M104,56 C170,70 200,110 230,120", "M-62,104 C-90,130 -140,140 -180,138",
+  "M62,104 C90,130 140,140 180,138", "M-20,112 C-40,140 -70,150 -100,152", "M20,112 C40,140 70,150 100,152"];
+const VISOR = "M-150,0 C-150,-56 -116,-80 -60,-84 C-20,-87 20,-87 60,-84 C116,-80 150,-56 150,0 C150,48 122,68 80,68 C50,68 36,56 22,42 C12,32 -12,32 -22,42 C-36,56 -50,68 -80,68 C-122,68 -150,48 -150,0 Z";
+const HEAD = "M-126,0 C-126,-98 -72,-140 0,-140 C72,-140 126,-98 126,0 C126,74 72,116 0,116 C-72,116 -126,74 -126,0Z";
+function awa(x, y, s, eye = 'in', tents = TENTS_IDLE, mouth = 'smile', flip = false) {
+  const m = mouth === 'o' ? `<ellipse cx="0" cy="78" rx="12" ry="14" fill="${INK}"/>` : mouth === 'grin' ? `<path d="M-26,70 Q0,100 26,70 Z" fill="${INK}"/>` : `<path d="M-18,72 Q0,86 18,72" fill="none" stroke="${INK}" stroke-width="7" stroke-linecap="round"/>`;
+  return `<g transform="translate(${x},${y}) scale(${flip ? -s : s},${s})">
+    <ellipse cx="0" cy="230" rx="170" ry="22" fill="${INK}" opacity="0.12"/>
+    ${tents.map(d => `<path d="${d}" fill="none" stroke="${INK}" stroke-width="34" stroke-linecap="round"/>`).join('')}
+    ${tents.map(d => `<path d="${d}" fill="none" stroke="${PINK}" stroke-width="22" stroke-linecap="round"/>`).join('')}
+    <path d="${HEAD}" fill="url(#head)" stroke="${INK}" stroke-width="9"/>
+    <ellipse cx="-52" cy="-112" rx="30" ry="12" fill="#fff" opacity="0.55" transform="rotate(-18 -52 -112)"/>
+    <path d="M-124,-22 L-134,-22 L-134,14 L-122,14 Z M124,-22 L134,-22 L134,14 L122,14 Z" fill="#6f6a86" stroke="${INK}" stroke-width="5"/>
+    <g transform="translate(0,4) scale(0.88)">
+      <path d="${VISOR}" fill="#eef0f5" stroke="${INK}" stroke-width="9" stroke-linejoin="round"/>
+      <path d="${VISOR}" transform="scale(0.89,0.86)" fill="url(#head)"/>
+      <g ${flip ? 'transform="scale(-1,1)"' : ''}>${eyes(eye)}</g>
+      <path d="${VISOR}" transform="scale(0.89,0.86)" fill="url(#glass)"/>
+      <path d="M-96,-62 C-40,-72 40,-72 92,-62" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-dasharray="70 14 10 14" opacity="0.9"/>
+    </g>
+    ${m}
+    <ellipse cx="-78" cy="66" rx="18" ry="9" fill="#ff7fb0" opacity="0.45"/><ellipse cx="78" cy="66" rx="18" ry="9" fill="#ff7fb0" opacity="0.45"/>
+  </g>`;
+}
+
+/* ── 小鴨（照 Microduck 造型：側面、圓頂頭＋單顆大眼、紅帽沿延伸成嘴、一節節伺服脖子、方塊身體、橘色大腳）──
+   state: happy | dizzy | down | recover；面向右，flip=true 面向左 */
+function duck(x, y, s, state = 'happy', rot = 0, flip = false, stretch = 0) {
+  const poison = state === 'dizzy' || state === 'down', pc = poison || state === 'half';
+  const CAP = pc ? '#d9ccf2' : '#f6f2ea', FACE = pc ? '#9d93b4' : '#8e949c', BAND = pc ? '#b45ad8' : '#ff6a2b', BODY = pc ? '#dccff2' : '#f3eee4', BODY2 = pc ? '#c7b6ea' : '#e2dccf';
+  const OR = '#ff8a2a', YE = '#ffc21f', BK = '#2a2b33', SV = '#8d939c';
+  const seg = (x0, y0, x1, y1) => `<path d="M${x0},${y0} L${x1},${y1}" stroke="${INK}" stroke-width="34" stroke-linecap="round"/><path d="M${x0},${y0} L${x1},${y1}" stroke="${BK}" stroke-width="22" stroke-linecap="round"/>`;
+  const servo = (cx, cy, r = 13) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${SV}" stroke="${INK}" stroke-width="5"/><circle cx="${cx}" cy="${cy}" r="${r * 0.35}" fill="${INK}"/>`;
+  const foot = (fx, fy) => `<rect x="${fx - 30}" y="${fy - 4}" width="62" height="38" rx="12" fill="${OR}" stroke="${INK}" stroke-width="6"/><rect x="${fx - 26}" y="${fy}" width="54" height="30" rx="9" fill="url(#dots)"/><rect x="${fx - 31}" y="${fy + 26}" width="64" height="10" rx="5" fill="${YE}" stroke="${INK}" stroke-width="4"/>`;
+  const leg = (hx, kx, ax) => `${seg(hx, 20, kx, 62)}${seg(kx, 62, ax, 98)}<circle cx="${hx}" cy="20" r="28" fill="${BK}" stroke="${INK}" stroke-width="6"/><circle cx="${hx}" cy="20" r="16" fill="#3d3f48"/>${servo(kx, 62)}`;
+  /* 眼睛：側面一顆大眼（橘色鏡頭環）*/
+  const ex = 92, ey = -168;
+  const eye = poison
+    ? `<circle cx="${ex}" cy="${ey}" r="30" fill="${OR}" stroke="${INK}" stroke-width="7"/><circle cx="${ex}" cy="${ey}" r="19" fill="#fff"/><path d="M${ex},${ey} m0,-12 a12,12 0 1,1 -1,0 m1,6 a6,6 0 1,0 1,0" fill="none" stroke="#7b3fd8" stroke-width="4"/>`
+    : state === 'sneak' ? `<circle cx="${ex}" cy="${ey}" r="30" fill="${OR}" stroke="${INK}" stroke-width="7"/><circle cx="${ex}" cy="${ey}" r="22" fill="#fff"/><circle cx="${ex - 10}" cy="${ey + 2}" r="11" fill="${BK}"/><path d="M${ex - 30},${ey - 14} L${ex + 30},${ey - 4}" stroke="${INK}" stroke-width="8" stroke-linecap="round"/>`
+    : state === 'frozen' ? `<circle cx="${ex}" cy="${ey}" r="30" fill="${OR}" stroke="${INK}" stroke-width="7"/><circle cx="${ex}" cy="${ey}" r="22" fill="#fff"/><circle cx="${ex}" cy="${ey}" r="6" fill="${BK}"/><path d="M${ex + 44},${ey - 30} q10,18 0,26 q-10,-8 0,-26z" fill="#9fdcff" stroke="${INK}" stroke-width="4"/>`
+    : `<circle cx="${ex}" cy="${ey}" r="30" fill="${OR}" stroke="${INK}" stroke-width="7"/><circle cx="${ex}" cy="${ey}" r="18" fill="${BK}"/><circle cx="${ex + 7}" cy="${ey - 7}" r="7" fill="#fff"/>
+       ${state === 'recover' ? `<path d="M${ex - 12},${ey + 22} q12,8 24,0" stroke="#7dffb0" stroke-width="4" fill="none" stroke-linecap="round"/>` : ''}`;
+  return `<g transform="translate(${x},${y}) rotate(${rot}) scale(${flip ? -s : s},${s})">
+    <ellipse cx="0" cy="138" rx="100" ry="12" fill="${INK}" opacity="0.15"/>
+    ${leg(-26, -58, -40)}${foot(-40, 100)}
+    <rect x="-74" y="-36" width="140" height="74" rx="22" fill="${BODY}" stroke="${INK}" stroke-width="8" transform="rotate(-8)"/>
+    <rect x="-60" y="-24" width="54" height="50" rx="12" fill="${BODY2}" stroke="${INK}" stroke-width="5" transform="rotate(-8)"/>
+    ${leg(26, 56, 34)}${foot(34, 100)}
+    ${[[38, -50], [48, -82], [56, -114], ...Array.from({ length: Math.round(stretch * 2) }, (_, i) => [56 + (i + 1) * 22, -114 - (i + 1) * 18])].map(([nx, ny]) => `<rect x="${nx - 15}" y="${ny - 18}" width="30" height="34" rx="6" fill="${BK}" stroke="${INK}" stroke-width="5" transform="rotate(10 ${nx} ${ny})"/><circle cx="${nx + 6}" cy="${ny - 4}" r="4" fill="${SV}"/>`).join('')}
+    <g transform="translate(${Math.round(stretch * 2) * 22},${-Math.round(stretch * 2) * 18}) translate(52,-128) scale(1.18) translate(-52,128) rotate(-6 70 -170)">
+      <path d="M-14,-132 C-14,-196 20,-232 70,-232 C120,-232 150,-196 150,-132 Z" fill="${FACE}" stroke="${INK}" stroke-width="8" stroke-linejoin="round"/>
+      <path d="M-14,-146 C-14,-198 20,-232 70,-232 C104,-232 128,-216 140,-192 C90,-200 30,-186 -14,-146 Z" fill="${CAP}" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/>
+      <ellipse cx="34" cy="-212" rx="26" ry="8" fill="#fff" opacity="0.55" transform="rotate(-18 34 -212)"/>
+      <path d="M-18,-136 L150,-136 L196,-124 L190,-106 L-14,-110 Z" fill="${BAND}" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/>
+      ${eye}
+    </g>
+  </g>`;
+}
+/* ── 花 ── lit: 0 暗、1 亮（帶光暈）；kind 'poison' 大紫花 */
+function flower(x, y, s, col, lit = 0, kind = '') {
+  const pet = kind === 'poison' ? 8 : 5, R = kind === 'poison' ? 46 : 26, pr = kind === 'poison' ? 30 : 18;
+  let p = '';
+  for (let i = 0; i < pet; i++) { const a = i / pet * Math.PI * 2; p += `<ellipse cx="${Math.cos(a) * R * 0.7}" cy="${Math.sin(a) * R * 0.7}" rx="${pr}" ry="${pr * 0.7}" transform="rotate(${a * 180 / Math.PI} ${Math.cos(a) * R * 0.7} ${Math.sin(a) * R * 0.7})" fill="${col}" stroke="${INK}" stroke-width="5"/>`; }
+  const glow = lit ? `<circle r="${R * 2.4}" fill="url(#halo)" opacity="${0.9 * lit}"/>` : '';
+  const stem = `<path d="M0,${R * 0.6} C${R * 0.3},${R * 2} ${-R * 0.2},${R * 3} 0,${R * 4.2}" stroke="${INK}" stroke-width="12" fill="none"/><path d="M0,${R * 0.6} C${R * 0.3},${R * 2} ${-R * 0.2},${R * 3} 0,${R * 4.2}" stroke="#5fbf6a" stroke-width="6" fill="none"/>
+    <path d="M0,${R * 2.6} q${R},-${R * 0.6} ${R * 1.4},0 q-${R * 0.6},${R * 0.5} -${R * 1.4},0Z" fill="#7fd47f" stroke="${INK}" stroke-width="4"/>`;
+  const center = kind === 'poison' ? `<circle r="${R * 0.45}" fill="#ffe36b" stroke="${INK}" stroke-width="5"/><path d="M-8,-4 l4,4 l-4,4 M8,-4 l-4,4 l4,4" stroke="${INK}" stroke-width="3" fill="none"/>`
+    : `<circle r="${R * 0.38}" fill="${lit ? '#fff7c2' : '#ffd36b'}" stroke="${INK}" stroke-width="5"/>`;
+  const sparkle = kind === 'poison' ? [0, 1, 2, 3].map(i => `<path d="M${Math.cos(i * 1.7) * 80},${Math.sin(i * 1.7) * 60 - 20} l4,-12 l4,12 l12,4 l-12,4 l-4,12 l-4,-12 l-12,-4z" fill="#fff36b" stroke="${INK}" stroke-width="2"/>`).join('') : '';
+  return `<g transform="translate(${x},${y}) scale(${s})">${glow}${stem}<g filter="${lit ? 'url(#softglow)' : ''}">${p}${center}</g>${sparkle}</g>`;
+}
+function bg(tint = '', time = 'day') {
+  const sky = time === 'sunset' ? ['#ffb48a', '#ffd9b0', '#fff0dc'] : ['#9fdcff', '#d6f1ff', '#fff6e6'];
+  let s = `<rect width="${W}" height="${H}" fill="url(#sky)"/>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="0.6" stop-color="${sky[1]}"/><stop offset="1" stop-color="${sky[2]}"/></linearGradient>
+    ${time === 'sunset' ? `<circle cx="1500" cy="380" r="120" fill="#ffe9a8" opacity="0.9"/>` : `<circle cx="1650" cy="160" r="70" fill="#fff7c2"/>`}
+    ${[[200, 170, 1.0], [700, 120, 0.8], [1250, 200, 1.1]].map(([cx, cy, k]) => `<g transform="translate(${cx},${cy}) scale(${k})" fill="#fff" opacity="0.9"><ellipse rx="90" ry="34"/><ellipse cx="-60" cy="10" rx="56" ry="26"/><ellipse cx="62" cy="8" rx="60" ry="28"/></g>`).join('')}
+    <path d="M0,620 C300,540 600,600 960,560 C1300,520 1600,580 1920,540 L1920,1080 L0,1080Z" fill="${time === 'sunset' ? '#9ccf8a' : '#a8e08f'}" stroke="${INK}" stroke-width="6"/>
+    <path d="M0,760 C400,700 800,760 1200,720 C1500,690 1750,730 1920,700 L1920,1080 L0,1080Z" fill="${time === 'sunset' ? '#7fbf72' : '#86d06f'}" stroke="${INK}" stroke-width="6"/>
+    <path d="M760,1080 C820,900 900,800 1000,740 C1060,800 1120,900 1180,1080Z" fill="#f3e2b8" opacity="0.8"/>`;
+  for (let i = 0; i < 26; i++) { const x = hash(i) * W, y = 790 + hash(i + 9) * 260; s += `<path d="M${x},${y} l6,-22 l6,22 M${x + 8},${y} l10,-16" stroke="#4f9e4a" stroke-width="4" fill="none"/>`; }
+  if (tint) s += `<rect width="${W}" height="${H}" fill="${tint}"/>`;
+  return s;
+}
+const ORB = (x, y, r, gold = false) => `<g transform="translate(${x},${y})"><circle r="${r * 2.6}" fill="url(#halo)"/><circle r="${r}" fill="url(#orb)" stroke="#fff" stroke-width="4"/>
+  ${gold ? `<circle r="${r * 0.42}" fill="#ffd84a" stroke="#fff6c0" stroke-width="4" filter="url(#softglow)"/>` : ''}<ellipse cx="${-r * 0.35}" cy="${-r * 0.4}" rx="${r * 0.3}" ry="${r * 0.14}" fill="#fff" opacity="0.8" transform="rotate(-25)"/></g>`;
+
+/* ── HUD ── */
+const HUDOFF = new URLSearchParams(location.search).get('hud') === '0';
+const T = (x, y, s, size, fill = '#fff', stroke = INK, sw = 10, w = 900, fam = 'Avenir Next, PingFang TC, sans-serif', anchor = 'middle') =>
+  `<text x="${x}" y="${y}" font-family="${fam}" font-weight="${w}" font-size="${size}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" paint-order="stroke" stroke-linejoin="round" text-anchor="${anchor}" dominant-baseline="middle">${s}</text>`;
+const level = (lv, name) => HUDOFF ? '' : `<g><rect x="50" y="40" width="470" height="70" rx="35" fill="rgba(30,20,70,.6)"/>${T(80, 76, lv, 34, '#ffe36b', INK, 0, 900, 'Avenir Next', 'start')}${T(235, 76, name, 34, '#fff', INK, 0, 800, 'PingFang TC', 'start')}</g>`;
+const sys = (main, sub = '', col = '#fff', st = INK) => HUDOFF ? '' : `${T(W / 2, 300, main, 66, col, st, 12)}${sub ? T(W / 2, 372, sub, 44, '#fff', st, 8, 800, 'PingFang TC') : ''}`;
+function dialog(name, col, line) {
+  if (HUDOFF) return '';
+  const bw = 1240, x = (W - bw) / 2, y = 860;
+  return `<g><rect x="${x}" y="${y}" width="${bw}" height="150" rx="28" fill="rgba(24,16,56,.78)" stroke="#fff" stroke-width="4"/>
+    <rect x="${x + 34}" y="${y - 28}" width="${name.length * 30 + 60}" height="56" rx="28" fill="${col}"/>${T(x + 64 + name.length * 15, y, name, 34, '#fff', col, 0, 900, 'Avenir Next, PingFang TC')}
+    ${T(W / 2, y + 78, line, 48, '#fff', INK, 0, 800, 'PingFang TC')}${T(x + bw - 40, y + 124, '▼', 24, '#fff', INK, 0)}</g>`;
+}
+function bar(label, v, x = 60, y = 140, col2 = '#c9a2ff') {
+  if (HUDOFF) return '';
+  const bw = 420, bh = 34;
+  return `<g><rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="17" fill="rgba(30,20,70,.55)"/><clipPath id="bc${y}"><rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="17"/></clipPath>
+    <rect x="${x}" y="${y}" width="${bw * v}" height="${bh}" fill="url(#barg)" clip-path="url(#bc${y})"/><rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="17" fill="none" stroke="#fff" stroke-width="4"/>
+    ${T(x + bw + 20, y + bh / 2, `${label} ${Math.round(v * 100)}%`, 34, '#fff', INK, 7, 800, 'Avenir Next', 'start')}</g>`;
+}
+/* 呼吸提示元件：倒數圈＋大數字＋階段名＋按鍵提示＋階段點（CHARGE／FOCUS／RELEASE） */
+function cue(phase, n, frac, total) {
+  if (HUDOFF) return '';
+  const M = { CHARGE: ['吸氣', '#7fe9ff', 'L2 長按'], FOCUS: ['停住', '#b6ffda', '放開不動'], RELEASE: ['吐氣', '#ff9ccf', 'R2 慢慢放'] }[phase];
+  const cx = 1700, cy = 560, r = 110, a = frac * Math.PI * 2;
+  const arc = frac >= 0.999 ? `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${M[1]}" stroke-width="20"/>` :
+    `<path d="M${cx},${cy - r} A${r},${r} 0 ${frac > 0.5 ? 1 : 0} 1 ${cx + Math.sin(a) * r},${cy - Math.cos(a) * r}" fill="none" stroke="${M[1]}" stroke-width="20" stroke-linecap="round"/>`;
+  const dots = ['CHARGE', 'FOCUS', 'RELEASE'].map((p, i) => `<circle cx="${cx - 50 + i * 50}" cy="${cy + 205}" r="11" fill="${p === phase ? '#fff' : 'rgba(255,255,255,.3)'}"/>`).join('');
+  return `<g><circle cx="${cx}" cy="${cy}" r="${r + 40}" fill="rgba(24,16,56,.55)"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="20"/>${arc}
+    ${T(cx, cy - 8, n, 120, '#fff', INK, 0, 900, 'Avenir Next')}${T(cx, cy + 62, M[0] + ' ' + total + ' 秒', 34, M[1], INK, 0, 800, 'PingFang TC')}
+    ${T(cx, cy - r - 70, phase, 46, M[1], INK, 9, 900, 'Avenir Next')}
+    <g><rect x="${cx - 95}" y="${cy + r + 52}" width="190" height="0" rx="0"/></g>${T(cx, cy + r + 66, '🎮 ' + M[2], 30, '#fff', INK, 6, 800, 'PingFang TC')}${dots}</g>`;
+}
+const pill = (x, y, txt, fill, w = 360) => HUDOFF ? '' : `<g><rect x="${x}" y="${y}" width="${w}" height="56" rx="28" fill="${fill}" stroke="#fff" stroke-width="4"/>${T(x + w / 2, y + 29, txt, 30, '#fff', INK, 0, 900, 'Avenir Next, PingFang TC')}</g>`;
+const quest = (title, lines) => HUDOFF ? '' : `<g><rect x="1340" y="40" width="530" height="${100 + lines.length * 46}" rx="20" fill="rgba(24,16,56,.72)" stroke="#ffe36b" stroke-width="4"/>
+  ${T(1380, 84, '◆ ' + title, 32, '#ffe36b', INK, 0, 900, 'Avenir Next, PingFang TC', 'start')}${lines.map((l, i) => T(1380, 134 + i * 46, l, 30, '#fff', INK, 0, 700, 'Avenir Next, PingFang TC', 'start')).join('')}</g>`;
+const coins = (x, y) => `<g transform="translate(${x},${y})"><circle r="22" fill="#ffd84a" stroke="${INK}" stroke-width="5"/><circle r="12" fill="none" stroke="#e8a800" stroke-width="4"/></g>`;
+const ripple = (x, y, rs) => rs.map((r, i) => `<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#a259ff" stroke-width="${10 - i * 2}" opacity="${0.75 - i * 0.18}"/>`).join('');
+const reticle = (x, y, r, col) => `<g transform="translate(${x},${y})" stroke="${col}" stroke-width="8" fill="none" stroke-linecap="round"><circle r="${r}"/>${[0, 90, 180, 270].map(a => `<path d="M0,${-r - 30} L0,${-r + 22}" transform="rotate(${a})"/>`).join('')}<circle r="8" fill="${col}"/></g>`;
+const particles = (cx, cy, n, R, col, streak = 0) => Array.from({ length: n }, (_, i) => { const a = hash(i) * 6.28, d = R * (0.4 + hash(i + 3) * 0.8), x = cx + Math.cos(a) * d, y = cy + Math.sin(a) * d * 0.7;
+  return streak ? `<line x1="${x}" y1="${y}" x2="${x + (cx - x) * 0.18}" y2="${y + (cy - y) * 0.18}" stroke="${col}" stroke-width="6" stroke-linecap="round" opacity="0.8"/>` : `<circle cx="${x}" cy="${y}" r="${4 + hash(i + 5) * 6}" fill="${col}" opacity="0.85"/>`; }).join('');
+
+
+function pot(x, y, s, turned = false) {
+  return `<g transform="translate(${x},${y}) scale(${s})">
+    <path d="M-60,0 L60,0 L46,90 L-46,90 Z" fill="#d9774a" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/><rect x="-68" y="-14" width="136" height="26" rx="8" fill="#e8895a" stroke="${INK}" stroke-width="7"/>
+    ${flower(0, -130, 0.9, '#a259ff', 0, 'poison')}${turned ? `<rect x="-52" y="16" width="104" height="58" rx="8" fill="#fff6c0" stroke="${INK}" stroke-width="5"/>${T(0, 34, '⚠', 26, '#d6336c', INK, 0, 900)}${T(0, 58, '不可食用', 22, INK, INK, 0, 900, 'PingFang TC')}` : ''}</g>`;
+}
+const fruit = (x, y, s) => `<g transform="translate(${x},${y}) scale(${s})"><circle r="70" fill="url(#halo)"/><circle r="36" fill="#ffd84a" stroke="${INK}" stroke-width="7"/><ellipse cx="-12" cy="-12" rx="12" ry="7" fill="#fff" opacity="0.8" transform="rotate(-30)"/><path d="M0,-36 q6,-18 20,-22" stroke="${INK}" stroke-width="6" fill="none"/><path d="M14,-52 q22,-6 26,10 q-20,6 -26,-10z" fill="#7fd47f" stroke="${INK}" stroke-width="4"/></g>`;
+const tentacle = (d) => `<path d="${d}" fill="none" stroke="${INK}" stroke-width="40" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${PINK}" stroke-width="27" stroke-linecap="round"/>`;
+
+/* ── 《毒花危機》2D 動畫（2026-10-26）──
+   畫角色、花、介面的函式來自 ../kf.html（build.py 會接在前面）；這裡只管「每一秒畫什麼、鏡頭在哪」。
+   用法：anim.html?t=秒（抽查）；&render=1&from=格&to=格（整段輸出到 frame_server）
+   時間表來自 timeline.json（lines.py＋vo/meta.json 產生）。註解一律用區塊註解。 */
+const Q = new URLSearchParams(location.search);
+const FPS = 30;
+const TL = await (await fetch('timeline.json')).json();
+const T_END = TL.T_END, ROUNDS = TL.rounds, PHS = TL.ph;
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, u) => a + (b - a) * u;
+const ease = u => u * u * (3 - 2 * u);
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const eseg = (t, a, b) => ease(seg(t, a, b));
+const backOut = u => { const c = 1.9; return 1 + (c + 1) * Math.pow(u - 1, 3) + c * Math.pow(u - 1, 2); };
+
+/* 品牌 logo 內嵌成 data URI（SVG 當圖片時不能讀外部檔）*/
+const LOGO = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(await (await fetch('../../品牌/logo-simple-color-whitevisor.svg')).text())));
+
+const DEFS = `
+  <radialGradient id="head" cx="0.4" cy="0.3" r="0.8"><stop offset="0" stop-color="#f9c4de"/><stop offset="1" stop-color="${PINK2}"/></radialGradient>
+  <linearGradient id="glass" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#dff3ff" stop-opacity="0.55"/><stop offset="0.5" stop-color="#cfc6ff" stop-opacity="0.18"/><stop offset="1" stop-color="#b9a8ff" stop-opacity="0.32"/></linearGradient>
+  <radialGradient id="iris" cx="0.45" cy="0.35" r="0.75"><stop offset="0" stop-color="#b08cff"/><stop offset="0.55" stop-color="#6a3fd8"/><stop offset="1" stop-color="#2a1570"/></radialGradient>
+  <radialGradient id="halo"><stop offset="0" stop-color="#fff6c0" stop-opacity="0.9"/><stop offset="0.5" stop-color="#ffe9a8" stop-opacity="0.35"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient>
+  <radialGradient id="orb" cx="0.4" cy="0.35" r="0.7"><stop offset="0" stop-color="#ffffff"/><stop offset="0.5" stop-color="#bff6ff"/><stop offset="1" stop-color="#8b9cff"/></radialGradient>
+  <linearGradient id="barg" x1="0" x2="1"><stop offset="0" stop-color="#7fe9ff"/><stop offset="1" stop-color="#c9a2ff"/></linearGradient>
+  <linearGradient id="beam" x1="0" x2="1"><stop offset="0" stop-color="#bff6ff" stop-opacity="0.2"/><stop offset="1" stop-color="#ffd84a"/></linearGradient>
+  <radialGradient id="scope"><stop offset="0.42" stop-color="#000" stop-opacity="0"/><stop offset="0.5" stop-color="#000" stop-opacity="0.75"/><stop offset="1" stop-color="#000" stop-opacity="0.85"/></radialGradient>
+  <radialGradient id="vign"><stop offset="0.55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.45"/></radialGradient>
+  <filter id="softglow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4.5" cy="4.5" r="1.8" fill="#c94f12" opacity="0.55"/></pattern>
+  <marker id="arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#a259ff"/></marker>`;
+
+/* ── 狀態（全片共用）── */
+const FL = [[180, 700, 1], [380, 760, 1.1], [600, 690, 0.9], [1320, 700, 0.9], [1540, 760, 1.1], [1760, 690, 1], [260, 900, 1.2], [1660, 910, 1.2]];
+const FCOL = ['#ff9ccf', '#ffd36b', '#9fd8ff', '#c9a2ff'], FCOL2 = ['#ffb0d0', '#ffe08a', '#bfe6ff', '#e0c8ff'];
+const G1 = [2, 1, 0, 6], G2 = [3, 4, 7, 5];
+function lit(t) {
+  const a = FL.map(() => 0);
+  if (t >= 105) return a.map(() => (t < 165 ? 0.6 : 0.8));
+  G1.forEach((k, i) => { a[k] = clamp((t - (55 + i * 0.9)) / 0.6); });
+  G2.forEach((k, i) => { a[k] = clamp((t - (78 + i * 0.9)) / 0.6); });
+  return a;
+}
+function energy(t) {
+  if (t < 55) return 0; if (t < 59) return 0.30 * eseg(t, 55, 59); if (t < 61) return 0.30; if (t < 67) return lerp(0.30, 0.35, seg(t, 61, 67));
+  if (t < 78) return 0.35; if (t < 82) return lerp(0.35, 0.85, eseg(t, 78, 82)); if (t < 84) return 0.85; if (t < 90) return lerp(0.85, 1, seg(t, 84, 90)); return 1;
+}
+function repair(t) {
+  if (t < 130) return 0; if (t < 136) return 0.25 * seg(t, 130, 136);
+  if (t < 144) return 0.25 + 0.25 * eseg(t, 137, 138) + 0.25 * eseg(t, 139.6, 140.6);
+  if (t < 165) return 0.75; if (t < 177) return lerp(0.75, 1, eseg(t, 165, 177)); return 1;
+}
+function phase(t) {
+  for (let r = 0; r < ROUNDS.length; r++) { let s = ROUNDS[r];
+    for (let k = 0; k < 3; k++) { const d = PHS[k]; if (t >= s && t < s + d) return { r, name: ['in', 'hold', 'out'][k], el: t - s, d }; s += d; } }
+  return null;
+}
+const awaEye = (t, def = 'in') => { const p = phase(t); return p ? p.name : def; };
+const flowers = (t, l = lit(t), col = FCOL) => FL.map(([x, y, s], i) => flower(x, y, s, col[i % 4], l[i])).join('');
+const mark = (x, y, t, t0) => t < t0 ? '' : `<g transform="translate(${x},${y - 60 - 10 * Math.abs(Math.sin((t - t0) * 6))})">${T(0, 0, '▼', 44, '#ffe36b', INK, 7)}</g>`;
+/* 光點流：從多個來源點流向目標 */
+function flow(t, srcs, to, n, speed = 0.7, col = '#fff3a8') {
+  let s = '';
+  for (let i = 0; i < n; i++) { const [sx, sy] = srcs[i % srcs.length], u = ((t * speed + hash(i)) % 1), e = u * u;
+    const x = lerp(sx, to[0], e) + Math.sin(i + t * 3) * 14 * (1 - e), y = lerp(sy, to[1], e) - Math.sin(Math.PI * u) * 60;
+    s += `<circle cx="${x}" cy="${y}" r="${4 + hash(i + 7) * 5}" fill="${col}" opacity="${0.9 * Math.sin(Math.PI * u)}"/>`; }
+  return s;
+}
+function swirl(t, cx, cy, R, n, col = '#bff6ff', speed = 1) {
+  let s = '';
+  for (let i = 0; i < n; i++) { const a = i / n * 6.283 + t * speed, h = ((t * 0.4 + i / n) % 1);
+    s += `<circle cx="${cx + Math.cos(a) * R}" cy="${cy + 40 - h * 260 + Math.sin(a) * R * 0.25}" r="${5 + (i % 3) * 2}" fill="${col}" opacity="${0.85 * Math.sin(Math.PI * h)}"/>`; }
+  return s;
+}
+function petals(t, n = 16) {
+  let s = '';
+  for (let i = 0; i < n; i++) { const u = ((t * 0.05 + hash(i)) % 1), x = (hash(i + 3) * 1.3 - 0.15) * W + u * 500, y = -40 + u * 1150 + Math.sin(t * 0.8 + i) * 20;
+    s += `<ellipse cx="${x}" cy="${y}" rx="9" ry="5" fill="${['#ffb0d0', '#ffe08a', '#fff'][i % 3]}" opacity="0.85" transform="rotate(${(t * 40 + i * 50) % 360} ${x} ${y})"/>`; }
+  return s;
+}
+const pop = (t, t0, x, y, txt, size, fill, st) => { const u = (t - t0); if (u < 0 || u > 1.6) return ''; const k = 0.6 + 0.4 * backOut(clamp(u / 0.18));
+  return `<g opacity="${clamp((1.6 - u) / 0.3)}" transform="translate(${x},${y - u * 30}) scale(${k})">${T(0, 0, txt, size, fill, st, 10)}</g>`; };
+const sparkleBurst = (t, t0, x, y, col = '#ffe36b') => { const u = (t - t0) / 0.8; if (u < 0 || u > 1) return '';
+  return `<g transform="translate(${x},${y})" opacity="${1 - u}">${[0, 1, 2, 3, 4, 5, 6, 7].map(i => `<path d="M0,0 L${Math.cos(i * 0.785) * (30 + u * 110)},${Math.sin(i * 0.785) * (30 + u * 110)}" stroke="${col}" stroke-width="${10 - u * 6}" stroke-linecap="round"/>`).join('')}</g>`; };
+function potAnim(x, y, u) {   /* u: 0 正面 → 1 轉 180° 看到背面標籤 */
+  const sx = Math.max(0.04, Math.abs(Math.cos(Math.PI * u)));
+  return `<g transform="translate(${x},0) scale(${sx},1) translate(${-x},0)">${pot(x, y, 1.0, u > 0.5)}</g>`;
+}
+const checkpoint = (x, y, glow) => `<g transform="translate(${x},${y})"><circle cy="-60" r="${70 + glow * 30}" fill="url(#halo)" opacity="${0.6 + glow * 0.4}"/><rect x="-40" y="-120" width="80" height="150" rx="14" fill="#7fe9ff" stroke="${INK}" stroke-width="7"/><circle cy="-60" r="26" fill="#fff" opacity="0.85"/>${T(0, 50, 'SAVE', 24, '#fff', INK, 6, 900, 'Avenir Next')}</g>`;
+const statusIcon = (x, y, s, col) => `<g transform="translate(${x},${y}) scale(${s})"><circle r="90" fill="${col}" stroke="${INK}" stroke-width="10"/><path d="M0,0 m0,-46 a46,46 0 1,1 -2,0 m2,22 a24,24 0 1,0 2,0" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/></g>`;
+
+/* ── 段落（每段回傳 world 畫面與鏡頭 cam=[cx,cy,倍率,傾斜]）── */
+const DUCK_L2 = () => duck(1360, 830, 0.7, 'down', -82);
+const S = [];
+const add = (a, b, f) => S.push([a, b, f]);
+const POIS = () => flower(1180, 650, 1.1, '#a259ff', 0, 'poison');
+/* L1 毒花陷阱 */
+add(0, 6, t => { const x = lerp(-160, 700, eseg(t, 0.2, 5.6)), cs = [[280, 560], [450, 540], [620, 560]];
+  let w = bg() + flowers(t) + POIS() + `<circle cx="1180" cy="650" r="${90 + 40 * Math.max(0, Math.sin((t - 1.2) * 3))}" fill="url(#halo)" opacity="${t > 1.2 && t < 2.4 ? 0.9 : 0.25}"/>`;
+  cs.forEach(([cx, cy], i) => { if (x < cx - 30) w += coins(cx, cy + Math.sin(t * 4 + i) * 6); else w += pop(t, 0.2 + (cx + 160) / 860 * 5.4 * 0.62, cx, cy - 40, '+10 COINS', 40, '#ffe36b', INK); });
+  w += duck(x, 640 - Math.abs(Math.sin(t * 7)) * 14, 1, 'happy', -6);
+  return { w, cam: [lerp(960, 900, eseg(t, 0, 6)), lerp(540, 560, eseg(t, 0, 6)), lerp(1, 1.15, eseg(t, 0, 6)), 0] }; });
+add(6, 9, t => ({ w: bg() + flowers(t) + POIS() + duck(760, 640, 1, 'happy', lerp(-6, 4, eseg(t, 6, 6.4))) + pop(t, 6.3, 1190, 470, 'ITEM FOUND!', 50, '#fff', '#a259ff'),
+  cam: [880, 560, 1.75, 0] }));
+add(9, 12, t => ({ w: bg() + flowers(t) + POIS() + duck(lerp(760, 960, eseg(t, 9.6, 11.8)), 640 - Math.abs(Math.sin(t * 6)) * 8, 1, 'happy', 4) + sparkleBurst(t, 10.4, 1180, 620, '#fff36b'),
+  cam: [1180, 600, lerp(2.8, 3.1, seg(t, 9, 12)), 0] }));
+add(12, 15, t => { const bite = t > 12.4;
+  return { w: bg() + flowers(t) + POIS() + (bite ? `<circle cx="1150" cy="625" r="30" fill="#e8d6ff"/>` : '') + duck(1000, 690, 1, t < 13.6 ? 'happy' : 'dizzy', lerp(4, 16, eseg(t, 12, 12.4)), false, t < 12.4 ? lerp(0, 0.6, eseg(t, 12, 12.4)) : 0.6) ,
+    cam: [1110, 540, lerp(3.6, 3.9, seg(t, 12, 15)), 0], snap: ['NOM!', 12.4, 1350, 300] }; });
+add(15, 19, t => { const r = 60 + ((t - 15) % 1.3) / 1.3 * 380;
+  return { w: bg('rgba(140,60,220,.18)') + flowers(t) + POIS() + ripple(1000, 650, [r, r * 0.7, r * 0.45]) + duck(1000, 700, 1, 'dizzy', -16 + Math.sin(t * 5) * 12),
+    cam: [990, 580, 2.1, lerp(0, -12, eseg(t, 15, 17))], tint: 'rgba(140,60,220,.12)' }; });
+add(19, 23, t => { const a = t * 260;
+  return { w: bg('rgba(140,60,220,.2)') + flowers(t) + POIS() + duck(1000, 700, 1, 'dizzy', Math.sin(t * 6) * 22) +
+      `<g transform="translate(1040,430) rotate(${a})">${[0, 1, 2].map(i => `<path d="M0,0 m-44,0 a44,44 0 1,1 88,0" transform="rotate(${i * 120})" fill="none" stroke="#a259ff" stroke-width="9" marker-end="url(#arr)"/>`).join('')}</g>`,
+    cam: [1000, 560, 2.3, -12 + Math.sin(t * 2.5) * 3], tint: 'rgba(140,60,220,.14)' }; });
+add(23, 27, t => { const u = eseg(t, 23, 24.1);
+  return { w: bg('rgba(140,60,220,.16)') + flowers(t) + POIS() + duck(lerp(1000, 1050, u), lerp(700, 800, u), 0.95, 'down', lerp(-20, -82, u)),
+    cam: [lerp(1000, 980, u), lerp(580, 640, u), lerp(1.8, 1.25, eseg(t, 23.6, 26)), lerp(-8, 0, u)] }; });
+/* Awaluz7 英雄進場 */
+add(27, 31, t => { const x = lerp(-260, 680, eseg(t, 27.2, 29.4)), moving = t < 29.4;
+  const lines = moving ? Array.from({ length: 7 }, (_, i) => `<path d="M${x - 260 - hash(i) * 200},${520 + i * 34} l${-180 - hash(i + 2) * 160},0" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity="0.8"/>`).join('') : '';
+  return { w: bg() + flowers(t) + POIS() + duck(1050, 800, 0.95, 'down', -82) + lines + awa(x, 620, 0.85, 'in', TENTS_IDLE, 'o'),
+    cam: [clamp(x + 60, 560, 1360), 640, 1.6, 0] }; });
+const L1two = (t, extra = '') => bg() + flowers(t) + POIS() + duck(1050, 800, 0.95, 'down', -82) + awa(700, 620, 0.85, 'in', TENTS_IDLE, t > 31.2 && t < 34.8 ? 'grin' : 'smile') + extra;
+add(31, 35, t => ({ w: L1two(t), cam: [880, 640, 1.25, 0] }));
+add(35, 40, t => ({ w: L1two(t, ORB(790, 470, 16 * eseg(t, 35.4, 36.4) * (1 + 0.08 * Math.sin(t * 6))) + sparkleBurst(t, 39.5, 790, 470, '#b6ffda')), cam: [760, 520, 2.6, 0] }));
+add(40, 45, t => ({ w: L1two(t, ORB(790, 470, 16) + G1.map((k, i) => mark(FL[k][0], FL[k][1], t, 40.4 + i * 0.5)).join('')), cam: [960, 540, 1, 0] }));
+/* L2 花園蓄能 */
+const L2base = (t, eye, tents, mouth = 'smile', orbR = 18 + 50 * energy(t), extra = '') => bg() + flowers(t) + DUCK_L2() + awa(860, 640, 0.95, eye, tents, mouth) + extra + ORB(860, 470 - (orbR - 18) * 0.6, orbR, t >= 90.3);
+add(45, 50, t => ({ w: L2base(t, 'in', t < 46 ? TENTS_IDLE : TENTS_RING, 'smile', 18 * eseg(t, 45.8, 46.6)), cam: [860, 560, 1.5, 0] }));
+add(50, 55, t => ({ w: L2base(t, 'in', TENTS_RING, 'smile', 18 * (0.85 + 0.15 * Math.abs(Math.sin(t * 4)))), cam: [860, 520, 2.0, lerp(0, 5, seg(t, 50, 55))] }));
+const breathCam = (t, a, cx, cy, z0, z1) => { const p = phase(t); if (!p) return [cx, cy, z0, 0];
+  const z = p.name === 'in' ? lerp(z0, z1, ease(p.el / p.d)) : p.name === 'hold' ? z1 : lerp(z1, z0, ease(p.el / p.d)); return [cx, cy, z, 0]; };
+add(55, 67, t => { const p = phase(t), on = p && p.name === 'in', srcs = G1.map(k => [FL[k][0], FL[k][1]]);
+  return { w: L2base(t, awaEye(t), TENTS_RING, 'smile', undefined, (on ? flow(t, srcs, [860, 450], 26, 0.8) : p && p.name === 'out' ? swirl(t, 860, 430, 110, 14, '#fff3a8', 0.8) : '')),
+    cam: breathCam(t, 55, 860, 560, 1.15, 1.45) }; });
+add(67, 72, t => ({ w: L2base(t, 'out', TENTS_RING), cam: [860, 560, 1.3, 0], dim: 0.45, big: { label: 'ENERGY', v: energy(t), blink: t > 68 } }));
+add(72, 75, t => ({ w: L2base(t, 'hold', TENTS_IDLE, 'o'), cam: [860, 520, 2.5, 0] }));
+add(75, 78, t => ({ w: L2base(t, 'in', TENTS_IDLE) + G2.map((k, i) => mark(FL[k][0], FL[k][1], t, 75.4 + i * 0.4)).join(''), cam: [lerp(1150, 1450, eseg(t, 75, 77.8)), 700, 1.45, 0] }));
+add(78, 90, t => { const p = phase(t), on = p && p.name === 'in', srcs = G2.map(k => [FL[k][0], FL[k][1]]);
+  return { w: L2base(t, awaEye(t), TENTS_RING, 'smile', undefined, on ? flow(t, srcs, [860, 440], 30, 0.8) : p && p.name === 'out' ? swirl(t, 860, 420, 130, 16, '#fff3a8', 0.8) : ''),
+    cam: breathCam(t, 78, 1080, 600, 1.0, 1.25) }; });
+add(90, 95, t => ({ w: L2base(t, 'out', TENTS_RING, 'grin') + sparkleBurst(t, 90.3, 860, 410, '#ffd84a'), cam: [860, 410, lerp(3.6, 4.0, seg(t, 90, 95)), 0] }));
+add(95, 100, t => ({ w: bg() + flowers(t) + DUCK_L2() + awa(860, 660, 0.95, 'out', TENTS_RING, 'grin') + ORB(860, 360, 70, true), cam: [860, 580, 1.65, 0] }));
+add(100, 105, t => ({ w: bg() + flowers(t) + DUCK_L2() + awa(860, 660, 0.95, 'out', TENTS_RING, 'grin') + ORB(860, 360, 70, true) + (Math.floor(t * 2) % 2 ? `<g transform="translate(1440,690)"><rect x="-90" y="-28" width="180" height="56" rx="12" fill="#2a2b33" stroke="${INK}" stroke-width="5"/>${T(0, 0, 'STANDBY…', 26, '#7fe9ff', INK, 0, 900, 'Avenir Next')}</g>` : ''),
+  cam: [1380, 780, 2.5, 0] }));
+/* L3 鎖定目標 */
+const DUCK_L3 = (state = 'down') => duck(1300, 720, 1, state, -40);
+const L3base = (t, eye, orb, extra = '', state = 'down', mouth = 'smile') => bg() + flowers(t) + awa(560, 640, 0.9, eye, TENTS_PUSH, mouth) + DUCK_L3(state) + extra + orb;
+add(105, 112, t => { const rx = 1300 + Math.sin(t * 1.7) * 70, ry = 650 + Math.cos(t * 2.3) * 50;
+  return { w: L3base(t, 'in', ORB(840, 600, 60, true), reticle(rx, ry, 130, '#ff5a6a')), cam: [1290, 650, 1.9, 0], scope: true }; });
+add(112, 118, t => ({ w: L3base(t, 'in', ORB(840 + Math.sin(t * 40) * 6, 600 + Math.cos(t * 33) * 5, 60, true), '', 'down', 'o'), cam: [820, 610, 1.5, 0] }));
+add(118, 124, t => t < 120.8 ? { w: L3base(t, 'in', ORB(840, 600, 60, true)), cam: [1270, 600, 2.3, 0] }
+  : { w: L3base(t, 'in', ORB(840, 600, 60, true), reticle(1300, 650, 200, '#ff5a6a')), cam: [960, 620, 1.3, 0], bullet: eseg(t, 122.6, 123.4) });
+add(124, 130, t => { const p = phase(t), u = p.name === 'in' ? ease(p.el / p.d) : 1, locked = p.name === 'hold';
+  return { w: L3base(t, awaEye(t), ORB(840, 600, 60 + 8 * u, true), reticle(1300, 650, lerp(200, 110, u), locked ? '#5dff9e' : u > 0.6 ? '#ffd23f' : '#ff5a6a') + (locked ? pop(t, 128.05, 1300, 480, 'TARGET LOCKED', 52, '#b6ffda', '#0f4a38') : '')),
+    cam: [lerp(1050, 1250, u), lerp(630, 640, u), lerp(1.3, 1.9, u), 0], bullet: 1 }; });
+add(130, 136, t => { const u = eseg(t, 130.1, 135.6), ox = lerp(840, 1290, u), oy = lerp(600, 650, u) - Math.sin(Math.PI * u) * 70;
+  const beam = `<path d="M840,600 Q${(840 + ox) / 2},${Math.min(600, oy) - 90} ${ox},${oy}" stroke="url(#beam)" stroke-width="${46 + 20 * u}" fill="none" stroke-linecap="round" opacity="0.85"/>`;
+  return { w: L3base(t, 'out', beam + ORB(ox, oy, 60, true), '', 'down', 'o'), cam: [lerp(900, 1180, u), lerp(600, 640, u), lerp(2.0, 1.35, u), 0], bullet: 1 - eseg(t, 130, 132) }; });
+add(136, 144, t => ({ w: L3base(t, 'out', '', swirl(t, 1300, 640, 150, 20, '#bff6ff', 1.4) + `<circle cx="1300" cy="650" r="${170 + Math.sin(t * 3) * 10}" fill="none" stroke="#ffd84a" stroke-width="10" opacity="0.6"/>`), cam: [1150, 640, 1.4, 0] }));
+add(144, 150, t => ({ w: L3base(t, 'out', '', '', t < 144.3 ? 'down' : 'half'), cam: [1263, 522, 4.0, 0] }));
+add(150, 158, t => ({ w: L3base(t, 'in', '', '', 'half'), cam: [560, 540 + Math.sin(t * 3) * 6, 2.3, 0] }));
+add(158, 165, t => ({ w: L3base(t, 'in', '', '', 'half'), cam: [1000, 620, 1.2, 0], dim: 0.45, big: { label: 'REPAIR', v: repair(t), blink: true } }));
+/* L4 修復完成 */
+add(165, 177, t => ({ w: bg() + flowers(t) + awa(560, 640, 0.9, awaEye(t), TENTS_PUSH) + DUCK_L3(t < 176 ? 'half' : 'recover') + swirl(t, 1300, 650, 160, 24, '#bff6ff', phase(t) && phase(t).name === 'hold' ? 0.3 : 1.2),
+  cam: breathCam(t, 165, 930, 620, 1.15, 1.4) }));
+add(177, 182, t => ({ w: bg() + flowers(t) + awa(560, 640, 0.9, 'out', TENTS_IDLE, 'grin') + DUCK_L3('recover'), cam: [1000, 620, 1.2, 0], dim: 0.5,
+  icon: { s: t < 179.4 ? 1 : 1 - eseg(t, 179.4, 180.2), col: t < 178.2 ? '#8a3fd8' : '#9a96a8' } }));
+add(182, 188, t => ({ w: bg() + flowers(t) + awa(560, 640, 0.9, 'out', TENTS_IDLE, 'grin') + duck(1300, 720, 1, 'recover', -40 + (Math.abs(t - 183) < 0.15 || Math.abs(t - 184.6) < 0.15 ? 8 : 0)), cam: [1290, 600, 2.2, 0] }));
+add(188, 196, t => { const up = eseg(t, 188.3, 189.6), hop = t > 191.4 && t < 192.2 ? Math.sin(Math.PI * (t - 191.4) / 0.8) * 70 : 0;
+  return { w: bg() + flowers(t) + awa(560, 640, 0.9, 'out', TENTS_IDLE, 'grin') + duck(1300, lerp(720, 700, up) - hop, 1, 'recover', lerp(-40, 0, up), false, eseg(t, 193, 193.8)) + sparkleBurst(t, 193.2, 1380, 420, '#ffe36b') + sparkleBurst(t, 193.5, 1200, 460, '#7fe9ff'),
+    cam: [lerp(1150, 1300, eseg(t, 188, 194)), lerp(640, 560, eseg(t, 188, 194)), lerp(1.35, 1.8, eseg(t, 188, 194)), 0] }; });
+add(196, 205, t => ({ w: bg() + flowers(t) + awa(640, 650, 0.9, 'out', TENTS_IDLE, 'grin') + duck(1180, 710, 0.95, 'recover', -4, true), cam: [930, 640, 1.3, 0], badge: t >= 199.5 && t < 202.8 ? t : 0 }));
+/* 冷卻區（無介面）*/
+const SUN = (t, extra = '') => bg('', 'sunset') + flowers(t, FL.map(() => 0.5), FCOL2) + extra;
+add(205, 225, t => ({ w: SUN(t, checkpoint(1320, 690, 0.3 + 0.2 * Math.sin(t))) + awa(760, 700, 0.8, 'rest', TENTS_SIT) + duck(1060, 720, 0.85, 'recover', -4, true) + petals(t),
+  cam: [lerp(1040, 960, eseg(t, 205, 225)), lerp(640, 540, eseg(t, 205, 225)), lerp(1.35, 1.0, eseg(t, 205, 225)), 0], calm: true }));
+add(225, 232, t => ({ w: SUN(t, checkpoint(1320, 690, t > 226 ? 1 : 0.4)) + awa(760, 700, 0.8, 'out', TENTS_SIT, 'grin') + duck(1060, 720, 0.85, 'recover', -4, true, t > 225.3 && t < 226.4 ? 0.5 : 0) + sparkleBurst(t, 225.7, 905, 560, '#fff36b') + petals(t),
+  cam: [910, 640, 1.45, 0] }));
+add(232, 240.5, t => ({ w: SUN(t, checkpoint(1320, 690, 0.6)) + awa(760, 700, 0.8, 'out', TENTS_SIT, 'grin') + duck(1060, 720, 0.85, 'recover', -4, true) + petals(t), cam: [lerp(910, 960, eseg(t, 232, 236)), lerp(640, 540, eseg(t, 232, 236)), lerp(1.45, 1.0, eseg(t, 232, 236)), 0], end: t }));
+/* 彩蛋 */
+const EGG = (t, duckSvg, potU, extra = '', awaSvg = awa(560, 700, 0.8, 'rest', TENTS_SIT)) => SUN(t) + awaSvg + duckSvg + potAnim(1460, 760, potU) + extra;
+add(240.5, 243.4, t => ({ w: EGG(t, duck(960, 700, 0.9, 'sneak', 0, true), 0) + (t > 242 ? T(1180, 470, '？', 90, '#fff', INK, 10) : ''),
+  cam: t < 241.3 ? [1460, 640, 2.4, 0] : [lerp(1460, 960, eseg(t, 241.3, 241.9)), lerp(640, 560, eseg(t, 241.3, 241.9)), lerp(2.4, 1.9, eseg(t, 241.3, 241.9)), 0], savedGhost: true }));
+add(243.4, 246.5, t => { const tx = lerp(520, 0, eseg(t, 244.2, 244.7));
+  return { w: EGG(t, duck(960, 720, 0.9, 'happy', 6, false, eseg(t, 243.6, 244.4) * 1.5), eseg(t, 244.8, 245.6), `<g transform="translate(${tx},0)">${tentacle('M1960,560 C1800,520 1640,560 1560,640 C1530,670 1540,700 1530,720')}</g>`,
+    awa(420, 700, 0.75, 'in', TENTS_SIT, 'o')), cam: [1150, 640, 1.3, 0], tint: 'rgba(200,20,40,.08)' }; });
+add(246.5, 251, t => t < 247.4 ? { w: EGG(t, duck(960, 720, 0.9, 'frozen', 0, false, 1.5), 1), cam: [1460, 820, 3.0, 0] }
+  : { w: EGG(t, duck(980, 720, 0.9, 'frozen', -4, true), 1, fruit(lerp(760, 840, eseg(t, 247.6, 248.3)), 660, 1.0) + pop(t, 249.0, 1120, 430, 'DING!', 90, '#fff36b', '#e8467a'), awa(640, 700, 0.8, 'out', TENTS_PUSH, 'grin')),
+      cam: [1000, 620, 1.6, 0], black: eseg(t, 250.2, 250.6), ach: t >= 249.0 });
+
+/* ── 介面 ── */
+const LEVELS = [[0.8, 'LEVEL 1', '毒花陷阱'], [45, 'LEVEL 2', '花園蓄能'], [105, 'LEVEL 3', '鎖定目標'], [165, 'LEVEL 4', '修復完成']];
+const UI = [[47.0, 2.4, 'CHARGE MODE ACTIVATED', ''], [75.6, 2.2, 'BONUS ENERGY ZONE DETECTED', ''], [119.6, 1.2, 'AIM ASSIST ACTIVATED', ''],
+  [130.1, 2.4, 'HEALING BURST!', '', 'burst'], [136.6, 2.6, 'REPAIR IN PROGRESS…', ''], [205.2, 2.6, 'COOLDOWN', '', 'soft']];
+const NAME = { duck: ['小鴨', '#ff8a3d'], awa: ['Awaluz7', '#ff7ab8'] };
+function sysText(main, sub, a, kind) {
+  const warn = /WARNING|SECRET|ERROR/.test(main);
+  const [col, st] = kind === 'burst' ? ['#fff36b', '#e8467a'] : kind === 'soft' ? ['#fff', '#8b5cf6'] : warn ? ['#ffd23f', '#a3122e'] : ['#b6ffda', '#2c6a58'];
+  return `<g opacity="${a}">${T(W / 2, 300, main, kind === 'burst' ? 84 : 64, col, st, 12)}${sub ? T(W / 2, 372, sub, 44, '#fff', st, 8, 800, 'PingFang TC') : ''}</g>`;
+}
+function hud(t, f) {
+  let h = '';
+  const fade = (a, b, fi = 0.2, fo = 0.3) => clamp((t - a) / fi) * clamp((b - t) / fo);
+  if (f.calm || f.end) { /* 冷卻區只留對白 */ }
+  else {
+    for (const [a, lv, nm] of LEVELS) if (t >= a && t < a + 2.8) h += `<g opacity="${fade(a, a + 2.8)}">${level(lv, nm)}</g>`;
+    if (t >= 23.6 && t < 40) h += `<g opacity="${fade(23.6, 40)}">${pill(60, 140, 'STATUS: POISONED', '#8a3fd8', 380)}${pill(60, 210, 'TEAMMATE DOWN', '#d6336c', 380)}</g>`;
+    if (t >= 35.0 && t < 45) h += `<g opacity="${fade(35, 45)}">${quest('NEW QUEST', ['RESTORE 小鴨', `ENERGY ${Math.round(energy(t) * 100)}%`, 'TARGET: 小鴨'])}</g>`;
+    if (t >= 40 && t < 105 && !f.big) h += bar('ENERGY', energy(t));
+    if (t >= 130 && t < 182 && !f.big) h += bar('REPAIR', repair(t));
+    const p = phase(t);
+    if (p) { const nm = { in: 'CHARGE', hold: 'FOCUS', out: 'RELEASE' }[p.name]; h += cue(nm, Math.ceil(p.d - p.el - 1e-6), p.el / p.d, p.d); }
+    else if (t >= 52 && t < 55) h += `<g opacity="${fade(52, 55, 0.3, 0.05)}"><circle cx="1700" cy="560" r="150" fill="rgba(24,16,56,.55)"/>${T(1700, 545, 'READY', 54, '#fff', INK, 0, 900, 'Avenir Next')}${T(1700, 610, 'HOLD TO CHARGE', 28, '#7fe9ff', INK, 0, 800, 'Avenir Next')}</g>`;
+    if (t >= 59 && t < 67) h += `<g opacity="${fade(59, 67, 0.4, 0.6)}">${T(60, 1000, '停不住就自然呼吸', 30, 'rgba(255,255,255,.9)', INK, 6, 700, 'PingFang TC', 'start')}</g>`;
+    for (const [a, d, main, sub, kind] of UI) if (t >= a && t < a + d) h += sysText(main, sub, fade(a, a + d, 0.12, 0.35), kind);
+    for (const L of TL.lines) if (L.spk === 'sys') { const d = Math.max(2.2, (L.dur || 1) + 1.2); if (t >= L.t && t < L.t + d) { const [m, s2] = L.zh.split('：'); h += sysText(m.replace(/！/g, '!'), s2 || '', fade(L.t, L.t + d, 0.12, 0.35)); } }
+    if (f.badge) { const u = clamp((t - 199.5) / 0.25); h += `<g opacity="${fade(199.5, 202.8)}" transform="translate(960,560) scale(${0.6 + 0.4 * backOut(u)})"><circle r="120" fill="#ffd84a" stroke="${INK}" stroke-width="10"/>${T(0, -10, '🏆', 90, '#fff', INK, 0)}${T(0, 170, 'TEAM RESCUE', 48, '#fff36b', INK, 10)}</g>`; }
+    if (f.ach) h += `<g opacity="${clamp((t - 249) / 0.2)}">${pill(410, 200, '🏆 ACHIEVEMENT UNLOCKED: LEARNED SOMETHING', '#8b5cf6', 1100)}</g>`;
+  }
+  if (f.savedGhost) h += `<g opacity="0.75">${T(W / 2, 150, 'GAME SAVED', 52, '#fff', INK, 9)}</g>`;
+  /* 對白框：配音長度＋0.4 秒 */
+  let cur = null; for (const L of TL.lines) if ((L.spk === 'duck' || L.spk === 'awa') && t >= L.t - 0.05 && t < L.t + (L.dur || 2) + 0.4) cur = L;
+  if (cur) { const [nm, col] = NAME[cur.spk]; h += `<g opacity="${fade(cur.t - 0.05, cur.t + (cur.dur || 2) + 0.4, 0.1, 0.2)}">${dialog(cur.id === 'd15' ? '小鴨（小聲）' : nm, col, cur.zh)}</g>`; }
+  if (!f.end && !f.black) h += T(48, H - 44, 'FeelFul', 30, 'rgba(255,255,255,.8)', INK, 0, 700, 'Avenir Next', 'start');
+  return h;
+}
+function overlays(t, f) {
+  let o = '';
+  if (f.tint) o += `<rect width="${W}" height="${H}" fill="${f.tint}"/>`;
+  if (f.bullet) o += `<rect width="${W}" height="${H}" fill="rgba(40,70,110,${0.28 * f.bullet})"/><rect width="${W}" height="${H}" fill="url(#vign)" opacity="${f.bullet}"/>`;
+  if (f.scope) o += `<rect width="${W}" height="${H}" fill="url(#scope)"/>`;
+  if (f.dim) o += `<rect width="${W}" height="${H}" fill="rgba(16,10,40,${f.dim})"/>`;
+  if (f.big) { const bw = 1100, bh = 80, x = (W - bw) / 2, y = 500, on = !f.big.blink || Math.floor(t * 3) % 2 === 0;
+    o += `<rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="40" fill="rgba(30,20,70,.7)" stroke="#fff" stroke-width="6"/><rect x="${x + 8}" y="${y + 8}" width="${(bw - 16) * f.big.v}" height="${bh - 16}" rx="32" fill="url(#barg)" opacity="${on ? 1 : 0.55}"/>${T(W / 2, y + 150, `${f.big.label} ${Math.round(f.big.v * 100)}%`, 72, '#fff', INK, 12)}`; }
+  if (f.icon) o += statusIcon(960, 540, f.icon.s, f.icon.col);
+  if (f.end) { const a = eseg(t, 234, 235.5);
+    o += `<rect width="${W}" height="${H}" fill="rgba(24,16,56,${0.85 * a})"/><g opacity="${a}"><image href="${LOGO}" x="${960 - 230}" y="170" width="460" height="460"/>
+      ${T(W / 2, 700, 'GAME SAVED.', 64, '#fff', INK, 0, 900, 'Avenir Next')}${T(W / 2, 790, '給自己一分鐘，好好呼吸。', 50, '#fff', INK, 0, 700, 'PingFang TC')}${T(W / 2, 860, 'FeelFul｜隨時歡迎回來存檔。', 38, 'rgba(220,210,255,.95)', INK, 0, 600, 'PingFang TC')}</g>`; }
+  if (f.snap && t >= f.snap[1]) { const u = clamp((t - f.snap[1]) / 0.15); o += `<g transform="translate(${f.snap[2]},${f.snap[3]}) rotate(-10) scale(${0.6 + 0.4 * backOut(u)})">${T(0, 0, f.snap[0], 150, '#fff', '#e8467a', 16)}</g>`; }
+  if (f.black) o += `<rect width="${W}" height="${H}" fill="#000" opacity="${f.black}"/>`;
+  return o;
+}
+function clampCam([cx, cy, z, r]) { if (r) return [cx, cy, z, r]; const hw = W / 2 / z, hh = H / 2 / z; return [clamp(cx, hw, W - hw), clamp(cy, hh, H - hh), z, r]; }
+function svgAt(t) {
+  const sg = S.find(([a, b]) => t >= a && t < b) || S[S.length - 1];
+  const f = sg[2](t); const [cx, cy, z, r] = clampCam(f.cam);
+  return `<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><defs>${DEFS}</defs>
+    <rect width="${W}" height="${H}" fill="#9fdcff"/>
+    <g transform="translate(${W / 2},${H / 2}) rotate(${r}) scale(${z}) translate(${-cx},${-cy})">${f.w}</g>${overlays(t, f)}${hud(t, f)}</svg>`;
+}
+
+/* ── 輸出 ── */
+const cv = document.createElement('canvas'); cv.width = W; cv.height = H; document.body.appendChild(cv);
+const cx2 = cv.getContext('2d');
+async function draw(t) {
+  const url = URL.createObjectURL(new Blob([svgAt(t)], { type: 'image/svg+xml' }));
+  const img = new Image(); img.src = url; await img.decode(); cx2.drawImage(img, 0, 0); URL.revokeObjectURL(url);
+}
+if (Q.get('render')) {
+  const total = Math.round(T_END * FPS), from = +(Q.get('from') || 0), to = Math.min(total, +(Q.get('to') || total));
+  for (let fr = from; fr < to; fr++) {
+    await draw(fr / FPS);
+    const blob = await new Promise(r => cv.toBlob(r, 'image/jpeg', 0.92));
+    await fetch('/frame?i=' + fr, { method: 'POST', body: blob });
+    document.title = `frame ${fr}/${total}`;
+  }
+  await fetch('/done', { method: 'POST' });
+} else { await draw(+(Q.get('t') || 10)); document.title = 'READY'; }
+
+</script></body></html>

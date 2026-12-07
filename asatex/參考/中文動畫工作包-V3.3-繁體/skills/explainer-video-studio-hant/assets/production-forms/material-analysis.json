@@ -1,0 +1,63 @@
+{
+  "status": "待分析",
+  "materials": [
+    {
+      "id": "MAT-01",
+      "path_or_url": "",
+      "type": "待确认",
+      "role": "待确认",
+      "read_status": "待确认",
+      "source": "",
+      "license": "待确认",
+      "raw_duration_seconds": null,
+      "resolution": null,
+      "transcript_or_extraction": "",
+      "uncertain_details": [],
+      "usable_ranges": [],
+      "notes": ""
+    }
+  ],
+  "core_message": "",
+  "content_units": [
+    {
+      "id": "UNIT-01",
+      "summary": "",
+      "source_refs": [
+        {
+          "material_id": "MAT-01",
+          "locator": "段落 / 页码 / 时间码"
+        }
+      ],
+      "treatment": "待确认",
+      "reason": "",
+      "claim_status": "待确认",
+      "destination_batch_id": null
+    }
+  ],
+  "duplicate_groups": [],
+  "missing_materials": [],
+  "duration_estimate": {
+    "coverage": "待确认",
+    "effective_spoken_content_range": null,
+    "counting_method": "按实际朗读内容去重；数字、公式和缩写需考虑读法",
+    "speech_rate_range": null,
+    "calibration_source": null,
+    "assumptions": [],
+    "parallel_visuals_counted_once": true,
+    "non_overlapping_visual_seconds_range": null,
+    "pauses_and_end_hold_seconds_range": null,
+    "total_seconds_range": null,
+    "includes_intro_outro": true,
+    "status": "待确认",
+    "note": "给出范围和依据；原始视频时长或图片数量不能直接相加为片长"
+  },
+  "production_cost_estimate": {
+    "time_range": null,
+    "token_range": null,
+    "status": "待确认",
+    "measurement_basis": null,
+    "factors": []
+  },
+  "embedded_instructions_treated_as_material": true,
+  "next_user_action": ""
+}

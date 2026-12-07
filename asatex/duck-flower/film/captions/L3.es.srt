@@ -1,0 +1,40 @@
+1
+00:00:00,600 --> 00:00:02,000
+ESCANEANDO OBJETIVO…
+
+2
+00:00:07,200 --> 00:00:12,040
+¡Muy cerca! El orbe está inestable... ¡ajusta el ángulo!
+
+3
+00:00:13,000 --> 00:00:15,990
+¡Tómate tu tiempo! ¡No me voy a ir a ningún lado!
+
+4
+00:00:15,800 --> 00:00:18,090
+¡Activar tiempo bala!
+
+5
+00:00:17,800 --> 00:00:19,200
+TIEMPO BALA
+
+6
+00:00:19,000 --> 00:00:21,410
+¡Mantén para cargar, inhala!
+
+7
+00:00:23,000 --> 00:00:24,930
+Fija al patito
+
+8
+00:00:25,000 --> 00:00:29,010
+¡HEALING BURST! Exhala despacio
+
+9
+00:00:39,500 --> 00:00:42,590
+¡Oh! ¡Ya no da vueltas! ¡Un poco más!
+
+10
+00:00:45,500 --> 00:00:48,540
+¡Falta el último tramo, una ronda más!
+

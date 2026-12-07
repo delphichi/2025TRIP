@@ -1,0 +1,447 @@
+{
+ "T": {
+  "B0": 5,
+  "BR": 10,
+  "NL": 5,
+  "NB": 2,
+  "TW": 105,
+  "RS": 105,
+  "CA": 109,
+  "TOTAL": 112.5
+ },
+ "phases": [
+  {
+   "k": 0,
+   "j": 0,
+   "b": 0,
+   "io": 0,
+   "t0": 5,
+   "t1": 9,
+   "cap": "In 4 · Knock the tree three times",
+   "ok": true,
+   "res": "Got wood",
+   "thanks": []
+  },
+  {
+   "k": 0,
+   "j": 0,
+   "b": 0,
+   "io": 1,
+   "t0": 9,
+   "t1": 15,
+   "cap": "Out 6 · Thank you, tree",
+   "ok": true,
+   "res": "Got wood",
+   "thanks": [
+    "Thank you, tree"
+   ]
+  },
+  {
+   "k": 0,
+   "j": 1,
+   "b": 1,
+   "io": 0,
+   "t0": 15,
+   "t1": 19,
+   "cap": "In 4 · Tap the stone",
+   "ok": true,
+   "res": "Got stone",
+   "thanks": []
+  },
+  {
+   "k": 0,
+   "j": 1,
+   "b": 1,
+   "io": 1,
+   "t0": 19,
+   "t1": 25,
+   "cap": "Out 6 · Thank you, stone",
+   "ok": true,
+   "res": "Got stone",
+   "thanks": [
+    "Thank you, stone"
+   ]
+  },
+  {
+   "k": 1,
+   "j": 0,
+   "b": 2,
+   "io": 0,
+   "t0": 25,
+   "t1": 29,
+   "cap": "In 4 · Put materials in the grid",
+   "ok": false,
+   "res": "Failed · wrong recipe",
+   "thanks": []
+  },
+  {
+   "k": 1,
+   "j": 0,
+   "b": 2,
+   "io": 1,
+   "t0": 29,
+   "t1": 35,
+   "cap": "Out 6 · Thank you, failure",
+   "ok": false,
+   "res": "Failed · wrong recipe",
+   "thanks": [
+    "Thank you, failure",
+    "for showing me the recipe"
+   ]
+  },
+  {
+   "k": 1,
+   "j": 1,
+   "b": 3,
+   "io": 0,
+   "t0": 35,
+   "t1": 39,
+   "cap": "In 4 · Try a new layout",
+   "ok": true,
+   "res": "Made a little shovel",
+   "thanks": []
+  },
+  {
+   "k": 1,
+   "j": 1,
+   "b": 3,
+   "io": 1,
+   "t0": 39,
+   "t1": 45,
+   "cap": "Out 6 · Thank you for trying again",
+   "ok": true,
+   "res": "Made a little shovel",
+   "thanks": [
+    "Thank you, me, for trying again"
+   ]
+  },
+  {
+   "k": 2,
+   "j": 0,
+   "b": 4,
+   "io": 0,
+   "t0": 45,
+   "t1": 49,
+   "cap": "In 4 · Stack it block by block",
+   "ok": false,
+   "res": "A roof corner fell",
+   "thanks": []
+  },
+  {
+   "k": 2,
+   "j": 0,
+   "b": 4,
+   "io": 1,
+   "t0": 49,
+   "t1": 55,
+   "cap": "Out 6 · Thank you for showing me",
+   "ok": false,
+   "res": "A roof corner fell",
+   "thanks": [
+    "Thank you for showing me",
+    "where it was weak"
+   ]
+  },
+  {
+   "k": 2,
+   "j": 1,
+   "b": 5,
+   "io": 0,
+   "t0": 55,
+   "t1": 59,
+   "cap": "In 4 · Add a pillar, put the roof back",
+   "ok": true,
+   "res": "The hut is done",
+   "thanks": []
+  },
+  {
+   "k": 2,
+   "j": 1,
+   "b": 5,
+   "io": 1,
+   "t0": 59,
+   "t1": 65,
+   "cap": "Out 6 · Thank you, every block",
+   "ok": true,
+   "res": "The hut is done",
+   "thanks": [
+    "Thank you, every block"
+   ]
+  },
+  {
+   "k": 3,
+   "j": 0,
+   "b": 6,
+   "io": 0,
+   "t0": 65,
+   "t1": 69,
+   "cap": "In 4 · Till the soil, dig a channel",
+   "ok": false,
+   "res": "Water ran wild, field flooded",
+   "thanks": []
+  },
+  {
+   "k": 3,
+   "j": 0,
+   "b": 6,
+   "io": 1,
+   "t0": 69,
+   "t1": 75,
+   "cap": "Out 6 · Thank you, water",
+   "ok": false,
+   "res": "Water ran wild, field flooded",
+   "thanks": [
+    "Thank you, water",
+    "for reminding me to slow down"
+   ]
+  },
+  {
+   "k": 3,
+   "j": 1,
+   "b": 7,
+   "io": 0,
+   "t0": 75,
+   "t1": 79,
+   "cap": "In 4 · Fix the channel, sow seeds",
+   "ok": true,
+   "res": "Seeds sprouted",
+   "thanks": []
+  },
+  {
+   "k": 3,
+   "j": 1,
+   "b": 7,
+   "io": 1,
+   "t0": 79,
+   "t1": 85,
+   "cap": "Out 6 · Thank you, soil and water",
+   "ok": true,
+   "res": "Seeds sprouted",
+   "thanks": [
+    "Thank you, soil and water"
+   ]
+  },
+  {
+   "k": 4,
+   "j": 0,
+   "b": 8,
+   "io": 0,
+   "t0": 85,
+   "t1": 89,
+   "cap": "In 4 · Night falls, set a lamp",
+   "ok": true,
+   "res": "First lamp is lit",
+   "thanks": []
+  },
+  {
+   "k": 4,
+   "j": 0,
+   "b": 8,
+   "io": 1,
+   "t0": 89,
+   "t1": 95,
+   "cap": "Out 6 · Thank you, light",
+   "ok": true,
+   "res": "First lamp is lit",
+   "thanks": [
+    "Thank you, light"
+   ]
+  },
+  {
+   "k": 4,
+   "j": 1,
+   "b": 9,
+   "io": 0,
+   "t0": 95,
+   "t1": 99,
+   "cap": "In 4 · Sit down, look at your island",
+   "ok": true,
+   "res": "Made it through the first night",
+   "thanks": []
+  },
+  {
+   "k": 4,
+   "j": 1,
+   "b": 9,
+   "io": 1,
+   "t0": 99,
+   "t1": 105,
+   "cap": "Out 6 · Thank you, wins and fails",
+   "ok": true,
+   "res": "Made it through the first night",
+   "thanks": [
+    "Thank you, me",
+    "Thank you, today’s wins",
+    "and thank you, failures"
+   ]
+  }
+ ],
+ "task": [
+  "① Gather",
+  "② Craft",
+  "③ Build",
+  "④ Farm",
+  "⑤ First Night"
+ ],
+ "knock": [
+  5.8,
+  7,
+  8.2
+ ],
+ "taps": [
+  15.8,
+  17,
+  18.2
+ ],
+ "itemPop": [
+  9.4,
+  19.4
+ ],
+ "craftIn": [
+  25.8,
+  26.8,
+  27.8,
+  35.8,
+  36.8,
+  37.8
+ ],
+ "craftFail": 29.4,
+ "shovel": 39.4,
+ "craftPanel": 25.2,
+ "blocks": [
+  45.4,
+  45.78,
+  46.16,
+  46.54,
+  46.92,
+  47.3,
+  47.68,
+  48.06,
+  47,
+  47.199999999999996,
+  47.4,
+  47.6
+ ],
+ "roofFall": 49.5,
+ "roofLand": 50.2,
+ "pillar": [
+  56,
+  57
+ ],
+ "roofBack": 58,
+ "door": 59.4,
+ "plow": [
+  65.5,
+  65.83,
+  66.16,
+  66.49,
+  66.82,
+  67.15
+ ],
+ "dig": [
+  68,
+  68.3,
+  68.6
+ ],
+ "gush": 69.3,
+ "recede": 75.5,
+ "seeds": [
+  77.6,
+  77.75,
+  77.89999999999999,
+  78.05,
+  78.19999999999999,
+  78.35
+ ],
+ "sprouts": [
+  79.4,
+  79.65,
+  79.9,
+  80.15,
+  80.4,
+  80.65
+ ],
+ "lampPost": 86.5,
+ "lantern": 87.5,
+ "lampLit": 89.3,
+ "dusk": 79,
+ "night": 85.3,
+ "hops": [
+  3.8,
+  23.8,
+  43.8,
+  63.8,
+  83.8
+ ],
+ "results": [
+  {
+   "t": 9.4,
+   "ok": true
+  },
+  {
+   "t": 19.4,
+   "ok": true
+  },
+  {
+   "t": 29.4,
+   "ok": false
+  },
+  {
+   "t": 39.4,
+   "ok": true
+  },
+  {
+   "t": 49.4,
+   "ok": false
+  },
+  {
+   "t": 59.4,
+   "ok": true
+  },
+  {
+   "t": 69.4,
+   "ok": false
+  },
+  {
+   "t": 79.4,
+   "ok": true
+  },
+  {
+   "t": 89.4,
+   "ok": true
+  },
+  {
+   "t": 99.4,
+   "ok": true
+  }
+ ],
+ "gems": [
+  11.2,
+  21.2,
+  31.2,
+  41.2,
+  51.2,
+  61.2,
+  71.2,
+  81.2,
+  91.2,
+  101.2
+ ],
+ "thanks": [
+  10,
+  20,
+  30,
+  31.2,
+  40,
+  50,
+  51.2,
+  60,
+  70,
+  71.2,
+  80,
+  90,
+  100,
+  101.3,
+  102.6
+ ]
+}

@@ -1,0 +1,100 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- 〈一起呼吸〉兩張靜態示意（2026-11-27）：?v=map 留言地圖（上週留言城市亮燈）／?v=count 片內共同呼吸計數（每盞燈＝上一集留言「我吐完了」的一位）
+     用戶看了直播「應援地圖」問能不能用在影片 → 借「看得到大家都在」，不做排行榜（頻道是靜心不是比賽）。數字必須來自真資料（留言），示意圖用假資料並標明。
+     世界輪廓：world-atlas@2.0.2 land-110m（Natural Earth 公有領域）→ land.js -->
+<style>html,body{margin:0;background:#000}svg{display:block}</style>
+<script src="../品牌/角色標準/awaluz7.js"></script><script src="land.js"></script>
+</head><body>
+<svg id="S" xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080"></svg>
+<script>
+const DEFS = `
+<filter id="cut" x="-20%" y="-20%" width="140%" height="160%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="3" result="n"/>
+  <feDisplacementMap in="SourceGraphic" in2="n" scale="3" result="g"/>
+  <feOffset in="g" dx="5" dy="8" result="o"/><feGaussianBlur in="o" stdDeviation="3" result="ob"/>
+  <feColorMatrix in="ob" type="matrix" values="0 0 0 0 .05  0 0 0 0 .07  0 0 0 0 .1  0 0 0 .55 0" result="sh"/>
+  <feMerge><feMergeNode in="sh"/><feMergeNode in="g"/></feMerge>
+</filter>
+<filter id="tear" x="-5%" y="-20%" width="110%" height="150%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="9" result="n"/>
+  <feDisplacementMap in="SourceGraphic" in2="n" scale="8" result="g"/>
+  <feOffset in="g" dx="0" dy="-7" result="up"/>
+  <feFlood flood-color="#f7efdf"/><feComposite in2="up" operator="in" result="core0"/>
+  <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="21" result="n2"/>
+  <feDisplacementMap in="core0" in2="n2" scale="7" result="core"/>
+  <feOffset in="core" dx="4" dy="-2" result="o"/><feGaussianBlur in="o" stdDeviation="4" result="ob"/>
+  <feColorMatrix in="ob" type="matrix" values="0 0 0 0 .04  0 0 0 0 .06  0 0 0 0 .09  0 0 0 .6 0" result="sh"/>
+  <feMerge><feMergeNode in="sh"/><feMergeNode in="core"/><feMergeNode in="g"/></feMerge>
+</filter>
+<filter id="fiber" x="0" y="0" width="100%" height="100%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="2" result="a"/>
+  <feTurbulence type="fractalNoise" baseFrequency="0.02 0.12" numOctaves="2" seed="8" result="b"/>
+  <feComposite in="a" in2="b" operator="arithmetic" k2="0.8" k3="0.3" result="m"/>
+  <feColorMatrix in="m" type="matrix" values="0 0 0 0 .45  0 0 0 0 .38  0 0 0 0 .3  -1.4 0 0 0 .78"/>
+</filter>
+<radialGradient id="light" cx="0.62" cy="0.3" r="0.9"><stop offset="0" stop-color="#fff3d6" stop-opacity=".18"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#06121c" stop-opacity=".35"/></radialGradient>`;
+
+const W = 1920, H = 1080, Q = new URLSearchParams(location.search), V = Q.get('v') || 'map';
+const FONT = 'Hiragino Maru Gothic ProN, PingFang TC, sans-serif';
+const out = [];
+let sd = 11; const R = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+const P = (pts, close = true) => 'M' + pts.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' L') + (close ? ' Z' : '');
+function card(x, y, w, h, rot = 0, fill = '#fbf5e8') { out.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${fill}" transform="rotate(${rot},${x + w / 2},${y + h / 2})" filter="url(#cut)"/>`) }
+function text(x, y, s, size, c = '#1e2b33', anchor = 'start', weight = 700) { out.push(`<text x="${x}" y="${y}" font-family="${FONT}" font-size="${size}" font-weight="${weight}" fill="${c}" text-anchor="${anchor}">${s}</text>`) }
+function octo(x, y, sc, opt) { out.push(`<g transform="translate(${x},${y - 316 * sc}) scale(${sc})" style="filter:drop-shadow(5px 10px 7px rgba(0,0,0,.45))">${awaluz7({ x: 0, y: 0, s: 1, f: 0, lively: .6, ...opt })}</g>`) }
+function glow(x, y, r, a = 1) {   // 一盞燈：外暈＋亮芯
+  out.push(`<circle cx="${x}" cy="${y}" r="${r * 3.2}" fill="url(#halo)" opacity="${.55 * a}"/><circle cx="${x}" cy="${y}" r="${r}" fill="#ffe9a8" opacity="${a}"/><circle cx="${x - r * .25}" cy="${y - r * .25}" r="${r * .45}" fill="#fffbe9" opacity="${a}"/>`) }
+function tag() { card(1530, 1010, 360, 50, 0, '#3a2f4a'); text(1710, 1044, '示意圖・數字是未來目標', 24, '#f6dfa8', 'middle', 500) }
+const sky = (a, b) => out.push(`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#sky)"/>`);
+function stars(n) { for (let i = 0; i < n; i++) out.push(`<circle cx="${R() * W}" cy="${R() * H * .5}" r="${.8 + R() * 1.8}" fill="#f6e7b8" opacity="${.3 + R() * .5}"/>`) }
+
+if (V === 'map') {
+  // ① 留言地圖：上週留言的城市亮燈（燈的大小＝人數）
+  sky('#141a36', '#1f2a52'); stars(90);
+  out.push(`<path d="${LAND}" fill="#2c3d63" stroke="#41588a" stroke-width="2" filter="url(#cut)"/>`);
+  const C = [['台北', 121.5, 25.0, 64], ['台中', 120.7, 24.1, 18], ['高雄', 120.3, 22.6, 22], ['伊基克', -70.1, -20.2, 12], ['聖地牙哥', -70.7, -33.4, 21], ['洛杉磯', -118.2, 34.0, 17], ['紐約', -74.0, 40.7, 15], ['多倫多', -79.4, 43.7, 9], ['墨西哥城', -99.1, 19.4, 8],
+    ['聖保羅', -46.6, -23.5, 7], ['倫敦', -0.1, 51.5, 13], ['柏林', 13.4, 52.5, 6], ['馬德里', -3.7, 40.4, 7], ['東京', 139.7, 35.7, 19], ['首爾', 127.0, 37.6, 8], ['香港', 114.2, 22.3, 12], ['新加坡', 103.8, 1.35, 10], ['吉隆坡', 101.7, 3.1, 9],
+    ['上海', 121.5, 31.2, 11], ['雪梨', 151.2, -33.9, 9], ['墨爾本', 145.0, -37.8, 6], ['溫哥華', -123.1, 49.3, 8], ['舊金山', -122.4, 37.8, 7], ['曼谷', 100.5, 13.8, 5], ['巴黎', 2.35, 48.9, 6], ['杜拜', 55.3, 25.2, 4], ['孟買', 72.9, 19.1, 4]];
+  // 零星小燈（一兩人的城市）
+  const spots = [[-100, 40], [-90, 35], [-80, 30], [-60, -30], [10, 45], [20, 50], [30, 0], [80, 25], [110, 30], [135, -25], [-50, -10], [-75, 5], [15, 60], [25, -28], [105, 15]];
+  spots.forEach(([lo, la]) => { for (let i = 0; i < 3; i++) { const [x, y] = PROJ(lo + (R() - .5) * 14, la + (R() - .5) * 10); glow(x, y, 2.6, .8) } });
+  C.forEach(([n, lo, la, k]) => { const [x, y] = PROJ(lo, la); glow(x, y, 3 + Math.sqrt(k) * 1.4) });
+  out.push(`<rect width="${W}" height="${H}" filter="url(#fiber)" style="mix-blend-mode:multiply" opacity=".35"/>`);
+  // 幾個城市掛名牌
+  [['台北', 121.5, 25.0, 64, 60, 50], ['聖地牙哥', -70.7, -33.4, 21, -170, 30], ['洛杉磯', -118.2, 34.0, 17, -150, -30], ['倫敦', -0.1, 51.5, 13, -140, -36], ['東京', 139.7, 35.7, 19, 30, -40], ['新加坡', 103.8, 1.35, 10, -150, 30], ['伊基克', -70.1, -20.2, 12, 34, -10]].forEach(([n, lo, la, k, dx, dy]) => {
+    const [x, y] = PROJ(lo, la); out.push(`<path d="M${x},${y} L${x + dx * .6},${y + dy * .6}" stroke="#f6dfa8" stroke-width="2" opacity=".7"/>`);
+    card(x + dx - 6, y + dy - 30, 140, 42, 0, '#fbf5e8'); text(x + dx + 64, y + dy - 1, `${n} ${k}`, 22, '#1e2b33', 'middle', 700) });
+  card(60, 50, 820, 150, -.8); text(100, 118, '上週，312 位朋友在 41 個城市', 48, '#1e2b33', 'start', 800); text(100, 172, '跟 Awaluz7 一起吐完了 8 口氣', 36, '#b8312a', 'start', 700);
+  octo(1790, 975, .3, { state: 'happy', pose: 'wave', fill: .3 });
+  card(380, 975, 1040, 76, 0, '#1e3442'); text(900, 1025, '▶ 留言「城市＋今天吐了幾口氣」，下一集你的燈也會亮', 34, '#fbf0d8', 'middle');
+  tag();
+}
+if (V === 'count') {
+  // ② 片內共同呼吸：天上每一盞燈＝上一集留言「我吐完了」的一位朋友；吐氣時一起亮
+  sky('#101632', '#3a3f7a'); stars(70);
+  // 遠山＋湖
+  out.push(`<path d="M0,760 L220,640 L420,720 L640,600 L900,730 L1180,620 L1420,710 L1700,610 L1920,700 L1920,780 L0,780 Z" fill="#232c55" filter="url(#cut)"/>`);
+  out.push(`<rect x="0" y="770" width="${W}" height="${H - 770}" fill="#1a2348"/>`);
+  // 214 盞燈：從湖面往上繞成一個慢慢打開的螺旋
+  const N = 214, lit = 214, pos = [];
+  for (let i = 0; i < N; i++) { const t = i / N, a = i * 2.399, r = 60 + Math.sqrt(t) * 520; pos.push([960 + Math.cos(a) * r * 1.5, 430 + Math.sin(a) * r * .55 - t * 40]) }
+  pos.forEach(([x, y], i) => { const r = 5 + (i % 5) * .9; out.push(`<circle cx="${x}" cy="${y}" r="${r * 4}" fill="url(#halo)" opacity=".7"/><rect x="${x - r * .8}" y="${y - r}" width="${r * 1.6}" height="${r * 2}" rx="${r * .7}" fill="#ffb85c"/><rect x="${x - r * .45}" y="${y - r * .6}" width="${r * .9}" height="${r * 1.2}" rx="${r * .4}" fill="#fff1c4"/>`);
+    out.push(`<ellipse cx="${x}" cy="${1540 - y}" rx="7" ry="2.5" fill="#ffb85c" opacity="${1540 - y > 790 && 1540 - y < 1080 ? .35 : 0}"/>`) });   // 湖面倒影
+  out.push(`<rect width="${W}" height="${H}" filter="url(#fiber)" style="mix-blend-mode:multiply" opacity=".35"/>`);
+  // 小木棧道上的 Awaluz7（吐氣）
+  out.push(`<g filter="url(#cut)"><rect x="760" y="850" width="400" height="26" fill="#6b4a33"/><rect x="800" y="876" width="16" height="90" fill="#4e3626"/><rect x="1100" y="876" width="16" height="90" fill="#4e3626"/></g>`);
+  octo(960, 858, .38, { state: 'out', pose: 'sit', fill: .4 });
+  card(60, 50, 760, 150, -.8); text(100, 118, '上一集，214 位朋友留言', 46, '#1e2b33', 'start', 800); text(100, 172, '「我吐完了」— 每一盞燈就是一位', 34, '#b8312a', 'start', 700);
+  // HUD 吐氣環
+  out.push(`<circle cx="1800" cy="120" r="78" fill="#fbf5e8" filter="url(#cut)"/><circle cx="1800" cy="120" r="64" fill="none" stroke="#e7dccb" stroke-width="12"/>`);
+  const ring = []; for (let i = 0; i <= 60; i++) { const a = -Math.PI / 2 + i / 60 * Math.PI * 2 * .55; ring.push([1800 + Math.cos(a) * 64, 120 + Math.sin(a) * 64]) }
+  out.push(`<path d="${P(ring, false)}" fill="none" stroke="#e8643a" stroke-width="12" stroke-linecap="round"/>`);
+  text(1800, 122, '吐', 50, '#1e2b33', 'middle'); text(1800, 166, '3', 30, '#5a4e44', 'middle', 500);
+  card(380, 975, 1040, 76, 0, '#1e3442'); text(900, 1025, '▶ 吐氣 6 秒：燈一起亮，你不是一個人在呼吸', 34, '#fbf0d8', 'middle');
+  tag();
+}
+document.getElementById('S').innerHTML = `<defs>${DEFS}<radialGradient id="halo"><stop offset="0" stop-color="#ffd970" stop-opacity=".9"/><stop offset="1" stop-color="#ffd970" stop-opacity="0"/></radialGradient></defs>` + out.join('\n');
+window.ready = true;
+
+</script></body></html>

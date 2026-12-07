@@ -1,0 +1,20 @@
+{
+  "pass": true,
+  "checks": [
+    "Existing project refuses overwrite",
+    "No old templates or pre-generated soundtrack",
+    "Hant init sets script + language + full TC font",
+    "Blank content rejected",
+    "Only display values converted; IDs, URL, narration voice/script and subtitle timing preserved",
+    "Promised audio absent: rejected",
+    "Subtitle extending beyond project duration rejected",
+    "Two-option and unknown-card candidate requests rejected"
+  ],
+  "narrationSha256": "c2021071e80616c3a53ef7a906f5dd9a93f6dd2039933cf027aaf2b0cbb00c7f",
+  "convertedText": {
+    "title": "學習軟件，先看功能，再看變化",
+    "detail": "確認發佈 · 數據圖 · 後臺開發",
+    "brand": "OpenAI / HyperFrames",
+    "link": "https://example.com/学习"
+  }
+}

@@ -1,0 +1,148 @@
+{
+ "game": "memory",
+ "fps": 30,
+ "total": 41.5,
+ "in": 4.0,
+ "res": 34.5,
+ "rounds": [
+  {
+   "id": "squid",
+   "n": 3,
+   "p0": 0,
+   "s": 5.0,
+   "ex": 9.0,
+   "end": 12.0,
+   "next": 13.5,
+   "acts": [
+    {
+     "v": 1,
+     "at": 10.0
+    },
+    {
+     "v": 2,
+     "at": 11.0
+    },
+    {
+     "v": 3,
+     "at": 12.0
+    }
+   ],
+   "done": null
+  },
+  {
+   "id": "octo",
+   "n": 5,
+   "p0": 0,
+   "s": 13.5,
+   "ex": 17.5,
+   "end": 22.5,
+   "next": 25.0,
+   "acts": [
+    {
+     "v": 1,
+     "at": 18.5
+    },
+    {
+     "v": 2,
+     "at": 19.5
+    },
+    {
+     "v": 3,
+     "at": 20.5
+    },
+    {
+     "v": 4,
+     "at": 21.5
+    },
+    {
+     "v": 5,
+     "at": 22.5
+    }
+   ],
+   "done": 22.5
+  },
+  {
+   "id": "squid",
+   "n": 3,
+   "p0": 3,
+   "s": 25.0,
+   "ex": 29.0,
+   "end": 32.0,
+   "next": 34.5,
+   "acts": [
+    {
+     "v": 4,
+     "at": 30.0
+    },
+    {
+     "v": 5,
+     "at": 31.0
+    }
+   ],
+   "done": 31.0
+  }
+ ],
+ "captions": [
+  {
+   "a": 0.3,
+   "b": 5,
+   "zh": "黑猩猩做得到，章魚一家呢？",
+   "en": "A chimp can do it. Can the octopus family?",
+   "es": "Un chimpancé puede. ¿Y los pulpos?"
+  },
+  {
+   "a": 5.0,
+   "b": 9.0,
+   "zh": "Calmar4 · 吸氣 4 秒，記住 1→5 在哪",
+   "en": "Calmar4 · breathe in for 4, remember where 1→5 are",
+   "es": "Calmar4 · inhala 4, recuerda dónde están 1→5"
+  },
+  {
+   "a": 9.0,
+   "b": 13.5,
+   "zh": "數字蓋起來了 · 吐氣每 1 秒按一個",
+   "en": "Numbers hidden · tap one per second out",
+   "es": "Números ocultos · uno por segundo"
+  },
+  {
+   "a": 13.5,
+   "b": 17.5,
+   "zh": "換 Awaluz7 · 數字換位置了，一起記",
+   "en": "Awaluz7's turn · new spots — remember them",
+   "es": "Turno de Awaluz7 · nuevas posiciones"
+  },
+  {
+   "a": 17.5,
+   "b": 25.0,
+   "zh": "吐 5 秒 → 1 到 5 全對！",
+   "en": "5 seconds out → 1 to 5, all correct!",
+   "es": "5 segundos → ¡del 1 al 5!"
+  },
+  {
+   "a": 25.0,
+   "b": 29.0,
+   "zh": "Calmar4 再吸一口，記住 4 和 5",
+   "en": "Calmar4 breathes in again — remember 4 and 5",
+   "es": "Calmar4 inhala otra vez — 4 y 5"
+  },
+  {
+   "a": 29.0,
+   "b": 34.5,
+   "zh": "吐短的也記得完，只是多呼吸幾次",
+   "en": "Short breaths get there too — just a few more",
+   "es": "Las respiraciones cortas también llegan"
+  },
+  {
+   "a": 34.5,
+   "b": 41.5,
+   "zh": "你一口氣記住幾個？留言告訴我們",
+   "en": "How many did you remember? Comment below",
+   "es": "¿Cuántos recordaste? Comenta"
+  }
+ ],
+ "titles": {
+  "zh": "放鬆呼吸｜一口氣 你記得住幾個數字？🐙 章魚記憶力比賽 · FeelFul",
+  "en": "Relaxing Breath | How Many Numbers Can You Remember in One Breath? 🐙 Octopus · FeelFul",
+  "es": "Respiración relajante | ¿Cuántos números recuerdas en una respiración? 🐙 FeelFul"
+ }
+}

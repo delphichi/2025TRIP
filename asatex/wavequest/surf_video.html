@@ -1,0 +1,327 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- 影片版（11/26 用戶「做成影片」）：由 surf.html 複製，window.renderAt(秒) 畫一格；吸 4 舉槳、吐 6 划槳，6 口氣划到太陽。
+     〈浪之試煉〉STAGE 2・朝日衝浪：往太陽衝浪（鏡頭在 Awaluz7 背後，浪一排排從地平線往鏡頭推）
+     2026-11-26 用戶：「可以往太陽方向衝浪？」；Awaluz7 用 view:'back' 背影（原本 2D，不紙化）；helpers 從 wave.html 複製
+     ?t=0..1 往前推進的程度（做影片時就是時間） -->
+<style>html,body{margin:0;background:#000}svg{display:block}</style>
+<script src="../品牌/角色標準/awaluz7.js"></script>
+</head><body>
+<svg id="S" xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080"></svg>
+<script>
+const W = 1920, H = 1080, CAM = 0;
+const Q = new URLSearchParams(location.search);
+const EN = Q.get('lang') === 'en'; const LX = (zh, en) => EN ? en : zh;
+let T = 0, SEC = 0, B = { ph: 'title', k: 0, n: 0, left: 0 };
+const MODE = Q.get('mode') || 'row';   // row＝面向鏡頭划船往太陽（11/26 用戶：臉朝前、像獨木舟往後朝太陽划）；surf＝背影衝浪板（舊版）
+const FONT = 'Hiragino Maru Gothic ProN, PingFang TC, sans-serif';
+let out = [];
+const P = (pts, close = true) => 'M' + pts.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' L') + (close ? ' Z' : '');
+const DEFS = `
+<filter id="cut" x="-20%" y="-20%" width="140%" height="160%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="3" result="n"/>
+  <feDisplacementMap in="SourceGraphic" in2="n" scale="3" result="g"/>
+  <feOffset in="g" dx="5" dy="8" result="o"/><feGaussianBlur in="o" stdDeviation="3" result="ob"/>
+  <feColorMatrix in="ob" type="matrix" values="0 0 0 0 .05  0 0 0 0 .07  0 0 0 0 .1  0 0 0 .55 0" result="sh"/>
+  <feMerge><feMergeNode in="sh"/><feMergeNode in="g"/></feMerge>
+</filter>
+<filter id="tear" x="-5%" y="-20%" width="110%" height="150%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="9" result="n"/>
+  <feDisplacementMap in="SourceGraphic" in2="n" scale="8" result="g"/>
+  <feOffset in="g" dx="0" dy="-7" result="up"/>
+  <feFlood flood-color="#f7efdf"/><feComposite in2="up" operator="in" result="core0"/>
+  <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="21" result="n2"/>
+  <feDisplacementMap in="core0" in2="n2" scale="7" result="core"/>
+  <feOffset in="core" dx="4" dy="-2" result="o"/><feGaussianBlur in="o" stdDeviation="4" result="ob"/>
+  <feColorMatrix in="ob" type="matrix" values="0 0 0 0 .04  0 0 0 0 .06  0 0 0 0 .09  0 0 0 .6 0" result="sh"/>
+  <feMerge><feMergeNode in="sh"/><feMergeNode in="core"/><feMergeNode in="g"/></feMerge>
+</filter>
+<filter id="fiber" x="0" y="0" width="100%" height="100%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="2" result="a"/>
+  <feTurbulence type="fractalNoise" baseFrequency="0.02 0.12" numOctaves="2" seed="8" result="b"/>
+  <feComposite in="a" in2="b" operator="arithmetic" k2="0.8" k3="0.3" result="m"/>
+  <feColorMatrix in="m" type="matrix" values="0 0 0 0 .45  0 0 0 0 .38  0 0 0 0 .3  -1.4 0 0 0 .78"/>
+</filter>
+<radialGradient id="light" cx="0.62" cy="0.3" r="0.9"><stop offset="0" stop-color="#fff3d6" stop-opacity=".18"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#06121c" stop-opacity=".35"/></radialGradient>`;
+function cloudPuff(x, y, sc, c, line) {
+  const bumps = [[-90, 10, 42], [-45, -18, 56], [10, -30, 64], [66, -12, 52], [110, 12, 38], [-20, 20, 48], [50, 22, 46]];
+  out.push(`<g filter="url(#cut)">${bumps.map(([a, b, r]) => `<circle cx="${x + a * sc}" cy="${y + b * sc}" r="${r * sc}" fill="${c}"/>`).join('')}<rect x="${x - 125 * sc}" y="${y + 8 * sc}" width="${250 * sc}" height="${44 * sc}" rx="${22 * sc}" fill="${c}"/></g>`);
+  bumps.slice(1, 5).forEach(([a, b, r]) => {
+    const R = r * sc * 0.5;
+    out.push(`<path d="M${x + a * sc - R},${y + b * sc + R * 0.2} a${R},${R} 0 1 1 ${R * 1.1},${R * 0.7} a${R * 0.5},${R * 0.5} 0 1 1 ${-R * 0.5},${-R * 0.5}" fill="none" stroke="${line}" stroke-width="${2.5 * sc + 1}" opacity=".6"/>`);
+  });
+}
+// 陡峭的山：左坡亮、右坡暗，山脊鋸齒；回傳山頂座標
+function crag(x, base, w, h, cl, cd, sv) {
+  let sd = sv; const R = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+  const top = [x + w * 0.08 * (R() - 0.5), base - h], L = [[x - w / 2, base]], Rt = [];
+  for (let i = 1; i < 7; i++) { const t = i / 7; L.push([x - w / 2 + (top[0] - (x - w / 2)) * t + (R() - 0.5) * w * 0.08, base - h * Math.pow(t, 0.8) + (R() - 0.5) * h * 0.05]) }
+  L.push(top);
+  for (let i = 1; i < 7; i++) { const t = i / 7; Rt.push([top[0] + (x + w / 2 - top[0]) * t + (R() - 0.5) * w * 0.08, base - h + h * Math.pow(t, 1.2) + (R() - 0.5) * h * 0.05]) }
+  Rt.push([x + w / 2, base]);
+  out.push(`<path d="${P([...L, ...Rt])}" fill="${cl}" filter="url(#tear)"/>`);
+  out.push(`<path d="${P([top, ...Rt, [top[0] + w * 0.06, base]])}" fill="${cd}" opacity=".8"/>`);
+  for (let k = 1; k <= 3; k++) out.push(`<path d="M${top[0] - w * 0.05 * k},${top[1] + h * 0.18 * k} q${w * 0.06},${h * 0.05} ${w * 0.1},${h * 0.12}" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="3"/>`);
+  return top;
+}
+// 樹：松（平頂雲狀樹冠）、圓樹、紅楓、粉花
+function pine(x, y, sc) {
+  out.push(`<path d="M${x},${y} C${x + 10 * sc},${y - 60 * sc} ${x - 20 * sc},${y - 100 * sc} ${x + 6 * sc},${y - 150 * sc}" stroke="#3a2a20" stroke-width="${9 * sc}" fill="none" filter="url(#cut)"/>`);
+  [[-34, -85, 50, 15], [26, -115, 44, 13], [-14, -150, 38, 12], [22, -62, 38, 12]].forEach(([dx, dy, w, h]) => {
+    const cx = x + dx * sc, cy = y + dy * sc;
+    out.push(`<ellipse cx="${cx}" cy="${cy}" rx="${w * sc}" ry="${h * sc}" fill="#2c4636" filter="url(#cut)"/><ellipse cx="${cx + 4 * sc}" cy="${cy - 5 * sc}" rx="${w * 0.7 * sc}" ry="${h * 0.55 * sc}" fill="#46664f"/>`);
+  });
+}
+function roundTree(x, y, sc, c1, c2) {
+  out.push(`<rect x="${x - 3 * sc}" y="${y - 30 * sc}" width="${6 * sc}" height="${30 * sc}" fill="#3a2a20"/>`);
+  [[0, -50, 30], [-22, -36, 22], [22, -36, 22]].forEach(([dx, dy, r]) => out.push(`<circle cx="${x + dx * sc}" cy="${y + dy * sc}" r="${r * sc}" fill="${c1}" filter="url(#cut)"/>`));
+  out.push(`<circle cx="${x - 6 * sc}" cy="${y - 58 * sc}" r="${14 * sc}" fill="${c2}"/>`);
+}
+function maple(x, y, r, c) {
+  for (let i = 0; i < 7; i++) { const a = i / 7 * Math.PI * 2; out.push(`<circle cx="${x + Math.cos(a) * r * 0.6}" cy="${y + Math.sin(a) * r * 0.45}" r="${r * 0.5}" fill="${c}" filter="url(#cut)"/>`) }
+  out.push(`<circle cx="${x - r * 0.15}" cy="${y - r * 0.2}" r="${r * 0.35}" fill="#f08a56" opacity=".8"/>`);
+}
+const blossom = (x, y, r) => maple(x, y, r, '#e99aa0');
+function pagoda(x, y, sc) {
+  out.push(`<rect x="${x - 26 * sc}" y="${y - 40 * sc}" width="${52 * sc}" height="${40 * sc}" fill="#f2e8d6" filter="url(#cut)"/>`);
+  out.push(`<path d="${P([[x - 50 * sc, y - 36 * sc], [x - 30 * sc, y - 58 * sc], [x + 30 * sc, y - 58 * sc], [x + 50 * sc, y - 36 * sc], [x + 40 * sc, y - 42 * sc], [x - 40 * sc, y - 42 * sc]])}" fill="#2c3b45" filter="url(#cut)"/>`);
+  out.push(`<rect x="${x - 16 * sc}" y="${y - 86 * sc}" width="${32 * sc}" height="${30 * sc}" fill="#f2e8d6" filter="url(#cut)"/>`);
+  out.push(`<path d="${P([[x - 36 * sc, y - 82 * sc], [x - 18 * sc, y - 100 * sc], [x + 18 * sc, y - 100 * sc], [x + 36 * sc, y - 82 * sc], [x + 26 * sc, y - 88 * sc], [x - 26 * sc, y - 88 * sc]])}" fill="#2c3b45" filter="url(#cut)"/>`);
+  out.push(`<rect x="${x - 6 * sc}" y="${y - 24 * sc}" width="${12 * sc}" height="${24 * sc}" fill="#b8312a"/>`);
+}
+
+function island(x, y, w, h) {
+  out.push(`<path d="${P([[x - w / 2, y + h], [x - w * 0.42, y + h * 0.2], [x - w * 0.25, y], [x + w * 0.2, y + h * 0.05], [x + w * 0.45, y + h * 0.35], [x + w / 2, y + h]])}" fill="#5a4538" filter="url(#tear)"/>`);
+  out.push(`<path d="${P([[x + w * 0.05, y + h * 0.02], [x + w * 0.2, y + h * 0.05], [x + w * 0.45, y + h * 0.35], [x + w / 2, y + h], [x + w * 0.1, y + h]])}" fill="#3e2f27" opacity=".7"/>`);
+}
+
+function card(x, y, w, h, rot = 0, fill = '#fbf5e8') { out.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${fill}" transform="rotate(${rot},${x + w / 2},${y + h / 2})" filter="url(#cut)"/>`) }
+function text(x, y, s, size, c = '#1e2b33', anchor = 'start', weight = 700) { out.push(`<text x="${x}" y="${y}" font-family="${FONT}" font-size="${size}" font-weight="${weight}" fill="${c}" text-anchor="${anchor}">${s}</text>`) }
+
+function draw() {
+out = [];
+// ── 透視：地平線、消失點在太陽下方 ──
+const HZ = 560, VX = 960;
+const proj = (x, z) => VX + (x - VX) / z;         // 世界 x 在距離 z 時投到螢幕的位置
+const py = (h, z) => HZ + h / z;                    // 世界高度（往下為正）投到螢幕 y
+
+// 天空
+// 風景跟著前進（11/26 用戶：風景會跟著變化？）：天色從清晨淡米→金黃；太陽越划越大越高；兩側山、雲往外滑出畫面；新的島從地平線冒出來
+const lerp = (a, b, t) => a + (b - a) * t, mix = (c1, c2, t) => '#' + [0, 2, 4].map(k => Math.round(lerp(parseInt(c1.substr(1 + k, 2), 16), parseInt(c2.substr(1 + k, 2), 16), t)).toString(16).padStart(2, '0')).join('');
+const DR = (sp) => sp * (T * 620 + SEC * 1.5);                                              // 雲飄的距離（做影片時 T 就是時間）
+const PUFF = (ph) => 1 + 0.04 * Math.sin(SEC * 0.9 + ph);              // 雲慢慢鼓起縮回
+// 藍→金用 HSL、色相往「紫」那邊繞（像晚霞），不直接 RGB 混（中間會變泥巴灰褐）
+const toHSL = (h) => { const r = parseInt(h.substr(1, 2), 16) / 255, g = parseInt(h.substr(3, 2), 16) / 255, b = parseInt(h.substr(5, 2), 16) / 255, mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn;
+  if (!d) return [0, 0, l]; const sa = d / (1 - Math.abs(2 * l - 1)); let hh = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; return [(hh * 60 + 360) % 360, sa, l] };
+const mixH = (c1, c2, t) => { if (t <= 0) return c1; const [h1, s1, l1] = toHSL(c1), [h2, s2, l2] = toHSL(c2); let h2b = h2; while (h2b < h1) h2b += 360;
+  return `hsl(${(lerp(h1, h2b, t) % 360).toFixed(1)},${(lerp(s1, s2, t) * 100 * (1 - 0.55 * Math.sin(Math.PI * t))).toFixed(1)}%,${(lerp(l1, l2, t) * 100 + 10 * Math.sin(Math.PI * t)).toFixed(1)}%)` };
+const zoom = (k) => `translate(${VX},${HZ}) scale(${k}) translate(${-VX},${-HZ})`;
+out.push(`<rect width="${W}" height="${H}" fill="${mix('#e6e0d0', '#f2c98f', T)}"/>`);
+// 太陽：正中央、坐在地平線上
+const SX = 960, SY = lerp(410, 330, T), SUNK = 1 + 0.9 * T;
+[[290, '#b8312a'], [252, '#f3e6cc'], [240, '#d6452e'], [196, '#e8643a'], [152, '#f08a42'], [106, '#f6ae55'], [60, '#fad077']].forEach(([r, c]) =>
+  out.push(`<circle cx="${SX}" cy="${SY}" r="${r * SUNK}" fill="${c}" filter="url(#cut)"/>`));
+out.push(`<g transform="${zoom(1 + 0.45 * T)}">`);
+// 後雲
+cloudPuff(360 + DR(0.35), 300 + 8 * Math.sin(SEC * 0.5), 1.1 * PUFF(0), '#cfe0db', '#9fbdb7'); cloudPuff(1560 - DR(0.3), 280 + 8 * Math.sin(SEC * 0.5 + 2), 1.0 * PUFF(1), '#cfe0db', '#9fbdb7');
+// 兩側的山：越靠中間越遠越小，夾出一條通往太陽的海路
+[[120, 330, 420, '#a9bfbd', '#8fa9a8', 3], [430, 240, 300, '#a9bfbd', '#8fa9a8', 5], [1500, 250, 320, '#a9bfbd', '#8fa9a8', 7], [1800, 320, 400, '#a9bfbd', '#8fa9a8', 9]]
+  .forEach(([x, w, h, a, b, s]) => crag(x, HZ + 20, w, h, a, b, s));
+cloudPuff(640 + DR(0.55), 470, 0.8 * PUFF(2), '#f8f2e6', '#d9c9ab'); cloudPuff(1300 - DR(0.45), 450, 0.75 * PUFF(3), '#f8f2e6', '#d9c9ab');
+// 一朵小雲從右邊飄過太陽前面
+cloudPuff(1500 - DR(1.2), 360, 0.55 * PUFF(4), '#fffaf0', '#e2d2b4');
+out.push(`</g><g transform="${zoom(1 + 1.4 * T)}" opacity="${1 - Math.max(0, T - 0.75) * 4}">`);
+const tl = crag(260, HZ + 70, 300, 360, '#6f9a8e', '#557d74', 31); pagoda(tl[0], tl[1] + 6, 0.8);
+const tr = crag(1660, HZ + 70, 300, 330, '#6f9a8e', '#557d74', 41); pine(tr[0] - 30, tr[1] + 80, 0.55); maple(tr[0] + 40, tr[1] + 70, 32, '#d24a2c');
+out.push(`</g><g transform="${zoom(1 + 3 * T)}">`);
+// 近崖框住左右
+crag(-30, 900, 420, 560, '#3f6450', '#2f4d3e', 51); crag(1950, 900, 420, 520, '#3f6450', '#2f4d3e', 57);
+pine(70, 560, 0.85); maple(150, 640, 44, '#d24a2c'); blossom(40, 700, 38); pine(1860, 600, 0.85); maple(1790, 690, 42, '#e06a35'); blossom(1900, 730, 34);
+out.push(`</g>`);
+
+// 後段才出現的東西：太陽前的小島（越划越近）、一列紙鳥
+if (T > 0.35) {
+  const k = 1 + (T - 0.35) * 5;
+  out.push(`<g transform="${zoom(k)}" opacity="${Math.min(1, (T - 0.35) * 6)}">`);
+  island(VX + 190, HZ - 20, 150, 70); pine(VX + 175, HZ - 18, 0.35); blossom(VX + 215, HZ - 16, 14);
+  out.push(`</g>`);
+}
+if (T > 0.2 && T < 0.9) for (let b = 0; b < 5; b++) {
+  const bx = lerp(300, 1500, (T - 0.2) / 0.7) + b * 46 - (b % 2) * 20, by = 260 + b * 18 + Math.sin(b) * 10;
+  out.push(`<path d="M${bx - 16},${by} Q${bx - 8},${by - 10} ${bx},${by} Q${bx + 8},${by - 10} ${bx + 16},${by}" fill="none" stroke="#2c3b45" stroke-width="4" stroke-linecap="round"/>`);
+}
+// ── 浪：一排一排從地平線到鏡頭前；T 往前推＝每排的 z 變小（靠近）──
+const ROWS = 16, ZNEAR = 1.3, ZFAR = 14;
+const zs = [];
+for (let i = 0; i < ROWS; i++) {
+  let u = (i / ROWS + T * 2 + SEC * 0.02) % 1;                         // 0 最遠 → 1 最近
+  zs.push(ZFAR * Math.pow(ZNEAR / ZFAR, u));
+}
+zs.sort((a, b) => b - a);                                  // 先畫遠的
+const shape = (u) => u < 0.68 ? Math.pow(u / 0.68, 2.3) : Math.pow(1 - (u - 0.68) / 0.32, 1.4);
+const COLS = ['#7ea2ad', '#5f8e9c', '#467889', '#33657a', '#25536a', '#1a4258', '#123247'];
+// 浪跟著旅程變（11/26 用戶：浪也會變化才有感覺）
+//   出發＝平靜小浪、淡青 → 中段＝大浪有浪爪（考驗）→ 靠近太陽＝浪又平下來、被染成金色
+const SEA = Math.sin(Math.PI * Math.min(1, T / 0.85));          // 0→1→0 的浪況
+const AMPK = 0.45 + 0.95 * SEA;                                   // 浪高倍數
+const WARM = Math.pow(Math.max(0, (T - 0.45) / 0.55), 1.1) * 0.92; // 越近太陽越金
+const WARMC = ['#f8d690', '#f4c477', '#efb062', '#e89b52', '#de8748', '#d07540', '#c0653a'];   // 金橘，越近越深（避免混成灰褐）
+const FOAM = mix('#f4ead6', '#fff1c9', WARM / 0.92);
+let sunPathDone = false;
+zs.forEach((z, i) => {
+  const near = Math.min(1, Math.log(ZFAR / z) / Math.log(ZFAR / ZNEAR));   // 0 遠 1 近
+  const ci = Math.min(COLS.length - 1, Math.floor(near * COLS.length)), c = mixH(COLS[ci], WARMC[ci], WARM);
+  const base = py(300, z), amp = 150 * AMPK / Math.pow(z, 0.8), wl = 1300 / Math.pow(z, 0.75), ph = (i * 0.37 % 1) * wl + VX;
+  const yAt = (x) => { const u = (((x - ph) % wl) + wl) % wl / wl; return base - amp * shape(u) };
+  const foam = [[-40, H + 40]], body = [[-40, H + 40]];
+  for (let x = -40; x <= W + 40; x += 6) {
+    const u = (((x - ph) % wl) + wl) % wl / wl;
+    foam.push([x, yAt(x) - Math.pow(shape(u), 4) * (6 + amp * 0.14)]); body.push([x, yAt(x)]);
+  }
+  foam.push([W + 40, H + 40]); body.push([W + 40, H + 40]);
+  out.push(`<path d="${P(foam)}" fill="${FOAM}" filter="url(#tear)"/>`);
+  out.push(`<path d="${P(body)}" fill="${c}" filter="url(#tear)"/>`);
+  if (near > 0.55 && SEA > 0.5) {   // 浪爪只在中段大浪時出現
+    const first = Math.floor((-40 - ph) / wl) - 1, sc = amp / 150;
+    for (let k = first; k < first + 14; k++) {
+      const xp = ph + (k + 0.68) * wl; if (xp < -80 || xp > W + 80 || Math.abs(xp - VX) < 160) continue;
+      const yp = base - amp, R = 34 * sc, cx0 = xp + R * 0.55, cy0 = yp + R * 0.95, N = 20, L = [], Rr = [];
+      for (let j = 0; j <= N; j++) { const t = j / N, a = -Math.PI * 0.62 + t * Math.PI * 1.45, rad = R * (1 - 0.55 * t), th = (22 - 18 * t) * sc;
+        const x = cx0 + Math.cos(a) * rad, y = cy0 + Math.sin(a) * rad; L.push([x + Math.cos(a) * th / 2, y + Math.sin(a) * th / 2]); Rr.push([x - Math.cos(a) * th / 2, y - Math.sin(a) * th / 2]) }
+      out.push(`<path d="${P([[xp - 8 * sc, yp + 5 * sc], ...L, ...Rr.reverse()])}" fill="#f4ead6" filter="url(#cut)"/>`);
+    }
+  }
+  // 太陽倒影：每排浪上一段金色紙條，越近越寬（引導視線往太陽）
+  const gw = (40 + 260 / z) * (1 + 1.6 * T),   // 太陽倒影越近越寬
+       gwDummy = 0, gy = yAt(VX) + 6 + 18 / z;
+  out.push(`<rect x="${VX - gw / 2}" y="${gy}" width="${gw}" height="${Math.max(3, 14 / z)}" rx="3" fill="#f6c25a" opacity="${0.35 + near * 0.45}" filter="url(#cut)"/>`);
+  // 遠一點的排上放岩島
+  if (i === 3) { island(proj(380, z), base - 90 / z, 900 / z, 520 / z); }
+  if (i === 5) { island(proj(1560, z), base - 80 / z, 760 / z, 460 / z); }
+});
+
+// ── 衝浪板＋Awaluz7 背影（原本 2D，畫在紙紋上層）──
+// 船尾浪：板子後面往鏡頭張開的 V 字白浪
+out.push(`<path d="M935,930 L700,1090 L760,1090 L950,950 Z M985,930 L1220,1090 L1160,1090 L970,950 Z" fill="#f4ead6" opacity="${(0.35 + 0.6 * SPEED).toFixed(2)}" filter="url(#cut)"/>`);
+// HUD：跟著呼吸走（吸＝藍環、吐＝橘環，環跑完＝這口氣結束）
+const fade = (a, b, x) => Math.min(1, Math.max(0, (x - a) / (b - a)));
+card(60, 50, 520, 120);
+text(90, 102, LX('STAGE 2・朝日划槳', 'STAGE 2 · Row to the Sun'), 40); text(90, 146, LX(`距離太陽 ${Math.round(1240 * (1 - T))} m　第 ${Math.min(NB, B.n + (B.ph === 'title' ? 0 : 1))} / ${NB} 口`, `Sun ${Math.round(1240 * (1 - T))} m away · Breath ${Math.min(NB, B.n + (B.ph === 'title' ? 0 : 1))} / ${NB}`), 26, '#5a4e44', 'start', 500);
+if (B.ph === 'in' || B.ph === 'out') {
+  const isIn = B.ph === 'in';
+  out.push(`<circle cx="1800" cy="120" r="78" fill="#fbf5e8" filter="url(#cut)"/>`);
+  out.push(`<circle cx="1800" cy="120" r="64" fill="none" stroke="#e7dccb" stroke-width="12"/>`);
+  const ring = []; for (let i = 0; i <= 60; i++) { const a = -Math.PI / 2 + i / 60 * Math.PI * 2 * Math.max(0.001, B.k); ring.push([1800 + Math.cos(a) * 64, 120 + Math.sin(a) * 64]) }
+  out.push(`<path d="${P(ring, false)}" fill="none" stroke="${isIn ? '#3f8fb0' : '#e8643a'}" stroke-width="12" stroke-linecap="round"/>`);
+  text(1800, 122, EN ? (isIn ? 'IN' : 'OUT') : (isIn ? '吸' : '吐'), EN ? 38 : 50, '#1e2b33', 'middle'); text(1800, 166, B.left, 30, '#5a4e44', 'middle', 500);
+  card(480, 970, 960, 76, 0, '#1e3442');
+  text(960, 1020, isIn ? LX('▶ 吸氣 4 秒：把槳舉起來，往前伸', '▶ Inhale 4s: lift the oars, reach forward') : LX('▶ 吐氣 6 秒：用力拉槳，船往太陽滑，吐越長滑越遠', '▶ Exhale 6s: pull the oars, glide toward the sun'), 34, '#fbf0d8', 'middle');
+}
+if (B.ph === 'title') {
+  const o = 1 - fade(3.3, 4, SEC);
+  out.push(`<g opacity="${o.toFixed(2)}">`);
+  card(560, 200, 800, 300, -1.2);
+  text(960, 300, LX('浪之試煉', 'WAVE QUEST'), 92, '#1e2b33', 'middle', 800);
+  text(960, 380, LX('STAGE 2・朝日划槳', 'STAGE 2 · Row to the Sun'), 46, '#b8312a', 'middle');
+  text(960, 450, LX('吸 4 秒舉槳 · 吐 6 秒划向太陽', 'Inhale 4 to lift · Exhale 6 to row'), 34, '#5a4e44', 'middle', 500);
+  out.push(`</g>`);
+}
+if (B.ph === 'end') {
+  const s0 = SEC - ARRIVE, o = fade(0.6, 1.4, s0), sc = 0.85 + 0.15 * fade(0.6, 1.4, s0);
+  out.push(`<g opacity="${o.toFixed(2)}" transform="translate(960,330) scale(${sc.toFixed(3)}) translate(-960,-330)">`);
+  card(600, 200, 720, 260, 1.5);
+  text(960, 320, 'STAGE CLEAR', 96, '#b8312a', 'middle', 800);
+  text(960, 400, LX('6 口氣，划到太陽了', '6 breaths — you reached the sun!'), 40, '#1e2b33', 'middle');
+  out.push(`</g>`);
+  for (let i = 0; i < 14; i++) {          // 紙片彩帶慢慢落下
+    const x = 300 + i * 100 + 40 * Math.sin(i * 7), y = -40 + ((s0 * (90 + i * 9)) + i * 37) % 1200, r = (s0 * 120 + i * 40) % 360;
+    if (s0 > 1) out.push(`<rect x="${x}" y="${y}" width="22" height="12" fill="${['#d6452e', '#f6ae55', '#3f8fb0', '#fbf5e8'][i % 4]}" transform="rotate(${r},${x + 11},${y + 6})" filter="url(#cut)"/>`);
+  }
+}
+
+out.push(`<rect width="${W}" height="${H}" filter="url(#fiber)" style="mix-blend-mode:multiply" opacity=".5"/>`);
+out.push(`<rect width="${W}" height="${H}" fill="url(#light)"/>`);
+
+// 浪花水花（板子兩側）
+for (let i = 0; i < 18; i++) { const side = i % 2 ? 1 : -1, x = 960 + side * (120 + i * 9), y = 880 - i * 6 + (i % 3) * 10;
+  out.push(`<circle cx="${x}" cy="${y}" r="${4 + (i % 4) * 3}" fill="#f4ead6" opacity=".9"/>`) }
+if (MODE === 'surf') {
+// 衝浪板：斜放 3/4 視角，板頭朝太陽（右上），紅色中線
+out.push(`<g transform="rotate(-18,960,900)" style="filter:drop-shadow(6px 14px 8px rgba(8,20,30,.45))">
+  <path d="M960,560 C1035,640 1060,820 1040,955 Q960,1000 880,955 C860,820 885,640 960,560 Z" fill="#fbf3e2" stroke="#2c3b45" stroke-width="5"/>
+  <path d="M960,575 C975,660 978,840 972,975 L948,975 C942,840 945,660 960,575 Z" fill="#d6452e"/></g>`);
+const SC = 0.42, FEET = 316;
+const octo = awaluz7({ state: 'out', pose: 'crouch', view: 'back', x: 0, y: 0, s: 1, f: 0, fill: 0.4, lively: 0.6 });
+out.push(`<g transform="translate(975,${935 - FEET * SC}) scale(${SC})" style="filter:drop-shadow(6px 12px 8px rgba(8,20,30,.45))">${octo}</g>`);
+} else {
+// 划船：Awaluz7 面向鏡頭坐在船尾，船頭往後指向太陽（像划艇的人背對前進方向）
+// 船身：從鏡頭前（寬）往太陽方向（窄）的木船，紙剪的兩層木色＋船緣
+out.push(`<g transform="translate(0,${BOB.toFixed(1)})">`);
+const hull = (y0, y1, w0, w1) => P([[960 - w0, y0], [960 - w1, y1], [960, y1 - 40], [960 + w1, y1], [960 + w0, y0], [960 + w0 * 0.7, y0 + 70], [960 - w0 * 0.7, y0 + 70]]);
+out.push(`<g style="filter:drop-shadow(8px 16px 10px rgba(8,20,30,.5))">
+  <path d="${hull(900, 640, 210, 70)}" fill="#7a3f26"/>
+  <path d="${P([[960 - 180, 905], [960 - 60, 660], [960, 625], [960 + 60, 660], [960 + 180, 905]])}" fill="#4e2717"/>
+  <path d="${P([[960 - 210, 900], [960 - 70, 640], [960, 600], [960 + 70, 640], [960 + 210, 900], [960 + 196, 906], [960 + 62, 650], [960, 616], [960 - 62, 650], [960 - 196, 906]])}" fill="#c27a45"/>
+  <path d="M${960 - 120},780 L${960 + 120},780" stroke="#c27a45" stroke-width="12"/>
+  <path d="M${960 - 150},840 L${960 + 150},840" stroke="#a4623a" stroke-width="10"/>
+</g>`);
+// 船頭的小紅旗（指向太陽、看得出前進方向）
+out.push(`<path d="M960,600 L960,540 L1000,556 L960,572" fill="#d6452e" stroke="#2c3b45" stroke-width="3" filter="url(#cut)"/>`);
+// 兩支槳：吐氣＝槳葉在水裡從前往後拉（濺水花）；吸氣＝槳舉出水面、往前伸回去（滴水）
+let p = 1, lift = 1;
+if (B.ph === 'out') { p = Math.min(1, B.k / 0.55); lift = 0 }
+else if (B.ph === 'in') { p = 1 - B.k; lift = Math.sin(Math.PI * Math.min(1, B.k * 1.15)) * 0.9 + 0.1 }
+else if (B.ph === 'title') { p = 0.5; lift = 0.4 }
+const oar = (x0, y0, x1, y1, side) => {
+  out.push(`<path d="M${x0},${y0} L${x1},${y1}" stroke="#e7c48d" stroke-width="12" stroke-linecap="round" style="filter:drop-shadow(4px 8px 4px rgba(8,20,30,.4))"/>`);
+  const a = Math.atan2(y1 - y0, x1 - x0);
+  out.push(`<ellipse cx="${x1}" cy="${y1}" rx="46" ry="18" fill="#d9a865" stroke="#2c3b45" stroke-width="3" transform="rotate(${a * 180 / Math.PI},${x1},${y1})"/>`);
+  if (lift < 0.2 && B.ph === 'out' && B.k < 0.7) {
+    const big = 1 - B.k / 0.7;
+    for (let i = 0; i < 11; i++) { const j = (i * 37 % 11) / 11; out.push(`<circle cx="${x1 + (i - 5) * 13 - side * j * 30 * big}" cy="${y1 + 10 - j * 40 * big + (i % 3) * 8}" r="${(4 + (i % 3) * 3) * (0.6 + big)}" fill="#f4ead6" opacity=".95"/>`) }
+  } else if (lift > 0.3) {
+    for (let i = 0; i < 3; i++) { const dy = ((SEC * 260 + i * 40) % 110); out.push(`<ellipse cx="${x1 + (i - 1) * 16}" cy="${y1 + 20 + dy}" rx="4" ry="6" fill="#e8f4f2" opacity="${(1 - dy / 110).toFixed(2)}"/>`) }
+  }
+};
+const bx = 700 - 90 * p, by = 862 + 88 * p - lift * 95;
+oar(890, 830, bx, by, -1); oar(1030, 830, 1920 - bx, by, 1);
+// Awaluz7：正面坐船尾。吸＝伸手往前（stretch，眼睛睜大）；吐＝往後拉（push，吐泡泡）；抵達＝開心揮手
+const SC = 0.4, FEET = 316;
+let st = 'rest', pose = 'idle', fill = 0.35;
+if (B.ph === 'in') { st = 'in'; fill = 0.3 + 0.6 * B.k; pose = aw7Tween(AW7_POSES.push, AW7_POSES.stretch, Math.min(1, B.k / 0.45)) }
+else if (B.ph === 'out') { st = 'out'; fill = 0.9 - 0.6 * B.k; pose = aw7Tween(AW7_POSES.stretch, AW7_POSES.push, Math.min(1, B.k / 0.3)) }
+else if (B.ph === 'end') { st = SEC - ARRIVE > 0.5 ? 'happy' : 'out'; pose = SEC - ARRIVE > 0.5 ? 'wave' : 'push' }
+const octo = awaluz7({ state: st, pose, x: 0, y: 0, s: 1, f: Math.floor(SEC * 30), fill, lively: 0.6 });
+out.push(`<g transform="translate(960,${905 - FEET * SC}) scale(${SC})" style="filter:drop-shadow(6px 12px 8px rgba(8,20,30,.45))">${octo}</g>`);
+out.push(`</g>`);
+}
+
+document.getElementById('S').innerHTML = `<defs>${DEFS}</defs>` + out.join('\n');
+}
+// ── 時間軸：片頭 4 秒 → 6 口氣（吸 4 舉槳、吐 6 划槳）→ 抵達 8 秒；總長 72 秒 ──
+const TITLE = 4, NB = 6, TIN = 4, TOUT = 6, CYC = TIN + TOUT, ARRIVE = TITLE + NB * CYC, TOTAL = ARRIVE + 8;
+window.TOTAL = TOTAL;
+let BOB = 0, SPEED = 0;
+const glide = (k) => 1 - Math.pow(1 - Math.min(1, Math.max(0, k)), 2.2);   // 拉槳一下衝出去、再慢慢滑
+function phaseAt(s) {
+  if (s < TITLE) return { ph: 'title', k: s / TITLE, n: 0, left: 0 };
+  if (s >= ARRIVE) return { ph: 'end', k: (s - ARRIVE) / (TOTAL - ARRIVE), n: NB, left: 0 };
+  const c = s - TITLE, n = Math.floor(c / CYC), w = c - n * CYC;
+  return w < TIN ? { ph: 'in', k: w / TIN, n, left: Math.ceil(TIN - w) } : { ph: 'out', k: (w - TIN) / TOUT, n, left: Math.ceil(TOUT - (w - TIN)) };
+}
+function progAt(s) {
+  const b = phaseAt(s);
+  if (b.ph === 'title') return 0; if (b.ph === 'end') return 1;
+  return (b.n + (b.ph === 'out' ? glide(b.k) : 0)) / NB;
+}
+window.renderAt = (s) => {
+  SEC = s; B = phaseAt(s); T = progAt(s);
+  SPEED = Math.min(1, (progAt(s + 0.05) - T) / 0.05 * NB * 1.6);
+  BOB = 6 * Math.sin(s * 1.7) + (B.ph === 'out' ? -10 * Math.sin(Math.PI * Math.min(1, B.k / 0.4)) : 0);
+  draw();
+};
+window.renderAt(+(Q.get('s') || 0));
+window.ready = true;
+
+</script>
+</body></html>

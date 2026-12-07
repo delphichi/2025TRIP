@@ -1,0 +1,76 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- 〈筆觸花海〉試畫（2026-11-27）：用戶看了 youngleedraws 的療癒油畫（風吹花草、厚塗短筆觸）問「你畫得出來?」
+     借的是「做法」：幾萬筆短弧線順著風向刷、每座山丘一個底色＋明度抖動、主角半身埋在花裡、邊緣一圈暖光。
+     構圖與角色自己的（Awaluz7 原樣 2D），不照她的畫。 -->
+<style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<script src="../品牌/角色標準/awaluz7.js"></script>
+</head><body>
+<canvas id="C" width="1920" height="1080"></canvas>
+<script>
+const W = 1920, H = 1080, c = document.getElementById('C').getContext('2d');
+let sd = 7; const R = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+const hex2hsl = h => { let r = parseInt(h.substr(1, 2), 16) / 255, g = parseInt(h.substr(3, 2), 16) / 255, b = parseInt(h.substr(5, 2), 16) / 255;
+  const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2; let hh = 0, s = 0;
+  if (mx !== mn) { const d = mx - mn; s = l > .5 ? d / (2 - mx - mn) : d / (mx + mn);
+    hh = mx === r ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; hh *= 60 }
+  return [hh, s * 100, l * 100] };
+const wind = (x, y) => -0.32 + 0.28 * Math.sin(x * 0.0042 + y * 0.007) + 0.12 * Math.sin(x * 0.013 - y * 0.004);
+function stroke(x, y, hsl, L, w, ang) {
+  const a = ang ?? wind(x, y), dx = Math.cos(a) * L / 2, dy = Math.sin(a) * L / 2, bend = (R() - .25) * L * .45;
+  c.strokeStyle = `hsla(${hsl[0]},${hsl[1]}%,${hsl[2]}%,${.82 + R() * .18})`; c.lineWidth = w; c.lineCap = 'round';
+  c.beginPath(); c.moveTo(x - dx, y - dy); c.quadraticCurveTo(x - Math.sin(a) * bend, y + Math.cos(a) * bend, x + dx, y + dy); c.stroke();
+}
+// 天空：深紫藍，橫向刷
+c.fillStyle = '#26287a'; c.fillRect(0, 0, W, H);
+const sky = hex2hsl('#2b2d86');
+for (let i = 0; i < 9000; i++) { const x = R() * W, y = R() * 520; stroke(x, y, [sky[0] + (R() - .5) * 8, sky[1], sky[2] + (R() - .5) * 7], 20 + R() * 24, 5 + R() * 4, (R() - .5) * .25) }
+for (let i = 0; i < 160; i++) { const x = R() * W, y = R() * 430, r = .8 + R() * 1.8; c.fillStyle = `rgba(255,246,200,${.5 + R() * .5})`; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill() }
+// 月牙
+c.fillStyle = '#f7e27a'; c.beginPath(); c.arc(1540, 150, 30, 0, 7); c.fill(); c.fillStyle = '#2b2d86'; c.beginPath(); c.arc(1556, 140, 28, 0, 7); c.fill();
+
+// 山丘：底色＋順風短筆觸；上亮下暗
+function hill(cx, top, hw, col, dens = 1) {
+  const yTop = x => top + Math.pow((x - cx) / hw, 2) * 240 + 14 * Math.sin(x * .02 + cx) + 8 * Math.sin(x * .053 + top);
+  c.fillStyle = col; c.beginPath(); c.moveTo(cx - hw * 1.6, H + 20);
+  for (let x = cx - hw * 1.6; x <= cx + hw * 1.6; x += 8) c.lineTo(x, yTop(x)); c.lineTo(cx + hw * 1.6, H + 20); c.fill();
+  const base = hex2hsl(col), n = Math.round(hw * 3.2 * (H - top) / 75 * dens);
+  for (let i = 0; i < n; i++) {
+    const x = cx + (R() * 2 - 1) * hw * 1.6, yt = yTop(x); if (yt > H + 10) continue;
+    const y = yt + 4 + R() * (H - yt); const depth = Math.min(1, (y - yt) / 260);
+    const hl = R() < .1 ? 14 : 0;
+    stroke(x, y, [base[0] + (R() - .5) * 12, Math.min(95, base[1] + (R() - .5) * 14), base[2] + 7 - depth * 14 + (R() - .5) * 14 + hl], 30 + R() * 34, 6 + R() * 7);
+  }
+  // 邊緣毛邊：沿上緣多刷一圈，讓輪廓像草毛
+  for (let x = cx - hw * 1.6; x <= cx + hw * 1.6; x += 5) { const yt = yTop(x); if (yt > H) continue;
+    stroke(x, yt + R() * 10, [base[0] + (R() - .5) * 10, base[1], base[2] + 4 + (R() - .5) * 10], 16 + R() * 18, 5 + R() * 3) }
+}
+function cypress(x0, y0, h, w) {   // 被風吹彎的柏樹：火焰形，斜筆觸繞著樹幹
+  const col = hex2hsl('#2c5a3c');
+  for (let i = 0; i < 2600; i++) { const t = R(), y = y0 - t * h, bend = Math.sin(t * 2.4) * 40 * t, half = w * (1 - t) ** .7 * (.8 + .2 * Math.sin(t * 20));
+    const x = x0 + bend + (R() * 2 - 1) * half;
+    stroke(x, y, [col[0] + (R() - .5) * 10, col[1], col[2] + (R() - .5) * 14 + (x > x0 + bend ? -4 : 4)], 16 + R() * 16, 5 + R() * 4, -0.7 + (R() - .5) * .5) }
+}
+hill(300, 300, 620, '#2f5a45'); hill(1680, 290, 520, '#e46a2a'); hill(1060, 350, 430, '#7f9b55');
+hill(240, 470, 520, '#e0639a'); cypress(560, 820, 640, 95); hill(1460, 470, 520, '#ef8fbd');
+hill(680, 600, 640, '#2f6248'); hill(1860, 600, 360, '#8fbf63'); hill(1120, 640, 470, '#4a2a8a');
+
+// Awaluz7（原樣 2D）＋一圈暖光，再讓前景花把下半身蓋住
+const g = awaluz7({ state: 'rest', pose: 'sit', x: 0, y: 0, s: 1, f: 0, fill: .3, lively: .6 });
+const tmp = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); tmp.innerHTML = g; document.body.appendChild(tmp);
+const bb = tmp.getBBox(); tmp.remove();
+const pad = 30, vw = bb.width + pad * 2, vh = bb.height + pad * 2;
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${vw}" height="${vh}" viewBox="${bb.x - pad} ${bb.y - pad} ${vw} ${vh}">${g}</svg>`;
+const img = new Image();
+img.onload = () => {
+  const sc = .5, dw = vw * sc, dh = vh * sc, ox = 1000 - dw / 2, oy = 880 - dh - 40;   // 腳底大約 880，下半身會被前景花蓋住
+  c.save(); c.shadowColor = 'rgba(255,236,150,.9)'; c.shadowBlur = 22; c.drawImage(img, ox, oy, dw, dh); c.restore();
+  c.drawImage(img, ox, oy, dw, dh);
+  hill(880, 790, 900, '#ef5f86'); hill(260, 900, 700, '#f2a0c8'); hill(1560, 930, 700, '#3fa596');
+  // 飄落的花瓣
+  for (let i = 0; i < 90; i++) { const x = R() * W, y = 300 + R() * 700; stroke(x, y, [340, 80, 82 + R() * 8], 8 + R() * 6, 5, wind(x, y) + .8) }
+  window.ready = true;
+};
+img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+</script>
+</body></html>

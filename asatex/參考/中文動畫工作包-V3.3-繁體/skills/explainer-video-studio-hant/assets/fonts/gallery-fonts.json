@@ -1,0 +1,16 @@
+[
+  {
+    "family": "Noto Serif SC:wght@700",
+    "file": "GallerySerif.woff2",
+    "bytes": 193872,
+    "license": "https://raw.githubusercontent.com/google/fonts/main/ofl/notoserifsc/OFL.txt",
+    "scope": "仅固定画廊样张文字子集；最终视频仍使用完整中文字体"
+  },
+  {
+    "family": "LXGW WenKai TC",
+    "file": "GalleryHand.woff2",
+    "bytes": 273108,
+    "license": "https://raw.githubusercontent.com/google/fonts/main/ofl/lxgwwenkaitc/OFL.txt",
+    "scope": "仅固定画廊样张文字子集；最终视频仍使用完整中文字体"
+  }
+]

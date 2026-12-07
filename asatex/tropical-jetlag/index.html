@@ -1,0 +1,59 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  :root { --zh: "PingFang TC", "Heiti TC", "Hiragino Sans GB", sans-serif; }
+  html, body { margin: 0; background: #000; overflow: hidden; }
+  #wrap { position: relative; width: 1920px; height: 1080px; }
+  canvas { display: block; }
+  .bar { position: absolute; left: 0; right: 0; height: 84px; background: #000; z-index: 5; }
+  #top { top: 0; } #bot { bottom: 0; }
+  #lyric, #lyric2 {
+    position: absolute; left: 0; right: 0; bottom: 130px; text-align: center; z-index: 6;
+    font-family: var(--zh); font-weight: 600; font-size: 64px; letter-spacing: 6px; color: #fff;
+  }
+  #lyric span, #lyric2 span { display: inline-block; opacity: 0; transform: translateY(24px) scale(.8); }
+  #lyric span.on, #lyric span.past { color: #fff; text-shadow: 0 0 12px #ff4fa3, 0 0 28px #ff4fa3, 0 0 60px #ff2d8a; }
+  #lyric2 { bottom: 130px; color: #8ff7ff; }
+  #lyric2 span.on { text-shadow: 0 0 12px #2de2ff, 0 0 30px #2de2ff; }
+  #cap {
+    position: absolute; left: 120px; top: 150px; z-index: 6; color: #fff; opacity: 0;
+    font-family: var(--zh); font-size: 40px; letter-spacing: 10px;
+    text-shadow: 0 2px 18px rgba(0,0,0,.6);
+  }
+  #cap small { display: block; font-size: 22px; letter-spacing: 6px; opacity: .7; margin-top: 14px; }
+  #title {
+    position: absolute; inset: 0; z-index: 7; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; opacity: 0;
+    background: radial-gradient(ellipse at center, rgba(10,4,30,.35), rgba(5,2,15,.85));
+    font-family: var(--zh); color: #fff;
+  }
+  #title h1 {
+    margin: 0; font-size: 190px; letter-spacing: 30px; font-weight: bold;
+    text-shadow: 0 0 10px #ffd3ea, 0 0 30px #ff4fa3, 0 0 80px #ff2d8a, 0 0 140px #ff2d8a;
+  }
+  #title p { margin: 26px 0 0; font-size: 30px; letter-spacing: 12px; color: #9ff8ff;
+    text-shadow: 0 0 14px #2de2ff; }
+  #title .tag { margin-top: 22px; font-size: 22px; letter-spacing: 6px; color: #fff; opacity: .65; text-shadow: none; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "./node_modules/three/build/three.module.js",
+  "three/addons/": "./node_modules/three/examples/jsm/"
+} }
+</script>
+<!-- Awaluz7 標準造型（品牌/角色標準/awaluz7.js 的複本，不要在這裡改造型） -->
+<script src="./awaluz7.js"></script>
+</head>
+<body>
+<div id="wrap">
+  <div class="bar" id="top"></div><div class="bar" id="bot"></div>
+  <div id="cap">夏夜的風 吹進了巷口<small>TROPICAL JET LAG</small></div>
+  <div id="lyric"></div>
+  <div id="lyric2" class="lyr"></div>
+  <div id="title"><h1>熱帶時差</h1><p>TROPICAL · JET · LAG</p><div class="tag">0 張圖片 · 0 個影片生成器 · 100% 程式碼</div></div>
+</div>
+<script type="module" src="./scene.js"></script>
+</body>
+</html>

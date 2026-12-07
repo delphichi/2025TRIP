@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><title>深蹲噴射 影片</title>
+<style>
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#061634;font-family:'PingFang TC',sans-serif}
+canvas,svg{display:block;position:absolute;left:0;top:0}
+</style></head>
+<body>
+<svg id="v" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../品牌/角色標準/awaluz7.js"></script>
+<script type="module">
+// 運動呼吸 EP01〈深蹲噴射〉影片頁（2026-11-20）：window.setFrame(t)；?lang=en 英文版；?t=秒 看單格。
+// 世界＝squat25d.html 分鏡的海溝（一次建好整條，相機跟著章魚往上）。時間軸跟 music/fitness01_music.py 一致。
+import * as THREE from '../park/vendor/three.module.js';
+const W = 1080, H = 1920, QS = new URLSearchParams(location.search), EN = QS.get('lang') === 'en';
+const GAP = 4, NL = 10, SURF = GAP * NL, FL = 1.8;
+const T = { B0: 5, REP: 6, N: 10 }; T.CL = T.B0 + T.REP * T.N; T.CA = T.CL + 6; T.TOTAL = T.CA + 3.5;
+window.TOTAL = T.TOTAL;
+
+const L = EN ? {
+  pill: 'Breath Fitness', depth: d => d ? `−${d} m` : 'Surface', rep: ['Rep ', ' / 10'],
+  tin: n => `Inhale ${n} · Squat down`, tout: n => `Exhale ${n} · Stand up`, kin: 'Down · In', kout: 'Up · Out',
+  subs: [['Heels down · sit back slowly', 'Jet! Up one level'], ['Fill the mantle with water', 'Hop to the other ledge'], ['Knees follow your toes', 'Pearl number 3'],
+    ['It gets brighter up there', 'One more level'], ['A jellyfish came to watch you squat', 'Jet past the jellyfish'], ['Any depth is fine', 'Halfway there!'],
+    ['Breathe in slowly · no rush', 'Sunlight is coming in'], ['Little fish are joining you', '2 more to go'], ['Second to last · stay steady', 'Almost there'], ['Last one · fill up', 'All the way out · jet to the light']],
+  ep: 'BREATH FITNESS · EP01', title: 'SQUAT JET', tsz: 104, sub: 'Squat 10 times with the octopus · jet from the trench to the surface', sfs: 24,
+  i1: 'Squat · in 3s', i2: 'Stand · out 3s', ifs: 32, safe: "No breath holding · Sore knees? Half squat or hold a chair",
+  done: ['10 reps done!', 'From the −100 m trench back to the surface'], cardA: 'Breathe in · Dream out', cardB: 'Breath Fitness · Squat Jet', ask: 'How many did you do? Tell me below', askfs: 40,
+} : {
+  pill: '運動呼吸 · 深蹲', depth: d => d ? `−${d} m` : '海面', rep: ['第 ', ' / 10 下'],
+  tin: n => `吸 ${n} · 慢慢蹲下`, tout: n => `吐 ${n} · 站起來`, kin: '蹲下 · 吸', kout: '站起 · 吐',
+  subs: [['腳跟踩穩 · 屁股往後坐', '噴射！往上一層'], ['外套膜吸飽水', '跳到對面的岩架'], ['膝蓋跟腳尖同一個方向', '拿到第 3 顆珍珠'],
+    ['上面越來越亮了', '再上一層'], ['水母游過來看你蹲', '從水母旁邊噴過去'], ['蹲多低都可以', '一半了！'],
+    ['慢慢吸 · 不用急', '陽光照進來了'], ['小魚來陪你', '再 2 下'], ['倒數第二下 · 蹲穩', '快到了'], ['最後一下 · 吸飽', '吐到底 · 衝向海面的光']],
+  ep: '運動呼吸 · EP01', title: '深蹲噴射', tsz: 110, sub: '跟著章魚蹲 10 下 · 從海溝噴回海面', sfs: 34,
+  i1: '蹲下 吸 3 秒', i2: '站起 吐 3 秒', ifs: 40, safe: '不憋氣 · 膝蓋不舒服就半蹲或扶著椅子',
+  done: ['10 下完成！', '從 −100 m 的海溝噴回海面'], cardA: '深呼吸，用遊戲學習', cardB: '運動呼吸 · 深蹲噴射', ask: '你跟著做了幾下？留言告訴我', askfs: 46,
+};
+
+const fr = x => x - Math.floor(x), R = i => fr(Math.sin(i * 12.9898 + 4.1) * 43758.5453);
+const lerp = (a, b, u) => a + (b - a) * u, clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), sm = u => u * u * (3 - 2 * u);
+const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), rgb = c => `rgb(${c.map(Math.round).join(',')})`;
+const ZC = [[0, '#050f2a'], [.35, '#0b3566'], [.65, '#1b7fa6'], [.92, '#5fd0da'], [1, '#a6f0e8']];
+const zcol = p => { p = clamp(p); for (let i = 0; i < ZC.length - 1; i++) if (p <= ZC[i + 1][0]) { const u = (p - ZC[i][0]) / (ZC[i + 1][0] - ZC[i][0]); return hex(ZC[i][1]).map((v, j) => lerp(v, hex(ZC[i + 1][1])[j], u)); } return hex('#a6f0e8'); };
+const C3 = c => new THREE.Color(rgb(c));
+const LX = k => k === 0 || k >= NL ? 0 : (k % 2 ? 1.05 : -1.05);
+const nz = (a, b) => Math.sin(a * 1.3 + b * .7) * .5 + Math.sin(a * 2.9 - b * 1.7) * .25 + Math.sin(a * .37 + b * 2.3) * .35;
+const V3 = THREE.Vector3;
+
+// ═════ 章魚在哪（世界座標）═════
+function octoAt(t) {
+  if (t < T.B0) return { i: 0, ph: 'intro', tp: t, x: 0, y: 0, u: 0, xu: 0, dx: 0 };
+  const i = Math.min(T.N - 1, Math.floor((t - T.B0) / T.REP)), tl = t - T.B0 - i * T.REP;
+  if (tl < 3) return { i, ph: 'in', tp: tl, x: LX(i), y: i * GAP, u: 0, xu: 0, dx: 0 };
+  const tp = tl - 3, u = clamp(tp / FL), last = i === T.N - 1;
+  // 先在自己這一側直直往上噴（不穿過上面的岩架），再橫移、落到對面
+  const rise = last ? sm(u) * (GAP - .3) : (GAP + .7) * (1 - (1 - clamp(u / .6)) ** 2) - .7 * sm(clamp((u - .6) / .4));
+  const xu = last ? sm(u) : sm(clamp((u - .3) / .6));
+  return { i, ph: 'out', tp, u, xu, x: lerp(LX(i), LX(i + 1), xu), y: i * GAP + rise, dx: LX(i + 1) - LX(i), last };
+}
+const camYAt = t => { const o = octoAt(t); return o.ph === 'out' ? o.i * GAP + GAP * sm(clamp(o.tp / 2.6)) : o.i * GAP; };
+// 珍珠被拿到的時間
+const TC = []; for (let k = 1; k < NL; k++) TC[k] = T.B0 + (k - 1) * T.REP + 3 + FL;
+{ const b = T.B0 + 9 * T.REP + 3; let tp = 0; while (tp < FL && octoAt(b + tp).y < SURF - .7) tp += .01; TC[10] = b + tp; }
+const gotAt = t => { let n = 0; for (let k = 1; k <= 10; k++) if (t >= TC[k]) n++; return n; };
+
+// ═════ 3D：海溝（一次建好）═════
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(W, H); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.15; renderer.outputColorSpace = THREE.SRGBColorSpace;
+document.body.prepend(renderer.domElement);
+const camera = new THREE.PerspectiveCamera(50, W / H, .05, 300);
+const tex = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; };
+const M = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: .9, flatShading: true, ...o });
+const scr = v => { const p = v.clone().project(camera); return [(p.x + 1) / 2 * W, (1 - p.y) / 2 * H]; };
+
+const scene = new THREE.Scene();
+const bgC = document.createElement('canvas'); bgC.width = 4; bgC.height = 256; const bgT = new THREE.CanvasTexture(bgC); bgT.colorSpace = THREE.SRGBColorSpace; scene.background = bgT;
+scene.fog = new THREE.FogExp2(0x000000, .045);
+const hemi = new THREE.HemisphereLight(0xffffff, 0x1a2a50, 1.7); scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xfff2d0, .4); sun.position.set(2, 60, 6); scene.add(sun);
+const glow = new THREE.PointLight(0x9ff8ff, 6, 9, 1.6); scene.add(glow);
+const Y0 = -10, Y1 = SURF + 16;
+const wallM = M(0x335577, { side: THREE.DoubleSide }), backM = M(0x223344);
+for (const s of [-1, 1]) {
+  const geo = new THREE.PlaneGeometry(12, Y1 - Y0, 36, 280); const P = geo.attributes.position;
+  for (let i = 0; i < P.count; i++) { const z = P.getX(i) - 4, Y = P.getY(i) + (Y0 + Y1) / 2; const wp = clamp(Y / SURF);
+    P.setXYZ(i, s * (3.0 + .9 * wp + .35 * nz(Y * .9 + s, z * .8) + .25 * nz(Y * 2.7, z * 2.1 + s) + (z < -2 ? (-2 - z) * .2 : 0)), Y, z); }
+  geo.computeVertexNormals(); scene.add(new THREE.Mesh(geo, wallM));
+}
+{ const geo = new THREE.PlaneGeometry(14, Y1 - Y0, 40, 280), P = geo.attributes.position;
+  for (let i = 0; i < P.count; i++) { const x = P.getX(i), Y = P.getY(i) + (Y0 + Y1) / 2; P.setXYZ(i, x, Y, -9 + .6 * nz(x * .8, Y * .7)); }
+  geo.computeVertexNormals(); scene.add(new THREE.Mesh(geo, backM)); }
+// 海溝底＋發光海葵
+const anem = [];
+{ const geo = new THREE.PlaneGeometry(14, 16, 50, 50); geo.rotateX(-Math.PI / 2); const P = geo.attributes.position;
+  for (let i = 0; i < P.count; i++) { const x = P.getX(i), z = P.getZ(i); P.setY(i, -.05 + .18 * nz(x * 1.3, z * 1.1) * clamp((Math.abs(x) - .8) / 1.5)); }
+  geo.computeVertexNormals(); const m = new THREE.Mesh(geo, M(0x2a3d63)); m.position.z = -3; scene.add(m);
+  for (let i = 0; i < 16; i++) { const x = (R(i) - .5) * 5.6, z = -1 - R(i + 3) * 6; if (Math.abs(x) < 2 && z > -3.5) continue;
+    const g = new THREE.Group(); g.position.set(x, 0, z); scene.add(g); anem.push(g);
+    for (let k = 0; k < 5; k++) { const h = .35 + .3 * R(i * 7 + k), a = R(i * 5 + k) * 6.28, t = new THREE.Mesh(new THREE.CylinderGeometry(.025, .04, h, 6), M(0x3fd8e8, { emissive: 0x3fd8e8, emissiveIntensity: .6 }));
+      t.position.set(Math.cos(a) * .08, h / 2, Math.sin(a) * .08); t.rotation.set(Math.sin(a) * .3, 0, Math.cos(a) * .3); g.add(t);
+      const b = new THREE.Mesh(new THREE.SphereGeometry(.06, 10, 8), new THREE.MeshBasicMaterial({ color: 0xc8ffff, toneMapped: false })); b.position.set(Math.cos(a) * (.08 + h * .3), h, Math.sin(a) * (.08 + h * .3)); g.add(b); } } }
+// 岩架＋珊瑚＋珍珠
+const pearlM = [];
+for (let k = 1; k < NL; k++) {
+  const y = k * GAP, s = k % 2 ? 1 : -1, geo = new THREE.CylinderGeometry(1.25, .55, 1.1, 18, 4); const P = geo.attributes.position;
+  for (let i = 0; i < P.count; i++) { const x = P.getX(i), yy = P.getY(i), z = P.getZ(i); if (yy < .5) { const r = 1 + .18 * nz(x * 3 + k, z * 3); P.setXYZ(i, x * r, yy + .12 * nz(x * 4, z * 4 + k), z * r); } }
+  geo.computeVertexNormals(); const m = new THREE.Mesh(geo, M(C3(zcol(k / NL + .1).map(v => v * .8 + 40)), { emissive: C3(zcol(k / NL + .3)), emissiveIntensity: .18 }));
+  m.scale.set(1.9, 1, 1.15); m.position.set(LX(k) + s * .55, y - .55, -.2); scene.add(m);
+  const top = new THREE.Mesh(new THREE.CircleGeometry(1.2, 20), M(C3(zcol(k / NL + .3)), { emissive: 0x3fd8c8, emissiveIntensity: .35 * (1 - k / NL) })); top.rotation.x = -Math.PI / 2; top.scale.set(1.9, 1.15, 1); top.position.set(LX(k) + s * .55, y + .005, -.2); scene.add(top);
+  for (let i = 0; i < 5; i++) { const x = LX(k) + s * .55 + (i - 2) * .75, z = -.6 - .3 * R(k * 11 + i); if (Math.abs(x - LX(k)) < .65) continue; const c = [0xff8fb0, 0xffb070, 0xc89bff][(k + i) % 3];
+    for (let j = 0; j < 3; j++) { const h = .3 + .3 * R(k * 13 + i * 3 + j), t = new THREE.Mesh(new THREE.CylinderGeometry(.04, .07, h, 6), M(c, { emissive: c, emissiveIntensity: .25 })); t.position.set(x + (j - 1) * .1, y + h / 2, z); t.rotation.z = (j - 1) * .45; scene.add(t); } }
+}
+for (let k = 1; k <= 10; k++) { const m = new THREE.Mesh(new THREE.SphereGeometry(.2, 24, 16), new THREE.MeshStandardMaterial({ color: 0xfff1c8, emissive: 0xffe08a, emissiveIntensity: .9, roughness: .25, toneMapped: false }));
+  m.userData.base = k < 10 ? new V3(LX(k), k * GAP + .45, .3) : new V3(0, SURF - .7, .3); m.position.copy(m.userData.base); scene.add(m); pearlM[k] = m; }
+// 水母（第 4～6 層）
+const jelly = [[-2.5, 20.6, -3, .5, 0xff9fd8], [2.3, 17.2, -2.6, .45, 0x9fd8ff], [1.6, 22.6, -4.5, .5, 0xc6a8ff], [-2.6, 14.8, -4, .4, 0x9ff0ff]].map(([x, y, z, s, c], n) => {
+  const g = new THREE.Group(); g.userData = { x, y, z, s, n }; g.rotation.z = (x > 0 ? -1 : 1) * .25;
+  g.add(new THREE.Mesh(new THREE.SphereGeometry(1, 28, 14, 0, 6.29, 0, 1.6), new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: .55, transparent: true, opacity: .55, roughness: .2, side: THREE.DoubleSide, depthWrite: false })));
+  for (let i = 0; i < 7; i++) { const a = i / 7 * 6.28, pts = []; for (let t = 0; t <= 1; t += .1) pts.push(new V3(Math.cos(a) * .6 + .15 * Math.sin(t * 9 + i), -t * 2.6, Math.sin(a) * .6 + .15 * Math.cos(t * 7 + i)));
+    g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 24, .035, 5), new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: .6, toneMapped: false }))); }
+  scene.add(g); return g; });
+// 海帶（陽光層）
+const kelp = [];
+for (let i = 0; i < 16; i++) { const s = i % 2 ? 1 : -1, bx = s * (2.6 + .4 * R(i)), by = 20 + i * 1.6, bz = -1.5 - 3 * R(i + 4), pts = [];
+  for (let t = 0; t <= 1; t += .05) pts.push(new V3(-s * t * .9 + .25 * Math.sin(t * 7 + i), t * 6, .3 * Math.sin(t * 5 + i)));
+  const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 60, .09, 6), M(0x4fae5a, { emissive: 0x1d5a24, emissiveIntensity: .4 })); m.position.set(bx, by, bz); m.userData.n = i; scene.add(m); kelp.push(m); }
+// 小魚群（兩群，往左游）
+const fishM = M(0xffd27a, { flatShading: false, roughness: .5 }), schools = [];
+for (const [sy, off] of [[27.6, 0], [34.2, 4.5]]) { const sg = new THREE.Group(); sg.userData = { sy, off };
+  for (let i = 0; i < 12; i++) { const f = new THREE.Group(); const b = new THREE.Mesh(new THREE.SphereGeometry(.13, 12, 8), fishM); b.scale.set(1.6, .8, .6); f.add(b);
+    const tl = new THREE.Mesh(new THREE.ConeGeometry(.1, .18, 4), fishM); tl.rotation.z = Math.PI / 2; tl.position.x = .26; f.add(tl); f.userData.n = i;
+    f.position.set((i % 4) * .4 + .15 * R(i), Math.floor(i / 4) * .3 + .1 * R(i + 3), -.4 * R(i + 6)); sg.add(f); }
+  scene.add(sg); schools.push(sg); }
+// 光柱（跟著相機）
+const RAY = tex(64, 256, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+const rays = new THREE.Group(); scene.add(rays);
+for (let i = 0; i < 9; i++) { const m = new THREE.Mesh(new THREE.PlaneGeometry(.6 + R(i) * 1.2, 26), new THREE.MeshBasicMaterial({ map: RAY, color: 0xfff3c0, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, side: THREE.DoubleSide }));
+  m.userData.o = .1 + .1 * R(i + 2); m.position.set(-3 + i * .75, 6, -1 - 4 * R(i + 5)); m.rotation.z = .18; rays.add(m); }
+// 浮游光點
+const plank = (() => { const n = 3200, pos = new Float32Array(n * 3); for (let i = 0; i < n; i++) pos.set([(R(i) - .5) * 9, -6 + R(i + 900) * (SURF + 20), -8 + R(i + 1700) * 11], i * 3);
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  const dot = tex(32, 32, (c, w) => { const gr = c.createRadialGradient(16, 16, 0, 16, 16, 16); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = gr; c.fillRect(0, 0, w, w); });
+  const p = new THREE.Points(g, new THREE.PointsMaterial({ size: .09, map: dot, color: 0x9ff8ff, transparent: true, opacity: .8, blending: THREE.AdditiveBlending, depthWrite: false })); scene.add(p); return p; })();
+
+function envUpdate(t, camY, o) {
+  const p = clamp(camY / SURF), g = bgC.getContext('2d'), gr = g.createLinearGradient(0, 0, 0, 256);
+  gr.addColorStop(0, rgb(zcol(p + .25))); gr.addColorStop(1, rgb(zcol(p - .05))); g.fillStyle = gr; g.fillRect(0, 0, 4, 256); bgT.needsUpdate = true;
+  scene.fog.color.copy(C3(zcol(p + .05))); scene.fog.density = .045 - .02 * p;
+  hemi.color.copy(C3(zcol(p + .4))); hemi.intensity = 1.7 + .7 * p; sun.intensity = .4 + 2.2 * p * p;
+  wallM.color.copy(C3(zcol(p).map(v => v * .75 + 26))); backM.color.copy(C3(zcol(p).map(v => v * .5 + 4)));
+  glow.position.set(o.x, o.y + 1.5, 3);
+  plank.material.opacity = .25 + .6 * clamp(1 - p * 1.5); plank.position.y = -t * .06;
+  const ra = clamp((p - .4) / .45); rays.position.y = camY; rays.children.forEach((m, i) => { m.material.opacity = m.userData.o * ra * (.8 + .2 * Math.sin(t * .7 + i)); });
+  anem.forEach((g2, i) => { g2.rotation.z = .08 * Math.sin(t * 1.1 + i); });
+  jelly.forEach(g2 => { const d = g2.userData; g2.position.set(d.x + .3 * Math.sin(t * .25 + d.n), d.y + .35 * Math.sin(t * .6 + d.n * 2), d.z); g2.scale.set(d.s * (1 - .05 * Math.sin(t * 1.8 + d.n)), d.s * (1 + .07 * Math.sin(t * 1.8 + d.n)), d.s * (1 - .05 * Math.sin(t * 1.8 + d.n))); });
+  kelp.forEach(m => { m.rotation.z = .07 * Math.sin(t * .6 + m.userData.n); });
+  schools.forEach(sg => { const d = sg.userData; sg.position.set(4.2 - fr((t * .45 + d.off) / 9.5) * 9.5, d.sy + .15 * Math.sin(t * .8 + d.off), -2);
+    sg.children.forEach(f => { f.rotation.y = .25 * Math.sin(t * 6 + f.userData.n); }); });
+  for (let k = 1; k <= 10; k++) { const m = pearlM[k], a = clamp((t - TC[k]) / .35); m.visible = a < 1; m.position.y = m.userData.base.y + .06 * Math.sin(t * 2 + k); m.scale.setScalar(1 + .6 * a); m.rotation.y = t; }
+}
+
+// ═════ 3D：海面（一次建好）═════
+const sScene = new THREE.Scene();
+sScene.background = tex(4, 256, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#4fa8ff'); gr.addColorStop(.5, '#a8dcff'); gr.addColorStop(.62, '#ffe6b8'); gr.addColorStop(1, '#ffe6b8'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+sScene.fog = new THREE.Fog(0xcfe9ff, 40, 160);
+sScene.add(new THREE.HemisphereLight(0xdff2ff, 0x2e6a80, 1.4)); { const s2 = new THREE.DirectionalLight(0xfff0c8, 2.4); s2.position.set(8, 12, -20); sScene.add(s2); }
+const sea = new THREE.Mesh((() => { const geo = new THREE.PlaneGeometry(240, 240, 160, 160); geo.rotateX(-Math.PI / 2); return geo; })(), new THREE.MeshStandardMaterial({ color: 0x2f9fb8, roughness: .18, metalness: .25 })); sScene.add(sea);
+for (const [x, z, s] of [[-5.2, -4, 1.8], [5.6, -6, 2.2], [-9, -18, 3], [11, -24, 3.5]]) { const g2 = new THREE.DodecahedronGeometry(1, 1), Q = g2.attributes.position;
+  for (let i = 0; i < Q.count; i++) { const v = new V3(Q.getX(i), Q.getY(i), Q.getZ(i)); v.multiplyScalar(1 + .2 * nz(v.x * 3, v.z * 3 + x)); Q.setXYZ(i, v.x, v.y, v.z); }
+  g2.computeVertexNormals(); const m = new THREE.Mesh(g2, M(0x5b6f86)); m.scale.set(s * 1.2, s, s); m.position.set(x, s * .3 - .3, z); sScene.add(m); }
+function seaUpdate(t) { const P = sea.geometry.attributes.position;
+  for (let i = 0; i < P.count; i++) { const x = P.getX(i), z = P.getZ(i); P.setY(i, .12 * Math.sin(x * .9 + z * .3 + t * 1.2) + .08 * Math.sin(z * 1.3 - x * .4 + t * .9)); }
+  P.needsUpdate = true; sea.geometry.computeVertexNormals(); }
+
+// ═════ 2D 疊層 ═════
+let out = ''; const add = s => out += s;
+const txt = (x, y, s, fs, col = '#2b2150', w = 900) => `<text x="${x}" y="${y}" text-anchor="middle" font-size="${fs}" font-weight="${w}" fill="${col}">${s}</text>`;
+const DEFS = `<defs><radialGradient id="glow"><stop offset="0" stop-color="#ffe04a" stop-opacity=".95"/><stop offset=".4" stop-color="#ffe04a" stop-opacity=".45"/><stop offset="1" stop-color="#ffe04a" stop-opacity="0"/></radialGradient>
+  <radialGradient id="pearl" cx=".35" cy=".3"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#ffeec0"/><stop offset="1" stop-color="#e6b65a"/></radialGradient>
+  <radialGradient id="sun"><stop offset="0" stop-color="#fffbe8"/><stop offset=".4" stop-color="#fff0b0" stop-opacity=".8"/><stop offset="1" stop-color="#ffe080" stop-opacity="0"/></radialGradient>
+  <linearGradient id="cb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b7fa6"/><stop offset="1" stop-color="#0b3566"/></linearGradient></defs>`;
+
+function stick(c, x, y, col, k = 1) { // c：0 站直 → 1 蹲到底
+  const S = { h: [8, -128], n: [-4, -104], s: [-6, -98], hd: [62, -92], hip: [-44, -22], kn: [30, -30], an: [0, 40], to: [24, 40] };
+  const U = { h: [0, -168], n: [0, -142], s: [0, -132], hd: [8, -62], hip: [0, -58], kn: [3, -8], an: [0, 40], to: [24, 40] };
+  const P = key => `${x + lerp(U[key][0], S[key][0], c) * k},${y + lerp(U[key][1], S[key][1], c) * k}`;
+  const hx = x + lerp(U.h[0], S.h[0], c) * k, hy = y + lerp(U.h[1], S.h[1], c) * k;
+  return `<g stroke="${col}" stroke-width="${12 * k}" stroke-linecap="round" stroke-linejoin="round" fill="none"><polyline points="${P('n')} ${P('hip')} ${P('kn')} ${P('an')} ${P('to')}"/><polyline points="${P('s')} ${P('hd')}"/></g><circle cx="${hx}" cy="${hy}" r="${22 * k}" fill="${col}"/>`;
+}
+
+function trench2D(t, o) {
+  const [, sY] = scr(new V3(0, SURF, -2));
+  if (sY > -50) { add(`<rect x="0" y="-10" width="1080" height="${sY + 10}" fill="#d6fbff" opacity=".96"/>`); let d = `M0,${sY}`; for (let x = 0; x <= 1080; x += 30) d += ` L${x},${sY + 10 * Math.sin(x / 55 + t * 2)}`; add(`<path d="${d}" stroke="#fff" stroke-width="10" fill="none"/>`);
+    for (let i = 0; i < 14; i++) add(`<ellipse cx="${fr(R(i + 50) + t * .02) * 1080}" cy="${sY + 24 + R(i + 70) * 80}" rx="${30 + R(i) * 50}" ry="5" fill="#fff" opacity=".5"/>`); }
+  // 珍珠光暈＋收集爆光
+  for (let k = 1; k <= 10; k++) { const m = pearlM[k], q = m.position, [x, y] = scr(q), r = (y - scr(new V3(q.x, q.y + .2, q.z))[1]);
+    if (y < -100 || y > 2000) continue;
+    const a = (t - TC[k]) / .5;
+    if (a < 0) add(`<circle cx="${x}" cy="${y}" r="${r * (4.3 + .3 * Math.sin(t * 3 + k))}" fill="url(#glow)"/><ellipse cx="${x - r * .35}" cy="${y - r * .4}" rx="${r * .3}" ry="${r * .2}" fill="#fff" opacity=".9"/>`);
+    else if (a < 1) { add(`<circle cx="${x}" cy="${y}" r="${r * (2 + 7 * a)}" fill="none" stroke="#fff3b0" stroke-width="${10 * (1 - a)}" opacity="${1 - a}"/><circle cx="${x}" cy="${y}" r="${r * 5 * (1 - a)}" fill="url(#glow)"/>`);
+      for (let j = 0; j < 8; j++) { const an = j / 8 * 6.28 + k, r0 = r * (1.5 + 6 * a), r1 = r0 + r * 2 * (1 - a); add(`<line x1="${x + Math.cos(an) * r0}" y1="${y + Math.sin(an) * r0}" x2="${x + Math.cos(an) * r1}" y2="${y + Math.sin(an) * r1}" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity="${1 - a}"/>`); } }
+  }
+  const [fx, fy] = scr(new V3(o.x, o.y, .9)), ppu = fy - scr(new V3(o.x, o.y + 1, .9))[1], s7 = .2 * ppu / 147 * 1.6;
+  // 噴射氣泡尾巴（從過去的位置留下來，留在水裡慢慢往上飄）
+  if (o.ph === 'out' || (o.ph === 'in' && o.i > 0 && o.tp < 1.4)) {
+    const ob = o.ph === 'out' ? t - o.tp : t - o.tp - 3;
+    for (let j = 0; j < 36; j++) { const tb = ob + j * .05, age = t - tb; if (age <= 0 || age > 1.6) continue; const p0 = octoAt(tb);
+      const wx = p0.x + (R(j + 40) - .5) * .5 * (1 + 1.5 * age), wy = p0.y - .15 - R(j + 60) * .5 + age * .35, [bx, by] = scr(new V3(wx, wy, .9 + (R(j + 80) - .5) * .4));
+      const r = (6 + 14 * R(j + 20)) * (1 + .5 * age) * s7 / .42; add(`<circle cx="${bx}" cy="${by}" r="${r}" fill="#e8f7ff" fill-opacity=".22" stroke="#fff" stroke-width="3" opacity="${(1 - age / 1.6) * .95}"/>`); } }
+  const tilt = o.ph === 'out' && !o.last ? Math.sign(o.dx) * 16 * Math.sin(Math.PI * o.xu) : 0;
+  add(`<g transform="rotate(${tilt} ${fx} ${fy - 140})">`);
+  if (o.ph === 'out' && o.tp < .8) { const j = 1 - o.tp / .8;
+    for (let i = 0; i < 5; i++) add(`<path d="M${fx + (i - 2) * 30},${fy + 10} L${fx + (i - 2) * 50},${fy + (250 + 40 * R(i)) * j}" stroke="#e8fbff" stroke-width="${10 - Math.abs(i - 2) * 2}" stroke-linecap="round" opacity="${(.5 - Math.abs(i - 2) * .08) * j}"/>`); }
+  const ground = o.ph === 'out' ? clamp((o.u - .9) / .1) : 1;
+  if (ground > 0) add(`<ellipse cx="${fx}" cy="${fy + 4}" rx="${110 * s7 / .42}" ry="${18 * s7 / .42}" fill="#000" opacity="${.28 * ground}"/>`);
+  let pose, st, fill;
+  if (o.ph === 'intro') { pose = aw7PoseAt([[0, 'idle'], [.8, 'wave'], [2.2, 'wave'], [3, 'idle']], t); st = 'happy'; fill = .5; }
+  else if (o.ph === 'in') { pose = o.i === 0 || o.tp > .35 ? aw7Tween('idle', 'crouch', o.tp / 2.6) : aw7Tween('stretch', 'idle', o.tp / .35); st = 'in'; fill = lerp(.3, 1, sm(clamp(o.tp / 3))); }
+  else { pose = o.last ? aw7PoseAt([[0, 'crouch'], [.25, 'jump']], o.tp) : aw7PoseAt([[0, 'crouch'], [.25, 'jump'], [1.45, 'jump'], [1.8, 'crouch'], [2.3, 'stretch'], [3, 'idle']], o.tp); st = 'out'; fill = lerp(1, .2, sm(clamp(o.tp / 2.2))); }
+  add(awaluz7({ state: st, view: 'front', x: fx, y: fy - 335 * s7, s: s7, f: t * 30, fill, pose }) + '</g>');
+}
+
+function hud(t, o, surf) {
+  const depth = surf ? 0 : Math.round(clamp(100 - (o.y / SURF) * 100, 0, 100)), got = gotAt(t);
+  add(`<rect x="40" y="64" width="300" height="64" rx="32" fill="#ffffff" opacity=".9"/>${txt(190, 108, L.pill, 32)}<rect x="860" y="64" width="180" height="64" rx="32" fill="#ffffff" opacity=".9"/>${txt(950, 108, L.depth(depth), 34)}`);
+  if (o.ph !== 'intro') { const n = surf ? 10 : o.i + 1; add(`<text x="540" y="230" text-anchor="middle" font-weight="900" fill="#fff" style="paint-order:stroke" stroke="rgba(0,30,70,.6)" stroke-width="10"><tspan font-size="40">${L.rep[0]}</tspan><tspan font-size="92">${n}</tspan><tspan font-size="44" fill="#d8f6ff">${L.rep[1]}</tspan></text>`); }
+  for (let i = 0; i < 10; i++) { const x = 540 + (i - 4.5) * 54, a = (t - TC[i + 1]) / .4, sc = a >= 0 && a < 1 ? 1 + .6 * Math.sin(Math.PI * a) : 1;
+    add(i < got ? `<circle cx="${x}" cy="280" r="${17 * sc}" fill="url(#pearl)" stroke="#fff3b0" stroke-width="3"/>` : `<circle cx="${x}" cy="280" r="15" fill="none" stroke="#fff" stroke-width="3" opacity=".6"/>`); }
+  if (surf || o.ph === 'intro') return;
+  const inh = o.ph === 'in', col = inh ? '#5fb8ff' : '#ff9a5c', n = Math.min(3, Math.floor(o.tp) + 1), prog = clamp(o.tp / 3);
+  const ca = o.i === 0 && inh ? clamp(o.tp / .3) : 1;
+  const c = inh ? sm(clamp(o.tp / 2.6)) : 1 - sm(clamp(o.tp / 1.5));
+  add(`<g opacity="${ca}"><rect x="130" y="1600" width="820" height="200" rx="40" fill="#ffffff" opacity=".94"/>${txt(540, 1680, inh ? L.tin(n) : L.tout(n), 56, col === '#5fb8ff' ? '#2b62a8' : '#c25a1e')}
+    ${txt(540, 1732, L.subs[o.i][inh ? 0 : 1], 30, '#6b6190', 700)}
+    <rect x="200" y="1760" width="680" height="16" rx="8" fill="#e6e2f2"/><rect x="200" y="1760" width="${680 * prog}" height="16" rx="8" fill="${col}"/>
+    <rect x="806" y="1290" width="234" height="272" rx="34" fill="#ffffff" opacity=".9"/>${stick(c, 906, 1450 + 6 * (1 - c), col, lerp(.82, .95, c))}
+    <text x="1004" y="${inh ? 1400 : 1330}" text-anchor="middle" font-size="54" font-weight="900" fill="${col}">${inh ? '↓' : '↑'}</text>${txt(923, 1542, inh ? L.kin : L.kout, 34)}</g>`);
+}
+function intro(t) {
+  const a = clamp(t / .4) * clamp((T.B0 - .1 - t) / .5);
+  add(`<g opacity="${a}"><rect x="90" y="330" width="900" height="560" rx="48" fill="#ffffff" opacity=".93"/>
+    ${txt(540, 430, L.ep, 36, '#6b6190', 700).replace('<text', '<text letter-spacing="8"')}
+    ${txt(540, 540, L.title, L.tsz)}${txt(540, 610, L.sub, L.sfs, '#6b6190', 700)}
+    ${stick(sm(clamp(.5 + .5 * Math.sin(t * 2.2))), 300, 770, '#5fb8ff', .7)}<text x="380" y="730" font-size="${L.ifs}" font-weight="900" fill="#5fb8ff">${L.i1}</text>
+    ${stick(0, 640, 782, '#ff9a5c', .6)}<text x="700" y="730" font-size="${L.ifs}" font-weight="900" fill="#ff9a5c">${L.i2}</text>
+    ${txt(540, 850, L.safe, 28, '#8a80a8', 700)}</g>`);
+}
+function surf2D(ts) {
+  add(`<circle cx="820" cy="430" r="200" fill="url(#sun)"/>`);
+  const [wx, wy] = scr(new V3(0, 0, .9));
+  for (let i = 0; i < 3; i++) { const g = clamp((ts - i * .25) / 2.2); add(`<ellipse cx="${wx}" cy="${wy}" rx="${(140 + i * 120) * (.4 + .8 * g)}" ry="${(22 + i * 14) * (.4 + .8 * g)}" fill="none" stroke="#fff" stroke-width="${6 - i * 1.5}" opacity="${(.8 - i * .2) * (1 - g * .6)}"/>`); }
+  const cr = clamp(ts / .3) * clamp((2 - ts) / 1); // 水冠
+  if (cr > 0) add(`<g transform="translate(${wx} ${wy}) scale(1 ${cr}) translate(${-wx} ${-wy})"><path d="M${wx - 160},${wy} q40,-144 80,0 M${wx - 70},${wy} q30,-204 60,0 M${wx + 10},${wy} q40,-224 70,0 M${wx + 100},${wy} q40,-144 70,0" fill="#e8fbff" stroke="#fff" stroke-width="4" opacity=".9"/></g>`);
+  for (let i = 0; i < 18; i++) { const a = -Math.PI * (.15 + .7 * R(i + 30)), v = 520 + 420 * R(i + 50), tt = ts * .9; const x = wx + Math.cos(a) * v * tt, y = wy + Math.sin(a) * v * tt + 900 * tt * tt;
+    if (y < wy + 5 && tt < 1.4) add(`<circle cx="${x}" cy="${y}" r="${6 + 10 * R(i)}" fill="#e8fbff" stroke="#fff" stroke-width="2"/>`); }
+  const h = 400 * (1 - (1 - clamp(ts / 1.0)) ** 3) + 14 * Math.sin(ts * 2.2) * clamp(ts - 1);
+  const pose = aw7PoseAt([[0, 'jump'], [1.6, 'jump'], [2.4, 'wave'], [3.4, 'stretch'], [4.2, 'wave']], ts);
+  add(awaluz7({ state: 'happy', view: 'front', x: wx, y: wy - h, s: .5, f: ts * 30, fill: .6, pose }));
+  const ca = clamp((ts - .8) / .4);
+  add(`<g opacity="${ca}"><rect x="130" y="1600" width="820" height="200" rx="40" fill="#ffffff" opacity=".94"/>${txt(540, 1690, L.done[0], 64)}${txt(540, 1750, L.done[1], 32, '#6b6190', 700)}</g>`);
+}
+function card(t) {
+  const a = clamp((t - T.CA) / .5);
+  add(`<g opacity="${a}"><rect width="1080" height="1920" fill="url(#cb)"/><image href="../品牌/logo-simple-color-whitevisor.svg" x="260" y="420" width="560" height="560"/>
+    ${txt(540, 1100, 'FeelFul', 96, '#fff')}${txt(540, 1180, L.cardA, 44, '#d8f6ff', 700)}${txt(540, 1250, L.cardB, 34, '#aee6ff', 700)}
+    <rect x="160" y="1420" width="760" height="130" rx="40" fill="#ffffff" opacity=".94"/>${txt(540, 1505, L.ask, L.askfs)}</g>`);
+}
+
+window.setFrame = async function (t) {
+  out = DEFS;
+  if (t < T.CL) {
+    const o = octoAt(t), cy = camYAt(t);
+    camera.position.set(.15 * Math.sin(t * .3), cy + 1.7, 13 - .3 * (o.ph === 'in' ? sm(clamp(o.tp / 3)) : 1 - sm(clamp(o.tp / 1.2))) * (o.ph === 'intro' ? 0 : 1)); camera.lookAt(0, cy + 2.1, 0);
+    envUpdate(t, cy, o); renderer.render(scene, camera);
+    trench2D(t, o); hud(t, o, false); if (t < T.B0) intro(t);
+    const fl = clamp(1 - Math.abs(t - T.CL) / .35); if (fl > 0) add(`<rect width="1080" height="1920" fill="#fff" opacity="${fl}"/>`);
+  } else {
+    const ts = t - T.CL; camera.position.set(.3 * Math.sin(ts * .4), 2.2 + .1 * Math.sin(ts * .7), 13 - .25 * ts); camera.lookAt(0, 3, 0);
+    seaUpdate(t); renderer.render(sScene, camera);
+    surf2D(ts); hud(t, { ph: 'surf', y: SURF, i: 9 }, true);
+    const fl = clamp(1 - ts / .4); if (fl > 0) add(`<rect width="1080" height="1920" fill="#fff" opacity="${fl}"/>`);
+    if (t >= T.CA) card(t);
+  }
+  document.getElementById('v').innerHTML = out;
+  await new Promise(r => requestAnimationFrame(() => r()));
+};
+await new Promise(r => { const im = new Image(); im.onload = im.onerror = r; im.src = '../品牌/logo-simple-color-whitevisor.svg'; });
+await window.setFrame(+(QS.get('t') || 0));
+window.ready = true;
+</script>
+</body></html>

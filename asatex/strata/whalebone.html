@@ -1,0 +1,73 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- 材質畫風〈鯨骨〉：骨雕刻線畫（scrimshaw）——在骨頭上用針刻線、再擦墨，墨只留在刻痕裡。
+     做法：象牙色骨板（生長紋、微裂、邊緣泛黃）＋刻線（細黑線，刻痕邊有一點亮邊）＋排線陰影＋繩紋邊框。題材＝鯨落。 -->
+<style>html,body{margin:0;background:#111}canvas{display:block}</style>
+<script src="../品牌/角色標準/awaluz7.js"></script><script src="matlib.js"></script>
+</head><body><canvas id="c" width="1080" height="1080"></canvas>
+<script>
+const out = document.getElementById('c').getContext('2d'), R = rng(77), N = noise(9);
+// ---- 骨板底：象牙色＋生長紋＋邊緣泛黃
+const img = out.createImageData(W, H), d = img.data;
+for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+  const i = (y * W + x) * 4, band = Math.sin(y * .05 + N.fbm(x * .004, y * .01) * 9) * .5 + .5, grain = N.fbm(x * .02, y * .002);
+  const edge = Math.min(1, Math.hypot((x - 540) / 600, (y - 540) / 600) ** 3);
+  const base = [236, 226, 200].map((v, k) => v - band * 10 - grain * 18 - edge * [40, 55, 80][k]);
+  d[i] = base[0]; d[i + 1] = base[1]; d[i + 2] = base[2]; d[i + 3] = 255;
+}
+out.putImageData(img, 0, 0);
+for (let i = 0; i < 40; i++) { let x = R.rr(0, W), y = R.rr(0, H), a = R.rr(-.3, .3); out.strokeStyle = 'rgba(120,100,70,.18)'; out.lineWidth = .8; out.beginPath(); out.moveTo(x, y); for (let s = 0; s < R.rr(40, 140); s += 5) { a += R.rr(-.2, .2); x += Math.cos(a) * 5; y += Math.sin(a) * 5; out.lineTo(x, y); } out.stroke(); }
+
+// ---- 刻線筆：黑墨線＋右上一點亮邊（刻痕的另一側反光）
+const ink = 'rgba(28,22,18,.92)';
+function cut(pts, w = 1.6, a = .92) { out.lineCap = 'round'; out.lineJoin = 'round';
+  out.strokeStyle = 'rgba(255,250,235,.55)'; out.lineWidth = w * .7; out.beginPath(); pts.forEach(([x, y], j) => j ? out.lineTo(x + .9, y - .9) : out.moveTo(x + .9, y - .9)); out.stroke();
+  out.strokeStyle = `rgba(28,22,18,${a})`; out.lineWidth = w; out.beginPath(); pts.forEach(([x, y], j) => j ? out.lineTo(x, y) : out.moveTo(x, y)); out.stroke(); }
+const arc = (cx, cy, rx, ry, a0, a1, n = 30) => Array.from({ length: n + 1 }, (_, j) => { const t = a0 + (a1 - a0) * j / n; return [cx + Math.cos(t) * rx, cy + Math.sin(t) * ry]; });
+const line = (x0, y0, x1, y1, n = 8) => Array.from({ length: n + 1 }, (_, j) => [x0 + (x1 - x0) * j / n + R.rr(-.6, .6), y0 + (y1 - y0) * j / n + R.rr(-.6, .6)]);
+function hatch(path, ang, gap, a = .5, cross = false) { out.save(); path(); out.clip(); const L = 1600, ca = Math.cos(ang), sa = Math.sin(ang);
+  for (let k = -L; k < L; k += gap) cut(line(540 + ca * -L - sa * k, 540 + sa * -L + ca * k, 540 + ca * L - sa * k, 540 + sa * L + ca * k, 40), .9, a);
+  if (cross) for (let k = -L; k < L; k += gap * 1.3) cut(line(540 + Math.cos(ang + 1.2) * -L - Math.sin(ang + 1.2) * k, 540 + Math.sin(ang + 1.2) * -L + Math.cos(ang + 1.2) * k, 540 + Math.cos(ang + 1.2) * L - Math.sin(ang + 1.2) * k, 540 + Math.sin(ang + 1.2) * L + Math.cos(ang + 1.2) * k, 40), .8, a * .8);
+  out.restore(); }
+
+// ---- 繩紋邊框
+for (const inset of [36, 52]) { out.strokeStyle = ink; out.lineWidth = 2; out.strokeRect(inset, inset, W - inset * 2, H - inset * 2); }
+for (let t = 0; t < 4 * (W - 88); t += 14) { const side = Math.floor(t / (W - 88)), u = t % (W - 88); const [x, y] = [[44 + u, 44], [W - 44, 44 + u], [W - 44 - u, H - 44], [44, H - 44 - u]][side]; out.save(); out.translate(x, y); out.rotate(side * Math.PI / 2 + .7); cut([[-4, 0], [4, 0]], 2.2); out.restore(); }
+
+// ---- 海床（點刻＋排線）
+const SEA = 800, floorY = x => SEA + 18 * Math.sin(x * .006) + 8 * Math.sin(x * .03);
+const floorPath = () => { out.beginPath(); out.moveTo(60, H - 60); for (let x = 60; x <= W - 60; x += 8) out.lineTo(x, floorY(x)); out.lineTo(W - 60, H - 60); out.closePath(); };
+cut(Array.from({ length: 120 }, (_, j) => { const x = 60 + j * (W - 120) / 119; return [x, floorY(x)]; }), 2);
+hatch(floorPath, .08, 11, .35);
+for (let i = 0; i < 700; i++) { const x = R.rr(64, W - 64), y = R.rr(floorY(x) + 6, H - 64); out.fillStyle = ink; out.beginPath(); out.arc(x, y, R.rr(.6, 1.6), 0, 6.283); out.fill(); }
+// ---- 鯨骨：頭骨＋脊椎＋肋骨（躺在海床上）（整組放大 1.12、往右移）
+out.save(); out.translate(560, 742); out.scale(1.12, 1.12); out.translate(-475, -760);
+const SX = 240, SY = 760;
+// 頭骨（長嘴）
+const skull = () => { out.beginPath(); out.moveTo(SX - 170, SY - 10); out.quadraticCurveTo(SX - 60, SY - 70, SX + 40, SY - 60); out.quadraticCurveTo(SX + 70, SY - 20, SX + 40, SY + 18); out.quadraticCurveTo(SX - 60, SY + 22, SX - 170, SY + 4); out.closePath(); };
+out.fillStyle = 'rgba(250,244,228,1)'; skull(); out.fill(); hatch(() => { skull(); }, -.5, 8, .45);
+cut([...arc(SX, SY, 0, 0, 0, 0, 1)]); skull(); out.strokeStyle = ink; out.lineWidth = 2.4; out.stroke();
+cut(arc(SX - 10, SY - 28, 16, 11, 0, 6.283), 2);   // 眼窩
+// 脊椎：一節一節往右
+const spineY = x => SY - 14 - 34 * Math.sin((x - SX) / 620 * Math.PI) ;
+for (let k = 0; k < 20; k++) { const x = SX + 70 + k * 30, y = spineY(x), s = 1 - k * .03;
+  out.fillStyle = 'rgba(250,244,228,1)'; out.beginPath(); out.roundRect(x - 11 * s, y - 13 * s, 22 * s, 26 * s, 6); out.fill(); out.strokeStyle = ink; out.lineWidth = 2; out.stroke();
+  cut(line(x, y - 13 * s, x - 4, y - 34 * s, 4), 2);   // 棘突
+  hatch(() => { out.beginPath(); out.roundRect(x - 11 * s, y + 1, 22 * s, 12 * s, 4); }, .9, 4, .5);
+  if (k < 13) { const L = 120 - Math.abs(k - 5) * 9; cut(Array.from({ length: 20 }, (_, j) => { const t = j / 19; return [x + 6 + t * 26 - t * t * 30, y + 12 + t * L * (1 - .25 * t)]; }), 3.2); } }
+out.restore();
+// ---- 鯨落的住客：螃蟹、骨蠕蟲（小紅羽）、八目鰻般的盲鰻
+for (let i = 0; i < 26; i++) { const x = SX + 90 + R.rr(0, 360), y = spineY(x) + R.rr(-6, 6); cut(line(x, y, x + R.rr(-5, 5), y - R.rr(10, 18), 3), 1.2); out.fillStyle = 'rgba(150,40,40,.8)'; out.beginPath(); out.arc(x, y - 18, 2.6, 0, 6.283); out.fill(); }
+{ const cx = 760, cy = floorY(760) - 10; cut(arc(cx, cy, 30, 16, Math.PI, 2 * Math.PI), 2.4); cut(line(cx - 30, cy, cx + 30, cy, 6), 2.4); for (const s of [-1, 1]) for (let j = 0; j < 3; j++) cut(line(cx + s * (10 + j * 8), cy, cx + s * (30 + j * 8), cy + 16, 3), 1.6); cut(arc(cx - 40, cy - 22, 12, 10, 0, 6.283), 2); cut(arc(cx + 40, cy - 22, 12, 10, 0, 6.283), 2); }
+for (let k = 0; k < 2; k++) { const y0 = 640 + k * 50, x0 = 620 + k * 120; cut(Array.from({ length: 30 }, (_, j) => [x0 + j * 6, y0 + 8 * Math.sin(j * .5 + k)]), 3); }
+// 從上面落下的「海雪」
+for (let i = 0; i < 160; i++) { const x = R.rr(64, W - 64), y = R.rr(220, 740); out.fillStyle = 'rgba(28,22,18,.6)'; out.beginPath(); out.arc(x, y, R.rr(.6, 1.5), 0, 6.283); out.fill(); }
+// 右上斜射進來的光束（稀疏刻線）
+for (let b = 0; b < 4; b++) { const x0 = 1020 - b * 110, w = 26 + b * 8; out.save(); out.beginPath(); out.moveTo(x0, 60); out.lineTo(x0 + w, 60); out.lineTo(x0 - 420 + w, 700); out.lineTo(x0 - 420, 700); out.closePath(); out.clip(); for (let k = 0; k < 700; k += 9) cut(line(x0 - 30, 60 + k, x0 + w + 10, 60 + k - 8, 3), .6, .25); out.restore(); }
+// 光從右上：左下角加一層排線陰影
+hatch(() => { out.beginPath(); out.moveTo(60, 380); out.lineTo(60, H - 60); out.lineTo(520, H - 60); out.closePath(); }, -.9, 14, .18);
+
+out.fillStyle = 'rgba(240,230,205,.92)'; out.fillRect(420, 978, 610, 84); out.fillRect(56, 1020, 200, 40);
+card(out, { title: '鯨骨', sub1: '鯨落', sub2: '海底的一場盛宴', titleCol: 'rgba(28,22,18,.92)', subCol: 'rgba(40,32,24,.9)', size: 150, ty: 200,
+  cap1: '一頭鯨沉到海底，可以養活一群生物好幾十年', cap2: '畫法：在骨頭上刻線，再擦墨進刻痕', foot: '海底往下挖' });
+awaluz(out, { state: 'in', x: 900, y: floorY(900) + 6, sc: .28, tint: 'rgba(255,240,200,.25)', side: 'right', shadowCol: 'rgba(28,22,18,.35)' }).then(() => document.title = 'done');
+</script></body></html>

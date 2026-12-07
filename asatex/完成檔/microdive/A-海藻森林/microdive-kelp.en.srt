@@ -1,0 +1,80 @@
+1
+00:00:00,000 --> 00:00:01,200
+Tap the side of the visor · Shrink to Micro Mode
+
+2
+00:00:03,400 --> 00:00:05,000
+Micro Mode ON · Mission: 5 sun shards · swim to the surface
+
+3
+00:00:05,000 --> 00:00:09,000
+Inhale 4 · Fill the mantle · glide between the kelp
+
+4
+00:00:09,000 --> 00:00:11,000
+Hold 2 · Lock on · the sun shard in the leaves
+
+5
+00:00:11,000 --> 00:00:17,000
+Exhale 6 · Jet upward!
+
+6
+00:00:17,000 --> 00:00:21,000
+Inhale 4 · Breathe in again · look up
+
+7
+00:00:21,000 --> 00:00:23,000
+Hold 2 · Lock on · the next shard
+
+8
+00:00:23,000 --> 00:00:29,000
+Exhale 6 · Jet! Up the kelp alley
+
+9
+00:00:29,000 --> 00:00:33,000
+Inhale 4 · Turn while you inhale · the kelp is too thick
+
+10
+00:00:33,000 --> 00:00:35,000
+Hold 2 · Lock on · around the corner
+
+11
+00:00:35,000 --> 00:00:41,000
+Exhale 6 · Jet around it!
+
+12
+00:00:41,000 --> 00:00:45,000
+Inhale 4 · The light is getting brighter · fill up
+
+13
+00:00:45,000 --> 00:00:47,000
+Hold 2 · Lock on · the shard above
+
+14
+00:00:47,000 --> 00:00:53,000
+Exhale 6 · Jet! Almost there
+
+15
+00:00:53,000 --> 00:00:57,000
+Inhale 4 · The kelp canopy is right above
+
+16
+00:00:57,000 --> 00:00:59,000
+Hold 2 · Lock on · the shard in the gap
+
+17
+00:00:59,000 --> 00:01:05,000
+Exhale 6 · Slowly out · through the gap
+
+18
+00:01:05,000 --> 00:01:07,500
+You reached the surface! 5 breaths · 5 sun shards
+
+19
+00:01:08,100 --> 00:01:11,500
+Micro Mode OFF · Back to full size · sunbathing on the sea
+
+20
+00:01:11,500 --> 00:01:14,000
+FeelFul · Breathe in · Dream out
+

@@ -1,0 +1,32 @@
+[
+  {
+    "file": "Polish.tsx",
+    "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/43bd349a136651865ecfa6ea1cf012f6e957d304/demos/_fixtures/Polish.tsx",
+    "use": "仅保留原始源码作为机制与参数参考；本版不含对应的成片模板，也未直接在 HyperFrames 执行 TSX",
+    "license": "Apache-2.0"
+  },
+  {
+    "file": "CardStack.tsx",
+    "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/43bd349a136651865ecfa6ea1cf012f6e957d304/demos/ui-entrance/card-stack/CardStack.tsx",
+    "use": "仅保留原始源码作为机制与参数参考；本版不含对应的成片模板，也未直接在 HyperFrames 执行 TSX",
+    "license": "Apache-2.0"
+  },
+  {
+    "file": "TitleDemoteToLabel.tsx",
+    "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/43bd349a136651865ecfa6ea1cf012f6e957d304/demos/typography/title-demote-to-label/TitleDemoteToLabel.tsx",
+    "use": "仅保留原始源码作为机制与参数参考；本版不含对应的成片模板，也未直接在 HyperFrames 执行 TSX",
+    "license": "Apache-2.0"
+  },
+  {
+    "file": "DiagramCascadeBuild.tsx",
+    "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/43bd349a136651865ecfa6ea1cf012f6e957d304/demos/interaction/canvas-materialize-moves/DiagramCascadeBuild.tsx",
+    "use": "仅保留原始源码作为机制与参数参考；本版不含对应的成片模板，也未直接在 HyperFrames 执行 TSX",
+    "license": "Apache-2.0"
+  },
+  {
+    "file": "PopupBookRise.tsx",
+    "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/43bd349a136651865ecfa6ea1cf012f6e957d304/demos/_legacy/ui-entrance/paper-craft-moves/PopupBookRise.tsx",
+    "use": "仅保留原始源码作为机制与参数参考；本版不含对应的成片模板，也未直接在 HyperFrames 执行 TSX",
+    "license": "Apache-2.0"
+  }
+]

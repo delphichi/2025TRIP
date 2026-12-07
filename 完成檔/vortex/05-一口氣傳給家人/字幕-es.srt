@@ -1,0 +1,51 @@
+1
+00:00:00,400 --> 00:00:08,800
+¿Tensión en casa?
+
+2
+00:00:03,300 --> 00:00:08,800
+En familia: guarda un aliento y pásalo
+
+3
+00:00:06,300 --> 00:00:08,800
+¿Llegará a la Pequeña Vieira?
+
+4
+00:00:09,000 --> 00:00:13,000
+Inhala, guarda un aliento para tu familia
+
+5
+00:00:13,000 --> 00:00:19,000
+Exhala, envíaselo a Calmar
+
+6
+00:00:19,000 --> 00:00:23,000
+Inhala, guarda un aliento para tu familia
+
+7
+00:00:23,000 --> 00:00:29,000
+Exhala, envíaselo a Sereno
+
+8
+00:00:29,000 --> 00:00:33,000
+Inhala, guarda un aliento para tu familia
+
+9
+00:00:33,000 --> 00:00:39,000
+Exhala, envíaselo a Aire
+
+10
+00:00:39,000 --> 00:00:43,000
+Inhala, guarda un aliento para tu familia
+
+11
+00:00:43,000 --> 00:00:49,000
+Exhala, hasta la Pequeña Vieira lo recibió
+
+12
+00:00:49,300 --> 00:00:53,800
+Regálate un minuto. Respira bien.
+
+13
+00:00:53,900 --> 00:00:58,600
+¿A quién le enviarías este aliento?

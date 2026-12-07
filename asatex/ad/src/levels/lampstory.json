@@ -1,0 +1,416 @@
+{
+ "total": 88.5,
+ "scenes": [
+  {
+   "id": "rule",
+   "a": 0,
+   "b": 6.0,
+   "set": "home"
+  },
+  {
+   "id": "goal",
+   "a": 6.0,
+   "b": 11.5,
+   "set": "trench"
+  },
+  {
+   "id": "compare",
+   "a": 11.5,
+   "b": 23.0,
+   "set": "home"
+  },
+  {
+   "id": "hint",
+   "a": 23.0,
+   "b": 28.5,
+   "set": "home"
+  },
+  {
+   "id": "try",
+   "a": 28.5,
+   "b": 52.0,
+   "set": "trench"
+  },
+  {
+   "id": "together",
+   "a": 52.0,
+   "b": 70.0,
+   "set": "trench"
+  },
+  {
+   "id": "end",
+   "a": 70.0,
+   "b": 88.5,
+   "set": "trench"
+  }
+ ],
+ "breaths": [
+  {
+   "who": "octo",
+   "a": 0.4,
+   "b": 2.4,
+   "kind": "in",
+   "vol": 1.0
+  },
+  {
+   "who": "octo",
+   "a": 2.4,
+   "b": 5.4,
+   "kind": "out",
+   "vol": 1.0
+  },
+  {
+   "who": "reef",
+   "a": 11.5,
+   "b": 13.5,
+   "kind": "in",
+   "vol": 0.8
+  },
+  {
+   "who": "reef",
+   "a": 13.5,
+   "b": 21.5,
+   "kind": "out",
+   "vol": 0.8
+  },
+  {
+   "who": "octo",
+   "a": 16.5,
+   "b": 18.5,
+   "kind": "in",
+   "vol": 1.0
+  },
+  {
+   "who": "octo",
+   "a": 18.5,
+   "b": 21.5,
+   "kind": "out",
+   "vol": 1.0
+  },
+  {
+   "who": "squid",
+   "a": 23.5,
+   "b": 25.0,
+   "kind": "in",
+   "vol": 0.45
+  },
+  {
+   "who": "squid",
+   "a": 25.0,
+   "b": 28.5,
+   "kind": "out",
+   "vol": 0.45
+  },
+  {
+   "who": "mini",
+   "a": 23.5,
+   "b": 25.0,
+   "kind": "in",
+   "vol": 0.45
+  },
+  {
+   "who": "mini",
+   "a": 25.0,
+   "b": 28.5,
+   "kind": "out",
+   "vol": 0.45
+  },
+  {
+   "who": "octo",
+   "a": 29.5,
+   "b": 31.5,
+   "kind": "in",
+   "vol": 1.0
+  },
+  {
+   "who": "octo",
+   "a": 31.5,
+   "b": 34.5,
+   "kind": "out",
+   "vol": 1.0
+  },
+  {
+   "who": "octo",
+   "a": 35.5,
+   "b": 37.5,
+   "kind": "in",
+   "vol": 1.0
+  },
+  {
+   "who": "octo",
+   "a": 37.5,
+   "b": 40.5,
+   "kind": "out",
+   "vol": 1.0
+  },
+  {
+   "who": "octo",
+   "a": 41.5,
+   "b": 43.5,
+   "kind": "in",
+   "vol": 1.0
+  },
+  {
+   "who": "octo",
+   "a": 43.5,
+   "b": 46.5,
+   "kind": "out",
+   "vol": 1.0
+  },
+  {
+   "who": "octo",
+   "a": 55.5,
+   "b": 59.5,
+   "kind": "in",
+   "vol": 1.0
+  },
+  {
+   "who": "octo",
+   "a": 59.5,
+   "b": 67.5,
+   "kind": "out",
+   "vol": 1.0
+  },
+  {
+   "who": "squid",
+   "a": 55.5,
+   "b": 59.5,
+   "kind": "in",
+   "vol": 0.5
+  },
+  {
+   "who": "squid",
+   "a": 59.5,
+   "b": 67.5,
+   "kind": "out",
+   "vol": 0.5
+  },
+  {
+   "who": "reef",
+   "a": 55.5,
+   "b": 59.5,
+   "kind": "in",
+   "vol": 0.5
+  },
+  {
+   "who": "reef",
+   "a": 59.5,
+   "b": 67.5,
+   "kind": "out",
+   "vol": 0.5
+  },
+  {
+   "who": "mini",
+   "a": 55.5,
+   "b": 59.5,
+   "kind": "in",
+   "vol": 0.5
+  },
+  {
+   "who": "mini",
+   "a": 59.5,
+   "b": 67.5,
+   "kind": "out",
+   "vol": 0.5
+  },
+  {
+   "who": "octo",
+   "a": 74.5,
+   "b": 78.5,
+   "kind": "in",
+   "vol": 1.0
+  },
+  {
+   "who": "octo",
+   "a": 78.5,
+   "b": 86.5,
+   "kind": "out",
+   "vol": 1.0
+  },
+  {
+   "who": "squid",
+   "a": 74.5,
+   "b": 78.5,
+   "kind": "in",
+   "vol": 0.5
+  },
+  {
+   "who": "squid",
+   "a": 78.5,
+   "b": 86.5,
+   "kind": "out",
+   "vol": 0.5
+  },
+  {
+   "who": "reef",
+   "a": 74.5,
+   "b": 78.5,
+   "kind": "in",
+   "vol": 0.5
+  },
+  {
+   "who": "reef",
+   "a": 78.5,
+   "b": 86.5,
+   "kind": "out",
+   "vol": 0.5
+  },
+  {
+   "who": "mini",
+   "a": 74.5,
+   "b": 78.5,
+   "kind": "in",
+   "vol": 0.5
+  },
+  {
+   "who": "mini",
+   "a": 78.5,
+   "b": 86.5,
+   "kind": "out",
+   "vol": 0.5
+  }
+ ],
+ "tries": [
+  29.5,
+  35.5,
+  41.5
+ ],
+ "D": 1.5,
+ "pops": [
+  2.45,
+  13.55,
+  18.55,
+  26.1,
+  59.6,
+  31.55,
+  37.55,
+  43.55
+ ],
+ "light": 69.0,
+ "captions": [
+  {
+   "a": 0.3,
+   "b": 2.4,
+   "zh": "在這片海裡，先吸一口氣——",
+   "en": "In this sea, first breathe in…",
+   "es": "En este mar, primero inhala…"
+  },
+  {
+   "a": 2.4,
+   "b": 6.0,
+   "zh": "吐出來，泡泡就把東西托起來",
+   "en": "…breathe out, and bubbles lift things up",
+   "es": "…exhala, y las burbujas levantan las cosas"
+  },
+  {
+   "a": 6.3,
+   "b": 11.5,
+   "zh": "燈塔的燈泡掉進深溝了。天亮前要送回去！",
+   "en": "The lamp fell into the trench. Lift it before dawn!",
+   "es": "La bombilla cayó a la fosa. ¡Súbela antes del amanecer!"
+  },
+  {
+   "a": 11.7,
+   "b": 16.5,
+   "zh": "Sereno6 吸一口，吐 8 秒，托得起石頭",
+   "en": "Sereno6 breathes in, then out for 8 seconds — lifts a rock",
+   "es": "Sereno6 inhala y exhala 8 segundos: levanta una roca"
+  },
+  {
+   "a": 16.5,
+   "b": 23.0,
+   "zh": "我吸一口……只吐得出 3 秒，全家最短",
+   "en": "Me? In… and only 3 seconds out. Shortest of us all",
+   "es": "¿Yo? Inhalo… y solo exhalo 3 segundos. El más corto"
+  },
+  {
+   "a": 23.3,
+   "b": 28.5,
+   "zh": "旁邊，Calmar4 和 Aire8 勾著觸手玩泡泡",
+   "en": "Nearby, Calmar4 and Aire8 play, tentacles linked",
+   "es": "Cerca, Calmar4 y Aire8 juegan con los tentáculos unidos"
+  },
+  {
+   "a": 29.0,
+   "b": 35.5,
+   "zh": "吸……吐 3 秒，托起一點點……",
+   "en": "In… out for 3 seconds — it lifts a little…",
+   "es": "Inhala… exhala 3 segundos: sube un poquito…"
+  },
+  {
+   "a": 35.5,
+   "b": 41.5,
+   "zh": "又沉回去了。再吸一次……",
+   "en": "It sinks back. Breathe in again…",
+   "es": "Se hunde otra vez. Inhala otra vez…"
+  },
+  {
+   "a": 41.5,
+   "b": 48.0,
+   "zh": "不夠。我的氣太短了",
+   "en": "Not enough. My breath is too short",
+   "es": "No alcanza. Mi aliento es muy corto"
+  },
+  {
+   "a": 48.0,
+   "b": 52.0,
+   "zh": "……想起 Calmar4 和 Aire8",
+   "en": "…then I remember Calmar4 and Aire8",
+   "es": "…y recuerdo a Calmar4 y Aire8"
+  },
+  {
+   "a": 52.3,
+   "b": 59.5,
+   "zh": "勾起觸手，全家一起吸——",
+   "en": "Tentacles linked — the whole family breathes in…",
+   "es": "Tentáculos unidos: toda la familia inhala…"
+  },
+  {
+   "a": 59.5,
+   "b": 67.5,
+   "zh": "一起吐一口長長的氣",
+   "en": "…and breathes out, long and slow, together",
+   "es": "…y exhala larga y lentamente, juntos"
+  },
+  {
+   "a": 67.5,
+   "b": 70.5,
+   "zh": "燈塔亮了",
+   "en": "The lighthouse is lit",
+   "es": "El faro se enciende"
+  },
+  {
+   "a": 70.5,
+   "b": 74.5,
+   "zh": "從那晚起，全家睡前都一起吐一口氣",
+   "en": "Now they breathe out together every bedtime",
+   "es": "Desde esa noche, respiran juntos antes de dormir"
+  },
+  {
+   "a": 74.5,
+   "b": 78.5,
+   "zh": "跟我們一起吸 4 秒",
+   "en": "Breathe in with us — 4 seconds",
+   "es": "Inhala con nosotros: 4 segundos"
+  },
+  {
+   "a": 78.5,
+   "b": 86.5,
+   "zh": "吐 8 秒，慢慢的",
+   "en": "Breathe out — 8 seconds, slowly",
+   "es": "Exhala 8 segundos, despacio"
+  },
+  {
+   "a": 86.5,
+   "b": 88.5,
+   "zh": "留言：你吐了幾秒？",
+   "en": "Comment: how many seconds?",
+   "es": "Comenta: ¿cuántos segundos?"
+  }
+ ],
+ "titles": {
+  "zh": "放鬆呼吸｜吸4吐8 長吐氣・全家一起把燈泡送回燈塔 🐙 章魚故事 · FeelFul",
+  "en": "Relaxing Breath | 4-8 Long Exhale — An Octopus Family Lifts the Lighthouse Lamp 🐙 FeelFul",
+  "es": "Respiración relajante | Exhala largo 4-8: una familia de pulpos sube la luz del faro 🐙 FeelFul"
+ }
+}

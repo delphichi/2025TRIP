@@ -1,0 +1,36 @@
+1
+00:00:06,300 --> 00:00:08,580
+Ooh! A hidden item!
+
+2
+00:00:09,200 --> 00:00:11,730
+One bite, let's see what buff I get!
+
+3
+00:00:15,300 --> 00:00:17,700
+WARNING! STATUS ABNORMAL!
+
+4
+00:00:19,300 --> 00:00:21,850
+Huh? I didn't press the spin button!
+
+5
+00:00:23,300 --> 00:00:26,780
+Controller malfunction... requesting backup!
+
+6
+00:00:31,200 --> 00:00:35,300
+Copy that! Don't reboot, I've got this!
+
+7
+00:00:35,000 --> 00:00:36,400
+NEW QUEST: RESTORE THE DUCK
+
+8
+00:00:36,000 --> 00:00:39,830
+Energy nodes nearby... switching to repair skill!
+
+9
+00:00:39,500 --> 00:00:41,210
+REPAIR MODE UNLOCKED
+

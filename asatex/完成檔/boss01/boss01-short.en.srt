@@ -1,0 +1,55 @@
+1
+00:00:01,600 --> 00:00:04,450
+Warning! Heartbeat Boss! 120!
+
+2
+00:00:04,500 --> 00:00:06,430
+My turn! Deep breath!
+
+3
+00:00:06,600 --> 00:00:08,500
+Wrong move! Too fast!
+
+4
+00:00:08,550 --> 00:00:10,420
+Huh? It's worse!
+
+5
+00:00:10,600 --> 00:00:13,060
+The weapon isn't the inhale. Guess?
+
+6
+00:00:13,150 --> 00:00:15,100
+Breathe in four. Charge up.
+
+7
+00:00:17,150 --> 00:00:19,390
+Breathe out six. Slow beam.
+
+8
+00:00:23,150 --> 00:00:25,740
+My heart sped up when I breathed in?
+
+9
+00:00:27,150 --> 00:00:32,380
+Right. Breathing in speeds it up, breathing out slows it. So breathe out longer.
+
+10
+00:00:37,150 --> 00:00:38,390
+Even slower…
+
+11
+00:00:43,150 --> 00:00:44,350
+Final round.
+
+12
+00:00:47,150 --> 00:00:48,350
+All the way out.
+
+13
+00:00:54,400 --> 00:00:55,890
+You were just scared.
+
+14
+00:00:56,300 --> 00:00:59,950
+In four, out six. Full fight in the long video.

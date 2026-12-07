@@ -1,0 +1,313 @@
+{
+ "T": {
+  "B0": 7,
+  "BR": 10,
+  "NL": 5,
+  "NB": 2,
+  "STOP1": 3.6,
+  "STOP2": 4.4,
+  "PULL": 0.4,
+  "TW": 107,
+  "RS": 107,
+  "CA": 111,
+  "TOTAL": 114.5
+ },
+ "phases": [
+  {
+   "k": 0,
+   "j": 0,
+   "io": 0,
+   "t0": 7,
+   "t1": 11,
+   "cap": "In 4 · Hear the world’s heartbeat",
+   "thanks": []
+  },
+  {
+   "k": 0,
+   "j": 0,
+   "io": 1,
+   "t0": 11,
+   "t1": 17,
+   "cap": "Out 6 · Thank you for giving me life",
+   "thanks": [
+    "Thank you for giving me life"
+   ]
+  },
+  {
+   "k": 0,
+   "j": 1,
+   "io": 0,
+   "t0": 17,
+   "t1": 21,
+   "cap": "In 4 · Hear the world’s heartbeat",
+   "thanks": []
+  },
+  {
+   "k": 0,
+   "j": 1,
+   "io": 1,
+   "t0": 21,
+   "t1": 27,
+   "cap": "Out 6 · Thank you for giving me life",
+   "thanks": [
+    "Thank you for giving me life"
+   ]
+  },
+  {
+   "k": 1,
+   "j": 0,
+   "io": 0,
+   "t0": 27,
+   "t1": 31,
+   "cap": "In 4 · The first one who held you",
+   "thanks": []
+  },
+  {
+   "k": 1,
+   "j": 0,
+   "io": 1,
+   "t0": 31,
+   "t1": 37,
+   "cap": "Out 6 · Thank you for caring for me",
+   "thanks": [
+    "Thank you for caring for me"
+   ]
+  },
+  {
+   "k": 1,
+   "j": 1,
+   "io": 0,
+   "t0": 37,
+   "t1": 41,
+   "cap": "In 4 · The first one who held you",
+   "thanks": []
+  },
+  {
+   "k": 1,
+   "j": 1,
+   "io": 1,
+   "t0": 41,
+   "t1": 47,
+   "cap": "Out 6 · Thank you for caring for me",
+   "thanks": [
+    "Thank you for caring for me"
+   ]
+  },
+  {
+   "k": 2,
+   "j": 0,
+   "io": 0,
+   "t0": 47,
+   "t1": 51,
+   "cap": "In 4 · What you learned",
+   "thanks": []
+  },
+  {
+   "k": 2,
+   "j": 0,
+   "io": 1,
+   "t0": 51,
+   "t1": 57,
+   "cap": "Out 6 · Thank you, my teachers",
+   "thanks": [
+    "Thank you, my teachers"
+   ]
+  },
+  {
+   "k": 2,
+   "j": 1,
+   "io": 0,
+   "t0": 57,
+   "t1": 61,
+   "cap": "In 4 · Where you fell",
+   "thanks": []
+  },
+  {
+   "k": 2,
+   "j": 1,
+   "io": 1,
+   "t0": 61,
+   "t1": 67,
+   "cap": "Out 6 · Thank you, every fall",
+   "thanks": [
+    "Thank you, every fall"
+   ]
+  },
+  {
+   "k": 3,
+   "j": 0,
+   "io": 0,
+   "t0": 67,
+   "t1": 71,
+   "cap": "In 4 · The people you met",
+   "thanks": []
+  },
+  {
+   "k": 3,
+   "j": 0,
+   "io": 1,
+   "t0": 71,
+   "t1": 77,
+   "cap": "Out 6 · Thank you, everyone I met",
+   "thanks": [
+    "Thank you, everyone I met"
+   ]
+  },
+  {
+   "k": 3,
+   "j": 1,
+   "io": 0,
+   "t0": 77,
+   "t1": 81,
+   "cap": "In 4 · The people you met",
+   "thanks": []
+  },
+  {
+   "k": 3,
+   "j": 1,
+   "io": 1,
+   "t0": 81,
+   "t1": 87,
+   "cap": "Out 6 · Thank you, everyone I met",
+   "thanks": [
+    "Thank you, everyone I met"
+   ]
+  },
+  {
+   "k": 4,
+   "j": 0,
+   "io": 0,
+   "t0": 87,
+   "t1": 91,
+   "cap": "In 4 · Hand on your heart",
+   "thanks": []
+  },
+  {
+   "k": 4,
+   "j": 0,
+   "io": 1,
+   "t0": 91,
+   "t1": 97,
+   "cap": "Out 6 · Thank you, me",
+   "thanks": [
+    "Thank you, me"
+   ]
+  },
+  {
+   "k": 4,
+   "j": 1,
+   "io": 0,
+   "t0": 97,
+   "t1": 101,
+   "cap": "In 4 · Hand on your heart",
+   "thanks": []
+  },
+  {
+   "k": 4,
+   "j": 1,
+   "io": 1,
+   "t0": 101,
+   "t1": 107,
+   "cap": "Out 6 · Thank you, this moment, and how it all came together",
+   "thanks": [
+    "Thank you, this moment",
+    "Thank you, how it all came together"
+   ]
+  }
+ ],
+ "lever": 0.1,
+ "stop1": 3.6,
+ "stop2": 4.4,
+ "jackpot": 4.5,
+ "whiteout": 6.2,
+ "heartbeat": [
+  7,
+  7.85,
+  8.7,
+  9.55,
+  10.4,
+  17,
+  17.85,
+  18.7,
+  19.55,
+  20.4
+ ],
+ "births": [
+  7.125,
+  7.375,
+  7.625,
+  7.875,
+  8.125,
+  8.375,
+  8.625,
+  8.875,
+  9.125,
+  9.375,
+  9.625,
+  9.875,
+  10.125,
+  10.375,
+  10.625,
+  10.875,
+  17.125,
+  17.375,
+  17.625,
+  17.875,
+  18.125,
+  18.375,
+  18.625,
+  18.875,
+  19.125,
+  19.375,
+  19.625,
+  19.875,
+  20.125,
+  20.375,
+  20.625,
+  20.875
+ ],
+ "light": 12,
+ "sereno": 27.4,
+ "chalk": 47.2,
+ "kite": 57.3,
+ "band": 58.8,
+ "family": [
+  67.3,
+  68.3,
+  69.3
+ ],
+ "section": [
+  71,
+  81
+ ],
+ "selfHeart": [
+  87.5,
+  97.5
+ ],
+ "dusk": 91,
+ "cells": [
+  13.2,
+  23.2,
+  33.2,
+  43.2,
+  53.2,
+  63.2,
+  73.2,
+  83.2,
+  93.2,
+  103.2
+ ],
+ "thanks": [
+  11.8,
+  21.8,
+  31.8,
+  41.8,
+  51.8,
+  61.8,
+  71.8,
+  81.8,
+  91.8,
+  101.8,
+  103.2
+ ]
+}

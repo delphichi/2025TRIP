@@ -1,0 +1,97 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>旋風呼吸 試畫</title>
+<style>html,body{margin:0;background:#080a1c}canvas{display:block}</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="../品牌/角色標準/awaluz7.js"></script>
+<script>
+/* 旋風呼吸（原創）：深色觀測台 HUD＋中心 Awaluz7＋上千條思緒光點繞著轉
+   吸＝旋風收緊、光點被吸進核心；吐＝甩出外圈、變慢變淡。不放任何金錢／交易數字。 ?v=in|out */
+const V = new URLSearchParams(location.search).get('v') || 'in', IN = V === 'in';
+const c = document.getElementById('c'), g = c.getContext('2d'), W = 1080, H = 1920, CX = 540, CY = 900;
+let seed = 7; const R = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const MONO = '"SF Mono",Menlo,monospace', CJK = '"PingFang TC","Noto Sans TC",sans-serif';
+g.fillStyle = '#080a1c'; g.fillRect(0, 0, W, H);
+// 背景星點＋暗格
+g.strokeStyle = 'rgba(150,140,255,.05)'; g.lineWidth = 1;
+for (let x = 0; x < W; x += 40) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke(); }
+for (let y = 0; y < H; y += 40) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
+const vg = g.createRadialGradient(CX, CY, 40, CX, CY, 620);
+vg.addColorStop(0, IN ? 'rgba(255,120,160,.32)' : 'rgba(60,200,190,.25)'); vg.addColorStop(1, 'rgba(0,0,0,0)');
+g.fillStyle = vg; g.fillRect(0, 0, W, H);
+// 漩渦光帶：吸＝半徑小、轉很多圈、亮；吐＝鬆開
+const tight = IN ? 1 : 0.35, cols = ['#4fd1c5', '#ff8fab', '#a7e8ff', '#ffd29d'];
+for (let k = 0; k < 7; k++) {
+  g.beginPath(); const a0 = k / 7 * Math.PI * 2;
+  for (let u = 0; u <= 1; u += 0.004) {
+    const r = 70 + u * (IN ? 470 : 620), a = a0 + (1 - u) * (IN ? 9 : 4) * tight + u * 2;
+    const x = CX + Math.cos(a) * r, y = CY + Math.sin(a) * r * 0.62;
+    u ? g.lineTo(x, y) : g.moveTo(x, y);
+  }
+  g.strokeStyle = cols[k % 4] + (IN ? '55' : '22'); g.lineWidth = IN ? 2.2 : 1.4; g.shadowColor = cols[k % 4]; g.shadowBlur = IN ? 14 : 4; g.stroke();
+}
+g.shadowBlur = 0;
+// 思緒光點（拖尾）
+for (let i = 0; i < 1400; i++) {
+  const u = Math.pow(R(), IN ? 1.6 : 0.6), r = 80 + u * (IN ? 480 : 700), a = R() * Math.PI * 2, sp = (IN ? 0.5 : 0.18) * (1 - u * 0.6);
+  const col = cols[i % 4], al = IN ? 0.25 + 0.6 * (1 - u) : 0.12 + 0.25 * u;
+  g.strokeStyle = col; g.globalAlpha = al; g.lineWidth = 1.6;
+  g.beginPath();
+  for (let s = 0; s <= 6; s++) { const aa = a - s * sp * 0.08, rr = r + (IN ? s * 4 : -s * 6); const x = CX + Math.cos(aa) * rr, y = CY + Math.sin(aa) * rr * 0.62; s ? g.lineTo(x, y) : g.moveTo(x, y); }
+  g.stroke();
+}
+g.globalAlpha = 1;
+// 繞行的「念頭膠囊」（取代原圖的幣種）：煩惱標籤，吐氣時被甩遠
+const tags = ['明天的會', '沒回的訊息', '帳單', '待辦 12', '那句話', '睡不著'];
+tags.forEach((t, i) => {
+  const a = i / tags.length * Math.PI * 2 + 0.4, r = IN ? 300 + (i % 2) * 90 : 470 + (i % 2) * 70;
+  const x = CX + Math.cos(a) * r, y = CY + Math.sin(a) * r * 0.62;
+  g.globalAlpha = IN ? 1 : 0.45;
+  g.font = `600 30px ${CJK}`; const w = g.measureText(t).width + 56;
+  g.fillStyle = 'rgba(14,14,34,.85)'; g.strokeStyle = cols[i % 4]; g.lineWidth = 2;
+  g.beginPath(); g.roundRect(x - w / 2, y - 26, w, 52, 26); g.fill(); g.stroke();
+  g.fillStyle = cols[i % 4]; g.beginPath(); g.arc(x - w / 2 + 24, y, 7, 0, 7); g.fill();
+  g.fillStyle = '#dfe9f5'; g.fillText(t, x - w / 2 + 40, y + 10);
+});
+g.globalAlpha = 1;
+// 核心光環
+g.strokeStyle = IN ? '#ff8fab' : '#4fd1c5'; g.lineWidth = 3; g.shadowColor = g.strokeStyle; g.shadowBlur = 30;
+g.beginPath(); g.ellipse(CX, CY, IN ? 190 : 230, (IN ? 190 : 230) * 0.62, 0, 0, 7); g.stroke(); g.shadowBlur = 0;
+// ── HUD ──
+const panel = (x, y, w, h, n, title) => {
+  g.fillStyle = 'rgba(14,14,34,.88)'; g.strokeStyle = 'rgba(185,164,255,.28)'; g.lineWidth = 2;
+  g.beginPath(); g.roundRect(x, y, w, h, 10); g.fill(); g.stroke();
+  g.fillStyle = '#ffd29d'; g.fillRect(x + 14, y + 14, 40, 28); g.fillStyle = '#080a1c'; g.font = `700 20px ${MONO}`; g.fillText(n, x + 22, y + 35);
+  g.fillStyle = '#9fb3c8'; g.font = `600 24px ${CJK}`; g.fillText(title, x + 66, y + 37);
+};
+// 頂部標頭
+g.fillStyle = '#ffd29d'; g.font = `800 44px ${MONO}`; g.fillText('FEELFUL', 40, 82);
+g.fillStyle = '#ff8fab'; g.font = `800 44px ${CJK}`; g.fillText('// 旋風呼吸艙', 250, 82);
+g.fillStyle = '#6f6a9a'; g.font = `500 24px ${CJK}`; g.fillText('腦中的念頭，跟著呼吸慢慢轉回核心', 40, 124);
+// 右上：狀態
+panel(40, 160, 480, 190, '01', '呼吸狀態');
+g.fillStyle = IN ? '#ff8fab' : '#4fd1c5'; g.font = `800 64px ${CJK}`; g.fillText(IN ? '吸 · 收緊' : '吐 · 放開', 64, 280);
+g.fillStyle = '#9fb3c8'; g.font = `600 28px ${MONO}`; g.fillText(IN ? '4s  ▮▮▮▯' : '6s  ▮▮▮▮▯▯', 64, 326);
+panel(560, 160, 480, 190, '02', '平靜曲線');
+g.strokeStyle = '#4fd1c5'; g.lineWidth = 4; g.beginPath();
+for (let i = 0; i <= 40; i++) { const x = 590 + i * 10.5, y = 320 - i * 2.2 - Math.sin(i * 0.9) * 10 * (1 - i / 40); i ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke();
+g.fillStyle = '#4fd1c5'; g.font = `700 26px ${MONO}`; g.fillText(IN ? '心跳 88→81' : '心跳 81→74', 860, 230);
+// Awaluz7 在核心（面罩完整露出，不被任何東西擋）
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-480 -420 960 1000">${awaluz7({ x: 0, y: 0, s: 1, f: 6, state: IN ? 'in' : 'out', fill: IN ? 0.9 : 0.25, lively: 1, pose: IN ? 'stretch' : 'idle' })}</svg>`;
+const im = new Image();
+im.onload = () => {
+  const w = 330, h = w * 1000 / 960; g.drawImage(im, CX - w / 2, CY - h * 0.44, w, h);
+  // 下方：口數地圖＋念頭紀錄
+  panel(40, 1440, 480, 420, '03', '口數地圖');
+  for (let i = 0; i < 10; i++) { const done = i < (IN ? 6 : 7), x = 70 + (i % 5) * 86, y = 1520 + Math.floor(i / 5) * 120;
+    g.fillStyle = done ? cols[i % 4] : 'rgba(120,160,200,.12)'; g.globalAlpha = done ? .9 : 1; g.beginPath(); g.roundRect(x, y, 70, 96, 10); g.fill(); }
+  g.globalAlpha = 1; g.fillStyle = '#dfe9f5'; g.font = `700 30px ${CJK}`; g.fillText(`第 ${IN ? 7 : 7} 口 / 10`, 70, 1840);
+  panel(560, 1440, 480, 420, '04', '念頭紀錄');
+  const log = IN ? ['吸 4s 念頭被拉回核心', '「帳單」靠近 ↓', '「那句話」靠近 ↓', '核心亮度 +12%'] : ['吐 6s 念頭甩到外圈', '「明天的會」變淡', '「睡不著」離開視線', '轉速 −35%'];
+  g.font = `500 26px ${CJK}`; log.forEach((l, i) => { g.fillStyle = i ? '#9fb3c8' : '#ffd29d'; g.fillText((i ? '· ' : '▸ ') + l, 584, 1530 + i * 62); });
+  // 字幕
+  g.fillStyle = 'rgba(8,10,28,.7)'; g.fillRect(0, 1270, W, 120);
+  g.fillStyle = '#fff'; g.font = `700 52px ${CJK}`; g.textAlign = 'center';
+  g.fillText(IN ? '吸氣，讓念頭轉回來' : '吐氣，讓它們飛遠一點', CX, 1348); g.textAlign = 'left';
+  window.done = true;
+};
+im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+</script></body></html>

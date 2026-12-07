@@ -1,0 +1,88 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:0;width:1080px;height:1920px;overflow:hidden;position:relative;font-family:"HanziPen TC","Hannotate TC","Kaiti TC",cursive;color:#1d2740;text-align:center}canvas{position:absolute;inset:0}#t{position:absolute;left:0;right:0;top:760px;font-size:78px;line-height:1.5}#t b{color:#9a2f45}#b{position:absolute;left:0;right:0;top:1120px;font-size:46px;color:#48546a}#o{position:absolute;left:410px;top:430px;width:260px}#t,#b{display:none}#v{position:absolute;inset:0}#end{position:absolute;inset:0;background:rgba(255,253,246,.97);display:grid;place-content:center;justify-items:center;gap:30px;font:800 62px/1.4 "PingFang TC";color:#17303c;opacity:0}#end img{width:380px}#end small{font-size:42px;font-weight:500}</style><canvas id="c" width="1080" height="1920"></canvas><div id="o"></div><div id="t"></div><div id="b"></div><script src="../品牌/角色標準/awaluz7.js"></script><script src="../品牌/角色標準/family.js"></script><script>
+const q=new URLSearchParams(location.search),p=+(q.get('p')??.5),T=+(q.get('time')??3),io=q.get('io')||'in';
+const g=document.getElementById('c').getContext('webgl2',{preserveDrawingBuffer:true});
+const vs=`#version 300 es
+void main(){vec2 v=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(v*2.-1.,0,1);}`;
+const fs=`#version 300 es
+precision highp float;out vec4 O;uniform float p,T;
+float h(vec2 v){return fract(sin(dot(v,vec2(127.1,311.7)))*43758.5453);}
+float n(vec2 v){vec2 i=floor(v),f=fract(v);f=f*f*f*(f*(f*6.-15.)+10.);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float F(vec2 v){float a=.5,s=0.;for(int i=0;i<6;i++){s+=a*n(v);v=mat2(1.6,1.2,-1.2,1.6)*v+7.3;a*=.5;}return s;}
+void main(){vec2 u=gl_FragCoord.xy/1080.;u.y-=.889;u.x-=.5;
+ vec3 pap=vec3(.975,.968,.95)-.035*(n(gl_FragCoord.xy*.35)-.5)-.03*(F(gl_FragCoord.xy*.02)-.5);vec3 c=pap;
+ vec2 w=vec2(F(u*1.9+vec2(0,T*.045)),F(u*1.9+vec2(5.2,-T*.045)));vec2 w2=vec2(F(u*2.6+w*2.4+1.7+T*.02),F(u*2.6+w*2.4+8.3));
+ float top=u.y*.92-u.x*.28, bot=-u.y*.92+u.x*.28;float edge=max(top,bot)+(w2.x-.5)*.52+(w.y-.5)*.25;
+ float reach=mix(.72,.46,p);
+ vec3 ink[4];ink[0]=vec3(.62,.82,.84);ink[1]=vec3(.20,.52,.58);ink[2]=vec3(.78,.55,.46);ink[3]=vec3(.05,.20,.31);
+ for(int i=0;i<4;i++){float fi=float(i);float th=reach+fi*.085+(F(u*3.+fi*9.1+w2)-.5)*.16;float d=edge-th;float a=smoothstep(-.012,.05,d+.02*(F(u*14.+w2*5.)-.5));float tone=F(u*5.+w2*3.+fi*4.);float al=a*mix(.30,.82,tone)*(i==0?.75:.85);c*=mix(vec3(1.),ink[i],al);
+  float rim=exp(-d*d*(i==0?700.:2600.))*(i==0?.25:1.);c*=mix(vec3(1.),ink[i],rim*.30);
+  if(i==1||i==3){float gd=smoothstep(.50,.72,n(u*9.+fi*3.)*.5+F(u*28.)*.6);float band=smoothstep(.024,.0,abs(d-.004)-.006*tone);float gr=h(floor(gl_FragCoord.xy*.5));vec3 gold=mix(vec3(.55,.37,.10),vec3(1.,.86,.48),gr*.7+.3*F(u*60.));c=mix(c,gold,band*gd*.95);}}
+ vec2 id=floor(u*26.);vec2 f=fract(u*26.)-.5;float r=h(id);float e2=edge-reach+.13;if(r>.82&&e2>0.){float rr=.05+.22*h(id+3.);float dd=length(f-vec2(h(id+1.)-.5,h(id+2.)-.5)*.5);float s=smoothstep(rr,rr-.06,dd);c=mix(c,c*(r>.93?vec3(.80,.62,.30):vec3(.35,.60,.66)),s*.6);}
+ O=vec4(c,1);}`;
+const P=g.createProgram();for(const[t,s]of[[g.VERTEX_SHADER,vs],[g.FRAGMENT_SHADER,fs]]){const o=g.createShader(t);g.shaderSource(o,s);g.compileShader(o);if(!g.getShaderParameter(o,g.COMPILE_STATUS))console.error(g.getShaderInfoLog(o));g.attachShader(P,o)}g.linkProgram(P);g.useProgram(P);const up=g.getUniformLocation(P,'p'),uT=g.getUniformLocation(P,'T');
+
+const INK='#3b2466',F='"PingFang TC"';let uid=0;
+const blk=(c,x,y,z,o={})=>{const r=o.r||0,col=o.col||['#ef6a5b','#b53a3f','#d4504a'],e=z*.26,h=z/2,sw=Math.max(4,z*.045),P=a=>`<path d="M${a.map(p=>p.join(',')).join('L')}Z"`;return`<g transform="translate(${x},${y}) rotate(${r})" stroke="${INK}" stroke-width="${sw}" stroke-linejoin="round">${P([[h,-h],[h+e,-h-e*.7],[h+e,h-e*.7],[h,h]])} fill="${col[1]}"/>${P([[-h,-h],[-h+e,-h-e*.7],[h+e,-h-e*.7],[h,-h]])} fill="${col[2]}"/><rect x="${-h}" y="${-h}" width="${z}" height="${z}" fill="${col[0]}"/><path d="M${-h+z*.1},${-h+z*.12}h${z*.5}" stroke="rgba(255,255,255,.6)" stroke-linecap="round" fill="none"/><text x="0" y="${z*.27}" font-family='${F}' font-weight="900" font-size="${z*.74}" text-anchor="middle" fill="#fffaf0" stroke="none">${c}</text></g>`};
+const GOOD=['#57b9a6','#2c8579','#3fa090'];
+const star=(x,y,r,c='#ffd23c')=>{let p='';for(let i=0;i<18;i++){const a=i/18*6.283,R=i%2?r*.55:r;p+=(i?'L':'M')+(x+Math.cos(a)*R)+','+(y+Math.sin(a)*R)}return`<path d="${p}Z" fill="${c}" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/>`};
+const tx=(s,x,y,z,c='#1d2740',w=900,a='middle',o='')=>`<text x="${x}" y="${y}" font-family='${F}' font-weight="${w}" font-size="${z}" text-anchor="${a}" fill="${c}" stroke="#fffdf6" stroke-width="${z*.16}" paint-order="stroke" stroke-linejoin="round" ${o}>${s}</text>`;
+const pain=(x,y,s=1)=>star(x,y,46*s)+`<text x="${x}" y="${y+17*s}" font-family='${F}' font-weight="900" font-size="${46*s}" text-anchor="middle" fill="#c73b35">痛</text>`;
+// 碎片：把一塊字切成幾片
+const shard=(c,x,y,z,n,sp,o={})=>{const h=z/2,cx=[[-h,-h],[0,-h],[h,-h],[h,0],[h,h],[0,h],[-h,h],[-h,0]];let r='';const m=[z*.06,-z*.04];for(let i=0;i<8;i++){const a=cx[i],b=cx[(i+1)%8],id='k'+uid++,gx=(a[0]+b[0]+m[0])/3,gy=(a[1]+b[1]+m[1])/3,d=Math.hypot(gx,gy)||1,px=gx/d*sp*(1+(i*37%5)/4),py=gy/d*sp*.26+((i*53)%40-30),rt=((i*71)%80)-40;r+=`<clipPath id="${id}"><path d="M${a}L${b}L${m}Z"/></clipPath><g transform="translate(${x+px},${y+py}) rotate(${rt} ${gx} ${gy})"><path d="M${a}L${b}L${m}Z" fill="#b53a3f" stroke="${INK}" stroke-width="8" stroke-linejoin="round" transform="translate(9,10)"/><path d="M${a}L${b}L${m}Z" fill="#ef6a5b" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/><g clip-path="url(#${id})"><text y="${z*.27}" font-family='${F}' font-weight="900" font-size="${z*.74}" text-anchor="middle" fill="#fffaf0">${c}</text></g></g>`}return r};
+// 重話積木：0–3 困擾、3–7 示範、5 口氣(7–57)、擁抱(57–61.5)、片尾(–66)
+const FPS=30,S0=7,BR=10,NB=5,END=57,CARD=61.5,TOTAL=66;
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ez=u=>{u=cl(u);return u*u*(3-2*u)},bk=u=>{u=cl(u);const c=1.9;return 1+(c+1)*Math.pow(u-1,3)+c*Math.pow(u-1,2)},mix=(a,b,u)=>a+(b-a)*u;
+const C=[...'你每次都這樣'],SL=[[850,470,190,8],[815,700,168,-7],[845,900,142,6],[770,1060,118,-8],[640,1120,96,10],[0,0,84,-6]];
+const MSG=[['話，衝到嘴邊','先退一步，好好說話'],['那句重話，還在嘴邊','再退一步'],['快掉出來了','再退一步，讓它停在牙口就好'],['再一次，腳踩在地上','把傷人的話踩碎'],['揉揉腳','換一句說']];
+const ACT=[['腳踩穩','往後退一步'],['腳踩穩','再往後退一步'],['腳踩穩','再往後退一步'],['腳踩在地上','腳掌慢慢踩穩'],['肩膀提起來一點點','肩膀放下']];
+const G1=[...'大家都不想痛'],G2=[...'可以抱一下嗎'],WORDS=[...G1,...G2];
+// 事件（給聲音）
+const EV=[];const ev=(t,k,v=0)=>EV.push([+t.toFixed(3),k,v]);for(let b=0;b<5;b++){ev(S0+b*10,'in',b);ev(S0+b*10+4,'out',b)}
+for(let i=0;i<6;i++)ev(S0+.35+i*.58,'pop',i);for(const b of[0,1,2])ev(S0+b*10+4.9,'step');ev(3.9,'step');ev(5.5,'step');for(let i=0;i<5;i++)ev(S0+10+5.35+i*.42,'clack',i);
+ev(S0+20+4.5,'bite');ev(S0+20+6.6,'blub');ev(S0+20+8.2,'blub');ev(S0+30+.9,'clack',5);ev(S0+30+4.45,'crunch');for(let i=0;i<5;i++)ev(S0+30+5.1+i*.42,'ouch',i);ev(S0+30+8.5,'ouch',5);for(let i=0;i<12;i++)ev(S0+44.3+i*.36,'click',i);ev(END+1.9,'hug');ev(END+2.75,'ouch',2);ev(END+2.95,'ouch',5);EV.sort((a,b)=>a[0]-b[0]);window.EV=EV;
+window.TL={FPS,TOTAL,S0,BR,NB,END,CARD,MSG,ACT};
+const endEl=document.createElement('div');endEl.id='end';endEl.innerHTML='<img src="../品牌/logo-simple-color-whitevisor.svg"><div>你哪句話，最該停在牙口？<br>留言告訴我</div><small>FeelFul · 深呼吸，用遊戲學習</small>';
+const old=document.getElementById('o');const V=document.createElementNS('http://www.w3.org/2000/svg','svg');V.id='v';V.setAttribute('width',1080);V.setAttribute('height',1920);old.replaceWith(V);document.body.append(endEl);
+const shd=(x,y,w)=>`<ellipse cx="${x}" cy="${y}" rx="${w}" ry="${w*.12}" fill="rgba(40,30,70,.16)"/>`,FL=1330;
+const oct=(x,y,s,o,r=0)=>`<g transform="rotate(${r} ${x} ${y})">${awaluz7({x,y,s,lively:1,...o})}</g>`;
+const teeth=(x,y,s,q)=>`<g transform="translate(${x},${y+ (1-q)*-34}) scale(${s})" opacity="${cl(q*3)}" fill="#fff" stroke="${INK}" stroke-width="7" stroke-linejoin="round"><path d="M-62,0h60v58q-30,20 -60,0z"/><path d="M4,0h60v58q-30,20 -60,0z"/></g>`;
+// 碎片：q 0→1 散開落地；w 0→1 收回變積木
+function shards(x,y,z,q,w,t){const h=z/2,cx=[[-h,-h],[0,-h],[h,-h],[h,0],[h,h],[0,h],[-h,h],[-h,0]],m=[z*.06,-z*.04];let r='';for(let i=0;i<8;i++){const a=cx[i],b=cx[(i+1)%8],id='s'+i,gx=(a[0]+b[0]+m[0])/3,gy=(a[1]+b[1]+m[1])/3,d=Math.hypot(gx,gy)||1,far=215*(1+(i*37%5)/4),e=1-Math.pow(1-q,2.2);let px=gx/d*far*e,py=gy/d*56*e+((i*53)%40-30)*e-Math.sin(Math.PI*cl(q))*(150+i*23%70);let rt=(((i*71)%80)-40)*e;const ww=ez((w-i*.06)/.5);if(ww>=1)continue;if(w>=0&&w<.02)px+=Math.sin(t*40+i)*3*cl(q);const tx2=145+(i%6)*154-x,ty2=480+(i>5?182:0)-y;px=mix(px,tx2,ww);py=mix(py,ty2,ww);const sc=1-.75*ww;r+=`<clipPath id="${id}"><path d="M${a}L${b}L${m}Z"/></clipPath><g transform="translate(${x+px},${y+py}) rotate(${rt+ww*200} ${gx} ${gy}) scale(${sc})"><path d="M${a}L${b}L${m}Z" fill="#b53a3f" stroke="${INK}" stroke-width="8" stroke-linejoin="round" transform="translate(9,10)"/><path d="M${a}L${b}L${m}Z" fill="#ef6a5b" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/><g clip-path="url(#${id})"><text y="${z*.27}" font-family='${F}' font-weight="900" font-size="${z*.74}" text-anchor="middle" fill="#fffaf0">樣</text></g></g>`}return r}
+const bubble=(x,y,s)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M-125,-58h250a40,40 0 0 1 40,40v36a40,40 0 0 1 -40,40h-190l-70,46l22,-50a40,40 0 0 1 -52,-36v-36a40,40 0 0 1 40,-40z" transform="scale(.86)" fill="#fff" stroke="${INK}" stroke-width="8"/><text y="18" font-family='${F}' font-weight="900" font-size="52" text-anchor="middle" fill="${INK}">等我一下</text></g>`;
+const chip=(s,col,w)=>`<rect x="${540-w/2}" y="130" width="${w}" height="90" rx="26" fill="${col}" stroke="#fff" stroke-width="4"/><text x="540" y="193" font-family='${F}' font-weight="900" font-size="50" text-anchor="middle" fill="#fff">${s}</text>`;
+const good=(n,t)=>WORDS.map((c,i)=>{const s=bk(n(i));if(s<=0)return'';const x=145+(i%6)*154,y=470+(i>5?182:0)+Math.sin(t*2+i)*4;return blk(c,x,y,122*s,{r:((i*7+(i>5?3:0))%5-2)*1.6,col:GOOD})}).join('');
+window.setFrame=i=>{const t=i/FPS,pre=t<S0,end=t>=END;let b=pre?-1:end?5:Math.floor((t-S0)/BR),u=pre||end?0:t-S0-b*BR;const inn=b>=0&&b<5&&u<4,out=b>=0&&b<5&&u>=4,e=u-4,fl=inn?ez(u/4):out?1-ez(e/6):0,st=inn?'in':out?'out':'idle';
+ const inkp=pre?ez(t/2.5)*.65*(1-ez((t-3)/3)):fl;g.uniform1f(up,inkp);g.uniform1f(uT,t);g.drawArrays(g.TRIANGLES,0,3);
+ let o='',sys='';
+ const hop=q=>Math.sin(Math.PI*cl(q))*70,idle=aw7Tween('idle','stretch',fl);
+ if(b===-1){const s1=ez((t-3.5)/.8),s2=ez((t-5.1)/.8),x=mix(mix(540,460,s1),380,s2),y=930-hop((t-3.5)/.8)-hop((t-5.1)/.8),hk=t<3;
+  o+=shd(x,FL-60,220);if(!hk)for(let k=0;k<2;k++)if(t>3.5+k*1.6)o+=`<path d="M${760-k*90},1268q-60,-34 -120,0m34,-30l-36,30l40,20" fill="none" stroke="#2c8579" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/>`;
+  const br=((t-3)%4),f2=hk?ez(t/2.6):br<1.6?ez(br/1.6):1-ez((br-1.6)/2.4);o+=oct(x,y,hk?.95:.86,{f:i,state:hk?'shock':br<1.6?'in':'out',pose:aw7Tween('idle','stretch',f2),fill:f2},hk?Math.sin(t*22)*1.6*ez(t):0);
+  if(hk){const n=bk((t-.5)/.5);if(n>0)o+=blk('你',850,900,150*n+ez((t-1)/2)*40,{r:6+Math.sin(t*26)*2})}}
+ if(b===0||b===1){const b1=b===1;const x=b1?mix(340,262,ez((e-.5)/.8)):mix(430,340,ez((e-.5)/.8)),y=930-hop((e-.5)/.8)*(out?1:0),mx=x+92,my=y+152;o+=shd(x,FL-70,225);
+  o+=oct(x,y,.86,{f:i,state:b1?(inn?'in':out?'out':'in'):(inn?'shock':'out'),pose:idle,fill:fl},(inn?Math.sin(t*20)*(b1?2.2:1.2):0));
+  for(let k=5;k>=0;k--){let sx,sy,sz,r,op=1;const tgt=k===5?[mx,my,84,-6]:SL[k];if(!b1){const q=ez((u-.35-k*.58)/(.55+(5-k)*.1));if(q<=0)continue;const ph=(1-q);sx=mix(mx,tgt[0],q);sy=mix(my,tgt[1],q)+Math.sin(Math.PI*q)*60*(k<3?1:.3);sz=mix(20,tgt[2],bk(q));r=tgt[3]+ph*80;if(inn)sx+=Math.sin(t*34+k)*1.6}
+   else{const gr=1+.14*(inn?ez(u/4):1);sx=tgt[0];sy=tgt[1];sz=tgt[2]*gr;r=tgt[3]+(inn?Math.sin(t*(14+k))*2.6*ez(u/2):0);if(k<5&&out){const q=(e-.95-(4-k)*.42);if(q>0){const fall=q*q*2600;sy=Math.min(sy+fall,FL-20);if(sy>=FL-20){const a=q-Math.sqrt((FL-20-tgt[1])/2600);sy+=a*a*900-Math.abs(Math.sin(a*9))*60*Math.exp(-a*4);r+=a*60;sx+=a*70}else r+=q*40;if(sy>2100)continue}}}
+   o+=blk(C[k],sx,sy,sz,{r})}
+  }
+ if(b===2){const q=ez((e-1.6)/1.2),s=mix(1.14,1.0,q),x=540,y=mix(890,860,q)-hop((e-1.6)/.9)*.6*(out?1:0),sl=inn?ez(u/4):1,bite=out?ez((e-.15)/.35):0,bx=x-12*s,by=y+mix(170,272,sl)*s+bite*18*s;o+=shd(x,FL,285);o+=oct(x,y,s,{f:i,state:inn?'in':'hold',pose:aw7Tween('idle','crouch',inn?sl:1),fill:fl},inn?Math.sin(t*18)*1.5:0);o+=blk('樣',bx,by,mix(120,205,sl)*s,{r:-3+(inn?Math.sin(t*15)*4:Math.sin(t*30)*1.5*(1-ez(e/4)))});
+  if(out){o+=`<path d="M${x-88*s},${y+166*s}q${90*s},${-26*s} ${180*s},0" fill="none" stroke="${INK}" stroke-width="10" stroke-linecap="round" opacity="${bite}"/>`+teeth(x+1*s,y+162*s,s,bite);for(let k=0;k<16;k++){const q2=(e-.7-k*.32);if(q2<=0||q2>1.9)continue;const sd=k%2?1:-1,px=x+sd*(120+q2*110+Math.sin(q2*5+k)*16),py=y+190-q2*190,r=12+(k*7%18);o+=`<circle cx="${px}" cy="${py}" r="${r*(.6+q2*.4)}" fill="rgba(200,240,255,.75)" stroke="${INK}" stroke-width="5" opacity="${cl((1.9-q2)*3)}"/>`}for(const[q3,sx]of[[e-2.6,860],[e-4.2,220]])if(q3>0&&q3<1)o+=tx('啵',sx,870-q3*60,66,'#2c8579',900,'middle',`opacity="${cl((1-q3)*3)}" transform="rotate(${sx>500?14:-12} ${sx} 870)"`)}}
+ if(b===3){const fall=cl(u/.9),bx=540,by=mix(1130,FL-70,fall*fall),cr=out&&e>=.45;if(inn){const lift=ez((u-1)/2.8);o+=shd(540,FL+20,270)+blk('樣',bx,by-Math.abs(Math.sin(cl(u-.9,0,.6)*9))*30*Math.exp(-(u-.9)*5)*(u>.9),205,{r:-3});o+=oct(540,mix(860,700,lift),1,{f:i,state:'in',pose:aw7Tween('idle','stretch',lift),fill:fl})}
+  else if(!cr){const d=ez(e/.45);o+=shd(540,FL+20,270)+blk('樣',bx,by,205,{r:-3})+oct(540,mix(700,985,d*d),1,{f:i,state:'out',pose:aw7Tween('stretch','crouch',d),fill:fl})}
+  else{const q=(e-.45),jmp=q<.4?0:ez((q-.4)/.3)*(1-ez((e-5.2)/.7)),bob=Math.abs(Math.sin((q)*7.5))*46*jmp,oy=mix(985,800,jmp)-bob;o+=shd(540,FL+20,300)+shards(bx,FL-40,230,cl(q/.75),-1,t);o+=oct(540,oy,1,{f:i*2,state:jmp>.2?'shock':'out',pose:aw7Tween('crouch','jump',jmp),fill:1},Math.sin(q*15)*3.5*jmp);
+   const P=[[335,300],[425,365],[520,395],[625,385],[715,330]];P.forEach(([px,dy],k)=>{const a=e-1.1-k*.42;if(a>0&&a<3.6)o+=pain(px,oy+dy,.95*bk(a/.25)*(1-ez((a-3.2)/.4)))});const w=e-3.3;if(w>0&&w<1.5)o+=bubble(885,oy+235,bk(w/.25)*(1-ez((w-1.25)/.25)));const z=e-4.5;if(z>0&&z<1.3)o+=pain(775,oy+270,1.5*bk(z/.22)*(1-ez((z-1)/.3)));if(e>.45&&e<.75)o+=`<rect width="1080" height="1920" fill="#fff" opacity="${.5*(1-(e-.45)/.3)}"/>`;if(e>1.1&&e<5.6)sys='err'}}
+ if(b===4){const sit=ez(u/1.2),back=out?ez(e/5):0,y=mix(860,mix(960,985,back),sit),rub=inn?Math.sin(t*7)*2:0,w=out?cl(e/4.5):0;o+=shd(540,FL+10,290)+(out&&e>.1||inn?shards(540,FL-40,230,1,out?Math.max(.03,e/2.2):.01,t):'');o+=oct(540,y,mix(1,.82,out?ez(e/2):0),{f:i,state:inn?'in':e>4.6?'happy':'out',pose:aw7Tween('crouch',inn?'sit':'sit',sit),fill:fl},rub);if(inn&&u>.4&&u<3.6){o+=pain(330,FL-110,.6+.08*Math.sin(t*9))+pain(750,FL-110,.6+.08*Math.cos(t*9))}
+  if(out&&e>2.2)o+=`<path d="M675,${FL+18}l58,-66l48,66z" fill="#ef6a5b" stroke="${INK}" stroke-width="8" stroke-linejoin="round" opacity="${cl((e-2.2)*3)}"/>`;
+  if(out){o+=good(k=>(e-.3-k*.36)/.35,t);if(e<2)sys='rec'}}
+ if(b===5){const v=t-END,wk=ez(v/1.6),hug=ez((v-1.5)/.6),oy=cl((v-2.7)/.2),jp=v>2.75?Math.abs(Math.sin((v-2.75)*8))*95*Math.exp(-(v-2.75)*.55):0;o+=good(()=>1,t);const ax=mix(540,405,wk),cxx=mix(1300,mix(760,690,hug),wk),cy=1085-(v<1.6?Math.abs(Math.sin(v*9))*26:0)-jp*.9;o+=shd(ax+120,FL+25,360);
+  o+=oct(ax,mix(985,1030,wk)-jp,mix(.82,.78,wk),{f:i,state:v>2.75&&v<3.5?'shock':'happy',pose:aw7Tween('sit','push',hug),fill:1},7*hug);o+=`<g transform="rotate(${-9*hug} ${cxx} ${cy})">${aw7family({who:'calmar',x:cxx,y:cy,s:.66,f:i,fill:1,lively:1,state:v>2.75&&v<3.6?'in':'out'})}</g>`;
+  const sx=735;o+=`<path d="M${sx-60},${FL+18}l58,-66l48,66z" fill="#ef6a5b" stroke="${INK}" stroke-width="8" stroke-linejoin="round"/>`;if(v>2.75&&v<4.2){const k=bk((v-2.75)/.22);o+=pain(830,1270-jp*.5,1.25*k)+pain(270,1290-jp*.5,1.0*bk((v-2.95)/.22))}if(v>2.75&&v<3.8)sys='err'}
+ // 文字
+ const L=b>=0&&b<5?MSG[b][inn?0:1]:b===5?'重話踩到會痛，聽到也會':t<3?'話衝到嘴邊，快要吵起來？':'吸 4 秒腳踩穩，吐 6 秒退一步';const sub=b>=0&&b<5?(inn?'吸 4 · ':'吐 6 · ')+ACT[b][inn?0:1]:b===-1&&t>=3?'不憋氣 · 先看後面有沒有空間 · 坐著就踩腳掌':'';
+ const lt=b>=0&&b<5?(inn?u:e):b===5?t-END:t<3?t+1:t-3,fa=cl(lt/.3);o+=tx(L,540,1560,L.length>12?62:72,'#1d2740',900,'middle',`opacity="${fa}"`);if(sub)o+=tx(sub,540,1652,b<0?40:52,inn?'#c8641b':'#17827e',800,'middle',`opacity="${fa}"`);
+ if(sys==='err')o+=chip('ERROR 好痛！','#c73b35',440);else if(sys==='rec')o+=chip('RECOVER 換一句說','#2c8579',520);else if(b>=0&&b<5)o+=chip(`第 ${b+1} / 5 口`,'rgba(16,36,56,.86)',300);
+ if(inn||out){const p=inn?u/4:1-e/6,c=2*Math.PI*78;o+=`<circle cx="540" cy="1785" r="92" fill="rgba(255,253,248,.95)"/><circle cx="540" cy="1785" r="78" fill="none" stroke="rgba(23,48,60,.12)" stroke-width="16"/><circle cx="540" cy="1785" r="78" fill="none" stroke="${inn?'#ff9a4d':'#25b8b0'}" stroke-width="16" stroke-dasharray="${c*p} ${c}" transform="rotate(-90 540 1785)"/><text x="540" y="1812" font-family='${F}' font-weight="900" font-size="78" text-anchor="middle" fill="#17303c">${inn?Math.min(4,Math.floor(u+.001)+1):Math.max(1,6-Math.floor(e+.001))}</text>`}
+ V.innerHTML=o;endEl.style.opacity=ez((t-CARD)/.6)};
+window.READY=1;
+
+</script>

@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>感恩呼吸EP02影片</title>
+<style>
+  html, body { margin: 0; background: #1b1714; }
+  #wrap { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+  #wrap canvas, #wrap svg { position: absolute; left: 0; top: 0; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="bg" width="1080" height="1920"></canvas>
+  <svg id="oc" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <canvas id="fg" width="1080" height="1920"></canvas>
+  <svg id="top" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+</div>
+<!-- 感恩呼吸 EP02 商業篇〈章魚開一家小咖啡店〉影片頁（2026-11-23）：window.setFrame(t)；?lang=en；?t=秒
+     分鏡＝cafe25d.html v5（斜吧台、客人＝章魚家族一個一個變多、⑤ 謝謝因緣聚合）。五法則 × 2 口氣 × 吸4吐6，1:52。
+     圖層：bg canvas（牆、窗、地板）→ oc SVG（店長 Awaluz7）→ fg canvas（吧台、感謝牆、HUD）→ top SVG（客人、小扇貝、片尾 logo）。
+     環境＝vendor/（animate skill 剪紙，MIT）；角色＝品牌/角色標準/awaluz7.js＋family.js（不改）。window.EXPORT 給配樂／字幕。 -->
+<script>
+const FPS = 24, W = 1080, H = 1920;
+const SAFE = { top: 240, bottom: 420, right: 140 };
+const HAND = '"Hiragino Maru Gothic ProN", "Chalkboard SE", "PingFang TC", sans-serif';
+const CX = 470;
+</script>
+<script src="vendor/core.js"></script>
+<script src="vendor/cutpaper.js"></script>
+<script src="../品牌/角色標準/awaluz7.js"></script>
+<script src="../品牌/角色標準/family.js"></script>
+<script>
+"use strict";
+const V_Q = new URLSearchParams(location.search), V_EN = V_Q.get('lang') === 'en';
+const V_BG = document.getElementById('bg').getContext('2d'), V_FG = document.getElementById('fg').getContext('2d');
+const V_OC = document.getElementById('oc'), V_TOP = document.getElementById('top');
+
+/* ── 時間軸（同 EP01）── */
+const T = { B0: 5, BR: 10, NL: 5, NB: 2 };
+T.TW = T.B0 + T.NL * T.NB * T.BR; T.RS = T.TW; T.CA = T.RS + 4; T.TOTAL = T.CA + 3.5;
+window.TOTAL = T.TOTAL;
+const PH = [];
+for (let k = 0; k < T.NL; k++) for (let j = 0; j < T.NB; j++) { const t0 = T.B0 + (k * T.NB + j) * T.BR; PH.push({ k, j, io: 0, t0, t1: t0 + 4 }); PH.push({ k, j, io: 1, t0: t0 + 4, t1: t0 + 10 }); }
+const phaseAt = t => PH.find(p => t >= p.t0 && t < p.t1);
+const tIn = (k, j) => T.B0 + (k * T.NB + j) * T.BR, tOut = (k, j) => tIn(k, j) + 4;
+
+/* ── 文字 ── */
+const TXT = V_EN ? {
+  laws: ['① Resonance', '② Cause & Effect', '③ Yin & Yang', '④ All Is One', '⑤ Let Nature Lead'],
+  cap: [[['In 4 · Listen to the café', 'Out 6 · Thank the customer'], ['In 4 · Listen to the café', 'Out 6 · Thank the customer']],
+        [['In 4 · Make a coffee with care', 'Out 6 · Thank it, hand it over'], ['In 4 · Make a coffee with care', 'Out 6 · Thank it, hand it over']],
+        [['In 4 · See the rush', 'Out 6 · Thank the rush'], ['In 4 · See the quiet', 'Out 6 · Thank the quiet']],
+        [['In 4 · Wipe the counter', 'Out 6 · Thank every partner'], ['In 4 · Prep for tomorrow', 'Out 6 · Thank every partner']],
+        [['In 4 · Sip some water', 'Out 6 · Thank yourself'], ['In 4 · Flip the sign', 'Out 6 · Thank it all, and how it came together']]],
+  thanks: [[['Thank you, customer'], ['Thank you, customer']], [['Thank you, coffee'], ['Thank you, coffee']], [['Thank you, rush'], ['Thank you, quiet']],
+           [['Thank you, partners'], ['Thank you, partners']], [['Thank you, me'], ['Thank you, everything', 'Thank you, how it all came together']]],
+  inW: 'In', outW: 'Out', title: 'Gratitude Breathing', ep: 'EP02 · Business', title2: 'An Octopus Runs a Little Café', sub: 'In 4 · Out 6 · thank someone on every breath out', safe: 'No breath holding · 10 breaths, about 1.5 min',
+  snd: ['ding', 'whirr', 'haha'], rush: 'Rush', quiet: 'Quiet', friend: 'Her friend came too',
+  net: ['Coffee farmer', 'Roaster', 'Courier', 'Baker', 'Little helper', 'Octo family'],
+  cards: ['Yummy!', 'You remembered me', 'Cute latte art', 'Perfect on a rainy day', 'So cozy here', 'Brought a friend!', 'See you soon :)', 'Thanks for the smile', 'Good work today', 'Thank you, me —Octo'],
+  wall: 'Thank-you wall', open: 'OPEN', closed: 'CLOSED', sign: 'Octo Café',
+  done1: '10 breaths · 10 thank-yous', done2: 'A full thank-you wall', cardA: 'Breathe in · Dream out', cardB: 'Gratitude Breathing EP02 · Little Café', ask: 'Who do you want to thank today?',
+} : {
+  laws: ['① 波動共振', '② 因果循環', '③ 陰陽平衡', '④ 萬物一體', '⑤ 順應自然'],
+  cap: [[['吸 4 · 聽店裡的聲音', '吐 6 · 謝謝客人'], ['吸 4 · 聽店裡的聲音', '吐 6 · 謝謝客人']],
+        [['吸 4 · 用心做一杯咖啡', '吐 6 · 說謝謝，遞出去'], ['吸 4 · 用心做一杯咖啡', '吐 6 · 說謝謝，遞出去']],
+        [['吸 4 · 看見忙碌', '吐 6 · 謝謝忙碌'], ['吸 4 · 看見空檔', '吐 6 · 謝謝空檔']],
+        [['吸 4 · 擦桌子', '吐 6 · 謝謝每一位夥伴'], ['吸 4 · 準備明天的原料', '吐 6 · 謝謝每一位夥伴']],
+        [['吸 4 · 喝一口水', '吐 6 · 謝謝自己'], ['吸 4 · 翻牌休息', '吐 6 · 謝謝一切、謝謝因緣聚合']]],
+  thanks: [[['謝謝客人'], ['謝謝客人']], [['謝謝這杯咖啡'], ['謝謝這杯咖啡']], [['謝謝忙碌'], ['謝謝空檔']], [['謝謝夥伴'], ['謝謝夥伴']], [['謝謝自己'], ['謝謝一切', '謝謝因緣聚合']]],
+  inW: '吸', outW: '吐', title: '感恩呼吸', ep: 'EP02 商業篇', title2: '章魚開一家小咖啡店', sub: '吸 4 · 吐 6　每吐一口，謝一個人', safe: '全程不憋氣 · 10 口氣，約 1 分半',
+  snd: ['叮鈴', '嗡嗡', '哈哈'], rush: '尖峰', quiet: '空檔', friend: '她的朋友也來了',
+  net: ['咖啡農', '烘豆師', '送貨員', '麵包師', '小幫手', '章魚家族'],
+  cards: ['好喝！', '謝謝你記得我', '拉花好可愛', '下雨天來剛好', '店裡好溫暖', '帶朋友來了！', '下次見 :)', '謝謝你的笑容', '今天也辛苦了', '謝謝自己 —章魚'],
+  wall: '感謝牆', open: '營業中', closed: '休息中', sign: '章魚咖啡 · Octo Café',
+  done1: '10 口氣 · 10 句謝謝', done2: '感謝牆貼滿了', cardA: '深呼吸，用遊戲學習', cardB: '感恩呼吸 EP02 · 章魚開一家小咖啡店', ask: '你今天想謝謝誰？留言告訴我',
+};
+const LAWS = [
+  { wall: '#f3e2c4', wall2: '#ead3ad', sky: '#f8cfb0' }, { wall: '#d9ebe0', wall2: '#c5dfcf', sky: '#cfe2ee' }, { wall: '#e6dcef', wall2: '#d6c8e6', sky: '#bfe0f0' },
+  { wall: '#f4e0c6', wall2: '#e9cda8', sky: '#bfe6d2' }, { wall: '#f8d6b0', wall2: '#f0c08e', sky: '#f4a878' },
+];
+const CARD_COL = ['#fff6c8', '#ffd9e4', '#d9f0ff', '#e4f5d6', '#fff6c8', '#ffd9e4', '#d9f0ff', '#e4f5d6', '#fff6c8', '#ffe2b8'];
+const OUTS = PH.filter(p => p.io);                    // 10 個吐氣＝10 張卡
+const CARD_T = OUTS.map(p => p.t0 + 2.2);
+
+let V_oc = [], V_top = [];
+/* ── 共用畫法（同分鏡）── */
+function g_sun(x, y, r, c = '#f6cf55') { for (let i = 0; i < 12; i++) { const a = i / 12 * TAU + TT * 0.05; cut(capsulePts(x + Math.cos(a) * r * 1.15, y + Math.sin(a) * r * 1.15, x + Math.cos(a) * r * 1.55, y + Math.sin(a) * r * 1.55, r * 0.22), '#f3b84a', { key: 'ray' + i, sb: 5, sy: 3, tear: 0.6, grain: 0.4 }); } cut(ellipsePts(x, y, r, r, 0, 40), c, { key: 'sun', crayon: '#e9a93a', crAl: 0.35 }); }
+function g_moon(x, y, r, bg) { cut(ellipsePts(x, y, r, r, 0, 36), '#f6efc9', { key: 'moon' }); cut(ellipsePts(x + r * 0.45, y - r * 0.2, r * 0.85, r * 0.85, 0, 30), bg, { key: 'moonc', shadow: false, grain: 0.4, shade: false }); }
+function g_cloud(x, y, s, key) { cut(ellipsePts(x, y, 110 * s, 46 * s, 0, 24), '#fbf6ea', { key: key + 'a', sb: 8, grain: 0.4 }); cut(ellipsePts(x - 40 * s, y - 30 * s, 60 * s, 46 * s, 0, 20), '#fbf6ea', { key: key + 'b', shadow: false, grain: 0.4 }); cut(ellipsePts(x + 34 * s, y - 36 * s, 54 * s, 44 * s, 0, 20), '#fbf6ea', { key: key + 'c', shadow: false, grain: 0.4 }); }
+function g_stream(x0, y0, x1, y1, tl, key, n = 9) {
+  if (tl < 0.3 || tl > 5.7) return;
+  const a = clamp((tl - 0.3) / 0.5) * clamp((5.7 - tl) / 0.6), R = RNG('gs', key);
+  ctx.save(); ctx.shadowColor = 'rgba(255,230,120,0.95)'; ctx.shadowBlur = 18;
+  for (let i = 0; i < n; i++) { const u = mod(tl * 0.45 + i / n, 1); if (u > tl * 0.45 + 0.02) continue; const x = lerp(x0, x1, u) + Math.sin(u * 9 + R.f() * 6) * 24, y = lerp(y0, y1, u) - Math.sin(u * Math.PI) * 110; sparkle(x, y, (8 + 10 * Math.sin(u * Math.PI)) * a, '#fff3b0'); }
+  ctx.restore();
+}
+function g_thanks(str, x, y, s, size = 56, r = -0.04) {
+  if (s <= 0.01) return;
+  let sz = size; while (handW(str, sz) > 820 && sz > 28) sz -= 2;
+  const w = handW(str, sz); x = clamp(x, w / 2 + 70, W - SAFE.right - w / 2 - 20);
+  tag(str, x, y, sz, { rot: r, fill: '#fff8e6', s });
+  ctx.save(); ctx.shadowColor = 'rgba(255,200,90,0.9)'; ctx.shadowBlur = 20; sparkle(x + (w / 2 + 30) * s, y - sz * 0.7 * s, 16 * s, '#ffe27a'); ctx.restore();
+}
+function fitTag(str, x, y, size, maxW, o) { let sz = size; while (handW(str, sz) + sz * 0.9 > maxW && sz > 22) sz -= 2; tag(str, x, y, sz, o); }
+const V_cache = {};
+function cached(key, fn) {
+  if (!V_cache[key]) { const c = document.createElement('canvas'); c.width = W; c.height = H; const save = ctx, sb = B; ctx = c.getContext('2d'); B = 0; fn(); ctx = save; B = sb; V_cache[key] = c; }
+  ctx.drawImage(V_cache[key], 0, 0);
+}
+const V_off = document.createElement('canvas'); V_off.width = W; V_off.height = H;
+function octo(st, x, headY, s, extra = {}) { V_oc.push(`<g style="filter:drop-shadow(4px 10px 8px rgba(35,20,10,.35))">` + awaluz7({ state: st, x, y: headY, s, f: TT * 30, lively: 0.6, ...extra }) + '</g>'); }
+function fam(who, x, y, s, o = {}) { if (s <= 0.01) return; (o.top ? V_top : V_oc).push(`<g style="filter:drop-shadow(3px 8px 6px rgba(35,20,10,.3))"${o.op != null ? ` opacity="${o.op}"` : ''}>` + aw7family({ who, x, y, s, f: TT * 30, fill: o.fill ?? 0.5, state: o.state ?? 'ready', back: !!o.back, lively: 1 }) + '</g>'); }
+function heart(x, y, s, key) { if (s <= 0.01) return; cut([[x, y + 22 * s], [x - 26 * s, y - 2 * s], [x - 22 * s, y - 20 * s], [x - 8 * s, y - 22 * s], [x, y - 12 * s], [x + 8 * s, y - 22 * s], [x + 22 * s, y - 20 * s], [x + 26 * s, y - 2 * s]], '#f37a9a', { key, sb: 4, grain: false }); }
+
+/* ── 店內各物件 ── */
+function g_window(L, nightX, sunY, sunC) {
+  const x0 = 330, y0 = 330, w = 420, h = 360;
+  ctx.save(); ctx.beginPath(); ctx.rect(x0, y0, w, h); ctx.clip();
+  ctx.fillStyle = L.sky; ctx.fillRect(x0, y0, w, h);
+  if (nightX != null) { cut([[nightX, y0 - 10], [x0 + w + 10, y0 - 10], [x0 + w + 10, y0 + h + 10], [nightX - 70, y0 + h + 10]], '#26315f', { key: 'wnight', shadow: false, tear: 2, grain: 0.4, shade: false }); const R = RNG('ws'); for (let i = 0; i < 16; i++) { const x = R.r(x0 + 60, x0 + w - 10), y = R.r(y0 + 10, y0 + h * 0.6); if (x > nightX + 10) sparkle(x, y, R.r(4, 8) * (0.6 + 0.4 * Math.sin(TT * 3 + i)), '#fff6c8'); } g_sun(x0 + 100, y0 + 110, 50); if (x0 + w - 90 > nightX + 30) g_moon(x0 + w - 90, y0 + 90, 40, '#26315f'); }
+  else { g_sun(x0 + w - 110, sunY, 52, sunC); g_cloud(x0 + 120 + mod(TT * 5, 200) - 40, y0 + 120, 0.7, 'wc1'); }
+  cut([[x0 - 10, y0 + h - 70], [x0 + 120, y0 + h - 130], [x0 + 260, y0 + h - 90], [x0 + w + 10, y0 + h - 140], [x0 + w + 10, y0 + h + 10], [x0 - 10, y0 + h + 10]], nightX != null ? '#5f8f78' : '#8cc084', { key: 'whill', grain: 0.4 });
+  ctx.restore();
+  cut(rect(x0 + w / 2 - 6, y0, 12, h, 2), '#dba26a', { key: 'wbar1', sb: 3, grain: 0.4 }); cut(rect(x0, y0 + h / 2 - 6, w, 12, 2), '#dba26a', { key: 'wbar2', sb: 3, grain: 0.4 });
+}
+function g_winFrame() { const x0 = 330, y0 = 330, w = 420, h = 360; cut(rect(x0 - 22, y0 - 22, w + 44, h + 44, 10), '#c08048', { key: 'winframe', pat: pat.grainWood('rgba(90,50,20,0.25)') }); }
+function g_winSill() { const x0 = 330, y0 = 330, w = 420, h = 360; cut(rect(x0 - 40, y0 + h + 18, w + 80, 26, 6), '#dba26a', { key: 'sill', sb: 6 }); plant(x0 + 40, y0 + h - 20, 0.45, '#f3a3bf', 'wp1'); plant(x0 + w - 40, y0 + h - 20, 0.45, '#4c6fb5', 'wp2'); }
+function g_menu() {
+  cut(rect(50, 340, 240, 380, 10), '#3d5a4a', { key: 'menu', crayon: '#2f4a3c', crAl: 0.3 }); cut(rect(40, 330, 260, 18, 4), '#c08048', { key: 'menuT', sb: 3 });
+  const items = V_EN ? ['MENU', 'Latte', 'Americano', 'Cocoa', 'Toast'] : ['菜單', '拿鐵', '美式', '熱可可', '吐司'];
+  items.forEach((s, i) => { let sz = i ? 34 : 40; while (handW(s, sz) > 150) sz -= 2; handText(s, 76, 400 + i * 66, sz, i ? '#f3ead6' : '#f6cf55', { key: 'mi' + i }); });
+  for (let i = 1; i < 5; i++) handText(['60', '50', '55', '40'][i - 1], 236, 400 + i * 66, 30, '#f3ead6', { key: 'mp' + i });
+}
+function g_door(flip, ring) {               // flip：0 營業中 → 1 休息中（翻牌動畫）
+  cut(rect(830, 480, 210, 680, 8), '#a8773f', { key: 'door', pat: pat.grainWood('rgba(90,50,20,0.25)') });
+  cut(rect(860, 520, 150, 220, 6), '#cfe2ee', { key: 'doorwin', shadow: false, grain: 0.4 });
+  dot(1000, 860, 10, '#f6cf55');
+  const sw = ring > 0 ? Math.sin(TT * 30) * 0.25 * ring : 0;
+  ink([[935, 470], [935, 440]], { w: 3, color: PAL.ink, key: 'bellstr', amt: 0.2 });
+  ctx.save(); ctx.translate(935, 440); ctx.rotate(sw); ctx.translate(-935, -440);
+  cut([[915, 440], [955, 440], [962, 480], [908, 480]], '#f6cf55', { key: 'bell', sb: 4, grain: false }); dot(935, 486, 7, '#d9a441'); ctx.restore();
+  const closed = flip > 0.5, sg = closed ? TXT.closed : TXT.open, sy = Math.abs(Math.cos(flip * Math.PI));
+  ctx.save(); ctx.translate(935, 790); ctx.scale(1, Math.max(0.05, sy)); ctx.translate(-935, -790);
+  cut(rect(870, 760, 130, 60, 6), closed ? '#f3a3bf' : '#a9d9c6', { key: 'sign' + sg, sb: 5, grain: false });
+  let sz = 30; while (handW(sg, sz) > 116) sz -= 2; handText(sg, 935 - handW(sg, sz) / 2, 802, sz, PAL.ink, { key: 'sgt' });
+  ctx.restore();
+}
+function g_lights(on) {
+  const P = []; for (let x = 20; x <= 1060; x += 20) P.push([x, 270 + Math.sin(x / 1040 * Math.PI) * 50]);
+  ink(P, { w: 3, color: '#4a4550', key: 'wire', amt: 0.5 });
+  for (let i = 0; i < 12; i++) { const x = 60 + i * 88, y = 270 + Math.sin(x / 1040 * Math.PI) * 50 + 16, o = clamp(on * 1.2 - i * 0.02); if (o > 0.05) { ctx.save(); ctx.shadowColor = `rgba(255,220,120,${o})`; ctx.shadowBlur = 30 * o; } cut(ellipsePts(x, y, 11, 15, 0, 12), o > 0.5 ? '#fff1a8' : ['#f6cf55', '#f3a3bf', '#a9d9c6'][i % 3], { key: 'bulb' + i, shadow: o <= 0.05, grain: false }); if (o > 0.05) ctx.restore(); }
+}
+function g_shelf() { cut(rect(330, 760, 420, 20, 4), '#c08048', { key: 'shelf', sb: 6 }); [['#f3a3bf', 380], ['#a9d9c6', 450], ['#f6cf55', 520], ['#8c7ad8', 590], ['#4c6fb5', 660]].forEach(([c, x], i) => mug(x, 700, 0.5, c, 'sm' + i, false)); }
+function g_machine(x, y) {
+  cut(rect(x - 90, y - 170, 180, 170, 18), '#c8564a', { key: 'mach', pat: pat.stripes('rgba(255,255,255,0.12)', 8, 26) });
+  cut(rect(x - 100, y - 190, 200, 30, 8), '#8a8590', { key: 'machT', sb: 4 }); cut(rect(x - 30, y - 110, 60, 30, 6), '#4a4550', { key: 'group', sb: 4 });
+  dot(x - 50, y - 140, 12, '#f3ead6'); dot(x + 50, y - 140, 12, '#f3ead6');
+}
+function g_steam(x, y, a) { if (a <= 0.02) return; for (let i = 0; i < 2; i++) { const P = []; for (let k = 0; k <= 8; k++) P.push([x + 60 + i * 20 + Math.sin(k * 0.9 + i + TT * 3) * 8, y - 200 - k * 12]); ink(P, { w: 5, color: `rgba(255,255,255,${0.8 * a})`, key: 'ms' + i, amt: 0.8 }); } }
+function g_cupCoffee(x, y, s, key, art) {
+  if (s <= 0.01) return;
+  cut([[x - 46 * s, y - 40 * s], [x + 46 * s, y - 40 * s], [x + 36 * s, y + 40 * s], [x - 36 * s, y + 40 * s]], '#fbf6ea', { key, sb: 6, grain: 0.4 });
+  cut(ellipsePts(x + 52 * s, y - 4 * s, 16 * s, 20 * s, 0, 14), '#fbf6ea', { key: key + 'h', sb: 3, grain: false });
+  cut(ellipsePts(x, y - 38 * s, 42 * s, 10 * s, 0, 18), '#8a5a3a', { key: key + 'c', shadow: false, grain: false });
+  if (art) { ctx.fillStyle = '#f3ead6'; ctx.beginPath(); ctx.ellipse(x - 7 * s, y - 40 * s, 9 * s, 5 * s, 0.5, 0, TAU); ctx.ellipse(x + 7 * s, y - 40 * s, 9 * s, 5 * s, -0.5, 0, TAU); ctx.fill(); }
+  for (let i = 0; i < 2; i++) { const P = []; for (let k = 0; k <= 6; k++) P.push([x - 12 * s + i * 24 * s + Math.sin(k + i + TT * 3) * 6 * s, y - 56 * s - k * 12 * s]); ink(P, { w: 4 * s, color: 'rgba(255,255,255,0.85)', key: key + 'st' + i, amt: 0.6 }); }
+}
+function g_glass(x, y, s, a, key) { ctx.save(); ctx.translate(x, y); ctx.rotate(a); cut([[-30 * s, -46 * s], [30 * s, -46 * s], [24 * s, 40 * s], [-24 * s, 40 * s]], '#cfe2ee', { key, sb: 6, grain: false }); cut(rect(-26 * s, -10 * s, 52 * s, 46 * s, 4), '#a9d9f0', { key: key + 'w', shadow: false, grain: false }); ctx.restore(); }
+
+/* ── 斜吧台、地板、高腳椅、感謝牆 ── */
+const CB = [[40, 930], [1100, 1070]], CF = [[40, 1010], [1100, 1170]];
+const cbY = x => lerp(CB[0][1], CB[1][1], (x - 40) / 1060), cfY = x => lerp(CF[0][1], CF[1][1], (x - 40) / 1060);
+function g_counter() {
+  cut([[40, CF[0][1]], [1100, CF[1][1]], [1100, 1400], [40, 1240]], '#6f8fa6', { key: 'cface', sb: 14, sy: 8, pat: pat.dots('rgba(255,255,255,0.10)', 2.5, 16), crayon: '#5a7890', crAl: 0.3 });
+  ink([[40, 1236], [1100, 1396]], { w: 10, color: '#3f5a70', key: 'kick', amt: 0.6 });
+  cut([CB[0], CB[1], CF[1], CF[0]], '#7a4a2e', { key: 'ctop', sb: 8, sy: 5, pat: pat.grainWood('rgba(255,220,170,0.16)') });
+  cut([[40, CF[0][1] - 4], [1100, CF[1][1] - 4], [1100, CF[1][1] + 14], [40, CF[0][1] + 14]], '#f3ead6', { key: 'cedge', sb: 4, sy: 3, grain: 0.3 });
+  ctx.save(); ctx.translate(880, cfY(880) + 120); ctx.transform(1, 0.151, 0, 1, 0, 0);
+  cut(rect(-170, -46, 340, 92, 12), '#26315f', { key: 'csign', sb: 6 });
+  let sz = 40; while (handW(TXT.sign, sz) > 310) sz -= 2; handText(TXT.sign, -handW(TXT.sign, sz) / 2, 14, sz, '#f6cf55', { key: 'csn' });
+  ctx.restore();
+  g_machine(990, cfY(990) - 40);
+}
+function g_floor() { cut(rect(-20, 870, W + 40, 680, 0), '#c99a64', { key: 'floor', shadow: false, tear: 0, pat: pat.stripes('rgba(120,70,30,0.18)', 4, 70, 0.5), grain: 0.6 }); cut(rect(-20, 862, W + 40, 22, 0), '#8a5a3a', { key: 'skirting', sb: 4 }); }
+function g_stool(x, y) { for (const d of [-26, 26]) cut(rect(x + d - 6, y, 12, 1470 - y, 3), '#4a4550', { key: 'sl' + x + d, sb: 3, grain: false }); cut(rect(x - 34, y + 120, 68, 10, 3), '#4a4550', { key: 'sr' + x, shadow: false, grain: false }); cut(ellipsePts(x, y, 62, 18, 0, 20), '#e0503c', { key: 'ss' + x, sb: 6 }); }
+function g_corkFrame() { cut(rect(30, 1500, 1020, 400, 10), '#a8773f', { key: 'corkF', sb: 10 }); cut(rect(48, 1518, 984, 364, 6), '#d4a06a', { key: 'cork', shadow: false, pat: pat.dots('rgba(120,70,30,0.25)', 2.5, 12) }); tag(TXT.wall, 540, 1520, 34, { rot: 0.01 }); }
+function g_cards(t) {
+  for (let i = 0; i < 10; i++) {
+    if (t < CARD_T[i]) continue;
+    const s = popS(CARD_T[i]), r = Math.floor(i / 5), c = i % 5, x = 140 + c * 200, y = 1640 + r * 160, R = RNG('card', i), a = R.n(0.08) + (1 - s) * 0.3;
+    const txt = TXT.cards[i];
+    ctx.save(); ctx.translate(x, y - (1 - s) * 40); ctx.rotate(a); ctx.scale(0.6 + 0.4 * s, 0.6 + 0.4 * s);
+    cut(rect(-94, -64, 188, 128, 4), CARD_COL[i], { key: 'cd' + i, sb: 6, tear: 1.2, grain: 0.5 });
+    let sz = 32; while (handW(txt, sz) > 168) sz -= 2; handText(txt, -handW(txt, sz) / 2, 10, sz, i === 9 ? '#c4542e' : PAL.ink, { key: 'ct' + i });
+    if (i === 9 || t - CARD_T[i] < 1.2) { ctx.save(); ctx.shadowColor = 'rgba(255,200,90,0.9)'; ctx.shadowBlur = 16; sparkle(70, -40, 12 * (i === 9 ? 1 : clamp(1.2 - (t - CARD_T[i]))), '#ffe27a'); ctx.restore(); }
+    dot(0, -50, 9, ['#e0503c', '#4c6fb5', '#5aa05a', '#f6cf55'][i % 4]); dot(-2, -52, 3, 'rgba(255,255,255,0.7)');
+    ctx.restore();
+  }
+}
+
+/* ── 店內一格 ── */
+const HX = 720, HEADY = 870, S7 = 0.45;
+const POSE = [[['stretch', 'idle'], ['stretch', 'idle']], [['wave', 'push'], ['wave', 'push']], [['stretch', 'idle'], ['stretch', 'idle']], [['push', 'idle'], ['idle', 'idle']], [['idle', 'stretch'], ['push', 'stretch']]];
+function poseNow(t, p) { const cur = POSE[p.k][p.j][p.io], i = PH.indexOf(p), prev = i > 0 ? POSE[PH[i - 1].k][PH[i - 1].j][PH[i - 1].io] : 'wave'; return aw7Tween(prev, cur, (t - p.t0) / 0.7); }
+function shopBG(k, t) {
+  const L = LAWS[k];
+  cached('wall' + k, () => { ctx.fillStyle = L.wall; ctx.fillRect(0, 0, W, H); cut(rect(-20, 0, W + 40, 880, 0), L.wall, { key: 'wall', shadow: false, tear: 0, pat: pat.stripes(L.wall2, 14, 60), grain: 0.6, shade: false }); g_menu(); g_winFrame(); g_floor(); });
+  let nightX = null, sunY = 440, sunC = '#f6cf55';
+  if (k === 2) { const p = phaseAt(t) || PH[0], tl = t - p.t0; const base = p.j === 0 ? 700 : 500; nightX = base + (p.io ? -60 * smooth(0, 6, tl) : 60 * smooth(0, 4, tl)) * (p.j ? -1 : 1); }
+  if (k === 4) { sunY = lerp(440, 600, smooth(tIn(4, 0), T.TW, t)); sunC = t > tIn(4, 1) ? '#f7a04a' : '#f6cf55'; }
+  g_window(L, nightX, sunY, sunC);
+  cached('sill', () => { g_winSill(); g_shelf(); clock(780, 470, 46, 10, 10, 'ck0'); });
+}
+function shop(t, p) {
+  const k = p ? p.k : 0, tl = p ? t - p.t0 : 0, inh = p ? !p.io : true;
+  shopBG(k, t);
+  const lightsOn = t >= tOut(0, 0) ? Math.max(smooth(tOut(0, 0), tOut(0, 0) + 1.5, t) * (t < tIn(3, 0) ? 1 : 0.35), t >= tOut(4, 1) ? smooth(tOut(4, 1), tOut(4, 1) + 1.5, t) : 0) : 0;
+  g_lights(lightsOn);
+  const flip = smooth(tIn(4, 1) + 1.0, tIn(4, 1) + 2.0, t);
+  const ring = Math.max(...[tIn(0, 0) + 0.3, tIn(0, 1) + 0.3, tIn(1, 1) + 0.4, tIn(2, 0) + 0.3].map(r => t > r && t < r + 1.2 ? 1 - (t - r) / 1.2 : 0));
+  g_door(flip, ring);
+  return { k, tl, inh };
+}
+const CUST = { sereno: [130, 1175], calmar: [360, 1180], aire: [590, 1185] };
+const ARRIVE = { calmarDoor: tIn(1, 1) + 0.4, calmarSit: tIn(2, 0), aire: tIn(2, 0) + 0.3, leave: tIn(2, 1) + 0.5, close: tIn(3, 0) };
+function drawShop(t, p) {
+  const { k, tl, inh } = shop(t, p);
+  const st = inh ? 'in' : 'out', fill = inh ? 0.3 + 0.65 * smooth(0, 4, tl) : 0.95 - 0.7 * smooth(0, 6, tl);
+  const bob = Math.sin(t * 1.6) * 5;
+  return { st, fill, pose: poseNow(t, p), ox: HX, oy: HEADY + bob, k, tl, inh };
+}
+
+/* ── ④ 吐：夥伴網 ── */
+const NN = { farm: [210, 640], roast: [850, 690], cafe: [540, 960], truck: [210, 1180], bakery: [870, 1180], staff: [400, 1290], home1: [160, 1620], home2: [540, 1720], home3: [900, 1620] };
+const LINKS = [['farm', 'cafe'], ['roast', 'cafe'], ['truck', 'cafe'], ['bakery', 'cafe'], ['staff', 'cafe'], ['cafe', 'home1'], ['cafe', 'home2'], ['cafe', 'home3'], ['farm', 'roast'], ['roast', 'truck'], ['truck', 'bakery'], ['bakery', 'home3'], ['staff', 'home1'], ['home1', 'home2'], ['home2', 'home3']];
+function drawNet(t, g) {
+  cached('net', () => {
+    ctx.fillStyle = LAWS[3].sky; ctx.fillRect(0, 0, W, H);
+    cut(rect(-20, 1080, W + 40, 900, 0), '#a9d9a0', { key: 'ground', shadow: false, tear: 2, pat: pat.dots('rgba(255,255,255,0.18)', 3, 26) });
+    cut([[-40, 760], [220, 560], [420, 720], [600, 600], [W + 40, 740], [W + 40, 1100], [-40, 1100]], '#8cc084', { key: 'nh', pat: pat.stripes('rgba(255,255,255,0.10)', 10, 34, -0.5) });
+    g_cloud(260, 420, 0.8, 'nc1');
+    cut([[90, 700], [210, 560], [330, 700]], '#6aae62', { key: 'farmhill' });
+    for (let i = 0; i < 3; i++) { const x = 150 + i * 60, y = 680; cut(ellipsePts(x, y - 30, 26, 34, 0, 16), '#3d7c46', { key: 'ct' + i, sb: 3 }); for (let q = 0; q < 4; q++) dot(x - 10 + (q % 2) * 18, y - 40 + Math.floor(q / 2) * 20, 5, '#e0503c'); }
+    cut(rect(770, 620, 160, 120, 6), '#c8564a', { key: 'roastH', pat: pat.lines('rgba(0,0,0,0.12)', 18) }); cut([[760, 625], [850, 560], [940, 625]], '#8a5a3a', { key: 'roastR' }); cut(rect(895, 540, 26, 70, 3), '#8a8590', { key: 'chim' });
+    cut(rect(450, 880, 180, 140, 8), '#f3e2c4', { key: 'cafeS', pat: pat.stripes('#ead3ad', 8, 30) }); cut([[430, 885], [540, 820], [650, 885]], '#e0503c', { key: 'cafeR', pat: pat.stripes('rgba(255,255,255,0.5)', 14, 36) });
+    cut(rect(470, 930, 60, 60, 4), '#cfe2ee', { key: 'cafeW', shadow: false }); cut(rect(560, 930, 50, 90, 4), '#a8773f', { key: 'cafeD', shadow: false });
+    for (const dx of [-40, 40]) ink(arcPts(NN.truck[0] + dx, NN.truck[1] + 20, 28, 0, TAU, 20), { w: 5, color: PAL.ink, key: 'wh' + dx, amt: 0.3 });
+    cut(rect(NN.truck[0] - 50, NN.truck[1] - 50, 70, 50, 4), '#d9a441', { key: 'crate', sb: 4 }); ink([[NN.truck[0] - 40, NN.truck[1] + 20], [NN.truck[0], NN.truck[1] - 10], [NN.truck[0] + 40, NN.truck[1] + 20]], { w: 5, color: '#4c6fb5', key: 'frame', amt: 0.3 });
+    cut(rect(800, 1110, 150, 110, 6), '#f6cf55', { key: 'bak', pat: pat.dots('rgba(255,255,255,0.4)', 4, 18) }); cut(ellipsePts(875, 1100, 90, 26, 0, 20), '#f3a3bf', { key: 'bakA', pat: pat.stripes('rgba(255,255,255,0.5)', 12, 30) });
+    [NN.home1, NN.home2, NN.home3].forEach(([x, y], i) => { cut(rect(x - 60, y - 60, 120, 100, 6), ['#f3a3bf', '#a9d9c6', '#d9e2f6'][i], { key: 'hm' + i }); cut([[x - 75, y - 55], [x, y - 115], [x + 75, y - 55]], '#8a5a3a', { key: 'hr' + i }); cut(rect(x - 14, y - 5, 28, 45, 3), '#a8773f', { key: 'hd' + i, shadow: false }); });
+  });
+  g_sun(880, 420, 56);
+  for (let i = 0; i < 3; i++) cut(ellipsePts(915 + i * 16, 515 - i * 26 - mod(t * 14, 26), 16 + i * 4, 12 + i * 3, 0, 12), '#efe5cf', { key: 'smk' + i, shadow: false, grain: 0.4 });
+  ctx.save(); ctx.shadowColor = 'rgba(255,240,170,0.95)'; ctx.shadowBlur = 18;
+  LINKS.forEach(([a, b], i) => {
+    const f = clamp((g * LINKS.length * 1.15 - i) / 1.6); if (f <= 0) return;
+    const A = NN[a], Bp = NN[b], m = [(A[0] + Bp[0]) / 2 + (i % 2 ? 30 : -30), (A[1] + Bp[1]) / 2 - 30];
+    ink([A, m, Bp], { w: 4, color: 'rgba(255,236,160,0.95)', key: 'ln' + i, amt: 1.5, frac: f });
+    if (f >= 1) for (let q = 0; q < 2; q++) { const u = mod(t * 0.35 + q * 0.5 + i * 0.13, 1); sparkle(lerp(lerp(A[0], m[0], u), lerp(m[0], Bp[0], u), u), lerp(lerp(A[1], m[1], u), lerp(m[1], Bp[1], u), u), 9, '#fff4c0'); }
+  });
+  ctx.restore();
+}
+function netFG(t, p, a) {
+  const pairs = [[TXT.net[0], 210, 520, -0.04], [TXT.net[1], 820, 480, 0.03], [TXT.net[2], 210, 1270, 0.02], [TXT.net[3], 880, 1290, -0.03], [TXT.net[4], 420, 1180, 0.03], [TXT.net[5], 540, 1580, -0.02]];
+  pairs.forEach(([s, x, y, r], i) => { const sc = popS(p.t0 + 0.8 + i * 0.35) * a; if (sc > 0.02) fitTag(s, x, y, 40, 300, { rot: r, s: sc }); });
+}
+
+/* ── HUD ── */
+function hud(t, p) {
+  const tl = t - p.t0, du = p.t1 - p.t0, inh = !p.io;
+  const lw = TXT.laws[p.k]; tag(lw, 80 + handW(lw, 54) / 2 + 26, SAFE.top + 70, 54, { rot: -0.035, s: Math.max(popS(tIn(p.k, 0) + 0.1), 0.01) });
+  const x = 840, y = SAFE.top + 90, r = 86, u = clamp(tl / du);
+  cut(ellipsePts(x, y, r, r, 0, 36), '#fbf6ea', { key: 'ring', sb: 10, grain: 0.5 });
+  ctx.lineCap = 'round'; ctx.lineWidth = 14; ctx.strokeStyle = 'rgba(42,29,24,0.12)'; ctx.beginPath(); ctx.arc(x, y, r - 20, 0, TAU); ctx.stroke();
+  ctx.strokeStyle = inh ? '#3f9f9a' : '#e9a93a'; ctx.beginPath(); ctx.arc(x, y, r - 20, -Math.PI / 2, -Math.PI / 2 + TAU * Math.max(0.001, u)); ctx.stroke();
+  const big = inh ? TXT.inW : TXT.outW, num = String(Math.max(1, Math.ceil(du - tl - 1e-6))), bs = V_EN ? 40 : 50;
+  handText(big, x - handW(big, bs) / 2, y + 4, bs, PAL.ink, { key: 'rb' }); handText(num, x - handW(num, 34) / 2, y + 46, 34, 'rgba(42,29,24,0.75)', { key: 'rn' });
+  const nb = `${p.j + 1}/2`; handText(nb, x - handW(nb, 28) / 2, y + r + 46, 28, 'rgba(42,29,24,0.6)', { key: 'nb' });
+  fitTag(TXT.cap[p.k][p.j][p.io], CX, H - SAFE.bottom - 40, 48, 860, { rot: 0.012, tape: false, fill: inh ? '#e3f3ee' : '#fff1d6', s: 0.85 + 0.15 * popS(p.t0) });
+}
+
+/* ── 一格 ── */
+function frame(t) {
+  TT = t; B = Math.floor(t * 12); F = Math.round(t * FPS); V_oc = []; V_top = [];
+  for (const c of [V_BG, V_FG]) { c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.clearRect(0, 0, W, H); }
+  ctx = V_BG;
+  if (t < T.B0) return intro(t);
+  if (t >= T.RS) { finale(t); if (t >= T.CA) card(t); return; }
+  const p = phaseAt(t), pi = PH.indexOf(p);
+  const sf = drawShop(t, p), { k, tl, inh } = sf;
+  // 剖面混合：④ 吐拉遠成夥伴網，下一口吸回到店裡
+  let mix = 0;
+  if (k === 3 && p.io) mix = smooth(0, 1.0, tl);
+  if (inh && pi > 0 && PH[pi - 1].k === 3 && PH[pi - 1].io) mix = 1 - smooth(0, 0.9, tl);
+  let ox = sf.ox, oy = sf.oy, s7 = S7;
+  if (mix > 0) {
+    const g = k === 3 && p.io ? (p.j ? 0.55 + 0.45 * smooth(0.6, 5.4, tl) : 0.55 * smooth(0.6, 5.4, tl)) : 1;
+    const save = ctx; ctx = V_off.getContext('2d'); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, W, H); drawNet(t, g); ctx = save;
+    ctx.globalAlpha = mix; ctx.drawImage(V_off, 0, 0); ctx.globalAlpha = 1;
+    ox = lerp(ox, 540, mix); oy = lerp(oy, 1060 - 360 * 0.22 - 20, mix); s7 = lerp(S7, 0.22, mix);
+    if (mix > 0.5) { fam('scallop', NN.staff[0], NN.staff[1] - 40, 0.2, { op: (mix - 0.5) * 2 }); [['calmar', NN.home1], ['aire', NN.home2], ['sereno', NN.home3]].forEach(([w, [x, y]]) => fam(w, x + 70, y - 10, 0.13, { state: 'out', op: (mix - 0.5) * 2 })); }
+  }
+  octo(sf.st, ox, oy, s7, { pose: sf.pose, fill: sf.fill });
+  // ── 前景：吧台、感謝牆、客人 ──
+  ctx = V_FG;
+  const fa = 1 - mix;
+  if (fa > 0.01) {
+    ctx.globalAlpha = fa; cached('counter', () => { g_counter(); }); cached('cork', g_corkFrame); ctx.globalAlpha = 1;
+    if (fa > 0.5) {
+      g_steam(990, cfY(990) - 40, k === 1 && inh ? smooth(0.5, 1.5, tl) : 0);
+      for (const x of [130, 360, 590]) { /* 椅子在快取外：簡單畫 */ }
+      cached('stools', () => [130, 360, 590].forEach(x => g_stool(x, 1265)));
+      g_cards(t);
+      fam('scallop', 980, cbY(980) + 40, 0.15, { state: k === 4 && !inh ? 'out' : 'ready', top: true });
+      customers(t, p, k, tl, inh);
+      props(t, p, k, tl, inh, ox, oy);
+    }
+  } else g_cards(-1);
+  if (mix > 0.6 && k === 3 && p.io) netFG(t, p, smooth(0.6, 1, mix));
+  thanksFG(t, p, k, tl, inh, ox, oy, s7, mix);
+  hud(t, p);
+}
+function customers(t, p, k, tl, inh) {
+  if (t >= ARRIVE.close) return;
+  // Sereno6：第一位客人（看得到臉）
+  const sState = k === 0 || k === 1 ? (inh ? 'in' : 'out') : 'ready';
+  fam('sereno', CUST.sereno[0], CUST.sereno[1] + Math.sin(t * 1.2) * 3, 0.28, { top: true, state: sState, fill: inh ? 0.4 + 0.4 * smooth(0, 4, tl) : 0.5 });
+  // Calmar4：② 第二口吸氣出現在門口 → ③ 坐下
+  if (t >= ARRIVE.calmarDoor && t < ARRIVE.calmarSit) fam('calmar', 950, 700, 0.2 * (0.4 + 0.6 * popS(ARRIVE.calmarDoor)), { state: 'in', top: true });
+  if (t >= ARRIVE.calmarSit && t < ARRIVE.leave + 0.6) { const lv = smooth(ARRIVE.leave, ARRIVE.leave + 0.6, t); fam('calmar', CUST.calmar[0] - lv * 60, CUST.calmar[1] + lv * 30, 0.3 * popS(ARRIVE.calmarSit) * (1 - lv), { back: true, top: true }); }
+  if (t >= ARRIVE.aire && t < ARRIVE.leave + 0.8) { const lv = smooth(ARRIVE.leave + 0.2, ARRIVE.leave + 0.8, t); fam('aire', CUST.aire[0] - lv * 60, CUST.aire[1] + lv * 30, 0.3 * popS(ARRIVE.aire) * (1 - lv), { back: true, top: true }); }
+}
+function props(t, p, k, tl, inh, ox, oy) {
+  if (k === 0 && inh) {
+    const a = smooth(0, 0.4, tl) * smooth(4, 3.5, tl);
+    for (let i = 0; i < 3; i++) ink(arcPts(950, 390, (30 + i * 22) * (0.8 + 0.2 * Math.sin(tl * 8)), 0.2, 1.6, 12), { w: 4, color: `rgba(42,29,24,${0.55 * a})`, key: 'bs' + i, amt: 0.5 });
+    [[TXT.snd[0], 880, 330, 0.3], [TXT.snd[1], 990, 900, 1.2], [TXT.snd[2], 260, 1000, 2.0]].forEach(([s, x, y, d], i) => { const sc = popS(p.t0 + d) * smooth(4, 3.5, tl); if (sc > 0.01) tag(s, x, y, 38, { rot: [0.05, -0.04, 0.03][i], s: sc }); });
+  }
+  if (k === 0 && !inh) { const g = smooth(0, 1.5, tl); ctx.save(); ctx.globalAlpha = g; ctx.shadowColor = 'rgba(255,214,120,0.9)'; ctx.shadowBlur = 60; cut(ellipsePts(170, 1120, 220, 130, 0, 30), 'rgba(255,214,120,0.22)', { key: 'warm', shadow: false, grain: false, shade: false }); ctx.restore(); ctx.globalAlpha = 1; heart(80, 1000 - tl * 8, 0.9 * popS(p.t0 + 1.2), 'h1'); heart(190, 980 - tl * 6, 0.7 * popS(p.t0 + 1.8), 'h2'); }
+  if (k === 1) {
+    const tip = [ox + 190, oy - 60];
+    if (inh) g_cupCoffee(tip[0], tip[1] - 20 * smooth(0.5, 3.5, tl), 1.1 * popS(p.t0 + 0.5), 'cupUp', true);
+    else if (tl < 2.6) { const u = smooth(0, 2.5, tl); g_cupCoffee(lerp(tip[0], 240, u), lerp(tip[1] - 20, cbY(240) + 40, u) - Math.sin(u * Math.PI) * 120, lerp(1.1, 0.9, u), 'cupM', true); }
+    if (!inh && tl >= 2.6 || t > tOut(1, 0) + 2.6 && t < ARRIVE.calmarSit) g_cupCoffee(240, cbY(240) + 40, 0.9, 'cupGive', true);
+    if (!inh) heart(110, 990 - tl * 6, 0.9 * popS(p.t0 + 2.8), 'h1');
+    if (p.j === 1 && t > ARRIVE.calmarDoor + 0.6) fitTag(TXT.friend, 950, 560, 32, 260, { rot: 0.04, s: popS(ARRIVE.calmarDoor + 0.6) });
+  }
+  if (k === 2) {
+    if (p.j === 0) {
+      for (let i = 0; i < 5; i++) { const s = popS(p.t0 + 0.3 + i * 0.5); g_cupCoffee(260 + i * 95, cbY(260 + i * 95) + 30, 0.6 * s, 'rush' + i, i % 2 === 0); }
+      for (let i = 0; i < 4; i++) { const s = popS(p.t0 + 0.5 + i * 0.6); if (s > 0.01) cut(rect(860 + i * 44, 980 - i * 6 - (1 - s) * 30, 40, 70 * s, 2), '#fbf6ea', { key: 'tk' + i, sb: 3, grain: false }); }
+      tag(TXT.rush, 450, 960, 40, { rot: -0.05, fill: '#ffe2b8', s: popS(p.t0 + 1.0) });
+    } else { if (tl < 1.2) for (let i = 0; i < 5; i++) g_cupCoffee(260 + i * 95, cbY(260 + i * 95) + 30, 0.6 * (1 - smooth(0.2 + i * 0.15, 0.7 + i * 0.15, tl)), 'rush' + i, i % 2 === 0); tag(TXT.quiet, 640, 420, 40, { rot: 0.04, fill: '#d9e2f6', s: popS(p.t0 + 0.6) }); }
+  }
+  if (k === 3 && mix0(t, p) < 0.5) {
+    if (p.j === 0 && inh) { const cx = 330 + Math.sin(tl * 3.2) * 120; cut(rect(cx, cbY(cx) + 10, 120, 40, 8), '#a9d9c6', { key: 'cloth', sb: 4, pat: pat.gingham('rgba(255,255,255,0.4)', 8) }); ctx.save(); ctx.shadowColor = 'rgba(255,255,255,1)'; ctx.shadowBlur = 12; for (let i = 0; i < 6; i++) { const x = 220 + i * 70; if (x < cx + 60) sparkle(x, cbY(x) + 30 - (i % 2) * 14, 12 * (0.6 + 0.4 * Math.sin(t * 5 + i)), '#ffffff'); } ctx.restore(); }
+    if (t >= tIn(3, 1)) { const s1 = popS(tIn(3, 1) + 0.5), s2 = popS(tIn(3, 1) + 1.5); if (s1 > 0.01) { cut(rect(180, cbY(180) - 70 * s1, 150, 100 * s1, 6), '#c08048', { key: 'beanbox', pat: pat.grainWood('rgba(90,50,20,0.25)') }); if (s1 > 0.9) handText('BEANS', 200, cbY(180) - 10, 30, '#3a2a22', { key: 'bb' }); } if (s2 > 0.01) { cut(rect(350, cbY(350) - 110 * s2, 56, 140 * s2, 14), '#fbf6ea', { key: 'milk', sb: 5 }); cut(rect(350, cbY(350) - 70 * s2, 56, 36 * s2, 0), '#4c6fb5', { key: 'milkL', shadow: false, grain: false }); } }
+  }
+  if (k === 4) {
+    if (p.j === 0 && inh) { const up = smooth(0.3, 1.6, tl) * (1 - smooth(3.3, 4, tl)); g_glass(lerp(ox + 200, ox + 40, up), lerp(cbY(ox + 200) + 10, oy + 90, up), 1.1, lerp(0, 0.7, up), 'glass'); }
+    else g_glass(ox + 200, cbY(ox + 200) + 10, 1.0, 0, 'glass');
+    if (t >= tOut(4, 1)) { const g = smooth(0, 1.5, t - tOut(4, 1)); ctx.save(); ctx.globalAlpha = 0.18 * g; ctx.fillStyle = '#ff9a5c'; ctx.beginPath(); ctx.moveTo(300, 640); ctx.lineTo(700, 640); ctx.lineTo(1000, 1450); ctx.lineTo(100, 1450); ctx.fill(); ctx.restore(); ctx.globalAlpha = 1; }
+  }
+}
+function mix0(t, p) { if (p.k === 3 && p.io) return smooth(0, 1, t - p.t0); const pi = PH.indexOf(p); if (!p.io && pi > 0 && PH[pi - 1].k === 3 && PH[pi - 1].io) return 1 - smooth(0, 0.9, t - p.t0); return 0; }
+function thanksFG(t, p, k, tl, inh, ox, oy, s7, mix) {
+  if (!p.io) return;
+  const sx = ox - 30 * (s7 / S7), sy = oy + 50 * (s7 / S7), pi = PH.indexOf(p);
+  const TG = [[[170, 1080]], [[240, cbY(240)]], [[450, 1000], [640, 470]], [[540, 900]], [[ox, oy - 140], [560, 460]]][k];
+  const tg = k === 2 || k === 4 ? TG[p.j] : TG[0];
+  g_stream(sx, sy, tg[0], tg[1], tl, 's' + pi);
+  if (k === 4 && p.j === 1) g_stream(sx, sy, 280, 1500, tl - 1.2, 's2' + pi, 7);
+  const fade = smooth(6, 5.6, tl);
+  const POS = [[380, 780], [420, 760], [[300, 780], [700, 680]], [560, 760], [[300, 760], [[860, 630], [360, 1000]]]][k];
+  if (k === 2) g_thanks(TXT.thanks[2][p.j][0], POS[p.j][0], POS[p.j][1], popS(p.t0 + 0.8) * fade, 50, p.j ? 0.04 : -0.05);
+  else if (k === 4) { if (p.j === 0) g_thanks(TXT.thanks[4][0][0], POS[0][0], POS[0][1], popS(p.t0 + 0.8) * fade, 52, -0.04); else TXT.thanks[4][1].forEach((s, ii) => g_thanks(s, POS[1][ii][0], POS[1][ii][1], popS(p.t0 + 0.8 + ii * 1.4) * fade, 52, ii ? 0.02 : 0.04)); }
+  else g_thanks(TXT.thanks[k][p.j][0], POS[0], POS[1], popS(p.t0 + 0.8) * fade, k === 3 ? 60 : 56, k === 3 ? 0.03 : -0.04);
+}
+
+/* ── 片頭、結尾、片尾卡 ── */
+function intro(t) {
+  const p0 = PH[0];
+  shopBG(0, t); g_lights(0); g_door(0, 0);
+  octo('happy', HX, HEADY + Math.sin(t * 1.6) * 5, S7, { pose: 'wave', fill: 0.5 });
+  ctx = V_FG; cached('counter', g_counter); cached('cork', g_corkFrame); cached('stools', () => [130, 360, 590].forEach(x => g_stool(x, 1265)));
+  fam('scallop', 980, cbY(980) + 40, 0.15, { top: true });
+  fam('sereno', CUST.sereno[0], CUST.sereno[1], 0.28, { top: true, state: 'ready' });
+  const out = clamp((T.B0 - 0.05 - t) / 0.35);
+  tag(TXT.title, 540, 470, V_EN ? 88 : 120, { rot: -0.03, fill: '#fff8e6', s: popS(0.3) * out });
+  tag(TXT.ep, V_EN ? 330 : 300, 610, 50, { rot: 0.03, fill: '#ffe2b8', s: popS(0.7) * out });
+  fitTag(TXT.title2, 600, 700, 66, 900, { rot: 0.02, s: popS(1.0) * out });
+  fitTag(TXT.sub, CX, H - SAFE.bottom - 120, 44, 860, { rot: 0.01, tape: false, fill: '#fff1d6', s: popS(1.5) * out });
+  fitTag(TXT.safe, CX, H - SAFE.bottom - 30, 36, 800, { rot: -0.01, tape: false, s: popS(2.0) * out });
+}
+function finale(t) {
+  const tl = t - T.RS;
+  shopBG(4, t); g_lights(1); g_door(1, 0);
+  ctx.save(); ctx.globalAlpha = 0.18; ctx.fillStyle = '#ff9a5c'; ctx.beginPath(); ctx.moveTo(300, 640); ctx.lineTo(700, 640); ctx.lineTo(1000, 1450); ctx.lineTo(100, 1450); ctx.fill(); ctx.restore(); ctx.globalAlpha = 1;
+  if (t < T.CA) octo('happy', HX, HEADY + Math.sin(t * 2.4) * 8 - 16 * Math.abs(Math.sin(t * 3)), S7, { pose: aw7Tween('stretch', 'wave', tl / 0.6), fill: 0.6 });
+  ctx = V_FG; cached('counter', g_counter); cached('cork', g_corkFrame); cached('stools', () => [130, 360, 590].forEach(x => g_stool(x, 1265)));
+  g_glass(HX + 200, cbY(HX + 200) + 10, 1.0, 0, 'glass');
+  g_cards(t);
+  fam('scallop', 980, cbY(980) + 40, 0.15, { top: true, state: 'ready' });
+  ctx.save(); ctx.shadowColor = 'rgba(255,220,120,0.9)'; ctx.shadowBlur = 16; const R = RNG('fin'); for (let i = 0; i < 22; i++) sparkle(R.r(60, 1020), R.r(1530, 1870) - mod(tl * 30 + i * 37, 120), R.r(8, 14) * (0.5 + 0.5 * Math.sin(t * 4 + i)), '#fff3b0'); ctx.restore();
+  if (t < T.CA) { tag(TXT.done1, 540, 520, V_EN ? 64 : 76, { rot: -0.03, fill: '#fff8e6', s: popS(T.RS + 0.2) }); tag(TXT.done2, 540, 680, V_EN ? 54 : 62, { rot: 0.02, s: popS(T.RS + 0.7) }); }
+}
+function card(t) {
+  ctx = V_FG; const s = popS(T.CA);
+  ctx.save(); ctx.translate(540, 840); ctx.scale(s, s); ctx.translate(-540, -840);
+  cut(rect(150, 330, 780, 1020, 30), 'rgba(38,49,95,0.95)', { key: 'cardbg', tear: 2 }); ctx.restore();
+  const a = clamp((t - T.CA - 0.2) / 0.4);
+  V_top = V_top.filter(x => !x.includes('scShell'));
+  V_top.push(`<image href="../品牌/logo-simple-color-whitevisor.svg" x="300" y="380" width="480" height="480" opacity="${a}"/>`);
+  ctx.globalAlpha = a;
+  handText('FeelFul', 540 - handW('FeelFul', 96, 700) / 2, 960, 96, '#fff', { weight: 700, key: 'ff' });
+  handText(TXT.cardA, 540 - handW(TXT.cardA, 46) / 2, 1040, 46, '#d8f6ff', { key: 'c1' });
+  let cbs = 36; while (handW(TXT.cardB, cbs) > 720) cbs -= 2; handText(TXT.cardB, 540 - handW(TXT.cardB, cbs) / 2, 1110, cbs, '#aee6ff', { key: 'c2' });
+  ctx.globalAlpha = 1;
+  fitTag(TXT.ask, 540, 1250, 46, 760, { rot: -0.02, fill: '#fff8e6', s: popS(T.CA + 0.5) });
+}
+
+/* ── 給配樂／字幕 ── */
+window.EXPORT = {
+  T, phases: PH.map(p => ({ k: p.k, j: p.j, io: p.io, t0: p.t0, t1: p.t1, cap: TXT.cap[p.k][p.j][p.io], thanks: p.io ? TXT.thanks[p.k][p.j] : [] })),
+  bell: [tIn(0, 0) + 0.3, tIn(0, 1) + 0.3, tIn(1, 1) + 0.4, tIn(2, 0) + 0.3], grinder: [0, 1].map(j => tIn(0, j) + 1.2), chat: [0, 1].map(j => tIn(0, j) + 2.0),
+  lights: tOut(0, 0), steam: [0, 1].map(j => tIn(1, j) + 0.5), cupLand: [0, 1].map(j => tOut(1, j) + 2.5),
+  rushCups: [0, 1, 2, 3, 4].map(i => tIn(2, 0) + 0.3 + i * 0.5), tickets: [0, 1, 2, 3].map(i => tIn(2, 0) + 0.5 + i * 0.6), leave: ARRIVE.leave,
+  wipe: [tIn(3, 0) + 0.2, tIn(3, 0) + 4], box: [tIn(3, 1) + 0.5, tIn(3, 1) + 1.5], section: [0, 1].map(j => tOut(3, j)),
+  sip: tIn(4, 0) + 1.6, flip: tIn(4, 1) + 1.0, sunset: tOut(4, 1),
+  cards: CARD_T, thanks: PH.filter(p => p.io).flatMap(p => (p.k === 4 && p.j === 1 ? [0.8, 2.2] : [0.8]).map(d => p.t0 + d)),
+};
+window.setFrame = async function (t) {
+  frame(t);
+  V_OC.innerHTML = V_oc.join(''); V_TOP.innerHTML = V_top.join('');
+  await new Promise(r => requestAnimationFrame(() => r()));
+};
+(async () => {
+  await document.fonts.ready;
+  await new Promise(r => { const im = new Image(); im.onload = im.onerror = r; im.src = '../品牌/logo-simple-color-whitevisor.svg'; });
+  await window.setFrame(+(V_Q.get('t') || 0));
+  window.ready = true;
+})();
+</script>
+</body>
+</html>

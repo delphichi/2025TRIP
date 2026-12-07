@@ -1,0 +1,256 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#0b3b44}
+canvas{display:block}
+#ui{position:absolute;inset:0;pointer-events:none;color:#f3fbf8;font-family:"Avenir Next","Helvetica Neue",sans-serif}
+.shade{position:absolute;left:0;top:0;bottom:0;width:980px;background:linear-gradient(90deg,rgba(0,28,34,.5),rgba(0,28,34,0))}
+.vig{position:absolute;inset:0;background:radial-gradient(ellipse at 55% 45%,rgba(0,0,0,0) 55%,rgba(0,22,28,.55) 100%)}
+.idx{position:absolute;left:98px;top:318px;font-size:26px;letter-spacing:.5em;font-weight:300;opacity:.85}
+.idx b{font-family:"PingFang TC";font-weight:400;letter-spacing:.3em;margin-left:14px}
+.big{position:absolute;left:90px;top:360px;font-size:128px;letter-spacing:.3em;font-weight:200;line-height:1}
+.range{position:absolute;left:98px;top:528px;font-size:27px;letter-spacing:.38em;font-weight:400}
+.sub{position:absolute;left:98px;top:580px;font-size:34px;font-family:Didot,Georgia,serif;font-style:italic;opacity:.92}
+.subzh{position:absolute;left:98px;top:632px;font-size:30px;font-family:"PingFang TC";font-weight:300;letter-spacing:.14em;opacity:.92}
+.ma{position:absolute;right:110px;top:64px;text-align:right}
+.ma .n{font-size:66px;font-weight:200;letter-spacing:.12em}
+.ma .t{font-size:18px;letter-spacing:.42em;opacity:.82}
+.cap{position:absolute;right:110px;bottom:64px;text-align:right;font-family:Didot,Georgia,serif;font-style:italic;font-size:30px;text-shadow:0 2px 14px rgba(0,30,34,.7)}
+.cap .zh{display:block;font-family:"PingFang TC";font-style:normal;font-size:28px;margin-top:10px;letter-spacing:.06em}
+</style></head>
+<body>
+<div id="ui">
+  <div class="shade"></div><div class="vig"></div>
+  <div class="idx">09 / 13<b>侏羅紀</b></div>
+  <div class="big">JURASSIC</div>
+  <div class="range">201 – 145 MILLION YEARS AGO</div>
+  <div class="sub">The seas fill with coils</div>
+  <div class="subzh">菊石的黃金時代</div>
+  <div class="ma"><div class="n">160</div><div class="t">MILLION YEARS AGO</div></div>
+  <div class="cap">An old cousin drifts by — the ammonite.<span class="zh">Awaluz7 遇見遠房親戚：菊石</span></div>
+</div>
+<script type="module">
+// 章魚祖先演化史 — 3D 靜態樣張（侏羅紀）。Three.js r170（vendor/），用 headless Chrome＋M1 GPU 截圖。
+import * as THREE from './vendor/three.module.js';
+const W = 1920, H = 1080;
+const B = parseFloat(new URLSearchParams(location.search).get('b') || '0.6');
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(W, H);
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.prepend(renderer.domElement);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(40, W / H, 0.1, 400);
+camera.position.set(0, 2.5, 13); camera.lookAt(0.8, 2.7, 0);
+
+// ── 小工具 ──
+let seed = 3; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const hash = (x, z) => { const s = Math.sin(x * 127.1 + z * 311.7) * 43758.5453; return s - Math.floor(s); };
+const vnoise = (x, z) => {
+  const xi = Math.floor(x), zi = Math.floor(z), xf = x - xi, zf = z - zi, u = xf * xf * (3 - 2 * xf), v = zf * zf * (3 - 2 * zf);
+  const a = hash(xi, zi), b = hash(xi + 1, zi), c = hash(xi, zi + 1), d = hash(xi + 1, zi + 1);
+  return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
+};
+const fbm = (x, z) => { let s = 0, a = 0.5, f = 1; for (let i = 0; i < 5; i++) { s += a * vnoise(x * f, z * f); a *= 0.5; f *= 2; } return s; };
+const std = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.6, metalness: 0, ...o });
+const canvasTex = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; };
+
+// 沿曲線掃出管子：半徑可變、可壓扁（flat）、可逐點上色
+function sweep(points, radiusFn, { seg = 160, rad = 20, flat = 1, colorFn = null } = {}) {
+  const curve = new THREE.CatmullRomCurve3(points);
+  const fr = curve.computeFrenetFrames(seg, false);
+  const pos = [], col = [], idx = [];
+  for (let i = 0; i <= seg; i++) {
+    const u = i / seg, P = curve.getPointAt(u), N = fr.normals[i], Bn = fr.binormals[i], r = radiusFn(u);
+    const c = colorFn ? colorFn(u) : null;
+    for (let j = 0; j <= rad; j++) {
+      const v = j / rad * Math.PI * 2, cn = Math.cos(v) * r, sn = Math.sin(v) * r * flat;
+      pos.push(P.x + N.x * cn + Bn.x * sn, P.y + N.y * cn + Bn.y * sn, P.z + N.z * cn + Bn.z * sn);
+      if (c) col.push(c.r, c.g, c.b);
+    }
+  }
+  for (let i = 0; i < seg; i++) for (let j = 0; j < rad; j++) {
+    const a = i * (rad + 1) + j, b = a + rad + 1;
+    idx.push(a, b, a + 1, b, b + 1, a + 1);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  if (col.length) g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+  g.setIndex(idx); g.computeVertexNormals();
+  return { geo: g, curve };
+}
+const shadowy = m => { m.castShadow = true; m.receiveShadow = true; return m; };
+
+// ── 天空、霧、光 ──
+scene.background = canvasTex(4, 512, (g, w, h) => {
+  const gr = g.createLinearGradient(0, 0, 0, h);
+  gr.addColorStop(0, '#8fe0d6'); gr.addColorStop(0.35, '#3aa3a2'); gr.addColorStop(1, '#0f4d58');
+  g.fillStyle = gr; g.fillRect(0, 0, w, h);
+});
+scene.fog = new THREE.FogExp2(0x2f9393, 0.03);
+scene.add(new THREE.HemisphereLight(0xc6fbf2, 0x6a5532, 1.5));
+const sun = new THREE.DirectionalLight(0xfff0d0, 2.4);
+sun.position.set(-6, 22, 10); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -14, right: 14, top: 14, bottom: -14, near: 1, far: 60 }); sun.shadow.bias = -0.0005;
+scene.add(sun);
+
+// ── 海床（起伏＋水波光紋）──
+const caustic = canvasTex(512, 512, (g, w, h) => {
+  const im = g.createImageData(w, h), d = im.data, k = Math.PI * 2 / w;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const v = Math.abs(Math.sin(x * k * 4 + 1.6 * Math.sin(y * k * 3)) + Math.sin(y * k * 5 + 1.6 * Math.sin(x * k * 2)));
+    const l = Math.pow(Math.max(0, 1 - v / 0.55), 3) * 120, n = (hash(x, y) - 0.5) * 14;
+    const i = (y * w + x) * 4; d[i] = 196 + l * 0.9 + n; d[i + 1] = 178 + l + n; d[i + 2] = 130 + l * 0.8 + n; d[i + 3] = 255;
+  }
+  g.putImageData(im, 0, 0);
+});
+caustic.wrapS = caustic.wrapT = THREE.RepeatWrapping; caustic.repeat.set(30, 30);
+const bedG = new THREE.PlaneGeometry(260, 260, 260, 260); bedG.rotateX(-Math.PI / 2);
+{ const p = bedG.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i); p.setY(i, (fbm(x * 0.06, z * 0.06) - 0.5) * 2.4 + 0.06 * Math.sin(x * 2.2 + z * 0.7) + (z < -20 ? (fbm(x * 0.03, z * 0.03)) * 4 : 0)); } bedG.computeVertexNormals(); }
+const bed = new THREE.Mesh(bedG, std(0xffffff, { map: caustic, roughness: 0.95 })); bed.receiveShadow = true; scene.add(bed);
+const groundY = (x, z) => (fbm(x * 0.06, z * 0.06) - 0.5) * 2.4;
+
+// ── 光束 ──
+const rayTex = canvasTex(64, 512, (g, w, h) => {
+  const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, 'rgba(255,255,240,0.9)'); gr.addColorStop(1, 'rgba(255,255,240,0)');
+  g.fillStyle = gr; g.fillRect(0, 0, w, h);
+  const gx = g.createLinearGradient(0, 0, w, 0); gx.addColorStop(0, 'rgba(0,0,0,1)'); gx.addColorStop(0.5, 'rgba(0,0,0,0)'); gx.addColorStop(1, 'rgba(0,0,0,1)');
+  g.globalCompositeOperation = 'destination-out'; g.fillStyle = gx; g.fillRect(0, 0, w, h);
+});
+for (let i = 0; i < 7; i++) {
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(2.2 + rnd() * 2.5, 34), new THREE.MeshBasicMaterial({ map: rayTex, transparent: true, opacity: 0.1 + rnd() * 0.08, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
+  m.position.set(-10 + i * 4.2 + rnd() * 2, 10, -8 - rnd() * 14); m.rotation.z = 0.32; scene.add(m);
+}
+
+// ── 海雪 ──
+{
+  const n = 1800, p = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) { p[i * 3] = (rnd() - 0.5) * 40; p[i * 3 + 1] = rnd() * 14; p[i * 3 + 2] = (rnd() - 0.7) * 40; }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p, 3));
+  const dot = canvasTex(32, 32, (c, w, h) => { const gr = c.createRadialGradient(16, 16, 0, 16, 16, 16); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = gr; c.fillRect(0, 0, w, h); });
+  scene.add(new THREE.Points(g, new THREE.PointsMaterial({ color: 0xf2fff8, size: 0.05, map: dot, transparent: true, opacity: 0.7, depthWrite: false })));
+}
+
+// ── 菊石（主角的遠房親戚）──
+function ammonite() {
+  const grp = new THREE.Group(), pts = [], T0 = 0.3, T1 = Math.PI * 7, a = 0.12, b = 0.11;  // 每圈放大約 2 倍，圈圈貼合
+  for (let t = T0; t <= T1 + 1e-6; t += 0.05) { const r = a * Math.exp(b * t); pts.push(new THREE.Vector3(r * Math.cos(t), r * Math.sin(t), 0)); }
+  const th = u => T0 + (T1 - T0) * u, rr = u => a * Math.exp(b * th(u));
+  const cream = new THREE.Color('#ead9b4'), band = new THREE.Color('#8b5733'), rib = new THREE.Color('#c9b08a');
+  const shell = sweep(pts, u => 0.37 * rr(u) * (1 + 0.06 * Math.pow(Math.max(0, Math.sin(th(u) * 12)), 2)), {
+    seg: 520, rad: 28, flat: 0.62,
+    colorFn: u => { const t = th(u), c = cream.clone(); if (Math.sin(t * 1.25 + 0.4) > 0.55) c.lerp(band, 0.75); if (Math.sin(t * 12) > 0.8) c.lerp(rib, 0.5); return c; },
+  });
+  grp.add(shadowy(new THREE.Mesh(shell.geo, std(0xffffff, { vertexColors: true, roughness: 0.42, metalness: 0.05 }))));
+  // 殼口：身體＋觸手
+  const P = shell.curve.getPointAt(1), Tn = shell.curve.getTangentAt(1), R = 0.37 * rr(1);
+  const side = new THREE.Vector3(0, 0, 1), up = new THREE.Vector3().crossVectors(side, Tn).normalize();
+  const flesh = std(0x9c5b4e, { roughness: 0.5 });
+  const body = new THREE.Mesh(new THREE.SphereGeometry(R * 0.78, 32, 20), flesh); body.scale.set(1, 1, 0.75);
+  body.position.copy(P).addScaledVector(Tn, R * 0.25); grp.add(shadowy(body));
+  for (const s of [-1, 1]) {
+    const eye = new THREE.Mesh(new THREE.SphereGeometry(R * 0.16, 16, 12), std(0x111111, { roughness: 0.2 }));
+    eye.position.copy(P).addScaledVector(Tn, R * 0.45).addScaledVector(up, R * 0.25).addScaledVector(side, s * R * 0.55); grp.add(eye);
+  }
+  for (let k = 0; k < 10; k++) {
+    const ang = (k / 10) * Math.PI * 2, o = new THREE.Vector3().addScaledVector(up, Math.cos(ang) * R * 0.4).addScaledVector(side, Math.sin(ang) * R * 0.3);
+    const p0 = P.clone().addScaledVector(Tn, R * 0.7).add(o), pts2 = [p0];
+    for (let s = 1; s <= 4; s++) pts2.push(p0.clone().addScaledVector(Tn, s * 0.36).addScaledVector(o.clone().normalize(), s * s * 0.05).addScaledVector(up, -s * s * 0.03));
+    grp.add(shadowy(new THREE.Mesh(sweep(pts2, u => 0.06 * (1 - 0.75 * u), { seg: 30, rad: 8 }).geo, flesh)));
+  }
+  return grp;
+}
+const amm = ammonite(); amm.scale.setScalar(0.62); amm.rotation.set(0.05, -0.25, Math.PI / 2 + 0.2); amm.position.set(1.6, 2.9, -0.5); scene.add(amm);  // 殼口（T1=7π 時朝下）轉 90° → 朝右面向 Awaluz7
+// 遠處的小菊石群
+for (let i = 0; i < 5; i++) { const a2 = ammonite(); a2.scale.setScalar(0.18 + rnd() * 0.12); a2.rotation.set(rnd(), rnd() * 6, -Math.PI / 2 + rnd()); a2.position.set(-9 + rnd() * 7, 4 + rnd() * 4, -9 - rnd() * 10); scene.add(a2); }
+
+// ── 箭石群（往左游，尾巴在前）──
+function belemnite() {
+  const grp = new THREE.Group(), skin = std(0xc9a07a, { roughness: 0.5 });
+  const pts = [0, 0.3, 0.6, 0.9, 1.2, 1.5].map(x => new THREE.Vector3(x, 0, 0));
+  grp.add(new THREE.Mesh(sweep(pts, u => u < 0.18 ? 0.015 + 0.15 * (u / 0.18) : 0.165 - 0.05 * (u - 0.18), { seg: 40, rad: 14 }).geo, skin));
+  for (const s of [-1, 1]) {
+    const fin = new THREE.Mesh(new THREE.SphereGeometry(0.22, 12, 8), skin); fin.scale.set(1, 0.1, 0.6); fin.position.set(0.35, 0, s * 0.18); grp.add(fin);
+    const eye = new THREE.Mesh(new THREE.SphereGeometry(0.04, 10, 8), std(0x111111)); eye.position.set(1.42, 0.05, s * 0.1); grp.add(eye);
+  }
+  for (let k = 0; k < 10; k++) { const a = k / 10 * Math.PI * 2, o = new THREE.Vector3(0, Math.cos(a) * 0.07, Math.sin(a) * 0.07); grp.add(new THREE.Mesh(sweep([new THREE.Vector3(1.5, 0, 0).add(o), new THREE.Vector3(1.8, 0, 0).add(o.clone().multiplyScalar(1.8)), new THREE.Vector3(2.05, -0.04, 0).add(o.clone().multiplyScalar(2.2))], u => 0.025 * (1 - 0.6 * u), { seg: 10, rad: 6 }).geo, skin)); }
+  return grp;
+}
+for (let i = 0; i < 10; i++) { const b = belemnite(); b.scale.setScalar(0.9); b.position.set(5 + rnd() * 8, 5.2 + rnd() * 2.4, -7 - rnd() * 7); b.rotation.set(0, (rnd() - 0.5) * 0.4, (rnd() - 0.5) * 0.15); scene.add(b); }
+
+// ── 魚龍剪影（遠處霧裡）──
+{
+  const grp = new THREE.Group(), m = std(0x2a5d66, { roughness: 0.7 });
+  const pts = [-3.2, -2, -1, 0, 1.2, 2.2, 3.4].map((x, i) => new THREE.Vector3(x, Math.sin(i * 0.6) * 0.15, 0));
+  grp.add(new THREE.Mesh(sweep(pts, u => u < 0.15 ? 0.05 + u * 2.4 : u > 0.8 ? 0.12 + (1 - u) * 1.6 : 0.42 * Math.sin(Math.PI * (u * 0.85 + 0.08)) + 0.1, { seg: 60, rad: 16, flat: 0.85 }).geo, m));
+  const snout = new THREE.Mesh(new THREE.ConeGeometry(0.1, 1.6, 10), m); snout.rotation.z = Math.PI / 2; snout.position.set(4.1, 0.2, 0); grp.add(snout);
+  for (const [x, y, rz, sx, sy] of [[-3.5, 0.7, 0.6, 0.35, 1.1], [-3.5, -0.6, -0.6, 0.35, 1.0], [0.8, 0.75, -0.3, 0.6, 0.3], [1.6, -0.5, 0.5, 0.8, 0.22]]) {
+    const f = new THREE.Mesh(new THREE.SphereGeometry(1, 12, 8), m); f.scale.set(sx, sy, 0.08); f.position.set(x, y, 0); f.rotation.z = rz; grp.add(f);
+  }
+  grp.position.set(1, 9.5, -30); grp.rotation.y = -0.15; scene.add(grp);
+}
+
+// ── 海百合（左前方）＋海綿 ──
+function crinoid(x, z, hgt, hue) {
+  const grp = new THREE.Group(), y0 = groundY(x, z), m = std(hue, { roughness: 0.55 });
+  const top = new THREE.Vector3(x + (rnd() - 0.5) * 0.8, y0 + hgt, z);
+  grp.add(shadowy(new THREE.Mesh(sweep([new THREE.Vector3(x, y0, z), new THREE.Vector3(x + 0.2, y0 + hgt * 0.5, z), top], () => 0.05, { seg: 40, rad: 8 }).geo, m)));
+  const cup = new THREE.Mesh(new THREE.SphereGeometry(0.16, 14, 10), m); cup.position.copy(top); grp.add(cup);
+  for (let k = 0; k < 10; k++) {
+    const a = k / 10 * Math.PI * 2, dir = new THREE.Vector3(Math.cos(a), 0, Math.sin(a)), pts = [top.clone()];
+    for (let s = 1; s <= 5; s++) pts.push(top.clone().addScaledVector(dir, s * 0.2).add(new THREE.Vector3(0, s * 0.22 - s * s * 0.03, 0)));
+    grp.add(shadowy(new THREE.Mesh(sweep(pts, u => 0.035 * (1 - 0.6 * u), { seg: 24, rad: 6 }).geo, m)));
+  }
+  scene.add(grp);
+}
+[[-7.2, 3.5, 3.4, 0x8e3b5a], [-5.6, 2.2, 2.6, 0xb4574a], [-8.6, 0.5, 4.0, 0x7a3f6e], [-4.4, -1.5, 2.0, 0xa04a5a], [-11, -7, 3.0, 0x8e3b5a]].forEach(([x, z, h, c]) => crinoid(x, z, h, c));
+for (let i = 0; i < 26; i++) {
+  const x = (rnd() - 0.5) * 34, z = -2 - rnd() * 22, s = 0.4 + rnd() * 1.1;
+  const sp = new THREE.Mesh(new THREE.SphereGeometry(1, 18, 12), std([0xd9a066, 0xa86a8a, 0x6f9a6a, 0xc7b27a][i % 4], { roughness: 0.9 }));
+  sp.scale.set(s, s * (0.5 + rnd() * 0.6), s); sp.position.set(x, groundY(x, z), z); scene.add(shadowy(sp));
+}
+
+// ── Awaluz7（3D 版，戴潛水鏡）──
+function awaluz() {
+  const grp = new THREE.Group(), pink = std(0xff8cbc, { roughness: 0.4, emissive: 0x5a1236, emissiveIntensity: 0.45 });
+  const head = new THREE.Mesh(new THREE.SphereGeometry(1, 56, 40), pink); head.scale.set(1, 1.16 + 0.05 * B, 0.95); head.position.y = 1.05; grp.add(shadowy(head));
+  const hi = new THREE.Mesh(new THREE.SphereGeometry(0.16, 16, 12), new THREE.MeshBasicMaterial({ color: 0xffe6f1, transparent: true, opacity: 0.7 })); hi.scale.set(1.6, 0.6, 0.5); hi.position.set(-0.32, 1.85, 0.62); grp.add(hi);
+  // 鬆緊帶
+  const strap = new THREE.Mesh(new THREE.TorusGeometry(1, 0.075, 12, 72), std(0xd8cdee, { roughness: 0.5 })); strap.rotation.x = Math.PI / 2; strap.scale.set(1.01, 0.96, 1); strap.position.y = 1.08; grp.add(strap);
+  // 潛水鏡：圓角方形鏡框＋紫色鏡片
+  const rr = (w, h, r) => { const s = new THREE.Shape(); s.moveTo(-w / 2 + r, -h / 2); s.lineTo(w / 2 - r, -h / 2); s.quadraticCurveTo(w / 2, -h / 2, w / 2, -h / 2 + r); s.lineTo(w / 2, h / 2 - r); s.quadraticCurveTo(w / 2, h / 2, w / 2 - r, h / 2); s.lineTo(-w / 2 + r, h / 2); s.quadraticCurveTo(-w / 2, h / 2, -w / 2, h / 2 - r); s.lineTo(-w / 2, -h / 2 + r); s.quadraticCurveTo(-w / 2, -h / 2, -w / 2 + r, -h / 2); return s; };
+  for (const s of [-1, 1]) {
+    const g = new THREE.Group();
+    const frame = new THREE.Mesh(new THREE.ExtrudeGeometry(rr(0.66, 0.54, 0.18), { depth: 0.12, bevelEnabled: true, bevelSize: 0.03, bevelThickness: 0.03, bevelSegments: 3 }), std(0xffffff, { roughness: 0.3 }));
+    const lens = new THREE.Mesh(new THREE.ExtrudeGeometry(rr(0.5, 0.38, 0.13), { depth: 0.04, bevelEnabled: false }), std(0x7a52e0, { roughness: 0.08, metalness: 0.2 })); lens.position.z = 0.13;
+    const pupil = new THREE.Mesh(new THREE.SphereGeometry(0.1, 16, 12), std(0x140b2e, { roughness: 0.2 })); pupil.position.set(-0.03 * s, -0.02, 0.18); pupil.scale.z = 0.4;
+    const spark = new THREE.Mesh(new THREE.SphereGeometry(0.035, 10, 8), new THREE.MeshBasicMaterial({ color: 0xffffff })); spark.position.set(-0.06 - 0.03 * s, 0.03, 0.22);
+    const spark2 = spark.clone(); spark2.scale.setScalar(0.5); spark2.position.set(0.03 - 0.03 * s, -0.07, 0.22);
+    g.add(frame, lens, pupil, spark, spark2);
+    g.position.set(s * 0.36, 1.1, 0.8); g.rotation.y = s * 0.32; grp.add(g);
+  }
+  for (const s of [-1, 1]) { const bl = new THREE.Mesh(new THREE.SphereGeometry(0.13, 14, 10), new THREE.MeshBasicMaterial({ color: 0xff6f9f, transparent: true, opacity: 0.55 })); bl.scale.set(1.4, 0.7, 0.4); bl.position.set(s * 0.56, 0.72, 0.78); grp.add(bl); }
+  const mouth = new THREE.Mesh(new THREE.TorusGeometry(0.09, 0.02, 8, 20, Math.PI), std(0x3a1630)); mouth.rotation.z = Math.PI; mouth.position.set(0, 0.68, 0.94); grp.add(mouth);
+  // 8 隻觸手；第 1 隻伸向菊石打招呼
+  const legs = [];
+  for (let k = 0; k < 8; k++) {
+    const a = Math.PI * 0.62 + k / 8 * Math.PI * 2, c = Math.cos(a), sn = Math.sin(a);
+    const p0 = new THREE.Vector3(c * 0.58, 0.32, sn * 0.58), out = new THREE.Vector3(c, 0, sn);
+    let pts;
+    if (k === 0) pts = [p0, new THREE.Vector3(-1.1, 0.55, 0.5), new THREE.Vector3(-1.9, 0.95, 0.6), new THREE.Vector3(-2.6, 1.15, 0.5), new THREE.Vector3(-2.95, 1.0, 0.45), new THREE.Vector3(-2.85, 0.82, 0.5)];
+    else pts = [p0, p0.clone().addScaledVector(out, 0.5).setY(-0.15), p0.clone().addScaledVector(out, 1.0).setY(-0.55), p0.clone().addScaledVector(out, 1.35).setY(-0.62), p0.clone().addScaledVector(out, 1.5).setY(-0.42), p0.clone().addScaledVector(out, 1.38).setY(-0.3)];
+    legs.push(shadowy(new THREE.Mesh(sweep(pts, u => 0.24 * (1 - 0.8 * u), { seg: 60, rad: 14 }).geo, pink)));
+  }
+  grp.add(...legs);
+  return grp;
+}
+const awa = awaluz(); awa.scale.setScalar(0.82); awa.position.set(5.4, groundY(5.4, 0.8) + 0.9, 0.8); awa.rotation.y = -0.5; scene.add(awa);
+// 吐氣泡泡
+for (let i = 0; i < 7; i++) { const s = 0.05 + rnd() * 0.08; const bb = new THREE.Mesh(new THREE.SphereGeometry(s, 16, 12), new THREE.MeshStandardMaterial({ color: 0xe8fffb, transparent: true, opacity: 0.45, roughness: 0.05, metalness: 0.3 })); bb.position.set(5.0 + (rnd() - 0.5) * 0.4 + i * 0.05, 3.5 + i * 0.4, 1.2 + (rnd() - 0.5) * 0.3); scene.add(bb); }
+
+renderer.render(scene, camera);
+document.title = 'done';
+</script>
+</body></html>

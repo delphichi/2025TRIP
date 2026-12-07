@@ -1,0 +1,108 @@
+<!doctype html><html><head><meta charset="utf-8"><title>low-poly city · Awaluz7</title>
+<style>html,body{margin:0;background:#9fd3ff}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"../park/vendor/three.module.js"}}</script>
+<script src="../品牌/角色標準/awaluz7.js"></script>
+</head><body><canvas id="c"></canvas>
+<script type="module">
+// FeelFul low-poly 城市試畫（2026-12-04）：程式蓋的整座城（方塊樓、斜屋頂、多面體樹、路格、車），Awaluz7 2D 立牌站在街口
+import * as T from 'three';
+const W = 1920, H = 1080; let sd = 11; const R = () => (sd = (sd * 16807) % 2147483647) / 2147483647, rr = (a, b) => a + (b - a) * R();
+const rd = new T.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true, preserveDrawingBuffer: true });
+rd.setSize(W, H, false); rd.shadowMap.enabled = true; rd.shadowMap.type = T.PCFSoftShadowMap; rd.toneMapping = T.ACESFilmicToneMapping; rd.toneMappingExposure = 1.1; rd.outputColorSpace = T.SRGBColorSpace;
+const S = new T.Scene(); S.fog = new T.Fog(0xbfe3ff, 60, 260);
+const cam = new T.PerspectiveCamera(42, W / H, 0.1, 600);
+// 天空漸層
+{ const c = document.createElement('canvas'); c.width = 4; c.height = 256; const g = c.getContext('2d'), gr = g.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, '#5fb4ff'); gr.addColorStop(0.6, '#a9dcff'); gr.addColorStop(1, '#e3f4ff'); g.fillStyle = gr; g.fillRect(0, 0, 4, 256); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; S.background = t; }
+S.add(new T.HemisphereLight(0xdff1ff, 0x6c8f4a, 1.25));
+const sun = new T.DirectionalLight(0xfff1d6, 2.6); sun.position.set(-60, 90, 40); sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096);
+Object.assign(sun.shadow.camera, { left: -90, right: 90, top: 90, bottom: -90, near: 1, far: 300 }); sun.shadow.bias = -0.0004; S.add(sun);
+const M = (c, o = {}) => new T.MeshStandardMaterial({ color: c, roughness: 0.85, flatShading: true, ...o });
+const add = (geo, m, x, y, z, ry = 0, p = S) => { const e = new T.Mesh(geo, m); e.position.set(x, y, z); e.rotation.y = ry; e.castShadow = e.receiveShadow = true; p.add(e); return e; };
+// 窗戶貼圖（每種顏色一張）
+const winTex = (wall, rows, cols, glass = '#5a7fa8') => { const c = document.createElement('canvas'); c.width = 256; c.height = 256; const g = c.getContext('2d'); g.fillStyle = wall; g.fillRect(0, 0, 256, 256);
+  const cw = 256 / cols, ch = 256 / rows; for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) { g.fillStyle = '#fff'; g.fillRect(i * cw + cw * 0.22, j * ch + ch * 0.2, cw * 0.56, ch * 0.56); g.fillStyle = glass; g.fillRect(i * cw + cw * 0.27, j * ch + ch * 0.25, cw * 0.46, ch * 0.46); }
+  const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.wrapS = t.wrapT = T.RepeatWrapping; return t; };
+// ── 地面：草地＋路格 ──
+const BLK = 34, RW = 9, SWK = 2.2, NB = 4;   // 街區邊長、路寬、人行道
+add(new T.PlaneGeometry(800, 800).rotateX(-Math.PI / 2), M(0x7cc35a), 0, 0, 0);
+const roadM = M(0x4a4f57), walkM = M(0xd9d6cf), lineM = new T.MeshBasicMaterial({ color: 0xf6f3e8 }), yel = new T.MeshBasicMaterial({ color: 0xf2c94c });
+const span = (NB * 2 + 1) * (BLK + RW);
+for (let i = -NB; i <= NB; i++) {
+  const p = i * (BLK + RW);
+  add(new T.BoxGeometry(RW, 0.06, span), roadM, p, 0.03, 0); add(new T.BoxGeometry(span, 0.06, RW), roadM, 0, 0.031, p);
+  for (let k = -span / 2; k < span / 2; k += 6) { if (Math.abs(((k + span / 2) % (BLK + RW)) - (BLK + RW) / 2) < RW) {} add(new T.BoxGeometry(0.22, 0.02, 2.6), lineM, p, 0.07, k); add(new T.BoxGeometry(2.6, 0.02, 0.22), lineM, k, 0.072, p); }
+}
+// 街區（人行道墊高）＋斑馬線
+for (let i = -NB; i < NB; i++) for (let j = -NB; j < NB; j++) {
+  const cx = (i + 0.5) * (BLK + RW), cz = (j + 0.5) * (BLK + RW);
+  add(new T.BoxGeometry(BLK, 0.25, BLK), walkM, cx, 0.125, cz);
+  add(new T.BoxGeometry(BLK - SWK * 2, 0.27, BLK - SWK * 2), M(0x86c95f), cx, 0.14, cz);
+}
+for (const [x, z, r] of [[0, RW * 0.5 + 1.6, 0], [0, -RW * 0.5 - 1.6, 0], [RW * 0.5 + 1.6, 0, 1], [-RW * 0.5 - 1.6, 0, 1]])
+  for (let k = -3.6; k <= 3.6; k += 1.2) add(new T.BoxGeometry(r ? 2.6 : 0.6, 0.02, r ? 0.6 : 2.6), lineM, r ? x : x + k, 0.075, r ? z + k : z);
+// ── 建築 ──
+const pastel = ['#f6c5c0', '#f9e2ae', '#cfe6c3', '#c6dcf2', '#e4d0f0', '#f3d6b5', '#ffffff', '#d9e7e4'];
+const roofC = [0xc0533f, 0x9b4a3a, 0x6b5b95, 0x3f6e8c, 0xd17a3a];
+const house = (x, z, ry) => {  // 斜屋頂小屋
+  const w = rr(5, 7), d = rr(5, 7), h = rr(3.2, 4.2), col = pastel[(R() * 8) | 0], g = new T.Group(); g.position.set(x, 0.27, z); g.rotation.y = ry; S.add(g);
+  const tx = winTex(col, 2, 3); const body = add(new T.BoxGeometry(w, h, d), new T.MeshStandardMaterial({ map: tx, roughness: 0.9 }), 0, h / 2, 0, 0, g);
+  const roof = new T.ConeGeometry(Math.hypot(w, d) / 2 * 1.05, rr(2.2, 3.2), 4, 1); roof.rotateY(Math.PI / 4); roof.scale(w / Math.hypot(w, d) * 1.414, 1, d / Math.hypot(w, d) * 1.414);
+  add(roof, M(roofC[(R() * 5) | 0]), 0, h + 1.3, 0, 0, g);
+  add(new T.BoxGeometry(1.1, 1.9, 0.1), M(0x7a5236), 0, 0.95, d / 2 + 0.05, 0, g);
+};
+const block = (x, z, floors) => {  // 公寓／辦公樓
+  const w = rr(8, 13), d = rr(8, 13), h = floors * 3, col = pastel[(R() * 8) | 0];
+  const tx = winTex(col, 4, 4, R() < 0.5 ? '#6f94bd' : '#4d6a8a'); tx.repeat.set(Math.round(w / 3.2) / 4, floors / 4);
+  add(new T.BoxGeometry(w, h, d), new T.MeshStandardMaterial({ map: tx, roughness: 0.8 }), x, 0.27 + h / 2, z);
+  add(new T.BoxGeometry(w + 0.4, 0.5, d + 0.4), M(R() < 0.4 ? 0xf2c94c : 0xbfbfbf), x, 0.27 + h + 0.25, z);
+  if (R() < 0.5) add(new T.BoxGeometry(2.2, 1.6, 2.2), M(0xcfcfcf), x + rr(-2, 2), 0.27 + h + 1.3, z + rr(-2, 2));
+};
+const tree = (x, z, s = 1) => { const k = R(); add(new T.CylinderGeometry(0.18 * s, 0.25 * s, 1.6 * s, 6), M(0x7a5236), x, 0.27 + 0.8 * s, z);
+  if (k < 0.5) add(new T.IcosahedronGeometry(1.5 * s, 0), M(k < 0.25 ? 0x4f9a3c : 0x63b046), x, 0.27 + 2.6 * s, z, R() * 3);
+  else add(new T.ConeGeometry(1.4 * s, 3.4 * s, 6), M(0x3f8a3a), x, 0.27 + 3.1 * s, z); };
+for (let i = -NB; i < NB; i++) for (let j = -NB; j < NB; j++) {
+  const cx = (i + 0.5) * (BLK + RW), cz = (j + 0.5) * (BLK + RW), dist = Math.hypot(cx, cz), half = BLK / 2 - SWK - 3.6;
+  const downtown = cz < -40 && Math.abs(cx) < 120;                 // 北邊是市中心高樓
+  if (downtown) { for (const [ox, oz] of [[-8, -8], [8, -8], [-8, 8], [8, 8]]) block(cx + ox, cz + oz, (rr(4, 12) + (dist < 120 ? 6 : 0)) | 0); continue; }
+  for (const s of [-1, 1]) for (let k = -half; k <= half; k += 7.5) { house(cx + k, cz + s * half, s > 0 ? 0 : Math.PI); house(cx + s * half, cz + k * 0.999, s > 0 ? Math.PI / 2 : -Math.PI / 2); }
+  for (let t = 0; t < 4; t++) tree(cx + rr(-6, 6), cz + rr(-6, 6), rr(0.9, 1.3));
+}
+// 行道樹＋路燈（沿主要兩條路）
+for (let k = -150; k <= 150; k += 9) { if (Math.abs(k) < 8) continue;
+  for (const s of [-1, 1]) { tree(s * (RW / 2 + 1.1), k, 0.75); tree(k, s * (RW / 2 + 1.1), 0.75); } }
+const lamp = (x, z) => { add(new T.CylinderGeometry(0.08, 0.1, 5, 6), M(0x3d4550), x, 2.75, z); add(new T.BoxGeometry(0.9, 0.18, 0.35), M(0x3d4550), x, 5.2, z); };
+for (const [x, z] of [[-RW / 2 - 0.6, RW / 2 + 0.6], [-RW / 2 - 0.6, -RW / 2 - 0.6]]) lamp(x, z);
+// 車
+const car = (x, z, ry, col) => { const g = new T.Group(); g.position.set(x, 0.06, z); g.rotation.y = ry; S.add(g);
+  add(new T.BoxGeometry(1.8, 0.75, 4), M(col), 0, 0.6, 0, 0, g); add(new T.BoxGeometry(1.6, 0.6, 2.1), M(col), 0, 1.25, -0.2, 0, g);
+  add(new T.BoxGeometry(1.62, 0.45, 1.6), M(0x9fc7e8, { roughness: 0.2, metalness: 0.3 }), 0, 1.27, -0.2, 0, g);
+  for (const [a, b] of [[-0.85, 1.3], [0.85, 1.3], [-0.85, -1.3], [0.85, -1.3]]) add(new T.CylinderGeometry(0.36, 0.36, 0.3, 10).rotateZ(Math.PI / 2), M(0x222222), a, 0.36, b, 0, g); };
+car(2.2, -16, 0, 0xe74c3c); car(-2.2, 24, Math.PI, 0x3498db); car(18, -2.2, Math.PI / 2, 0xf2c94c); car(-34, 2.2, -Math.PI / 2, 0xffffff); car(2.2, -60, 0, 0x2ecc71);
+// ── Awaluz7 立牌（2D 共用角色，站在東南街角人行道）──
+const AW = { x: RW / 2 + 1.4, z: RW / 2 + 1.6, h: 1.35 };
+async function awaluz() {
+  const svg = window.awaluz7({ state: 'happy', view: 'front', pose: 'wave', x: 0, y: 0, s: 1, f: 6, fill: 0.6, lively: 1 });
+  const t0 = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); t0.style.position = 'absolute'; t0.innerHTML = svg; document.body.appendChild(t0); const bb = t0.getBBox(); t0.remove();
+  const p = 10, im = new Image(); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${bb.x - p} ${bb.y - p} ${bb.width + 2 * p} ${bb.height + 2 * p}" width="${(bb.width + 2 * p) * 3}" height="${(bb.height + 2 * p) * 3}">${svg}</svg>`);
+  await im.decode(); const tx = new T.Texture(im); tx.colorSpace = T.SRGBColorSpace; tx.needsUpdate = true;
+  const ar = (bb.width + 2 * p) / (bb.height + 2 * p);
+  const m = new T.Mesh(new T.PlaneGeometry(AW.h * ar, AW.h), new T.MeshBasicMaterial({ map: tx, transparent: true, alphaTest: 0.05, toneMapped: false }));
+  m.position.set(AW.x, 0.27 + AW.h / 2, AW.z); S.add(m); return m;
+}
+// 接觸陰影
+{ const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'), gr = g.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, 'rgba(0,0,0,.45)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
+  const sh = new T.Mesh(new T.PlaneGeometry(1.3, 0.5).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({ map: new T.CanvasTexture(c), transparent: true, depthWrite: false })); sh.position.set(AW.x, 0.29, AW.z + 0.05); S.add(sh); }
+const aw = await awaluz();
+// 鏡頭：低角度，從斜前方看 Awaluz7，背後是路口、住宅區與北邊的高樓
+const view = new URLSearchParams(location.search).get('v') || 'corner';
+if (view === 'aerial') { cam.position.set(70, 60, 80); cam.lookAt(0, 0, -20); }
+let rcam = cam;
+if (view === 'iso') {   // 等角地圖風：正交相機、方位 45°、仰角約 35°，沒有近大遠小
+  const k = 62, o = new T.OrthographicCamera(-k * W / H, k * W / H, k, -k, 1, 1000);
+  o.position.set(200, 163, 200); o.lookAt(0, 0, 0); rcam = o; S.fog = null;
+  sun.shadow.camera.left = sun.shadow.camera.bottom = -140; sun.shadow.camera.right = sun.shadow.camera.top = 140; sun.shadow.camera.updateProjectionMatrix();
+}
+else { cam.position.set(AW.x + 2.6, 1.15, AW.z + 4.6); cam.lookAt(AW.x - 1.8, 2.2, AW.z - 8); }
+aw.lookAt(rcam.position.x, aw.position.y, rcam.position.z);
+rd.render(S, rcam); window.done = true;
+</script></body></html>

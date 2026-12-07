@@ -1,0 +1,192 @@
+{
+ "breaths": [
+  {
+   "t0": 8.5,
+   "tin": 4,
+   "tout": 6
+  },
+  {
+   "t0": 18.5,
+   "tin": 4,
+   "tout": 6
+  },
+  {
+   "t0": 28.5,
+   "tin": 4,
+   "tout": 6
+  },
+  {
+   "t0": 38.5,
+   "tin": 4,
+   "tout": 6
+  },
+  {
+   "t0": 48.5,
+   "tin": 4,
+   "tout": 6
+  }
+ ],
+ "finish": 58.5,
+ "overtake": 43.5,
+ "total": 74.5,
+ "endBrand": 64.1,
+ "shots": [
+  {
+   "k": "start",
+   "t0": 0,
+   "t1": 8.5
+  },
+  {
+   "k": "front",
+   "t0": 8.5,
+   "t1": 12.5
+  },
+  {
+   "k": "chase",
+   "t0": 12.5,
+   "t1": 28.5
+  },
+  {
+   "k": "fpv",
+   "t0": 28.5,
+   "t1": 38.5
+  },
+  {
+   "k": "side",
+   "t0": 38.5,
+   "t1": 48.5
+  },
+  {
+   "k": "chase",
+   "t0": 48.5,
+   "t1": 60.0
+  },
+  {
+   "k": "orbit",
+   "t0": 60.0,
+   "t1": 74.5
+  }
+ ],
+ "caps": [
+  {
+   "t0": 0.4,
+   "t1": 4.8,
+   "zh": "章魚空中車大賽",
+   "en": "Octopus Sky Pod Race",
+   "es": "Carrera de cápsulas voladoras",
+   "kind": "title"
+  },
+  {
+   "t0": 4.9,
+   "t1": 8.2,
+   "zh": "吸氣上升，吐氣衝過光圈",
+   "en": "Breathe in to rise, breathe out to dash",
+   "es": "Inhala para subir, exhala para avanzar",
+   "kind": ""
+  },
+  {
+   "t0": 8.5,
+   "t1": 12.5,
+   "zh": "吸氣——旋翼加速，往上升",
+   "en": "Breathe in — rotors spin up, rise",
+   "es": "Inhala — las hélices aceleran, sube",
+   "kind": ""
+  },
+  {
+   "t0": 12.5,
+   "t1": 18.5,
+   "zh": "吐氣——衝！穿過第 1 圈",
+   "en": "Breathe out — go! Through ring 1",
+   "es": "Exhala — ¡vamos! Por el aro 1",
+   "kind": ""
+  },
+  {
+   "t0": 18.5,
+   "t1": 22.5,
+   "zh": "吸氣，越升越高",
+   "en": "Breathe in, higher and higher",
+   "es": "Inhala, más y más alto",
+   "kind": ""
+  },
+  {
+   "t0": 22.5,
+   "t1": 28.5,
+   "zh": "吐氣慢慢吐，速度最穩",
+   "en": "Breathe out slowly — steady speed",
+   "es": "Exhala lento, velocidad estable",
+   "kind": ""
+  },
+  {
+   "t0": 28.5,
+   "t1": 32.5,
+   "zh": "吸氣，看著前面的光圈",
+   "en": "Breathe in, eyes on the ring",
+   "es": "Inhala, mira el aro",
+   "kind": ""
+  },
+  {
+   "t0": 32.5,
+   "t1": 38.5,
+   "zh": "吐氣，穿過去",
+   "en": "Breathe out, fly through",
+   "es": "Exhala, atraviésalo",
+   "kind": ""
+  },
+  {
+   "t0": 38.5,
+   "t1": 42.5,
+   "zh": "燈塔彎道——吸飽一點",
+   "en": "Lighthouse bend — fill up",
+   "es": "Curva del faro — llénate de aire",
+   "kind": ""
+  },
+  {
+   "t0": 42.5,
+   "t1": 48.5,
+   "zh": "吐長一點，就超過去！",
+   "en": "A longer exhale — overtake!",
+   "es": "Exhala más largo — ¡adelanta!",
+   "kind": ""
+  },
+  {
+   "t0": 48.5,
+   "t1": 52.5,
+   "zh": "最後一圈，吸氣",
+   "en": "Last ring, breathe in",
+   "es": "Último aro, inhala",
+   "kind": ""
+  },
+  {
+   "t0": 52.5,
+   "t1": 58.5,
+   "zh": "吐氣，衝線！",
+   "en": "Breathe out — to the finish!",
+   "es": "Exhala — ¡a la meta!",
+   "kind": ""
+  },
+  {
+   "t0": 58.8,
+   "t1": 64.0,
+   "zh": "5 口氣，一整圈！",
+   "en": "Five breaths, one lap!",
+   "es": "¡Cinco respiraciones, una vuelta!",
+   "kind": "end"
+  },
+  {
+   "t0": 64.1,
+   "t1": 69.0,
+   "zh": "給自己一分鐘，好好呼吸。",
+   "en": "Give yourself a minute. Breathe well.",
+   "es": "Regálate un minuto. Respira bien.",
+   "kind": "end"
+  },
+  {
+   "t0": 69.1,
+   "t1": 74.2,
+   "zh": "你吐氣最長能吐幾秒？留言告訴我",
+   "en": "How long can your exhale last? Tell me in the comments",
+   "es": "¿Cuántos segundos dura tu exhalación? Cuéntame",
+   "kind": "end"
+  }
+ ]
+}

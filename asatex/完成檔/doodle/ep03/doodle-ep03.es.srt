@@ -1,0 +1,92 @@
+1
+00:00:00,500 --> 00:00:12,200
+Toma un lápiz: dibujemos un gato lunar
+
+2
+00:00:12,500 --> 00:00:16,500
+Inhala: aparece la luna
+
+3
+00:00:16,500 --> 00:00:24,500
+Exhala: la luna se vuelve tinta
+
+4
+00:00:24,500 --> 00:00:28,500
+Inhala: un gato de espaldas
+
+5
+00:00:28,500 --> 00:00:36,500
+Exhala: el doble de largo
+
+6
+00:00:36,500 --> 00:00:40,500
+Inhala: parte 1, arcos
+
+7
+00:00:40,500 --> 00:00:48,500
+Exhala: el patrón se vuelve tinta
+
+8
+00:00:48,500 --> 00:00:52,500
+Inhala: parte 2, flores
+
+9
+00:00:52,500 --> 00:01:00,500
+Exhala: tango, la luna florece
+
+10
+00:01:00,500 --> 00:01:04,500
+Inhala: parte 3, hojas
+
+11
+00:01:04,500 --> 00:01:12,500
+Exhala: el patrón se vuelve tinta
+
+12
+00:01:12,500 --> 00:01:16,500
+Inhala: parte 4, huevos en negro
+
+13
+00:01:16,500 --> 00:01:24,500
+Exhala: el patrón se vuelve tinta
+
+14
+00:01:24,500 --> 00:01:28,500
+Inhala: ojos en la espalda
+
+15
+00:01:28,500 --> 00:01:36,500
+Exhala: baja por la espalda
+
+16
+00:01:36,500 --> 00:01:40,500
+Inhala: dos espirales
+
+17
+00:01:40,500 --> 00:01:48,500
+Exhala: puntos, más abajo más densos
+
+18
+00:01:48,500 --> 00:01:52,500
+Inhala: rayas en la cola
+
+19
+00:01:52,500 --> 00:02:00,500
+Exhala: raya por raya
+
+20
+00:02:00,500 --> 00:02:04,500
+Inhala: última, las estrellas
+
+21
+00:02:04,500 --> 00:02:12,500
+Exhala: estrellas, mariposas, notas
+
+22
+00:02:12,500 --> 00:02:16,000
+Sombrea. Muéstranos tu luna 🌙
+
+23
+00:02:16,000 --> 00:02:19,500
+Otro dibujo la próxima vez
+

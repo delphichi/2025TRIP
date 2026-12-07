@@ -1,0 +1,56 @@
+1
+00:00:00,400 --> 00:00:04,120
+¡La reparación necesita energía! ¡Mantén para cargar!
+
+2
+00:00:05,600 --> 00:00:09,710
+¡Mira el orbe, sigue el ritmo! ¿Listo?
+
+3
+00:00:10,000 --> 00:00:12,430
+¡Inhala, mantén para cargar!
+
+4
+00:00:14,000 --> 00:00:16,350
+Para, fija la energía
+
+5
+00:00:16,000 --> 00:00:19,070
+Exhala despacio, estabiliza la energía
+
+6
+00:00:22,300 --> 00:00:23,940
+CARGA EXITOSA
+
+7
+00:00:27,200 --> 00:00:30,180
+¿Solo 35%? ¡No alcanza!
+
+8
+00:00:30,200 --> 00:00:32,420
+¡Allá! ¡Hay otro grupo!
+
+9
+00:00:33,000 --> 00:00:35,450
+¡Carga otra vez, inhala!
+
+10
+00:00:37,000 --> 00:00:39,020
+Para, firme
+
+11
+00:00:39,000 --> 00:00:41,800
+Exhala, suelta la vibración
+
+12
+00:00:45,300 --> 00:00:47,690
+¡ENERGÍA 100%!
+
+13
+00:00:50,200 --> 00:00:53,740
+¡Lleno! ¡Orbe de curación listo!
+
+14
+00:00:55,200 --> 00:00:59,030
+¡Rápido! ¡Ya casi me sale el protector de pantalla!
+

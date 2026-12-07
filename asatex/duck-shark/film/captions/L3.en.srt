@@ -1,0 +1,40 @@
+1
+00:00:00,300 --> 00:00:02,430
+WARNING! The boss is back!
+
+2
+00:00:03,400 --> 00:00:05,880
+Dead end ahead! What now?!
+
+3
+00:00:07,300 --> 00:00:12,140
+Wait! Scanning... hidden route found!
+
+4
+00:00:12,000 --> 00:00:13,520
+PUZZLE ACTIVATED!
+
+5
+00:00:18,200 --> 00:00:19,600
+SLOW MOTION ACTIVATED
+
+6
+00:00:26,600 --> 00:00:30,700
+First tile unlocked! Keep charging!
+
+7
+00:00:32,300 --> 00:00:35,270
+Why is it frozen? Is this a game bug?
+
+8
+00:00:36,300 --> 00:00:40,080
+Forget the bug! Route two, open!
+
+9
+00:00:55,600 --> 00:00:57,000
+SYNC 100%! PATH UNLOCKED!
+
+10
+00:00:57,600 --> 00:01:00,910
+Dash! To the next checkpoint!
+

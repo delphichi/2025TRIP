@@ -1,0 +1,212 @@
+1
+00:00:00,300 --> 00:00:04,900
+Respiración en movimiento EP03 Esquiva en el arrecife · Intervalos: recupera 20 s (marcha, inhala 4 exhala 6) → observa 2 s (quieto, inhala) → sprint 10 s (corre en el sitio, exhala 2 inhala 2) · Sin aguantar el aire · ¿Cansado? camina
+
+2
+00:00:05,000 --> 00:00:09,000
+Recupera · inhala 4 · Marcha en el sitio · camina hacia el pez globo
+
+3
+00:00:09,000 --> 00:00:15,000
+Recupera · exhala 6 · Marcha en el sitio · camina hacia el pez globo
+
+4
+00:00:15,000 --> 00:00:19,000
+Recupera · inhala 4 · Marcha en el sitio · camina hacia el pez globo
+
+5
+00:00:19,000 --> 00:00:25,000
+Recupera · exhala 6 · Marcha en el sitio · camina hacia el pez globo
+
+6
+00:00:25,000 --> 00:00:27,000
+Observa · quieto, inhala 2 · El pez globo se infló · espera a que se desinfle
+
+7
+00:00:27,000 --> 00:00:29,000
+Sprint · exhala 2 · ¡Se desinfló · pasa corriendo!
+
+8
+00:00:29,000 --> 00:00:31,000
+Sprint · inhala 2 · ¡Se desinfló · pasa corriendo!
+
+9
+00:00:31,000 --> 00:00:33,000
+Sprint · exhala 2 · ¡Se desinfló · pasa corriendo!
+
+10
+00:00:33,000 --> 00:00:35,000
+Sprint · inhala 2 · ¡Se desinfló · pasa corriendo!
+
+11
+00:00:35,000 --> 00:00:37,000
+Sprint · exhala 2 · ¡Se desinfló · pasa corriendo!
+
+12
+00:00:37,000 --> 00:00:41,000
+Recupera · inhala 4 · La almeja se abre y se cierra · respira con ella
+
+13
+00:00:41,000 --> 00:00:47,000
+Recupera · exhala 6 · La almeja se abre y se cierra · respira con ella
+
+14
+00:00:47,000 --> 00:00:51,000
+Recupera · inhala 4 · La almeja se abre y se cierra · respira con ella
+
+15
+00:00:51,000 --> 00:00:57,000
+Recupera · exhala 6 · La almeja se abre y se cierra · respira con ella
+
+16
+00:00:57,000 --> 00:00:59,000
+Observa · quieto, inhala 2 · Las conchas están cerradas · espera
+
+17
+00:00:59,000 --> 00:01:01,000
+Sprint · exhala 2 · ¡La puerta se abre · corre!
+
+18
+00:01:01,000 --> 00:01:03,000
+Sprint · inhala 2 · ¡La puerta se abre · corre!
+
+19
+00:01:03,000 --> 00:01:05,000
+Sprint · exhala 2 · ¡La puerta se abre · corre!
+
+20
+00:01:05,000 --> 00:01:07,000
+Sprint · inhala 2 · ¡La puerta se abre · corre!
+
+21
+00:01:07,000 --> 00:01:09,000
+Sprint · exhala 2 · ¡La puerta se abre · corre!
+
+22
+00:01:09,000 --> 00:01:13,000
+Recupera · inhala 4 · Un arco de coral · camina despacio
+
+23
+00:01:13,000 --> 00:01:19,000
+Recupera · exhala 6 · Un arco de coral · camina despacio
+
+24
+00:01:19,000 --> 00:01:23,000
+Recupera · inhala 4 · Un arco de coral · camina despacio
+
+25
+00:01:23,000 --> 00:01:29,000
+Recupera · exhala 6 · Un arco de coral · camina despacio
+
+26
+00:01:29,000 --> 00:01:31,000
+Observa · quieto, inhala 2 · Las anclas se balancean · calcula el momento
+
+27
+00:01:31,000 --> 00:01:33,000
+Sprint · exhala 2 · Corre entre las dos anclas
+
+28
+00:01:33,000 --> 00:01:35,000
+Sprint · inhala 2 · Corre entre las dos anclas
+
+29
+00:01:35,000 --> 00:01:37,000
+Sprint · exhala 2 · Corre entre las dos anclas
+
+30
+00:01:37,000 --> 00:01:39,000
+Sprint · inhala 2 · Corre entre las dos anclas
+
+31
+00:01:39,000 --> 00:01:41,000
+Sprint · exhala 2 · Corre entre las dos anclas
+
+32
+00:01:41,000 --> 00:01:45,000
+Recupera · inhala 4 · Vas por la mitad · puedes caminar más lento
+
+33
+00:01:45,000 --> 00:01:51,000
+Recupera · exhala 6 · Vas por la mitad · puedes caminar más lento
+
+34
+00:01:51,000 --> 00:01:55,000
+Recupera · inhala 4 · Vas por la mitad · puedes caminar más lento
+
+35
+00:01:55,000 --> 00:02:01,000
+Recupera · exhala 6 · Vas por la mitad · puedes caminar más lento
+
+36
+00:02:01,000 --> 00:02:03,000
+Observa · quieto, inhala 2 · Dos peces globo se inflan · espera
+
+37
+00:02:03,000 --> 00:02:05,000
+Sprint · exhala 2 · ¡Se desinflaron · por el medio!
+
+38
+00:02:05,000 --> 00:02:07,000
+Sprint · inhala 2 · ¡Se desinflaron · por el medio!
+
+39
+00:02:07,000 --> 00:02:09,000
+Sprint · exhala 2 · ¡Se desinflaron · por el medio!
+
+40
+00:02:09,000 --> 00:02:11,000
+Sprint · inhala 2 · ¡Se desinflaron · por el medio!
+
+41
+00:02:11,000 --> 00:02:13,000
+Sprint · exhala 2 · ¡Se desinflaron · por el medio!
+
+42
+00:02:13,000 --> 00:02:17,000
+Recupera · inhala 4 · Último nivel · recupérate bien
+
+43
+00:02:17,000 --> 00:02:23,000
+Recupera · exhala 6 · Último nivel · recupérate bien
+
+44
+00:02:23,000 --> 00:02:27,000
+Recupera · inhala 4 · Último nivel · recupérate bien
+
+45
+00:02:27,000 --> 00:02:33,000
+Recupera · exhala 6 · Último nivel · recupérate bien
+
+46
+00:02:33,000 --> 00:02:35,000
+Observa · quieto, inhala 2 · La almeja gigante está cerrada · última espera
+
+47
+00:02:35,000 --> 00:02:37,000
+Sprint · exhala 2 · ¡Se abre la almeja gigante · último sprint!
+
+48
+00:02:37,000 --> 00:02:39,000
+Sprint · inhala 2 · ¡Se abre la almeja gigante · último sprint!
+
+49
+00:02:39,000 --> 00:02:41,000
+Sprint · exhala 2 · ¡Se abre la almeja gigante · último sprint!
+
+50
+00:02:41,000 --> 00:02:43,000
+Sprint · inhala 2 · ¡Se abre la almeja gigante · último sprint!
+
+51
+00:02:43,000 --> 00:02:45,000
+Sprint · exhala 2 · ¡Se abre la almeja gigante · último sprint!
+
+52
+00:02:45,600 --> 00:02:51,000
+¡5 intervalos completos! 5 recuperaciones · 5 sprints
+
+53
+00:02:51,000 --> 00:02:54,500
+FeelFul · Respira, juega y aprende · ¿Qué nivel fue el más difícil?
+

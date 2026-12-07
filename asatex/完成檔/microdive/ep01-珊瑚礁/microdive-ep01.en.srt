@@ -1,0 +1,80 @@
+1
+00:00:00,000 --> 00:00:01,200
+Tap the side of the visor · Switch to Micro Mode
+
+2
+00:00:03,000 --> 00:00:05,000
+Micro Mode ON · Mission: find 5 pearls in the reef
+
+3
+00:00:05,000 --> 00:00:09,000
+Inhale 4 · Fill the mantle · slow down · look around
+
+4
+00:00:09,000 --> 00:00:11,000
+Hold 2 · Lock on · the pearl behind the arch
+
+5
+00:00:11,000 --> 00:00:17,000
+Exhale 6 · Jet forward! Through the arch
+
+6
+00:00:17,000 --> 00:00:21,000
+Inhale 4 · Breathe in again · look around
+
+7
+00:00:21,000 --> 00:00:23,000
+Hold 2 · Lock on · the pearl ahead
+
+8
+00:00:23,000 --> 00:00:29,000
+Exhale 6 · Jet! Down the coral hallway
+
+9
+00:00:29,000 --> 00:00:33,000
+Inhale 4 · Turn while you inhale · around the brain coral
+
+10
+00:00:33,000 --> 00:00:35,000
+Hold 2 · Lock on · behind the brain coral
+
+11
+00:00:35,000 --> 00:00:41,000
+Exhale 6 · Jet around the turn!
+
+12
+00:00:41,000 --> 00:00:45,000
+Inhale 4 · Anemone tunnel ahead · fill up
+
+13
+00:00:45,000 --> 00:00:47,000
+Hold 2 · Lock on · the pearl in the tunnel
+
+14
+00:00:47,000 --> 00:00:53,000
+Exhale 6 · Slowly out · don't touch the tentacles
+
+15
+00:00:53,000 --> 00:00:57,000
+Inhale 4 · The giant clam is right ahead
+
+16
+00:00:57,000 --> 00:00:59,000
+Hold 2 · Lock on · the biggest pearl
+
+17
+00:00:59,000 --> 00:01:05,000
+Exhale 6 · Last breath · all the way out
+
+18
+00:01:05,000 --> 00:01:07,500
+Level 1 complete · 5 breaths · 5 pearls
+
+19
+00:01:08,100 --> 00:01:11,500
+Mission complete · The micro bot heads home · Next: Shipwreck
+
+20
+00:01:11,500 --> 00:01:14,000
+FeelFul · Breathe in · Dream out
+

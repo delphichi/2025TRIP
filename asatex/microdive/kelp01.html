@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><title>章魚微型探險 海藻森林</title>
+<style>
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#164e4a;font-family:'PingFang TC',sans-serif}
+canvas{display:block}
+#top{position:absolute;left:36px;right:36px;top:60px;display:flex;justify-content:space-between;align-items:flex-start}
+.pill{background:rgba(255,255,255,.85);color:#2b2150;border-radius:24px;padding:10px 26px;font:900 34px 'PingFang TC';box-shadow:0 4px 16px rgba(0,30,60,.25)}
+.small{font:700 22px 'PingFang TC';color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.5);margin-top:10px;margin-left:8px}
+#pearls{display:flex;gap:12px;background:rgba(15,40,90,.4);padding:12px 20px;border-radius:32px;position:relative}
+.pearl{width:36px;height:36px;border-radius:50%;border:3px solid rgba(255,255,255,.75);box-sizing:border-box}
+.pearl.on{background:radial-gradient(circle at 35% 30%,#fffbe0,#ffe27a 45%,#f0a92a);border-color:#fff3b0;box-shadow:0 0 16px #ffd76a}
+#plus{position:absolute;right:-56px;top:2px;font:900 44px 'PingFang TC';color:#fff;text-shadow:0 0 16px #ffb830,0 2px 6px rgba(0,0,0,.4)}
+#banner{position:absolute;left:0;right:0;top:250px;text-align:center;color:#fff;text-shadow:0 4px 24px rgba(0,40,80,.6)}
+#banner .k{font:700 30px 'PingFang TC';letter-spacing:10px;opacity:.9}
+#banner .t{font:900 96px 'PingFang TC';margin:6px 0}
+#banner .m{display:inline-block;background:rgba(255,255,255,.88);color:#2b2150;border-radius:30px;padding:12px 34px;font:900 36px 'PingFang TC'}
+#cap{position:absolute;left:50%;transform:translateX(-50%);top:1040px;background:rgba(255,255,255,.93);border-radius:30px;padding:14px 40px 16px;text-align:center;white-space:nowrap;box-shadow:0 6px 24px rgba(0,30,60,.3)}
+#cap .a{font:900 52px 'PingFang TC';color:#2b2150}
+#cap .b{font:700 28px 'PingFang TC';color:#6b6190;margin-top:2px}
+#fx,#panel{position:absolute;left:0}
+#fx{top:0}#panel{bottom:0}
+#visor{position:absolute;left:0;top:0;pointer-events:none}
+body.v #top{top:118px;left:96px;right:96px}
+body.v .pill{background:rgba(15,60,110,.38);color:#d9fbff;border:2px solid rgba(140,240,255,.65);box-shadow:0 0 18px rgba(95,227,255,.35);font-size:30px;padding:8px 22px}
+body.v #pearls{background:rgba(15,60,110,.38);border:2px solid rgba(140,240,255,.5)}
+body.v #cap{top:1060px;background:rgba(8,30,70,.66);border:2px solid rgba(140,240,255,.6);box-shadow:0 0 24px rgba(95,227,255,.3)}
+body.v #cap .a{color:#effdff;text-shadow:0 0 12px rgba(95,227,255,.8)} body.v #cap .b{color:#aeeeff}
+body.v #panel{bottom:150px;transform:perspective(1100px) rotateX(24deg);transform-origin:50% 100%}
+body.v #banner{top:300px}
+body.big #cap{top:1380px}
+</style></head>
+<body>
+<svg id="fx" width="1080" height="1920"></svg>
+<div id="top"><div><div class="pill" id="lv"></div><div class="small" id="depth"></div></div><div id="pearls"></div><div><div class="pill" id="br"></div></div></div>
+<div id="banner"></div>
+<div id="cap"><div class="a"></div><div class="b"></div></div>
+<svg id="panel" width="1080" height="760" viewBox="0 0 1080 760"></svg>
+<svg id="visor" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../品牌/角色標準/awaluz7.js"></script>
+<script type="module">
+// 章魚微型探險・海藻森林（A 版：背後追尾視角＋下方面罩遙控台）吸 4 停 2 吐 6。?shot=10,1..7,19
+import * as THREE from '../park/vendor/three.module.js';
+const W = 1080, H = 1920, QS = new URLSearchParams(location.search), SHOT = +(QS.get('shot') || 1);
+const S = {
+  10: { z: -2, big: true, floor: true, st: 'in', pose: 'wave', fill: .8, noHud: true, cap: ['按一下面罩側邊', '縮小成微型模式'] },
+  1: { z: -4, st: 'in', pose: 'idle', fill: .5, btn: null, jet: .15, pearls: 0, br: 0, depth: 18, cap: ['微型模式 啟動', '任務：收集 5 塊陽光碎片 · 游到海面'] },
+  2: { z: -12, st: 'in', pose: 'stretch', fill: 1, btn: '吸', prog: .75, jet: .7, pearls: 0, br: 1, depth: 17, cap: ['吸 4 秒', '外套膜吸飽水 · 在海藻之間慢慢滑'] },
+  3: { z: -19, st: 'hold', pose: 'crouch', fill: 1, btn: '停', prog: .5, jet: 1, pearls: 0, br: 1, depth: 16, cap: ['停 2 秒', '準星鎖定 · 海藻葉縫裡的陽光碎片'] },
+  4: { z: -25, st: 'out', pose: 'jump', fill: .2, btn: '吐', prog: .45, jet: .4, pearls: 1, br: 1, depth: 14, back: 2.5, cap: ['吐 6 秒', '噴射往上衝！陽光碎片 +1'] },
+  5: { z: -34, st: 'in', pose: 'stretch', fill: .9, btn: '吸', dir: 'L', prog: .6, jet: .6, pearls: 2, br: 3, depth: 9, cap: ['吸氣時轉向', '← 前面海藻太密 · 從左邊繞過去'] },
+  6: { z: -55.5, st: 'out', pose: 'jump', fill: .3, btn: '吐', prog: .7, jet: .5, pearls: 4, br: 5, depth: 3, cap: ['慢慢吐', '穿過海藻天幕的縫 · 光就在上面'] },
+  7: { z: -66, surf: true, st: 'happy', pose: 'wave', fill: .6, btn: null, jet: 0, pearls: 5, br: 5, depth: 0, cap: ['衝出海面！', '5 口氣 · 5 塊陽光碎片'] },
+  19: { z: -66, big: true, surf: true, st: 'happy', pose: 'wave', fill: .6, noHud: true, cap: ['微型模式 關閉', '變回原本大小 · 在海面曬太陽'] },
+}[SHOT];
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(W, H); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.1;
+renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; document.body.prepend(renderer.domElement);
+const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(70, W / H, 0.05, 400);
+camera.setViewOffset(W, H, 0, S.big ? -120 : 270, W, H);
+let seed = 23; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const V3 = THREE.Vector3, UP = new V3(0, 1, 0);
+const tex = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), ss = t => t * t * (3 - 2 * t);
+// ── 路線：從海床往上斜爬到海面；z -33..-49 向左繞過密林 ──
+const SURF = 26, PX = z => Math.sin(z * 0.07) * 1.6;
+const WIN = z => { const s = clamp((-33 - z) / 16); return .5 - .5 * Math.cos(s * 6.2832); };
+const RX = z => PX(z) - 2.4 * WIN(z), RY = z => .8 + 24.4 * ss(clamp((-6 - z) / 56));
+const route = z => new V3(RX(z), RY(z), z);
+const ABOVE = !!S.surf;
+const FOG = 0x2f8a80; scene.fog = ABOVE ? null : new THREE.FogExp2(FOG, 0.036);
+
+// ── 天空球：水下＝上亮下深的綠藍；水面上＝午後天空 ──
+scene.add(new THREE.Mesh(new THREE.SphereGeometry(300, 32, 16), new THREE.MeshBasicMaterial({ side: THREE.BackSide, fog: false, toneMapped: false,
+  map: tex(16, 512, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h);
+    if (ABOVE) { gr.addColorStop(0, '#5fb4ff'); gr.addColorStop(.32, '#9fd6ff'); gr.addColorStop(.47, '#ffe2b0'); gr.addColorStop(.5, '#ffc98a'); gr.addColorStop(.52, '#2f8a96'); gr.addColorStop(1, '#0d3a48'); }
+    else { gr.addColorStop(0, '#f2ffe0'); gr.addColorStop(.22, '#a8f0c8'); gr.addColorStop(.42, '#4fb8a0'); gr.addColorStop(.56, '#2a8478'); gr.addColorStop(.7, '#175b58'); gr.addColorStop(1, '#082e33'); }
+    g.fillStyle = gr; g.fillRect(0, 0, w, h); }) })));
+scene.add(new THREE.HemisphereLight(ABOVE ? 0xdff2ff : 0xd8ffe8, 0x2e5a50, ABOVE ? 1.3 : 1.35));
+
+// ── 海床：灰金沙＋光紋 ──
+const sand = tex(1024, 1024, (g, w, h) => {
+  g.fillStyle = '#c9b88a'; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 12000; i++) { g.fillStyle = rnd() < .5 ? `rgba(250,240,210,${.2 + rnd() * .3})` : `rgba(110,100,70,${.15 + rnd() * .25})`; g.fillRect(rnd() * w, rnd() * h, 2, 2); }
+  g.strokeStyle = 'rgba(255,255,230,.45)'; g.lineWidth = 5; g.lineJoin = 'round';
+  for (let i = 0; i < 170; i++) { const x = rnd() * w, y = rnd() * h, r = 22 + rnd() * 34; g.beginPath(); for (let a = 0; a <= 6.4; a += .7) { const rr = r * (.7 + rnd() * .5), px = x + Math.cos(a) * rr, py = y + Math.sin(a) * rr; a ? g.lineTo(px, py) : g.moveTo(px, py); } g.closePath(); g.stroke(); }
+});
+sand.wrapS = sand.wrapT = THREE.RepeatWrapping; sand.repeat.set(34, 34);
+{ const geo = new THREE.PlaneGeometry(260, 260, 140, 140); geo.rotateX(-Math.PI / 2); const p = geo.attributes.position;
+  for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i) - 40; p.setY(i, .15 * Math.sin(x * .5) * Math.cos(z * .4) - .1); }
+  geo.computeVertexNormals(); const fl = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: sand, roughness: 1 })); fl.position.z = -40; fl.receiveShadow = true; scene.add(fl); }
+
+// ── 材質與零件 ──
+const M = (c, r = .85) => new THREE.MeshStandardMaterial({ color: c, roughness: r });
+const MT = (c, e = .2) => new THREE.MeshStandardMaterial({ color: c, roughness: .55, emissive: c, emissiveIntensity: e });
+const SPH = new THREE.SphereGeometry(1, 12, 9);
+const add = (m, sh = true) => { if (m.isMesh) { m.castShadow = sh; m.receiveShadow = true; } scene.add(m); return m; };
+const ROCK = new THREE.DodecahedronGeometry(1, 1);
+function rock(x, z, s, c = '#6a6a5e') { const m = add(new THREE.Mesh(ROCK, M(c, .95))); m.scale.set(s * (1 + rnd() * .4), s * .55, s); m.position.set(x, 0, z); m.rotation.y = rnd() * 6; return m; }
+const TEN = new THREE.CylinderGeometry(.012, .03, 1, 5);
+function anemone(pos, s, normal = UP, glow = .35) {
+  const body = ['#ff8fb8', '#c9a7ff', '#ff9a3c', '#7fe0c9'][Math.floor(rnd() * 4)], tip = ['#b5ff6a', '#ffe36a', '#7ff3ff', '#ffffff'][Math.floor(rnd() * 4)];
+  const g = new THREE.Group(), mb = M(body, .6), mt = MT(tip, glow);
+  const b = new THREE.Mesh(new THREE.CylinderGeometry(.13, .17, .16, 12), mb); b.position.y = .08; g.add(b);
+  for (let i = 0; i < 30; i++) { const a = rnd() * 6.28, r = rnd() * .12, l = .25 + rnd() * .2, t = new THREE.Mesh(TEN, mb); const dir = new V3(Math.cos(a) * (.3 + rnd() * .6), 1, Math.sin(a) * (.3 + rnd() * .6)).normalize();
+    t.scale.set(1, l, 1); const base = new V3(Math.cos(a) * r, .15, Math.sin(a) * r); t.position.copy(base).addScaledVector(dir, l / 2); t.quaternion.setFromUnitVectors(UP, dir); g.add(t);
+    const tp = new THREE.Mesh(SPH, mt); tp.scale.setScalar(.022); tp.position.copy(base).addScaledVector(dir, l); g.add(tp); }
+  g.scale.setScalar(s); g.position.copy(pos); g.quaternion.setFromUnitVectors(UP, normal); scene.add(g);
+}
+// 海膽：紫色球＋刺
+const SPINE = new THREE.ConeGeometry(.018, .34, 4); SPINE.translate(0, .17, 0);
+function urchin(x, z, s) { const g = new THREE.Group(), mc = M('#5b2a7a', .6); { const b = new THREE.Mesh(SPH, mc); b.scale.setScalar(.14); g.add(b); }
+  for (let i = 0; i < 60; i++) { const d = new V3(rnd() - .5, rnd() * .9, rnd() - .5).normalize(), m = new THREE.Mesh(SPINE, mc); m.quaternion.setFromUnitVectors(UP, d); m.position.copy(d).multiplyScalar(.12); g.add(m); }
+  g.scale.setScalar(s); g.position.set(x, .06 * s, z); scene.add(g); }
+// 海星：橘色五角
+const STAR = (() => { const sh = new THREE.Shape(); for (let i = 0; i <= 10; i++) { const a = i / 10 * Math.PI * 2 + Math.PI / 2, r = i % 2 ? .07 : .2; i ? sh.lineTo(Math.cos(a) * r, Math.sin(a) * r) : sh.moveTo(Math.cos(a) * r, Math.sin(a) * r); } return new THREE.ExtrudeGeometry(sh, { depth: .04, bevelEnabled: true, bevelSize: .025, bevelThickness: .02, bevelSegments: 2 }); })();
+function star(x, z, s) { const m = add(new THREE.Mesh(STAR, M(['#ff7a2f', '#ff5a6a', '#ffb13c'][Math.floor(rnd() * 3)], .7))); m.rotation.x = -Math.PI / 2; m.rotation.z = rnd() * 6; m.scale.setScalar(s); m.position.set(x, .03, z); }
+const FISH = new THREE.SphereGeometry(.1, 12, 8), TAIL = new THREE.ConeGeometry(.06, .1, 4);
+function school(c, n, spread, color, heading, sz = 1) {
+  const mb = M(color, .45), ms = M(color, .6);
+  for (let i = 0; i < n; i++) { const g = new THREE.Group(), b = new THREE.Mesh(FISH, mb); b.scale.set(1.35, 1.05, .45); const t = new THREE.Mesh(TAIL, ms); t.rotation.z = Math.PI / 2; t.position.x = -.2; t.scale.set(1, 1, .4); g.add(b, t);
+    g.position.set(c.x + (rnd() - .5) * spread, c.y + (rnd() - .5) * spread * .4, c.z + (rnd() - .5) * spread); g.rotation.y = heading + (rnd() - .5) * .3; g.scale.setScalar(sz * (.8 + rnd() * .5)); scene.add(g); }
+}
+const HALO = tex(128, 128, (g) => { const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(.25, 'rgba(255,240,200,.6)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); });
+// 陽光碎片：金色多面體＋光暈
+const SHARD = new THREE.OctahedronGeometry(1, 0);
+function shard(p, r = .13) { const m = add(new THREE.Mesh(SHARD, new THREE.MeshStandardMaterial({ color: '#fff1b0', roughness: .2, metalness: .2, emissive: '#ffc640', emissiveIntensity: 1.1, flatShading: true })), false); m.scale.set(r, r * 1.35, r); m.rotation.y = .6; m.position.copy(p);
+  const h = new THREE.Sprite(new THREE.SpriteMaterial({ map: HALO, color: '#ffd76a', blending: THREE.AdditiveBlending, depthWrite: false, fog: false, opacity: .95 })); h.scale.setScalar(r * 10); h.position.copy(p); scene.add(h); }
+
+// ── 巨藻：莖（Tube）＋葉片與氣囊（Instanced）──
+const BLADE_T = tex(64, 512, (g, w, h) => { g.clearRect(0, 0, w, h); const gr = g.createLinearGradient(0, h, 0, 0); gr.addColorStop(0, '#9a7424'); gr.addColorStop(.5, '#d6a63e'); gr.addColorStop(1, '#e8c35a'); g.fillStyle = gr;
+  g.beginPath(); g.moveTo(w / 2, h); for (let y = h; y >= 0; y -= 8) { const t = 1 - y / h, half = Math.sin(Math.min(t * 1.15, 1) * Math.PI) * (w * .46) * (.85 + .15 * Math.sin(y * .25)); g.lineTo(w / 2 + half, y); }
+  for (let y = 0; y <= h; y += 8) { const t = 1 - y / h, half = Math.sin(Math.min(t * 1.15, 1) * Math.PI) * (w * .46) * (.85 + .15 * Math.sin(y * .25 + 1.3)); g.lineTo(w / 2 - half, y); } g.closePath(); g.fill();
+  g.strokeStyle = 'rgba(110,80,20,.45)'; g.lineWidth = 3; g.beginPath(); g.moveTo(w / 2, h); g.lineTo(w / 2, 20); g.stroke();
+  g.strokeStyle = 'rgba(255,240,170,.35)'; g.lineWidth = 1.5; for (let y = 30; y < h - 20; y += 14) { g.beginPath(); g.moveTo(w / 2, y + 10); g.lineTo(w / 2 + 18, y); g.moveTo(w / 2, y + 10); g.lineTo(w / 2 - 18, y); g.stroke(); } });
+const BLADE = new THREE.PlaneGeometry(.44, 1.5, 1, 8); { const p = BLADE.attributes.position; for (let i = 0; i < p.count; i++) { const y = p.getY(i) + .75; p.setY(i, y); p.setZ(i, y * y * .12); p.setX(i, p.getX(i) + Math.sin(y * 3.4) * .05); } BLADE.computeVertexNormals(); }
+const bladeM = new THREE.MeshStandardMaterial({ map: BLADE_T, alphaTest: .4, side: THREE.DoubleSide, roughness: .7, emissive: '#6a4a10', emissiveIntensity: .35 });
+const stalkM = M('#7a5e22', .8), bulbM = new THREE.MeshStandardMaterial({ color: '#c99a3a', roughness: .35, emissive: '#5a3c08', emissiveIntensity: .3 });
+const BL = [], BU = [];
+const blocked = (x, z) => Math.abs(x - RX(z)) < 1.3 || (z > -3.5 && z < 1.5 && Math.abs(x - PX(z)) < 2.2);
+function kelp(kx, kz, wall = false) {
+  const ph = rnd() * 6.28, side = Math.sign(kx - RX(kz)) || 1, top = SURF - .25 - rnd() * .4, pts = [];
+  for (let i = 0; i <= 8; i++) { const t = i / 8; pts.push(new V3(kx + Math.sin(t * 4 + ph) * .35 * t, t * top, kz + Math.cos(t * 3 + ph) * .3 * t)); }
+  const flen = 1.5 + rnd() * 3, fa = (rnd() - .5) * 1.4; // 浮在海面的葉梢，往遠離路線那邊漂
+  for (let i = 1; i <= 4; i++) { const t = i / 4; pts.push(new V3(kx + side * Math.cos(fa) * flen * t, top + .15 * Math.sin(t * 3), kz + Math.sin(fa) * flen * t)); }
+  const curve = new THREE.CatmullRomCurve3(pts), tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 56, .045, 5), stalkM); tube.castShadow = true; scene.add(tube);
+  const n = Math.floor(curve.getLength() / .62);
+  for (let i = 2; i < n; i++) { const u = i / n, p = curve.getPointAt(u), tg = curve.getTangentAt(u), a = i * 2.4 + ph;
+    const out = new V3(Math.cos(a), 0, Math.sin(a)), floating = p.y > top - .3;
+    const d = floating ? tg.clone().add(out.multiplyScalar(.6)).setY(.08).normalize() : tg.clone().multiplyScalar(.75).add(out.multiplyScalar(1.0)).normalize();
+    const q = new THREE.Quaternion().setFromUnitVectors(UP, d).multiply(new THREE.Quaternion().setFromAxisAngle(UP, rnd() * 6.28)), s = .8 + rnd() * .5;
+    BL.push(new THREE.Matrix4().compose(p.clone().addScaledVector(d, .06), q, new V3(s, s, s)));
+    BU.push(new THREE.Matrix4().compose(p.clone().addScaledVector(d, .05), new THREE.Quaternion(), new V3(.055, .07, .055))); }
+  // 固著器
+  for (let i = 0; i < 6; i++) { const a = i + rnd(), m = new THREE.Mesh(SPH, stalkM); m.scale.set(.09, .06, .09); m.position.set(kx + Math.cos(a) * .12, .03, kz + Math.sin(a) * .12); scene.add(m); }
+}
+for (let z = 24; z > -84; z -= 1.6) for (let x = -14; x <= 14; x += 1.6) {
+  const kx = RX(z) + x + (rnd() - .5) * 1.1, kz = z + (rnd() - .5) * 1.1, dx = Math.abs(kx - RX(kz));
+  if (blocked(kx, kz) || (dx > 5 && rnd() < .55)) continue; kelp(kx, kz); }
+// 密林牆（shot 5 要繞過）
+for (let i = 0; i < 26; i++) { const a = rnd() * 6.28, r = Math.sqrt(rnd()) * 1.35, z = -41 + Math.sin(a) * r * 2.4, x = PX(z) + .3 + Math.cos(a) * r; if (Math.abs(x - RX(z)) > .95) kelp(x, z, true); }
+{ const ib = new THREE.InstancedMesh(BLADE, bladeM, BL.length); BL.forEach((m, i) => ib.setMatrixAt(i, m)); ib.castShadow = true; ib.receiveShadow = true; scene.add(ib);
+  const iu = new THREE.InstancedMesh(SPH, bulbM, BU.length); BU.forEach((m, i) => iu.setMatrixAt(i, m)); scene.add(iu); }
+// 海床小東西
+for (let i = 0; i < 520; i++) { const z = 22 - rnd() * 104, x = RX(z) + (rnd() - .5) * 26; if (Math.abs(x - RX(z)) < .9 || Math.hypot(x - PX(z), z + 3) < 3.4) continue; const r = rnd();
+  if (r < .35) rock(x, z, .25 + rnd() * .7); else if (r < .55) urchin(x, z, .7 + rnd() * .6); else if (r < .7) star(x, z, .7 + rnd() * .5); else if (r < .82) { rock(x, z, .4); anemone(new V3(x, .2, z), .8); } else { if (Math.abs(x - RX(z)) > 2) rock(x, z, .7 + rnd() * .9, '#7a7464'); }; }
+
+// ── 水面 ──
+const surfT = tex(512, 512, (g, w, h) => { g.fillStyle = '#9ff0e0'; g.fillRect(0, 0, w, h); g.strokeStyle = 'rgba(255,255,240,.85)'; g.lineWidth = 6; g.lineJoin = 'round';
+  for (let i = 0; i < 70; i++) { const x = rnd() * w, y = rnd() * h, r = 28 + rnd() * 40; g.beginPath(); for (let a = 0; a <= 6.4; a += .8) { const rr = r * (.7 + rnd() * .5), px = x + Math.cos(a) * rr, py = y + Math.sin(a) * rr; a ? g.lineTo(px, py) : g.moveTo(px, py); } g.closePath(); g.stroke(); } });
+surfT.wrapS = surfT.wrapT = THREE.RepeatWrapping; surfT.repeat.set(30, 30);
+const topT = tex(512, 512, (g, w, h) => { g.fillStyle = '#2a8c98'; g.fillRect(0, 0, w, h); for (let i = 0; i < 900; i++) { g.fillStyle = `rgba(255,255,255,${.1 + rnd() * .5})`; g.fillRect(rnd() * w, rnd() * h, 3 + rnd() * 10, 1.5 + rnd() * 2); } for (let i = 0; i < 300; i++) { g.fillStyle = 'rgba(10,60,80,.25)'; g.fillRect(rnd() * w, rnd() * h, 10 + rnd() * 30, 2); } });
+topT.wrapS = topT.wrapT = THREE.RepeatWrapping; topT.repeat.set(40, 40);
+{ const m = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), ABOVE ? new THREE.MeshStandardMaterial({ map: topT, roughness: .25, metalness: .1, color: '#ffffff' }) : new THREE.MeshBasicMaterial({ map: surfT, side: THREE.DoubleSide, transparent: true, opacity: .9, toneMapped: false }));
+  m.rotation.x = -Math.PI / 2; m.position.set(0, SURF, -40); m.receiveShadow = ABOVE; scene.add(m); }
+
+// ── 主角位置與鏡頭 ──
+const P = route(S.z), T = route(S.z - 1).sub(route(S.z)).normalize();
+if (S.big && S.floor) { P.set(PX(S.z), 1.45, S.z); camera.position.set(P.x + .25, 2.1, P.z - 5.2); camera.lookAt(P.x + .1, 1.75, P.z); }
+else if (S.surf) { P.set(RX(S.z), SURF + (S.big ? .55 : .12), S.z);
+  if (S.big) { camera.position.set(P.x + .4, SURF + 1.1, P.z - 5.4); camera.lookAt(P.x + .2, SURF + .85, P.z); }
+  else { camera.position.set(P.x + .5, SURF + .42, P.z - 2.3); camera.lookAt(P.x + .5, SURF + .25, P.z); } }
+else { const back = S.back || 2.15; camera.position.copy(P).addScaledVector(T, -back).add(new V3(0, .52, 0)); camera.lookAt(P.clone().addScaledVector(T, .7).add(new V3(0, SHOT === 1 ? .3 : .2, 0))); if (SHOT === 3) P.x -= .45; }
+camera.updateMatrixWorld();
+const sun = new THREE.DirectionalLight(0xfff0c8, ABOVE ? 2.6 : 2.2); sun.position.copy(P).add(new V3(6, 30, 8)); sun.target.position.copy(P); scene.add(sun, sun.target);
+sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -14, right: 14, top: 14, bottom: -14, near: 1, far: 70 }); sun.shadow.bias = -.0005;
+// 光束：從水面斜照下來
+const RAY = tex(64, 256, (g, w, h) => { const gr = g.createLinearGradient(0, 0, w, 0); gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(.5, 'rgba(255,255,255,1)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); g.globalCompositeOperation = 'destination-in'; const v = g.createLinearGradient(0, 0, 0, h); v.addColorStop(0, 'rgba(0,0,0,1)'); v.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = v; g.fillRect(0, 0, w, h); });
+if (!ABOVE) for (let i = 0; i < 14; i++) { const m = new THREE.Mesh(new THREE.PlaneGeometry(.8 + rnd() * 1.8, 30), new THREE.MeshBasicMaterial({ map: RAY, color: '#fff3c0', transparent: true, opacity: .12 + rnd() * .1, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, side: THREE.DoubleSide }));
+  m.position.copy(P).addScaledVector(T, 4 + rnd() * 16).add(new V3((rnd() - .5) * 14, 0, 0)); m.position.y = SURF - 15 + .5; m.lookAt(camera.position.x, m.position.y, camera.position.z); m.rotateZ(.3); scene.add(m); }
+// 魚：橘色雀鯛（零星大隻）＋銀色沙丁魚群
+const fwd = S.big || S.surf ? new V3(0, 0, 1) : T;
+if (!ABOVE) { for (let i = 0; i < 5; i++) school(P.clone().addScaledVector(fwd, 3 + rnd() * 9).add(new V3((rnd() - .5) * 6, (rnd() - .3) * 3, 0)), 1, 0, '#ff7a14', rnd() * 6, 2.2);
+  school(P.clone().addScaledVector(fwd, 11).add(new V3(2.8, 3.2, 0)), 46, 3.4, '#cfe0e6', -2.4, .8); }
+const BUB = new THREE.MeshStandardMaterial({ color: '#ffffff', transparent: true, opacity: .45, roughness: .1, emissive: '#d8fff0', emissiveIntensity: .35 });
+const bubble = (p, r, top = false) => { const b = new THREE.Mesh(SPH, BUB); b.scale.setScalar(r); b.position.copy(p); if (top) { b.material = BUB.clone(); b.material.depthTest = false; b.renderOrder = 1000; } scene.add(b); };
+if (!ABOVE) for (let i = 0; i < 60; i++) bubble(P.clone().addScaledVector(fwd, 1.5 + rnd() * 14).add(new V3((rnd() - .5) * 8, (rnd() - .3) * 6, 0)), .012 + rnd() * .035);
+// 噴射泡泡往後下方
+if (SHOT === 4 || SHOT === 6) for (let i = 0; i < (SHOT === 4 ? 46 : 22); i++) { const t = rnd(); bubble(P.clone().addScaledVector(T, -(.25 + t * 1.6)).add(new V3((rnd() - .5) * (.2 + t * .9), -.15 + (rnd() - .5) * (.2 + t * .7), 0)), .018 + t * .04 + rnd() * .02, true); }
+// 繞路光點
+if (SHOT === 5) for (let z = S.z - .6; z > -50; z -= .55) { const p = route(z), m = new THREE.Mesh(SPH, new THREE.MeshBasicMaterial({ color: '#9ff7ff', transparent: true, opacity: .9, fog: false })); m.scale.setScalar(.07); m.position.copy(p); scene.add(m); const h = new THREE.Sprite(new THREE.SpriteMaterial({ map: HALO, color: '#7ff3ff', blending: THREE.AdditiveBlending, depthWrite: false, fog: false, opacity: .7 })); h.scale.setScalar(.55); h.position.copy(p); scene.add(h); }
+// 陽光碎片位置
+const SH = { 1: route(-10).add(new V3(.3, .5, 0)), 2: route(-18).add(new V3(-.3, .4, 0)), 3: route(-23).add(new V3(.5, .45, 0)), 5: route(-44).add(new V3(-.2, .3, 0)), 6: route(-60).add(new V3(.3, .2, 0)) };
+if (SH[SHOT]) shard(SH[SHOT], SHOT === 3 ? .16 : .14);
+// 影子（海床上才有）
+if (P.y < 2) { const sh = new THREE.Mesh(new THREE.CircleGeometry(.3, 24), new THREE.MeshBasicMaterial({ color: '#0a2a2a', transparent: true, opacity: .28, depthWrite: false })); sh.rotation.x = -Math.PI / 2; sh.scale.set(S.big ? 3.5 : 1, S.big ? 2 : .6, 1); sh.position.set(P.x, .03, P.z); scene.add(sh); }
+// 水面漣漪
+if (ABOVE) for (let i = 0; i < 3; i++) { const r = (S.big ? 1.3 : .45) * (1 + i * .55), m = new THREE.Mesh(new THREE.RingGeometry(r, r + (S.big ? .06 : .025), 48), new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: .55 - i * .15 })); m.rotation.x = -Math.PI / 2; m.position.set(P.x, SURF + .01, P.z); scene.add(m); }
+
+// ── 章魚（2D 標準造型）──
+const svg = window.awaluz7({ view: (S.big || S.surf) ? 'front' : 'back', state: S.st, pose: S.pose, fill: S.fill, f: SHOT + 1 });
+await new Promise(res => { const doc = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-350 -330 700 760" width="1400" height="1520">${svg}</svg>`, img = new Image();
+  img.onload = () => { const c = document.createElement('canvas'); c.width = 1400; c.height = 1520; c.getContext('2d').drawImage(img, 0, 0); const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace;
+    const h = S.big ? 2.6 : S.surf ? .8 : .74, m = new THREE.Mesh(new THREE.PlaneGeometry(h * 700 / 760, h), new THREE.MeshBasicMaterial({ map: tx, transparent: true, alphaTest: .05, toneMapped: false, depthTest: !!S.surf }));
+    m.renderOrder = 999; m.position.copy(P); m.quaternion.copy(camera.quaternion); scene.add(m); res(); };
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(doc); });
+renderer.render(scene, camera);
+
+// ── HUD ──
+const scr = v => { const p = v.clone().project(camera); return [(p.x + 1) / 2 * W, (1 - p.y) / 2 * H]; };
+document.getElementById('lv').textContent = '海藻森林';
+document.getElementById('depth').textContent = `深度 −${S.depth} m · 微型模式`;
+document.getElementById('br').textContent = `呼吸 ${S.br}/5`;
+document.getElementById('pearls').innerHTML = [0, 1, 2, 3, 4].map(i => `<div class="pearl${i < S.pearls ? ' on' : ''}"></div>`).join('') + (SHOT === 4 ? '<div id="plus">+1</div>' : '');
+if (S.cap) { document.querySelector('#cap .a').textContent = S.cap[0]; document.querySelector('#cap .b').textContent = S.cap[1]; }
+const bn = document.getElementById('banner');
+if (SHOT === 1) bn.innerHTML = `<div class="k">MICRO MODE ON</div><div class="t">章魚微型探險</div><div class="m">海藻森林 · 吸 4 停 2 吐 6</div>`;
+if (SHOT === 7) bn.innerHTML = `<div class="k">★ ★ ★</div><div class="t">LEVEL CLEAR</div><div class="m">從 −18 m 游到海面</div>`;
+let fx = '';
+if (SHOT === 3) { const [x, y] = scr(SH[3]), b = 110, k = 36; fx += `<g stroke="#ffd76a" stroke-width="7" fill="none" stroke-linecap="round" filter="url(#gl)">` + [[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([sx, sy]) => `<path d="M${x + sx * b},${y + sy * (b - k)} L${x + sx * b},${y + sy * b} L${x + sx * (b - k)},${y + sy * b}"/>`).join('') + `<circle cx="${x}" cy="${y}" r="46" stroke-dasharray="14 12"/><circle cx="${x}" cy="${y}" r="7" fill="#ffd76a"/></g><text x="${x}" y="${y - b - 22}" text-anchor="middle" font-size="34" font-weight="900" fill="#ffd76a" filter="url(#gl)">LOCK</text>`; }
+if (SHOT === 4 || SHOT === 6) { const [x, y] = scr(P); for (let i = 0; i < 30; i++) { const a = i / 30 * 6.283 + rnd() * .1, r1 = 330 + rnd() * 120, r2 = r1 + (SHOT === 6 ? 80 : 140) + rnd() * (SHOT === 6 ? 120 : 260); if (y + Math.sin(a) * r1 > 1000) continue; fx += `<line x1="${x + Math.cos(a) * r1}" y1="${y + Math.sin(a) * r1}" x2="${x + Math.cos(a) * r2}" y2="${y + Math.sin(a) * r2}" stroke="#fff" stroke-width="${3 + rnd() * 4}" opacity="${(SHOT === 6 ? .15 : .25) + rnd() * .3}" stroke-linecap="round"/>`; } }
+document.getElementById('fx').innerHTML = `<defs><filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>` + fx;
+
+// ── 下方：Vision Pro 面罩遙控台（白框、框內灰反光）──
+const VISOR = 'M-150,0 C-150,-56 -116,-80 -60,-84 C-20,-87 20,-87 60,-84 C116,-80 150,-56 150,0 C150,48 122,68 80,68 C50,68 36,56 22,42 C12,32 -12,32 -22,42 C-36,56 -50,68 -80,68 C-122,68 -150,48 -150,0 Z';
+const VT = 'translate(540,300) scale(3.4,3.2)', INK = '#3b2466';
+const COL = { 吸: '#5fe3ff', 停: '#ffd76a', 吐: '#ff8fc8' }, SEC = { 吸: 4, 停: 2, 吐: 6 };
+const btn = (k, x, y) => { const a = S.btn === k, c = COL[k], r = 58; let g = '';
+  if (a) { g += `<circle cx="${x}" cy="${y}" r="${r + 30}" fill="${c}" opacity=".35" filter="url(#bl)"/>`; const R = r + 13, C = 2 * Math.PI * R; g += `<circle cx="${x}" cy="${y}" r="${R}" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="8"/><circle cx="${x}" cy="${y}" r="${R}" fill="none" stroke="${c}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - (S.prog || 0))}" transform="rotate(-90 ${x} ${y})"/>`; }
+  g += `<circle cx="${x}" cy="${y}" r="${r}" fill="${a ? c : 'rgba(255,255,255,.07)'}" stroke="${a ? '#fff' : c}" stroke-width="${a ? 6 : 4}" opacity="${a ? 1 : .75}"/>`;
+  g += `<text x="${x}" y="${y + 18}" text-anchor="middle" font-size="52" font-weight="900" fill="${a ? INK : c}">${k}</text>`;
+  g += `<text x="${x}" y="${y + r + 44}" text-anchor="middle" font-size="25" font-weight="700" fill="rgba(255,255,255,${a ? .95 : .5})">${SEC[k]} 秒</text>`; return g; };
+const dpad = () => { const cx = 215, cy = 292; let g = `<path d="M${cx - 34},${cy - 104} h68 v70 h70 v68 h-70 v70 h-68 v-70 h-70 v-68 h70 Z" fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.35)" stroke-width="4" stroke-linejoin="round"/>`;
+  for (const [k, dx, dy, rot] of [['U', 0, -1, 0], ['R', 1, 0, 90], ['D', 0, 1, 180], ['L', -1, 0, 270]]) { const a = S.dir === k, x = cx + dx * 68, y = cy + dy * 68;
+    if (a) g += `<rect x="${x - 34}" y="${y - 34}" width="68" height="68" rx="12" fill="#5fe3ff" filter="url(#bl)" opacity=".6"/><rect x="${x - 34}" y="${y - 34}" width="68" height="68" rx="12" fill="#5fe3ff" stroke="#fff" stroke-width="4"/>`;
+    g += `<path d="M0,-16 L15,10 L-15,10 Z" transform="translate(${x},${y}) rotate(${rot})" fill="${a ? INK : 'rgba(255,255,255,.75)'}"/>`; }
+  return g + `<circle cx="${cx}" cy="${cy}" r="14" fill="rgba(255,255,255,.25)"/><text x="${cx}" y="${cy + 150}" text-anchor="middle" font-size="25" font-weight="700" fill="rgba(255,255,255,.5)">方向</text>`; };
+const gauge = () => { const x = 838, y = 168, w = 54, h = 214, f = h * S.jet;
+  return `<text x="${x + w / 2}" y="${y - 20}" text-anchor="middle" font-size="25" font-weight="700" fill="rgba(255,255,255,.6)">噴射</text><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="27" fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.4)" stroke-width="4"/>` +
+    (f > 1 ? `<rect x="${x + 7}" y="${y + h - Math.max(f, 40) + 7}" width="${w - 14}" height="${Math.max(f, 40) - 14}" rx="20" fill="url(#jet)"/>` : '') + [.25, .5, .75].map(t => `<line x1="${x + w + 8}" x2="${x + w + 22}" y1="${y + h * t}" y2="${y + h * t}" stroke="rgba(255,255,255,.4)" stroke-width="3"/>`).join('') +
+    `<text x="${x + w / 2}" y="${y + h + 44}" text-anchor="middle" font-size="25" font-weight="700" fill="rgba(255,255,255,.5)">${Math.round(S.jet * 100)}%</text>`; };
+document.getElementById('panel').innerHTML = `<defs>
+  <linearGradient id="base" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#26306a"/><stop offset="1" stop-color="#0b1030"/></linearGradient>
+  <linearGradient id="glass" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#2f3672" stop-opacity=".93"/><stop offset=".55" stop-color="#1a1f4d" stop-opacity=".95"/><stop offset="1" stop-color="#2a2160" stop-opacity=".95"/></linearGradient>
+  <linearGradient id="jet" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#5fe3ff"/><stop offset="1" stop-color="#e9fdff"/></linearGradient>
+  <clipPath id="in"><path d="${VISOR}" transform="${VT} scale(0.95,0.93)"/></clipPath>
+  <filter id="bl" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="14"/></filter></defs>
+  <path d="M0,470 Q0,420 60,420 H1020 Q1080,420 1080,470 V760 H0 Z" fill="url(#base)"/>
+  <path d="M60,424 H1020" stroke="rgba(255,255,255,.18)" stroke-width="3"/>
+  <path d="${VISOR}" transform="${VT}" fill="#ffffff"/>
+  <path d="${VISOR}" transform="${VT} scale(0.95,0.93)" fill="url(#glass)"/>
+  <g clip-path="url(#in)"><path d="M120,40 L360,40 L140,560 L-100,560 Z" fill="#c9cbd6" opacity=".14"/><path d="M400,40 L470,40 L250,560 L180,560 Z" fill="#c9cbd6" opacity=".08"/></g>
+  <path d="${VISOR}" transform="${VT}" fill="none" stroke="${INK}" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="${VISOR}" transform="${VT} scale(0.95,0.93)" fill="none" stroke="${INK}" stroke-width="1.2" stroke-linejoin="round"/>
+  <text x="540" y="118" text-anchor="middle" font-size="22" font-weight="700" letter-spacing="6" fill="rgba(255,255,255,.5)">AWALUZ7 · MICRO MODE</text>
+  <circle cx="318" cy="111" r="7" fill="${S.btn ? COL[S.btn] : '#7dff9a'}"/>
+  ${dpad()}${btn('吸', 420, 250)}${btn('停', 540, 250)}${btn('吐', 660, 250)}${gauge()}
+  <text x="540" y="640" text-anchor="middle" font-size="24" font-weight="700" letter-spacing="4" fill="rgba(255,255,255,.28)">FeelFul</text>`;
+const spr = (sx, sy, h) => { const w = h * 700 / 760, r = new V3(1, 0, 0).applyQuaternion(camera.quaternion), u = new V3(0, 1, 0).applyQuaternion(camera.quaternion); return scr(P.clone().addScaledVector(r, sx / 700 * w).addScaledVector(u, -(sy - 50) / 760 * h)); };
+if (S.big) document.body.classList.add('big');
+if (S.noHud) { document.getElementById('top').style.display = 'none'; document.getElementById('panel').style.display = 'none'; }
+if (!S.cap) document.getElementById('cap').style.display = 'none';
+const FXA = h => document.getElementById('fx').insertAdjacentHTML('beforeend', h);
+if (SHOT === 10) { const [x, y] = spr(249, 9, 2.6), [cx, cy] = spr(0, 60, 2.6); let ch = '';
+  for (const [sx, sy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) for (let k = 0; k < 2; k++) { const d = 430 - k * 70, px = cx + sx * d * .8, py = cy + sy * d; ch += `<path d="M${px - sx * 60},${py} L${px},${py} L${px},${py - sy * 60}" transform="rotate(${sx * sy > 0 ? 0 : 0})" fill="none" stroke="#7ff3ff" stroke-width="${9 - k * 3}" stroke-linecap="round" stroke-linejoin="round" opacity="${.9 - k * .35}"/>`; }
+  FXA(`<g filter="url(#gl)">${ch}<circle cx="${x}" cy="${y}" r="34" fill="none" stroke="#7ff3ff" stroke-width="7"/><circle cx="${x}" cy="${y}" r="62" fill="none" stroke="#7ff3ff" stroke-width="4" opacity=".6"/><circle cx="${x}" cy="${y}" r="92" fill="none" stroke="#7ff3ff" stroke-width="3" opacity=".3"/></g><text x="${x + 20}" y="${y - 108}" text-anchor="middle" font-size="40" font-weight="900" fill="#fff" filter="url(#gl)">嗶！</text><text x="${cx}" y="${cy + 560}" text-anchor="middle" font-size="30" font-weight="900" letter-spacing="6" fill="#bff8ff" filter="url(#gl)">SIZE 100% → 1%</text>`); }
+if (SHOT === 19) { const [hx, hy] = spr(0, -60, 2.6);
+  const pr = [0, 1, 2, 3, 4].map(i => { const a = Math.PI * (1.15 + i * .175), px = hx + Math.cos(a) * 400, py = hy + Math.sin(a) * 360; return `<g transform="translate(${px},${py})" filter="url(#gl)"><path d="M0,-32 L22,0 L0,32 L-22,0 Z" fill="url(#sg)" stroke="#fff6c8" stroke-width="3"/></g>`; }).join('');
+  FXA(`<defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffbe0"/><stop offset=".5" stop-color="#ffd76a"/><stop offset="1" stop-color="#f0a020"/></linearGradient></defs>${pr}`); }
+window.ready = true;
+</script></body></html>

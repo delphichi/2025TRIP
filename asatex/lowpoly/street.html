@@ -1,0 +1,119 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Awaluz7 城市漫遊 · 商店街</title>
+<style>html,body{margin:0;background:#9fd3ff}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"../park/vendor/three.module.js"}}</script>
+<script src="../品牌/角色標準/awaluz7.js"></script><script src="../品牌/角色標準/family.js"></script>
+</head><body><canvas id="c"></canvas>
+<script type="module">
+// FeelFul：Awaluz7 城市漫遊・商店街（low-poly，和 index.html 同畫風）2026-12-04
+//   一條主街＋路口；北側四家店：咖啡（小花枝 calmar）、服飾（Sereno）、花店（Aire）、水果攤（小扇貝）；後面高樓、對面住宅
+//   ?v=enter|cafe|ropa|flores|frutas|wide
+import * as T from 'three';
+const Q = new URLSearchParams(location.search), W = 1920, H = 1080, view = Q.get('v') || 'cafe';
+let sd = 21; const R = () => (sd = (sd * 16807) % 2147483647) / 2147483647, rr = (a, b) => a + (b - a) * R();
+const rd = new T.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true, preserveDrawingBuffer: true });
+rd.setSize(W, H, false); rd.shadowMap.enabled = true; rd.shadowMap.type = T.PCFSoftShadowMap; rd.toneMapping = T.ACESFilmicToneMapping; rd.toneMappingExposure = 1.1; rd.outputColorSpace = T.SRGBColorSpace;
+const S = new T.Scene(); S.fog = new T.Fog(0xbfe3ff, 70, 220);
+{ const c = document.createElement('canvas'); c.width = 4; c.height = 256; const g = c.getContext('2d'), gr = g.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, '#5fb4ff'); gr.addColorStop(0.6, '#a9dcff'); gr.addColorStop(1, '#e3f4ff'); g.fillStyle = gr; g.fillRect(0, 0, 4, 256); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; S.background = t; }
+S.add(new T.HemisphereLight(0xdff1ff, 0x6c8f4a, 1.25));
+const sun = new T.DirectionalLight(0xfff1d6, 2.6); sun.position.set(-40, 70, 45); sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096);
+Object.assign(sun.shadow.camera, { left: -70, right: 70, top: 70, bottom: -70, near: 1, far: 250 }); sun.shadow.bias = -0.0004; S.add(sun);
+const M = (c, o = {}) => new T.MeshStandardMaterial({ color: c, roughness: 0.85, flatShading: true, ...o });
+const add = (geo, m, x, y, z, ry = 0, p = S) => { const e = new T.Mesh(geo, m); e.position.set(x, y, z); e.rotation.y = ry; e.castShadow = e.receiveShadow = true; p.add(e); return e; };
+const cvT = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; return t; };
+const winTex = (wall, rows, cols, glass = '#5a7fa8') => { const t = cvT(256, 256, (g) => { g.fillStyle = wall; g.fillRect(0, 0, 256, 256); const cw = 256 / cols, ch = 256 / rows;
+  for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) { g.fillStyle = '#fff'; g.fillRect(i * cw + cw * 0.22, j * ch + ch * 0.2, cw * 0.56, ch * 0.56); g.fillStyle = glass; g.fillRect(i * cw + cw * 0.27, j * ch + ch * 0.25, cw * 0.46, ch * 0.46); } }); t.wrapS = t.wrapT = T.RepeatWrapping; return t; };
+// ── 地面：草地、主街（沿 x）、路口（x=18）、人行道 ──
+add(new T.PlaneGeometry(600, 600).rotateX(-Math.PI / 2), M(0x7cc35a), 0, 0, 0);
+const road = M(0x4a4f57), walk = M(0xd9d6cf), line = new T.MeshBasicMaterial({ color: 0xf6f3e8 });
+add(new T.BoxGeometry(300, 0.06, 8), road, 0, 0.03, 0); add(new T.BoxGeometry(8, 0.061, 300), road, 18, 0.031, 0);
+for (let x = -150; x < 150; x += 5) if (Math.abs(x - 18) > 7) add(new T.BoxGeometry(2.4, 0.02, 0.18), line, x, 0.07, 0);
+for (let z = -150; z < 150; z += 5) if (Math.abs(z) > 7) add(new T.BoxGeometry(0.18, 0.02, 2.4), line, 18, 0.071, z);
+for (const s of [-1, 1]) { add(new T.BoxGeometry(300, 0.25, 2.6), walk, 0, 0.125, s * 5.3); add(new T.BoxGeometry(2.6, 0.251, 300), walk, 18 + s * 5.3, 0.126, 0); }
+for (let k = -3.2; k <= 3.2; k += 1.1) { add(new T.BoxGeometry(0.55, 0.02, 2.4), line, 18 + k, 0.075, 7.8); add(new T.BoxGeometry(0.55, 0.02, 2.4), line, 18 + k, 0.075, -7.8); add(new T.BoxGeometry(2.4, 0.02, 0.55), line, 10.2, 0.075, k); add(new T.BoxGeometry(2.4, 0.02, 0.55), line, 25.8, 0.075, k); }
+// 店前鋪面廣場（人行道到店面之間）
+add(new T.BoxGeometry(46, 0.24, 2.4), M(0xe7ddcc), -14, 0.12, -7.8);
+// ── 四家店 ──
+const SHOPS = [
+  { id: 'cafe', x: -30, wall: '#f6e3c7', aw: ['#7a4b2e', '#f6efe2'], sign: '☕  CAFÉ CALMAR', who: 'calmar', tag: '咖啡' },
+  { id: 'ropa', x: -19, wall: '#e8d6f0', aw: ['#8c5bb5', '#ffffff'], sign: '👕  ROPA SERENO', who: 'sereno', tag: '服飾' },
+  { id: 'flores', x: -8, wall: '#dcefd6', aw: ['#e46b8f', '#ffffff'], sign: '🌷  FLORES AIRE', who: 'aire', tag: '花店' },
+  { id: 'frutas', x: 3, wall: '#fbe7b0', aw: ['#e9553b', '#fff3d6'], sign: '🍊  FRUTAS', who: 'scallop', tag: '水果' }];
+const FZ = -9;   // 店面前緣
+for (const s of SHOPS) {
+  const w = 10, d = 8, h = 8.5, g = new T.Group(); g.position.set(s.x, 0.24, FZ - d / 2); S.add(g);
+  const up = winTex(s.wall, 2, 3); up.repeat.set(1, 1);
+  add(new T.BoxGeometry(w, h, d), [M(s.wall), M(s.wall), M(0xcfcfcf), M(s.wall), new T.MeshStandardMaterial({ map: up }), M(s.wall)].map((m, i) => i === 4 ? new T.MeshStandardMaterial({ map: winTex(s.wall, 2, 3) }) : m), 0, h / 2, 0, 0, g);
+  // 一樓大玻璃＋門＋窗框
+  { const inside = cvT(512, 256, (c, W2, H2) => { const gr = c.createLinearGradient(0, 0, 0, H2); gr.addColorStop(0, '#f7dcae'); gr.addColorStop(1, '#c9935c'); c.fillStyle = gr; c.fillRect(0, 0, W2, H2);   // 店內：暖光＋層架
+    c.fillStyle = 'rgba(120,70,30,.55)'; for (const y of [70, 140]) c.fillRect(30, y, W2 - 60, 10); for (let i = 0; i < 26; i++) { c.fillStyle = ['#e74c3c', '#f1c40f', '#3498db', '#2ecc71', '#ffffff', '#9b59b6'][i % 6]; c.fillRect(40 + (i % 13) * 34, i < 13 ? 42 : 112, 22, 28); }
+    c.fillStyle = 'rgba(255,255,255,.25)'; c.beginPath(); c.moveTo(0, 0); c.lineTo(120, 0); c.lineTo(20, H2); c.lineTo(0, H2); c.fill(); });
+  add(new T.BoxGeometry(w - 1.2, 3.2, 0.1), [M(0x333333), M(0x333333), M(0x333333), M(0x333333), new T.MeshStandardMaterial({ map: inside, emissive: 0xffffff, emissiveMap: inside, emissiveIntensity: 0.55, roughness: 0.3 }), M(0x333333)], 0, 1.9, d / 2 + 0.03, 0, g); }
+  add(new T.BoxGeometry(w - 0.6, 0.35, 0.25), M(0xffffff), 0, 3.65, d / 2 + 0.1, 0, g);
+  add(new T.BoxGeometry(1.4, 2.6, 0.12), M(0x8a5a3a), w * 0.28, 1.3, d / 2 + 0.08, 0, g);
+  // 遮陽篷（條紋）
+  const stripes = cvT(256, 64, (c, W2, H2) => { for (let i = 0; i < 8; i++) { c.fillStyle = s.aw[i % 2]; c.fillRect(i * W2 / 8, 0, W2 / 8, H2); } c.fillStyle = 'rgba(0,0,0,.12)'; c.fillRect(0, H2 - 8, W2, 8); });
+  const awn = add(new T.BoxGeometry(w - 0.4, 0.08, 2.0), [M(s.aw[0]), M(s.aw[0]), new T.MeshStandardMaterial({ map: stripes }), new T.MeshStandardMaterial({ map: stripes }), M(s.aw[0]), M(s.aw[0])], 0, 4.15, d / 2 + 0.95, 0, g); awn.rotation.x = 0.35;
+  for (let i = 0; i < 8; i++) { const sc = add(new T.CylinderGeometry(0.62, 0.62, 0.05, 10, 1, false, 0, Math.PI), M(s.aw[i % 2]), -w / 2 + 0.6 + i * (w - 0.8) / 8 + 0.0, 3.8, d / 2 + 1.9, 0, g); sc.rotation.set(Math.PI / 2, 0, 0); sc.scale.set(0.95, 1, 0.5); }
+  // 招牌
+  const sign = cvT(1024, 192, (c, W2, H2) => { c.fillStyle = '#fffaf0'; c.fillRect(0, 0, W2, H2); c.strokeStyle = s.aw[0]; c.lineWidth = 14; c.strokeRect(7, 7, W2 - 14, H2 - 14); c.fillStyle = s.aw[0]; c.font = '700 104px "Avenir Next", "Helvetica Neue", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(s.sign, W2 / 2, H2 / 2 + 6); });
+  add(new T.BoxGeometry(w - 1.5, 1.35, 0.2), [M(0xffffff), M(0xffffff), M(0xffffff), M(0xffffff), new T.MeshStandardMaterial({ map: sign }), M(0xffffff)], 0, 5.15, d / 2 + 0.15, 0, g);
+  add(new T.BoxGeometry(w + 0.3, 0.5, d + 0.3), M(0xffffff), 0, h + 0.25, 0, 0, g);
+  s.g = g;
+}
+// 咖啡店：櫃台＋咖啡機、戶外小桌與陽傘
+{ const x0 = -30, z0 = FZ; add(new T.BoxGeometry(3.2, 1.05, 0.8), M(0x8a5a3a), x0 - 2.6, 0.76, z0 + 0.6); add(new T.BoxGeometry(0.7, 0.6, 0.5), M(0xc9ccd1, { metalness: 0.6, roughness: 0.3 }), x0 - 3.3, 1.6, z0 + 0.55);
+  for (const cx of [x0 - 2.8, x0 - 2.0]) add(new T.CylinderGeometry(0.1, 0.08, 0.16, 8), M(0xffffff), cx, 1.36, z0 + 0.7);
+  for (const tx of [x0 + 4.3]) { add(new T.CylinderGeometry(0.5, 0.5, 0.06, 12), M(0xffffff), tx, 1.0, -6.6); add(new T.CylinderGeometry(0.05, 0.05, 0.75, 5), M(0x555555), tx, 0.62, -6.6); add(new T.CylinderGeometry(0.04, 0.04, 2.4, 5), M(0xdddddd), tx, 1.45, -6.6); add(new T.ConeGeometry(1.3, 0.55, 8), M(0x7a4b2e), tx, 2.7, -6.6);
+    for (const dx of [-0.75, 0.75]) add(new T.BoxGeometry(0.45, 0.5, 0.45), M(0x3d6b4f), tx + dx, 0.5, -6.6); add(new T.CylinderGeometry(0.09, 0.07, 0.14, 8), M(0xffffff), tx + 0.1, 1.1, -6.55); } }
+// 服飾店：兩個衣架＋假人
+{ const x0 = -19; for (const [rx, cols] of [[x0 - 2.8, [0xe74c3c, 0xf2c94c, 0x3498db, 0x2ecc71, 0xffffff]], [x0 + 2.6, [0x8e44ad, 0xf39c12, 0x1abc9c, 0xe84393, 0x34495e]]]) {
+    add(new T.BoxGeometry(2.2, 0.06, 0.06), M(0xaaaaaa), rx, 2.05, FZ + 0.9); for (const dx of [-1.05, 1.05]) add(new T.CylinderGeometry(0.04, 0.04, 1.85, 5), M(0xaaaaaa), rx + dx, 1.16, FZ + 0.9);
+    cols.forEach((c, i) => { const sh = add(new T.BoxGeometry(0.08, 0.95, 0.75), M(c), rx - 0.8 + i * 0.4, 1.55, FZ + 0.9); sh.rotation.y = Math.PI / 2 - 0.25; add(new T.BoxGeometry(0.08, 0.35, 1.05), M(c), rx - 0.8 + i * 0.4, 1.85, FZ + 0.9, Math.PI / 2 - 0.25); }); }
+  add(new T.CylinderGeometry(0.28, 0.22, 1.0, 8), M(0xf1c40f), x0 - 0.2, 1.6, FZ + 1.4); add(new T.SphereGeometry(0.17, 8, 6), M(0xf3e6d8), x0 - 0.2, 2.25, FZ + 1.4); add(new T.CylinderGeometry(0.03, 0.03, 0.9, 5), M(0x888888), x0 - 0.2, 0.7, FZ + 1.4); }
+// 花店：三層花架，每桶一種顏色
+{ const x0 = -8; for (const side of [-1, 1]) for (let tier = 0; tier < 3; tier++) { const y = 0.45 + tier * 0.42, z = FZ + 1.6 - tier * 0.45;
+    add(new T.BoxGeometry(3, 0.08, 0.5), M(0xb07a4a), x0 + side * 2.6, y, z);
+    for (let i = 0; i < 4; i++) { const bx = x0 + side * 2.6 - 1.1 + i * 0.73, col = [0xe84393, 0xfdcb6e, 0xff7675, 0xa29bfe, 0xffffff, 0xfd79a8][(i + tier * 2 + (side > 0 ? 3 : 0)) % 6];
+      add(new T.CylinderGeometry(0.2, 0.16, 0.32, 8), M(0x9fb7c4, { metalness: 0.4, roughness: 0.4 }), bx, y + 0.2, z); for (let k = 0; k < 6; k++) add(new T.IcosahedronGeometry(0.11, 0), M(col), bx + rr(-0.15, 0.15), y + 0.5 + rr(0, 0.2), z + rr(-0.12, 0.12)); add(new T.IcosahedronGeometry(0.16, 0), M(0x4f9a3c), bx, y + 0.42, z); } } }
+// 水果攤：斜放木箱＋各色水果
+{ const x0 = 3; for (let i = 0; i < 6; i++) { const bx = x0 - 3.2 + (i % 3) * 1.25 + (i < 3 ? 0 : 0), row = i < 3 ? 0 : 1, bz = FZ + 1.6 - row * 0.9, by = 0.6 + row * 0.45, col = [0xe74c3c, 0xf39c12, 0xf1c40f, 0x27ae60, 0x8e44ad, 0xff7f50][i];
+    const crate = add(new T.BoxGeometry(1.15, 0.38, 0.8), M(0xc49a6c), bx, by, bz); crate.rotation.x = -0.25; for (let k = 0; k < 9; k++) add(new T.SphereGeometry(0.15, 7, 5), M(col), bx - 0.35 + (k % 3) * 0.35, by + 0.27, bz - 0.25 + ((k / 3) | 0) * 0.25); }
+  add(new T.BoxGeometry(1.2, 0.7, 0.05), M(0x2d3436), x0 + 3, 1.6, FZ + 1.2); }
+// 店後高樓、兩側普通樓、對面住宅與樹
+const pastel = ['#f6c5c0', '#f9e2ae', '#cfe6c3', '#c6dcf2', '#e4d0f0', '#f3d6b5', '#ffffff', '#d9e7e4'];
+for (let x = -60; x <= 70; x += 13) { const h = rr(24, 42), col = pastel[(R() * 8) | 0], t = winTex(col, 4, 4, R() < 0.5 ? '#6f94bd' : '#4d6a8a'); t.repeat.set(3, h / 12); add(new T.BoxGeometry(11, h, 10), new T.MeshStandardMaterial({ map: t }), x, h / 2, -28 - rr(0, 6)); }
+for (const x of [-46, -57, 34, 46, 58]) { const h = rr(7, 12), col = pastel[(R() * 8) | 0], t = winTex(col, 3, 3); t.repeat.set(1, 1); add(new T.BoxGeometry(10, h, 8), new T.MeshStandardMaterial({ map: t }), x, h / 2, FZ - 4); }
+const house = (x, z, ry) => { const w = rr(5.5, 7), d = rr(5, 6.5), h = rr(3.4, 4.2), col = pastel[(R() * 8) | 0], g = new T.Group(); g.position.set(x, 0.27, z); g.rotation.y = ry; S.add(g);
+  add(new T.BoxGeometry(w, h, d), new T.MeshStandardMaterial({ map: winTex(col, 2, 3) }), 0, h / 2, 0, 0, g); const roof = new T.ConeGeometry(Math.hypot(w, d) / 2 * 1.05, rr(2.2, 3), 4, 1); roof.rotateY(Math.PI / 4); roof.scale(w / Math.hypot(w, d) * 1.414, 1, d / Math.hypot(w, d) * 1.414);
+  add(roof, M([0xc0533f, 0x9b4a3a, 0x6b5b95, 0x3f6e8c, 0xd17a3a][(R() * 5) | 0]), 0, h + 1.2, 0, 0, g); add(new T.BoxGeometry(1.1, 1.9, 0.1), M(0x7a5236), 0, 0.95, d / 2 + 0.05, 0, g); };
+for (let x = -60; x <= 70; x += 8.5) { if (Math.abs(x - 18) < 9) continue; house(x, 11.5, Math.PI); }
+const tree = (x, z, s = 1) => { add(new T.CylinderGeometry(0.18 * s, 0.25 * s, 1.6 * s, 6), M(0x7a5236), x, 0.25 + 0.8 * s, z); if (R() < 0.6) add(new T.IcosahedronGeometry(1.3 * s, 0), M(R() < 0.5 ? 0x4f9a3c : 0x63b046), x, 0.25 + 2.4 * s, z, R() * 3); else add(new T.ConeGeometry(1.2 * s, 3 * s, 6), M(0x3f8a3a), x, 0.25 + 2.9 * s, z); };
+for (let x = -60; x <= 70; x += 9) { if (Math.abs(x - 18) < 8) continue; tree(x + 2, 6.0, 0.8); if (x < -40 || x > 24) tree(x, -6.2, 0.8); }
+const lamp = (x, z) => { add(new T.CylinderGeometry(0.08, 0.1, 5, 6), M(0x3d4550), x, 2.75, z); add(new T.BoxGeometry(0.9, 0.18, 0.35), M(0x3d4550), x, 5.2, z); };
+for (const x of [-36, -13.5, 11.8]) lamp(x, -4.4);
+const car = (x, z, ry, col) => { const g = new T.Group(); g.position.set(x, 0.06, z); g.rotation.y = ry; S.add(g); add(new T.BoxGeometry(1.8, 0.75, 4), M(col), 0, 0.6, 0, 0, g); add(new T.BoxGeometry(1.6, 0.6, 2.1), M(col), 0, 1.25, -0.2, 0, g);
+  add(new T.BoxGeometry(1.62, 0.45, 1.6), M(0x9fc7e8, { roughness: 0.2, metalness: 0.3 }), 0, 1.27, -0.2, 0, g); for (const [a, b] of [[-0.85, 1.3], [0.85, 1.3], [-0.85, -1.3], [0.85, -1.3]]) add(new T.CylinderGeometry(0.36, 0.36, 0.3, 10).rotateZ(Math.PI / 2), M(0x222222), a, 0.36, b, 0, g); };
+car(-44, 2.1, -Math.PI / 2, 0x3498db); car(36, -2.1, Math.PI / 2, 0xe74c3c); car(20.1, -26, 0, 0xf2c94c); car(-60, -2.1, Math.PI / 2, 0xffffff);
+// ── 角色（2D SVG 立牌）──
+const svgTex = async (svg) => { const t0 = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); t0.style.position = 'absolute'; t0.innerHTML = svg; document.body.appendChild(t0); const bb = t0.getBBox(); t0.remove(); const p = 12;
+  const im = new Image(); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${bb.x - p} ${bb.y - p} ${bb.width + 2 * p} ${bb.height + 2 * p}" width="${(bb.width + 2 * p) * 2.5}" height="${(bb.height + 2 * p) * 2.5}">${svg}</svg>`);
+  await im.decode(); const t = new T.Texture(im); t.colorSpace = T.SRGBColorSpace; t.needsUpdate = true; return [t, (bb.width + 2 * p) / (bb.height + 2 * p)]; };
+const shade = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(0,0,0,.45)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); return new T.CanvasTexture(c); })();
+const actors = [];
+const actor = async (svg, x, z, h, y0 = 0.25) => { const [t, ar] = await svgTex(svg); const m = new T.Mesh(new T.PlaneGeometry(h * ar, h), new T.MeshBasicMaterial({ map: t, transparent: true, alphaTest: 0.05, toneMapped: false })); m.position.set(x, y0 + h / 2, z); S.add(m); actors.push(m);
+  const sh = new T.Mesh(new T.PlaneGeometry(h * ar * 0.8, h * 0.3).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({ map: shade, transparent: true, depthWrite: false })); sh.position.set(x, y0 + 0.02, z + 0.05); S.add(sh); return m; };
+const fam = (who, st = 'happy') => window.aw7family({ who, x: 0, y: 0, s: 1, f: 6, fill: 0.6, lively: 1, state: st });
+const KEEP = { calmar: [-30 + 0.2, FZ + 1.3, 1.7], sereno: [-19 + 0.6, FZ + 1.9, 1.75], aire: [-8 + 0, FZ + 1.9, 1.45], scallop: [3 + 2.1, FZ + 1.9, 0.95] };
+for (const [who, [x, z, h]] of Object.entries(KEEP)) await actor(fam(who), x, z, h, 0.24);
+// Awaluz7 依鏡頭站位
+const AWP = { enter: [9.3, -5.8, 'happy', 'jump'], cafe: [-27.6, -6.0, 'happy', 'wave'], ropa: [-16.6, -6.4, 'in', 'stretch'], flores: [-5.6, -6.4, 'happy', 'idle'], frutas: [5.4 - 3.6, -6.4, 'shock', 'idle'], wide: [-13.5, -6.3, 'happy', 'wave'] }[view];
+await actor(window.awaluz7({ state: AWP[2], pose: AWP[3], x: 0, y: 0, s: 1, f: 6, fill: 0.6, lively: 1 }), AWP[0], AWP[1], 1.4, 0.25);
+// ── 鏡頭 ──
+const cam = new T.PerspectiveCamera(view === 'wide' || view === 'enter' ? 40 : 36, W / H, 0.1, 600);
+const SH = Object.fromEntries(SHOPS.map((s) => [s.id, s.x]));
+if (view === 'enter') { cam.position.set(15.5, 1.35, 2.6); cam.lookAt(-4, 2.2, -9); }
+else if (view === 'wide') { cam.position.set(16, 13, 20); cam.lookAt(-14, 2.5, -7); }
+else { const x = SH[view]; cam.position.set(x + 1.2, 2.3, 4.2); cam.lookAt(x - 0.1, 2.5, -8); }
+for (const a of actors) a.lookAt(cam.position.x, a.position.y, cam.position.z);
+rd.render(S, cam); window.done = true;
+</script></body></html>
