@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-08",
-  "generated_at": "2026-12-09T05:59:51+08:00",
-  "consensus_date": "2026-12-08",
+  "date": "2026-12-10",
+  "generated_at": "2026-12-10T09:00:56+08:00",
+  "consensus_date": "2026-12-10",
   "funds": [
     {
       "code": "00991A",
@@ -110,78 +110,115 @@
     {
       "code": "00403A",
       "name": "統一升級50",
-      "snapshot": "00403A_20261208.csv",
-      "snapshot_date": "2026-12-08",
+      "snapshot": "00403A_20261210.csv",
+      "snapshot_date": "2026-12-10",
       "holdings_count": 50,
       "actions": {
-        "new": [],
-        "drop": [],
-        "add": [
+        "new": [
           {
-            "code": "1560",
-            "name": "中砂",
-            "pct": 4.761904761904762,
-            "weight": 0.68
-          }
-        ],
-        "reduce": [
-          {
-            "code": "6442",
-            "name": "光聖",
-            "pct": -30.434782608695656,
-            "weight": 0.14
+            "code": "2395",
+            "name": "研華",
+            "weight": 0.05
           },
           {
-            "code": "1303",
-            "name": "南亞",
-            "pct": -29.13907284768212,
-            "weight": 2.18
+            "code": "6271",
+            "name": "同欣電",
+            "weight": 0.02
+          },
+          {
+            "code": "6187",
+            "name": "萬潤",
+            "weight": 0.03
+          }
+        ],
+        "drop": [
+          {
+            "code": "3450",
+            "name": "聯鈞",
+            "weight": 0.0
           },
           {
             "code": "2308",
             "name": "台達電",
-            "pct": -11.428571428571429,
             "weight": 1.44
           },
           {
-            "code": "3665",
-            "name": "貿聯-KY",
-            "pct": -1.3274336283185841,
-            "weight": 1.44
+            "code": "2481",
+            "name": "強茂",
+            "weight": 0.0
           }
         ],
-        "build": []
+        "add": [
+          {
+            "code": "3661",
+            "name": "世芯-KY",
+            "pct": 11.76470588235294,
+            "weight": 1.01
+          },
+          {
+            "code": "3008",
+            "name": "大立光",
+            "pct": 10.666666666666668,
+            "weight": 1.55
+          },
+          {
+            "code": "3443",
+            "name": "創意",
+            "pct": 5.625,
+            "weight": 4.94
+          },
+          {
+            "code": "2383",
+            "name": "台光電",
+            "pct": 3.4246575342465753,
+            "weight": 5.16
+          }
+        ],
+        "reduce": [
+          {
+            "code": "3665",
+            "name": "貿聯-KY",
+            "pct": -62.33183856502242,
+            "weight": 0.53
+          },
+          {
+            "code": "6442",
+            "name": "光聖",
+            "pct": -18.75,
+            "weight": 0.11
+          },
+          {
+            "code": "2449",
+            "name": "京元電子",
+            "pct": -8.75,
+            "weight": 0.56
+          }
+        ],
+        "build": [
+          {
+            "code": "2379",
+            "name": "瑞昱",
+            "weight": 0.11
+          }
+        ]
       }
     },
     {
       "code": "00988A",
       "name": "統一全球創新",
-      "snapshot": "00988A_20261208.csv",
-      "snapshot_date": "2026-12-08",
+      "snapshot": "00988A_20261210.csv",
+      "snapshot_date": "2026-12-10",
       "holdings_count": 9,
       "actions": {
         "new": [],
-        "drop": [
-          {
-            "code": "3665",
-            "name": "貿聯-KY",
-            "weight": 1.84
-          }
-        ],
-        "add": [
-          {
-            "code": "2383",
-            "name": "台光電",
-            "pct": 111.53846153846155,
-            "weight": 1.3
-          }
-        ],
+        "drop": [],
+        "add": [],
         "reduce": [
           {
             "code": "2330",
             "name": "台積電",
-            "pct": -33.33333333333333,
-            "weight": 1.91
+            "pct": -50.0,
+            "weight": 0.94
           }
         ],
         "build": []
@@ -189,24 +226,6 @@
     }
   ],
   "consensus_buy": [],
-  "consensus_sell": [
-    {
-      "stock_id": "3665",
-      "funds": [
-        "復華未來50",
-        "統一全球創新",
-        "統一升級50"
-      ],
-      "name": "貿聯-KY"
-    },
-    {
-      "stock_id": "2330",
-      "funds": [
-        "復華未來50",
-        "統一全球創新"
-      ],
-      "name": "台灣積體"
-    }
-  ],
+  "consensus_sell": [],
   "divergence": []
 }
