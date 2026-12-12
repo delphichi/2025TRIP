@@ -1,0 +1,23 @@
+sector,as_of_date,stock_count,point,ret_4w,ret_13w,ret_26w,breadth_pct,breadth_up,breadth_total,inst_net_20d_shares,inst_net_20d_est_NTD_M,inst_net_20d_est_NTD_M_per_stock,point_5d_avg,acceleration,z_point,z_capital,cpd,cpd_quadrant,prev_cpd_quadrant,transition_label,transition_dir,market_state
+油電燃氣業,2026-12-11,1,17.63,-13.5,-2.64,43.33,0.0,0,1,6867630.0,532.2,532.2,29.57,-11.94,1.67,0.27,-1.4,🚀 Confirmed,🚀 Confirmed,🚀 Confirmed（持平）,STEADY,🚀 Confirmed
+塑膠工業,2026-12-11,3,15.72,-17.61,-12.62,46.57,0.0,0,3,-114819156.0,-17852.4,-5950.8,22.62,-6.9,1.53,-0.09,-1.62,⚠️ Price Leading,⚠️ Price Leading,⚠️ Price Leading（持平）,STEADY,⚠️ Price Leading
+化學生技醫療,2026-12-11,2,9.84,8.48,-5.06,17.97,50.0,1,2,-425420.0,4423.2,2211.6,12.96,-3.12,1.09,0.35,-0.74,🚀 Confirmed,🚀 Confirmed,🚀 Confirmed（持平）,STEADY,🚀 Confirmed
+通信網路業,2026-12-11,1,9.52,-0.78,8.47,15.18,0.0,0,1,49202871.0,6298.0,6298.0,8.09,1.43,1.07,0.38,-0.68,🚀 Confirmed,🚀 Confirmed,🚀 Confirmed（持平）,STEADY,🚀 Confirmed
+汽車工業,2026-12-11,1,7.77,2.66,0.93,13.74,100.0,1,1,938155.0,506.6,506.6,5.41,2.36,0.94,0.27,-0.67,🚀 Confirmed,🚀 Confirmed,🚀 Confirmed（持平）,STEADY,🚀 Confirmed
+食品工業,2026-12-11,1,5.76,-0.13,2.22,10.47,0.0,0,1,24948558.0,1956.0,1956.0,5.22,0.54,0.79,0.3,-0.49,🚀 Confirmed,🚀 Confirmed,🚀 Confirmed（持平）,STEADY,🔥 Overheated
+紡織纖維,2026-12-11,2,4.76,-2.42,9.64,5.92,50.0,1,2,-17327169.0,1394.1,697.05,-3.11,7.87,0.71,0.29,-0.42,🚀 Confirmed,💰 Capital Leading,💰 Capital Leading → 🚀 Confirmed,ADVANCING,🚀 Confirmed
+半導體業,2026-12-11,1,4.66,0.44,7.47,5.36,100.0,1,1,1204667.0,832.4,832.4,-14.16,18.82,0.7,0.28,-0.43,🚀 Confirmed,🚀 Confirmed,🚀 Confirmed（持平）,STEADY,🚀 Confirmed
+航運業,2026-12-11,6,4.01,-6.65,-1.26,11.99,0.0,0,6,87758843.0,4595.4,765.9,7.82,-3.81,0.66,0.35,-0.3,🚀 Confirmed,🚀 Confirmed,🚀 Confirmed（持平）,STEADY,🔥 Overheated
+金融保險,2026-12-11,15,-1.25,-15.62,-13.12,11.88,0.0,0,15,-161453215.0,-7977.199999999999,-531.81,4.84,-6.09,0.26,0.1,-0.16,🚀 Confirmed,🚀 Confirmed,🚀 Confirmed（持平）,STEADY,🚀 Confirmed
+鋼鐵工業,2026-12-11,2,-3.85,-2.33,-9.49,-1.77,50.0,1,2,-77436819.0,-724.5,-362.25,-2.15,-1.7,0.07,0.25,0.18,🚀 Confirmed,🚀 Confirmed,🚀 Confirmed（持平）,STEADY,🚀 Confirmed
+水泥工業,2026-12-11,2,-4.86,-10.87,-6.69,-0.93,0.0,0,2,-33682830.0,-1021.4,-510.7,-2.75,-2.11,-0.01,0.24,0.25,💰 Capital Leading,🚀 Confirmed,🚀 Confirmed → 💰 Capital Leading,REVERSING,💰 Capital Leading
+貿易百貨,2026-12-11,1,-7.22,-4.91,-6.22,-8.88,0.0,0,1,-5219081.0,-1062.1,-1062.1,-6.82,-0.4,-0.18,0.24,0.42,💰 Capital Leading,💰 Capital Leading,💰 Capital Leading（持平）,STEADY,💰 Capital Leading
+玻璃陶瓷,2026-12-11,1,-11.15,-21.8,0.0,-11.39,0.0,0,1,-208809991.0,-12507.7,-12507.7,-10.77,-0.38,-0.47,0.01,0.49,💰 Capital Leading,❄️ Weak,❄️ Weak → 💰 Capital Leading,ADVANCING,💰 Capital Leading
+其他,2026-12-11,1,-14.83,-7.96,-19.57,-15.9,0.0,0,1,-46361302.0,-4288.4,-4288.4,-11.19,-3.64,-0.75,0.18,0.92,💰 Capital Leading,💰 Capital Leading,💰 Capital Leading（持平）,STEADY,💰 Capital Leading
+電腦及週邊設備業,2026-12-11,9,-15.41,-6.93,-23.77,-15.48,11.1,1,9,-1510199.0,4189.9,465.54,-14.7,-0.71,-0.79,0.34,1.13,💰 Capital Leading,💰 Capital Leading,💰 Capital Leading（持平）,STEADY,💰 Capital Leading
+電機機械,2026-12-11,4,-17.29,-6.44,-21.28,-20.73,0.0,0,4,6775366.0,3011.1000000000004,752.78,-17.18,-0.11,-0.93,0.32,1.25,💰 Capital Leading,💰 Capital Leading,💰 Capital Leading（持平）,STEADY,💰 Capital Leading
+電子通路業,2026-12-11,2,-17.7,-4.39,-22.23,-22.09,0.0,0,2,-33107551.0,-2453.8,-1226.9,-21.41,3.71,-0.96,0.21,1.17,💰 Capital Leading,💰 Capital Leading,💰 Capital Leading（持平）,STEADY,💰 Capital Leading
+電子零組件業,2026-12-11,13,-19.95,-13.14,-29.62,-18.52,15.4,2,13,-26733596.0,-33709.49999999999,-2593.04,-12.16,-7.79,-1.13,-0.4,0.73,❄️ Weak,❄️ Weak,❄️ Weak（持平）,STEADY,❄️ Weak
+電子工業,2026-12-11,30,-23.04,-11.62,-28.41,-26.08,10.0,3,30,-63563350.0,-237701.49999999997,-7923.38,-17.91,-5.13,-1.36,-4.41,-3.05,❄️ Weak,❄️ Weak,❄️ Weak（持平）,STEADY,❄️ Weak
+電器電纜,2026-12-11,1,-23.61,-10.03,-27.03,-28.68,0.0,0,1,-66259950.0,-1842.0,-1842.0,-22.99,-0.62,-1.4,0.22,1.63,💰 Capital Leading,💰 Capital Leading,💰 Capital Leading（持平）,STEADY,💰 Capital Leading
+其他電子業,2026-12-11,1,-24.83,-7.92,-27.9,-31.75,0.0,0,1,3411276.0,1825.0,1825.0,-13.39,-11.44,-1.49,0.3,1.79,💰 Capital Leading,💰 Capital Leading,💰 Capital Leading（持平）,STEADY,💰 Capital Leading
