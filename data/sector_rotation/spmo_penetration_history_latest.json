@@ -1,33 +1,8 @@
 {
-  "generated_at": "2026-12-05T03:16:46.195392+00:00",
+  "generated_at": "2026-12-12T11:40:19.565222+00:00",
   "note": "每個 sector 最近 20 個交易日、SPMO score > 1 的個股佔比（滲透率），重用 fetch_weekly_returns() 已經抓好的價量矩陣算出來，不是另外累積的每日快照。",
   "sectors": {
     "Industrials": [
-      {
-        "date": "2026-11-06",
-        "penetration_pct": 18.5,
-        "n_scored": 81
-      },
-      {
-        "date": "2026-11-09",
-        "penetration_pct": 21.0,
-        "n_scored": 81
-      },
-      {
-        "date": "2026-11-10",
-        "penetration_pct": 21.0,
-        "n_scored": 81
-      },
-      {
-        "date": "2026-11-11",
-        "penetration_pct": 17.3,
-        "n_scored": 81
-      },
-      {
-        "date": "2026-11-12",
-        "penetration_pct": 19.8,
-        "n_scored": 81
-      },
       {
         "date": "2026-11-13",
         "penetration_pct": 22.2,
@@ -102,34 +77,34 @@
         "date": "2026-12-04",
         "penetration_pct": 12.3,
         "n_scored": 81
+      },
+      {
+        "date": "2026-12-07",
+        "penetration_pct": 12.3,
+        "n_scored": 81
+      },
+      {
+        "date": "2026-12-08",
+        "penetration_pct": 19.8,
+        "n_scored": 81
+      },
+      {
+        "date": "2026-12-09",
+        "penetration_pct": 19.8,
+        "n_scored": 81
+      },
+      {
+        "date": "2026-12-10",
+        "penetration_pct": 17.3,
+        "n_scored": 81
+      },
+      {
+        "date": "2026-12-11",
+        "penetration_pct": 13.6,
+        "n_scored": 81
       }
     ],
     "Health Care": [
-      {
-        "date": "2026-11-06",
-        "penetration_pct": 33.9,
-        "n_scored": 59
-      },
-      {
-        "date": "2026-11-09",
-        "penetration_pct": 35.6,
-        "n_scored": 59
-      },
-      {
-        "date": "2026-11-10",
-        "penetration_pct": 32.2,
-        "n_scored": 59
-      },
-      {
-        "date": "2026-11-11",
-        "penetration_pct": 30.5,
-        "n_scored": 59
-      },
-      {
-        "date": "2026-11-12",
-        "penetration_pct": 35.6,
-        "n_scored": 59
-      },
       {
         "date": "2026-11-13",
         "penetration_pct": 33.9,
@@ -204,34 +179,34 @@
         "date": "2026-12-04",
         "penetration_pct": 37.3,
         "n_scored": 59
+      },
+      {
+        "date": "2026-12-07",
+        "penetration_pct": 37.3,
+        "n_scored": 59
+      },
+      {
+        "date": "2026-12-08",
+        "penetration_pct": 42.4,
+        "n_scored": 59
+      },
+      {
+        "date": "2026-12-09",
+        "penetration_pct": 44.1,
+        "n_scored": 59
+      },
+      {
+        "date": "2026-12-10",
+        "penetration_pct": 45.8,
+        "n_scored": 59
+      },
+      {
+        "date": "2026-12-11",
+        "penetration_pct": 35.6,
+        "n_scored": 59
       }
     ],
     "Information Technology": [
-      {
-        "date": "2026-11-06",
-        "penetration_pct": 39.5,
-        "n_scored": 76
-      },
-      {
-        "date": "2026-11-09",
-        "penetration_pct": 44.7,
-        "n_scored": 76
-      },
-      {
-        "date": "2026-11-10",
-        "penetration_pct": 39.5,
-        "n_scored": 76
-      },
-      {
-        "date": "2026-11-11",
-        "penetration_pct": 32.9,
-        "n_scored": 76
-      },
-      {
-        "date": "2026-11-12",
-        "penetration_pct": 32.9,
-        "n_scored": 76
-      },
       {
         "date": "2026-11-13",
         "penetration_pct": 32.9,
@@ -306,136 +281,136 @@
         "date": "2026-12-04",
         "penetration_pct": 11.8,
         "n_scored": 76
+      },
+      {
+        "date": "2026-12-07",
+        "penetration_pct": 13.2,
+        "n_scored": 76
+      },
+      {
+        "date": "2026-12-08",
+        "penetration_pct": 18.4,
+        "n_scored": 76
+      },
+      {
+        "date": "2026-12-09",
+        "penetration_pct": 18.4,
+        "n_scored": 76
+      },
+      {
+        "date": "2026-12-10",
+        "penetration_pct": 19.7,
+        "n_scored": 76
+      },
+      {
+        "date": "2026-12-11",
+        "penetration_pct": 17.1,
+        "n_scored": 76
       }
     ],
     "Financials": [
       {
-        "date": "2026-11-06",
-        "penetration_pct": 18.4,
-        "n_scored": 76
-      },
-      {
-        "date": "2026-11-09",
-        "penetration_pct": 22.4,
-        "n_scored": 76
-      },
-      {
-        "date": "2026-11-10",
-        "penetration_pct": 19.7,
-        "n_scored": 76
-      },
-      {
-        "date": "2026-11-11",
-        "penetration_pct": 14.5,
-        "n_scored": 76
-      },
-      {
-        "date": "2026-11-12",
-        "penetration_pct": 15.8,
-        "n_scored": 76
-      },
-      {
         "date": "2026-11-13",
-        "penetration_pct": 18.4,
-        "n_scored": 76
+        "penetration_pct": 18.2,
+        "n_scored": 77
       },
       {
         "date": "2026-11-16",
-        "penetration_pct": 21.1,
-        "n_scored": 76
+        "penetration_pct": 20.8,
+        "n_scored": 77
       },
       {
         "date": "2026-11-17",
-        "penetration_pct": 27.6,
-        "n_scored": 76
+        "penetration_pct": 27.3,
+        "n_scored": 77
       },
       {
         "date": "2026-11-18",
-        "penetration_pct": 26.3,
-        "n_scored": 76
+        "penetration_pct": 26.0,
+        "n_scored": 77
       },
       {
         "date": "2026-11-19",
-        "penetration_pct": 25.0,
-        "n_scored": 76
+        "penetration_pct": 24.7,
+        "n_scored": 77
       },
       {
         "date": "2026-11-20",
-        "penetration_pct": 23.7,
-        "n_scored": 76
+        "penetration_pct": 23.4,
+        "n_scored": 77
       },
       {
         "date": "2026-11-23",
-        "penetration_pct": 23.7,
-        "n_scored": 76
+        "penetration_pct": 23.4,
+        "n_scored": 77
       },
       {
         "date": "2026-11-24",
-        "penetration_pct": 22.4,
-        "n_scored": 76
+        "penetration_pct": 22.1,
+        "n_scored": 77
       },
       {
         "date": "2026-11-25",
-        "penetration_pct": 14.5,
-        "n_scored": 76
+        "penetration_pct": 14.3,
+        "n_scored": 77
       },
       {
         "date": "2026-11-27",
-        "penetration_pct": 19.7,
-        "n_scored": 76
+        "penetration_pct": 19.5,
+        "n_scored": 77
       },
       {
         "date": "2026-11-30",
-        "penetration_pct": 18.4,
-        "n_scored": 76
+        "penetration_pct": 18.2,
+        "n_scored": 77
       },
       {
         "date": "2026-12-01",
-        "penetration_pct": 23.7,
-        "n_scored": 76
+        "penetration_pct": 23.4,
+        "n_scored": 77
       },
       {
         "date": "2026-12-02",
-        "penetration_pct": 21.1,
-        "n_scored": 76
+        "penetration_pct": 20.8,
+        "n_scored": 77
       },
       {
         "date": "2026-12-03",
-        "penetration_pct": 21.1,
-        "n_scored": 76
+        "penetration_pct": 20.8,
+        "n_scored": 77
       },
       {
         "date": "2026-12-04",
-        "penetration_pct": 18.4,
-        "n_scored": 76
+        "penetration_pct": 18.2,
+        "n_scored": 77
+      },
+      {
+        "date": "2026-12-07",
+        "penetration_pct": 18.2,
+        "n_scored": 77
+      },
+      {
+        "date": "2026-12-08",
+        "penetration_pct": 27.3,
+        "n_scored": 77
+      },
+      {
+        "date": "2026-12-09",
+        "penetration_pct": 24.7,
+        "n_scored": 77
+      },
+      {
+        "date": "2026-12-10",
+        "penetration_pct": 23.4,
+        "n_scored": 77
+      },
+      {
+        "date": "2026-12-11",
+        "penetration_pct": 20.8,
+        "n_scored": 77
       }
     ],
     "Materials": [
-      {
-        "date": "2026-11-06",
-        "penetration_pct": 25.0,
-        "n_scored": 24
-      },
-      {
-        "date": "2026-11-09",
-        "penetration_pct": 25.0,
-        "n_scored": 24
-      },
-      {
-        "date": "2026-11-10",
-        "penetration_pct": 29.2,
-        "n_scored": 24
-      },
-      {
-        "date": "2026-11-11",
-        "penetration_pct": 29.2,
-        "n_scored": 24
-      },
-      {
-        "date": "2026-11-12",
-        "penetration_pct": 29.2,
-        "n_scored": 24
-      },
       {
         "date": "2026-11-13",
         "penetration_pct": 29.2,
@@ -510,136 +485,136 @@
         "date": "2026-12-04",
         "penetration_pct": 20.8,
         "n_scored": 24
+      },
+      {
+        "date": "2026-12-07",
+        "penetration_pct": 20.8,
+        "n_scored": 24
+      },
+      {
+        "date": "2026-12-08",
+        "penetration_pct": 37.5,
+        "n_scored": 24
+      },
+      {
+        "date": "2026-12-09",
+        "penetration_pct": 45.8,
+        "n_scored": 24
+      },
+      {
+        "date": "2026-12-10",
+        "penetration_pct": 33.3,
+        "n_scored": 24
+      },
+      {
+        "date": "2026-12-11",
+        "penetration_pct": 20.8,
+        "n_scored": 24
       }
     ],
     "Consumer Discretionary": [
       {
-        "date": "2026-11-06",
-        "penetration_pct": 10.6,
-        "n_scored": 47
-      },
-      {
-        "date": "2026-11-09",
-        "penetration_pct": 4.3,
-        "n_scored": 47
-      },
-      {
-        "date": "2026-11-10",
-        "penetration_pct": 6.4,
-        "n_scored": 47
-      },
-      {
-        "date": "2026-11-11",
-        "penetration_pct": 8.5,
-        "n_scored": 47
-      },
-      {
-        "date": "2026-11-12",
-        "penetration_pct": 14.9,
-        "n_scored": 47
-      },
-      {
         "date": "2026-11-13",
-        "penetration_pct": 14.9,
-        "n_scored": 47
+        "penetration_pct": 16.7,
+        "n_scored": 48
       },
       {
         "date": "2026-11-16",
-        "penetration_pct": 17.0,
-        "n_scored": 47
+        "penetration_pct": 18.8,
+        "n_scored": 48
       },
       {
         "date": "2026-11-17",
-        "penetration_pct": 19.1,
-        "n_scored": 47
+        "penetration_pct": 20.8,
+        "n_scored": 48
       },
       {
         "date": "2026-11-18",
-        "penetration_pct": 19.1,
-        "n_scored": 47
+        "penetration_pct": 20.8,
+        "n_scored": 48
       },
       {
         "date": "2026-11-19",
-        "penetration_pct": 21.3,
-        "n_scored": 47
+        "penetration_pct": 22.9,
+        "n_scored": 48
       },
       {
         "date": "2026-11-20",
-        "penetration_pct": 21.3,
-        "n_scored": 47
+        "penetration_pct": 22.9,
+        "n_scored": 48
       },
       {
         "date": "2026-11-23",
-        "penetration_pct": 17.0,
-        "n_scored": 47
+        "penetration_pct": 18.8,
+        "n_scored": 48
       },
       {
         "date": "2026-11-24",
-        "penetration_pct": 21.3,
-        "n_scored": 47
+        "penetration_pct": 22.9,
+        "n_scored": 48
       },
       {
         "date": "2026-11-25",
-        "penetration_pct": 17.0,
-        "n_scored": 47
+        "penetration_pct": 18.8,
+        "n_scored": 48
       },
       {
         "date": "2026-11-27",
-        "penetration_pct": 19.1,
-        "n_scored": 47
+        "penetration_pct": 20.8,
+        "n_scored": 48
       },
       {
         "date": "2026-11-30",
-        "penetration_pct": 17.0,
-        "n_scored": 47
+        "penetration_pct": 18.8,
+        "n_scored": 48
       },
       {
         "date": "2026-12-01",
-        "penetration_pct": 19.1,
-        "n_scored": 47
+        "penetration_pct": 20.8,
+        "n_scored": 48
       },
       {
         "date": "2026-12-02",
-        "penetration_pct": 19.1,
-        "n_scored": 47
+        "penetration_pct": 20.8,
+        "n_scored": 48
       },
       {
         "date": "2026-12-03",
-        "penetration_pct": 23.4,
-        "n_scored": 47
+        "penetration_pct": 25.0,
+        "n_scored": 48
       },
       {
         "date": "2026-12-04",
-        "penetration_pct": 21.3,
-        "n_scored": 47
+        "penetration_pct": 22.9,
+        "n_scored": 48
+      },
+      {
+        "date": "2026-12-07",
+        "penetration_pct": 22.9,
+        "n_scored": 48
+      },
+      {
+        "date": "2026-12-08",
+        "penetration_pct": 25.0,
+        "n_scored": 48
+      },
+      {
+        "date": "2026-12-09",
+        "penetration_pct": 25.0,
+        "n_scored": 48
+      },
+      {
+        "date": "2026-12-10",
+        "penetration_pct": 25.0,
+        "n_scored": 48
+      },
+      {
+        "date": "2026-12-11",
+        "penetration_pct": 18.8,
+        "n_scored": 48
       }
     ],
     "Real Estate": [
-      {
-        "date": "2026-11-06",
-        "penetration_pct": 6.7,
-        "n_scored": 30
-      },
-      {
-        "date": "2026-11-09",
-        "penetration_pct": 6.7,
-        "n_scored": 30
-      },
-      {
-        "date": "2026-11-10",
-        "penetration_pct": 6.7,
-        "n_scored": 30
-      },
-      {
-        "date": "2026-11-11",
-        "penetration_pct": 6.7,
-        "n_scored": 30
-      },
-      {
-        "date": "2026-11-12",
-        "penetration_pct": 6.7,
-        "n_scored": 30
-      },
       {
         "date": "2026-11-13",
         "penetration_pct": 3.3,
@@ -714,34 +689,34 @@
         "date": "2026-12-04",
         "penetration_pct": 26.7,
         "n_scored": 30
+      },
+      {
+        "date": "2026-12-07",
+        "penetration_pct": 23.3,
+        "n_scored": 30
+      },
+      {
+        "date": "2026-12-08",
+        "penetration_pct": 23.3,
+        "n_scored": 30
+      },
+      {
+        "date": "2026-12-09",
+        "penetration_pct": 33.3,
+        "n_scored": 30
+      },
+      {
+        "date": "2026-12-10",
+        "penetration_pct": 33.3,
+        "n_scored": 30
+      },
+      {
+        "date": "2026-12-11",
+        "penetration_pct": 30.0,
+        "n_scored": 30
       }
     ],
     "Utilities": [
-      {
-        "date": "2026-11-06",
-        "penetration_pct": 0.0,
-        "n_scored": 30
-      },
-      {
-        "date": "2026-11-09",
-        "penetration_pct": 0.0,
-        "n_scored": 30
-      },
-      {
-        "date": "2026-11-10",
-        "penetration_pct": 3.3,
-        "n_scored": 30
-      },
-      {
-        "date": "2026-11-11",
-        "penetration_pct": 3.3,
-        "n_scored": 30
-      },
-      {
-        "date": "2026-11-12",
-        "penetration_pct": 3.3,
-        "n_scored": 30
-      },
       {
         "date": "2026-11-13",
         "penetration_pct": 3.3,
@@ -816,34 +791,34 @@
         "date": "2026-12-04",
         "penetration_pct": 16.7,
         "n_scored": 30
+      },
+      {
+        "date": "2026-12-07",
+        "penetration_pct": 13.3,
+        "n_scored": 30
+      },
+      {
+        "date": "2026-12-08",
+        "penetration_pct": 20.0,
+        "n_scored": 30
+      },
+      {
+        "date": "2026-12-09",
+        "penetration_pct": 23.3,
+        "n_scored": 30
+      },
+      {
+        "date": "2026-12-10",
+        "penetration_pct": 20.0,
+        "n_scored": 30
+      },
+      {
+        "date": "2026-12-11",
+        "penetration_pct": 23.3,
+        "n_scored": 30
       }
     ],
     "Communication Services": [
-      {
-        "date": "2026-11-06",
-        "penetration_pct": 0.0,
-        "n_scored": 22
-      },
-      {
-        "date": "2026-11-09",
-        "penetration_pct": 0.0,
-        "n_scored": 22
-      },
-      {
-        "date": "2026-11-10",
-        "penetration_pct": 0.0,
-        "n_scored": 22
-      },
-      {
-        "date": "2026-11-11",
-        "penetration_pct": 0.0,
-        "n_scored": 22
-      },
-      {
-        "date": "2026-11-12",
-        "penetration_pct": 0.0,
-        "n_scored": 22
-      },
       {
         "date": "2026-11-13",
         "penetration_pct": 0.0,
@@ -918,34 +893,34 @@
         "date": "2026-12-04",
         "penetration_pct": 4.5,
         "n_scored": 22
+      },
+      {
+        "date": "2026-12-07",
+        "penetration_pct": 4.5,
+        "n_scored": 22
+      },
+      {
+        "date": "2026-12-08",
+        "penetration_pct": 4.5,
+        "n_scored": 22
+      },
+      {
+        "date": "2026-12-09",
+        "penetration_pct": 4.5,
+        "n_scored": 22
+      },
+      {
+        "date": "2026-12-10",
+        "penetration_pct": 4.5,
+        "n_scored": 22
+      },
+      {
+        "date": "2026-12-11",
+        "penetration_pct": 0.0,
+        "n_scored": 22
       }
     ],
     "Consumer Staples": [
-      {
-        "date": "2026-11-06",
-        "penetration_pct": 18.8,
-        "n_scored": 32
-      },
-      {
-        "date": "2026-11-09",
-        "penetration_pct": 18.8,
-        "n_scored": 32
-      },
-      {
-        "date": "2026-11-10",
-        "penetration_pct": 18.8,
-        "n_scored": 32
-      },
-      {
-        "date": "2026-11-11",
-        "penetration_pct": 21.9,
-        "n_scored": 32
-      },
-      {
-        "date": "2026-11-12",
-        "penetration_pct": 21.9,
-        "n_scored": 32
-      },
       {
         "date": "2026-11-13",
         "penetration_pct": 28.1,
@@ -1020,34 +995,34 @@
         "date": "2026-12-04",
         "penetration_pct": 31.2,
         "n_scored": 32
+      },
+      {
+        "date": "2026-12-07",
+        "penetration_pct": 28.1,
+        "n_scored": 32
+      },
+      {
+        "date": "2026-12-08",
+        "penetration_pct": 34.4,
+        "n_scored": 32
+      },
+      {
+        "date": "2026-12-09",
+        "penetration_pct": 34.4,
+        "n_scored": 32
+      },
+      {
+        "date": "2026-12-10",
+        "penetration_pct": 34.4,
+        "n_scored": 32
+      },
+      {
+        "date": "2026-12-11",
+        "penetration_pct": 31.2,
+        "n_scored": 32
       }
     ],
     "Energy": [
-      {
-        "date": "2026-11-06",
-        "penetration_pct": 76.2,
-        "n_scored": 21
-      },
-      {
-        "date": "2026-11-09",
-        "penetration_pct": 71.4,
-        "n_scored": 21
-      },
-      {
-        "date": "2026-11-10",
-        "penetration_pct": 71.4,
-        "n_scored": 21
-      },
-      {
-        "date": "2026-11-11",
-        "penetration_pct": 66.7,
-        "n_scored": 21
-      },
-      {
-        "date": "2026-11-12",
-        "penetration_pct": 66.7,
-        "n_scored": 21
-      },
       {
         "date": "2026-11-13",
         "penetration_pct": 71.4,
@@ -1121,6 +1096,31 @@
       {
         "date": "2026-12-04",
         "penetration_pct": 42.9,
+        "n_scored": 21
+      },
+      {
+        "date": "2026-12-07",
+        "penetration_pct": 42.9,
+        "n_scored": 21
+      },
+      {
+        "date": "2026-12-08",
+        "penetration_pct": 47.6,
+        "n_scored": 21
+      },
+      {
+        "date": "2026-12-09",
+        "penetration_pct": 47.6,
+        "n_scored": 21
+      },
+      {
+        "date": "2026-12-10",
+        "penetration_pct": 47.6,
+        "n_scored": 21
+      },
+      {
+        "date": "2026-12-11",
+        "penetration_pct": 47.6,
         "n_scored": 21
       }
     ]

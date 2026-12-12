@@ -1,0 +1,7 @@
+symbol,name,sector,as_of_date,t_price,prev_price,daily_drop_pct,ma50,ma200,ma50_up,ma200_up,rsi_14,vol_today,vol_20d_avg,vol_ratio_vs_20d
+CF,CF Industries,Materials,2026-12-11,107.03,115.57,-7.39,117.72,118.96,True,True,31.6,4301100,1692540,2.54
+APA,APA Corporation,Energy,2026-12-11,39.98,43.58,-8.26,46.65,40.08,True,True,32.4,9677400,4919445,1.97
+EOG,EOG Resources,Energy,2026-12-11,140.0,147.93,-5.36,151.97,140.89,True,True,33.5,4865700,3596300,1.35
+JKHY,Jack Henry & Associates,Financials,2026-12-11,153.46,161.93,-5.23,164.25,153.46,True,True,33.6,1898100,874815,2.17
+CVX,Chevron Corporation,Energy,2026-12-11,198.47,210.08,-5.53,215.05,195.59,True,True,33.9,10974300,7859200,1.4
+COP,ConocoPhillips,Energy,2026-12-11,128.37,135.2,-5.05,138.59,124.54,True,True,35.2,9844500,6295385,1.56

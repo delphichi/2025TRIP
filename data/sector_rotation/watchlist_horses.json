@@ -1,5 +1,14 @@
 {
-  "horses": [],
+  "horses": [
+    {
+      "sector": "XLE",
+      "sector_name": "能源",
+      "point_rank": 8,
+      "vp_score_rank": 8,
+      "vol_rank": 1,
+      "added_at": "2026-12-12T11:41:01.195986+00:00"
+    }
+  ],
   "history": [
     {
       "as_of": "2026-08-03T17:35:09.139307+00:00",
@@ -431,6 +440,20 @@
       "as_of": "2026-12-05T03:17:37.119208+00:00",
       "promoted": [],
       "new": []
+    },
+    {
+      "as_of": "2026-12-12T11:41:01.195986+00:00",
+      "promoted": [],
+      "new": [
+        {
+          "sector": "XLE",
+          "sector_name": "能源",
+          "point_rank": 8,
+          "vp_score_rank": 8,
+          "vol_rank": 1,
+          "added_at": "2026-12-12T11:41:01.195986+00:00"
+        }
+      ]
     }
   ]
 }
