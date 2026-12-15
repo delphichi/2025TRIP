@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-14",
-  "generated_at": "2026-12-14T10:04:30+08:00",
-  "consensus_date": "2026-12-14",
+  "date": "2026-12-15",
+  "generated_at": "2026-12-15T15:51:08+08:00",
+  "consensus_date": "2026-12-15",
   "funds": [
     {
       "code": "00991A",
@@ -110,54 +110,71 @@
     {
       "code": "00403A",
       "name": "統一升級50",
-      "snapshot": "00403A_20261214.csv",
-      "snapshot_date": "2026-12-14",
-      "holdings_count": 50,
+      "snapshot": "00403A_20261215.csv",
+      "snapshot_date": "2026-12-15",
+      "holdings_count": 51,
       "actions": {
-        "new": [],
+        "new": [
+          {
+            "code": "8069",
+            "name": "元太",
+            "weight": 0.05
+          }
+        ],
         "drop": [],
         "add": [
           {
             "code": "3653",
             "name": "健策",
-            "pct": 2.6548672566371683,
-            "weight": 5.1
+            "pct": 3.4482758620689653,
+            "weight": 5.59
           }
         ],
         "reduce": [
           {
-            "code": "3665",
-            "name": "貿聯-KY",
-            "pct": -99.76190476190476,
-            "weight": 0.0
-          },
-          {
-            "code": "2059",
-            "name": "川湖",
-            "pct": -40.0,
-            "weight": 0.25
-          },
-          {
             "code": "8046",
             "name": "南電",
-            "pct": -6.976744186046512,
-            "weight": 1.44
+            "pct": -58.92857142857143,
+            "weight": 0.55
+          },
+          {
+            "code": "6442",
+            "name": "光聖",
+            "pct": -53.84615384615385,
+            "weight": 0.05
           },
           {
             "code": "2368",
             "name": "金像電",
-            "pct": -6.08,
-            "weight": 0.71
+            "pct": -40.3747870528109,
+            "weight": 0.42
+          },
+          {
+            "code": "2449",
+            "name": "京元電子",
+            "pct": -5.47945205479452,
+            "weight": 0.51
           }
         ],
-        "build": []
+        "build": [
+          {
+            "code": "3036",
+            "name": "文曄",
+            "weight": 0.17
+          },
+          {
+            "code": "2049",
+            "name": "上銀",
+            "weight": 0.11
+          }
+        ]
       }
     },
     {
       "code": "00988A",
       "name": "統一全球創新",
-      "snapshot": "00988A_20261214.csv",
-      "snapshot_date": "2026-12-14",
+      "snapshot": "00988A_20261215.csv",
+      "snapshot_date": "2026-12-15",
       "holdings_count": 8,
       "actions": {
         "new": [],
