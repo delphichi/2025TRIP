@@ -1,37 +1,37 @@
 {
-  "date": "2026-12-21",
-  "generated_at": "2026-12-22T03:53:27+08:00",
-  "consensus_date": "2026-12-21",
+  "date": "2026-12-22",
+  "generated_at": "2026-12-23T01:38:04+08:00",
+  "consensus_date": "2026-12-22",
   "funds": [
     {
       "code": "00991A",
       "name": "復華未來50",
-      "snapshot": "00991A_20261221.csv",
-      "snapshot_date": "2026-12-21",
+      "snapshot": "00991A_20261222.csv",
+      "snapshot_date": "2026-12-22",
       "holdings_count": 50,
       "actions": {
         "new": [],
         "drop": [],
         "add": [
           {
-            "code": "2395",
-            "name": "研華股份",
-            "pct": 8.333333333333332,
-            "weight": 1.03
+            "code": "2313",
+            "name": "華通電腦",
+            "pct": 22.22222222222222,
+            "weight": 1.947
           },
           {
-            "code": "2345",
-            "name": "智邦科技",
-            "pct": 3.571428571428571,
-            "weight": 4.959
+            "code": "3529",
+            "name": "力旺電子",
+            "pct": 16.666666666666664,
+            "weight": 2.755
           }
         ],
         "reduce": [
           {
-            "code": "2308",
-            "name": "台達電子",
-            "pct": -99.33333333333333,
-            "weight": 0.002
+            "code": "6669",
+            "name": "緯穎科技",
+            "pct": -99.0,
+            "weight": 0.003
           }
         ],
         "build": []
@@ -104,89 +104,106 @@
     {
       "code": "00403A",
       "name": "統一升級50",
-      "snapshot": "00403A_20261221.csv",
-      "snapshot_date": "2026-12-21",
+      "snapshot": "00403A_20261222.csv",
+      "snapshot_date": "2026-12-22",
       "holdings_count": 50,
       "actions": {
         "new": [],
         "drop": [],
         "add": [
           {
+            "code": "2891",
+            "name": "中信金",
+            "pct": 83.33333333333334,
+            "weight": 0.27
+          },
+          {
             "code": "2049",
             "name": "上銀",
-            "pct": 56.95067264573991,
-            "weight": 0.22
-          },
-          {
-            "code": "2379",
-            "name": "瑞昱",
-            "pct": 47.05882352941176,
-            "weight": 0.16
-          },
-          {
-            "code": "3036",
-            "name": "文曄",
-            "pct": 35.0,
-            "weight": 0.47
-          },
-          {
-            "code": "3661",
-            "name": "世芯-KY",
-            "pct": 15.789473684210526,
-            "weight": 1.35
+            "pct": 42.857142857142854,
+            "weight": 0.34
           },
           {
             "code": "2360",
             "name": "致茂",
-            "pct": 12.531969309462914,
-            "weight": 0.39
-          }
-        ],
-        "reduce": [
-          {
-            "code": "3189",
-            "name": "景碩",
-            "pct": -44.44444444444444,
-            "weight": 0.37
-          }
-        ],
-        "build": [
-          {
-            "code": "8069",
-            "name": "元太",
-            "weight": 0.09
+            "pct": 13.636363636363635,
+            "weight": 0.46
           },
           {
-            "code": "1519",
-            "name": "華城",
-            "weight": 0.11
+            "code": "3661",
+            "name": "世芯-KY",
+            "pct": 9.090909090909092,
+            "weight": 1.49
+          },
+          {
+            "code": "2345",
+            "name": "智邦",
+            "pct": 8.0,
+            "weight": 2.64
+          },
+          {
+            "code": "2882",
+            "name": "國泰金",
+            "pct": 7.352941176470589,
+            "weight": 0.62
+          },
+          {
+            "code": "2317",
+            "name": "鴻海",
+            "pct": 6.25,
+            "weight": 0.69
+          },
+          {
+            "code": "6669",
+            "name": "緯穎",
+            "pct": 5.775323906820035,
+            "weight": 3.53
           }
-        ]
+        ],
+        "reduce": [],
+        "build": []
       }
     },
     {
       "code": "00988A",
       "name": "統一全球創新",
-      "snapshot": "00988A_20261221.csv",
-      "snapshot_date": "2026-12-21",
+      "snapshot": "00988A_20261222.csv",
+      "snapshot_date": "2026-12-22",
       "holdings_count": 8,
       "actions": {
         "new": [],
         "drop": [],
-        "add": [
+        "add": [],
+        "reduce": [
           {
-            "code": "2383",
-            "name": "台光電",
-            "pct": 27.27272727272727,
-            "weight": 1.54
+            "code": "6223",
+            "name": "旺矽",
+            "pct": -54.54545454545454,
+            "weight": 0.25
+          },
+          {
+            "code": "1303",
+            "name": "南亞",
+            "pct": -50.0,
+            "weight": 0.42
           }
         ],
-        "reduce": [],
         "build": []
       }
     }
   ],
   "consensus_buy": [],
   "consensus_sell": [],
-  "divergence": []
+  "divergence": [
+    {
+      "stock_id": "6669",
+      "buy_funds": [
+        "統一升級50"
+      ],
+      "sell_funds": [
+        "復華未來50"
+      ],
+      "name": "緯穎科技"
+    }
+  ]
 }
