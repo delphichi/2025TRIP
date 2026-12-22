@@ -1,0 +1,92 @@
+ticker,stock_name,supply_chain,as_of_date,chain_point,chain_z_point,chain_state,stock_point,stock_z_in_chain,chain_size,price_lag,early_flag
+2610,華航,Shipping / Logistics,2026-12-21,12.77,1.25,🔥 Overheated,4.97,-1.73,5,2.98,
+2345,智邦,Optical Communication / AI Networking,2026-12-21,14.37,1.34,🚀 Confirmed,-5.86,-1.09,3,2.43,🎯 EARLY
+2303,聯電,AI / HPC Semiconductor,2026-12-21,1.82,0.63,⚠️ Price Leading,-29.75,-1.51,7,2.14,
+1590,亞德客-KY,Robotics / Automation,2026-12-21,13.26,1.28,🔥 Overheated,-15.03,-0.85,4,2.13,
+2308,台達電,Thermal / Liquid Cooling,2026-12-21,1.15,0.59,🔥 Overheated,-32.95,-1.48,5,2.07,
+1504,東元,Robotics / Automation,2026-12-21,13.26,1.28,🔥 Overheated,-10.92,-0.72,4,2.0,
+2383,台光電,CCL / High-Speed Materials,2026-12-21,7.84,0.97,⚠️ Price Leading,-17.06,-0.89,4,1.86,
+1802,台玻,CCL / High-Speed Materials,2026-12-21,7.84,0.97,⚠️ Price Leading,-15.74,-0.84,4,1.81,
+2382,廣達,Cloud / Data Center / Cybersecurity,2026-12-21,6.39,0.89,🚀 Confirmed,-13.54,-0.89,8,1.78,🎯 EARLY
+2317,鴻海,Cloud / Data Center / Cybersecurity,2026-12-21,6.39,0.89,🚀 Confirmed,-7.96,-0.64,8,1.53,🎯 EARLY
+2345,智邦,Cloud / Data Center / Cybersecurity,2026-12-21,6.39,0.89,🚀 Confirmed,-5.86,-0.54,8,1.43,🎯 EARLY
+2327,國巨*,AI Server / ODM,2026-12-21,-14.94,-0.32,💰 Capital Leading,-38.53,-1.7,12,1.38,🎯 EARLY
+2454,聯發科,AI / HPC Semiconductor,2026-12-21,1.82,0.63,⚠️ Price Leading,-12.12,-0.67,7,1.3,
+4904,遠傳,Cloud / Data Center / Cybersecurity,2026-12-21,6.39,0.89,🚀 Confirmed,-2.32,-0.39,8,1.28,🎯 EARLY
+6669,緯穎,Cloud / Data Center / Cybersecurity,2026-12-21,6.39,0.89,🚀 Confirmed,-0.47,-0.3,8,1.19,🎯 EARLY
+2609,陽明,Shipping / Logistics,2026-12-21,12.77,1.25,🔥 Overheated,13.15,0.08,5,1.17,
+6285,啟碁,Optical Communication / AI Networking,2026-12-21,14.37,1.34,🚀 Confirmed,18.53,0.22,3,1.12,
+7769,鴻勁,Semiconductor Equipment & Materials,2026-12-21,-16.17,-0.39,💰 Capital Leading,-46.64,-1.5,8,1.11,🎯 EARLY
+3034,聯詠,AI / HPC Semiconductor,2026-12-21,1.82,0.63,⚠️ Price Leading,-6.59,-0.4,7,1.03,
+3665,貿聯-KY,AI Server / ODM,2026-12-21,-14.94,-0.32,💰 Capital Leading,-33.55,-1.34,12,1.02,🎯 EARLY
+2049,上銀,Robotics / Automation,2026-12-21,13.26,1.28,🔥 Overheated,22.26,0.27,4,1.01,
+2330,台積電,AI / HPC Semiconductor,2026-12-21,1.82,0.63,⚠️ Price Leading,-5.68,-0.36,7,0.99,
+2615,萬海,Shipping / Logistics,2026-12-21,12.77,1.25,🔥 Overheated,14.0,0.27,5,0.98,
+3045,台灣大,Cloud / Data Center / Cybersecurity,2026-12-21,6.39,0.89,🚀 Confirmed,6.69,0.01,8,0.88,
+2360,致茂,Smart Grid / Transformer,2026-12-21,-17.43,-0.47,💰 Capital Leading,-38.79,-1.34,4,0.87,🎯 EARLY
+3017,奇鋐,Thermal / Liquid Cooling,2026-12-21,1.15,0.59,🔥 Overheated,-4.68,-0.25,5,0.84,
+3481,群創,Display & Optical,2026-12-21,-15.54,-0.36,💰 Capital Leading,-27.38,-1.14,3,0.78,🎯 EARLY
+2360,致茂,Semiconductor Equipment & Materials,2026-12-21,-16.17,-0.39,💰 Capital Leading,-38.79,-1.12,8,0.73,🎯 EARLY
+2357,華碩,Thermal / Liquid Cooling,2026-12-21,1.15,0.59,🔥 Overheated,-1.61,-0.12,5,0.71,
+8046,南電,Advanced Packaging,2026-12-21,-22.53,-0.76,❄️ Weak,-40.42,-1.35,7,0.59,
+2603,長榮,Shipping / Logistics,2026-12-21,12.77,1.25,🔥 Overheated,15.81,0.67,5,0.58,
+2618,長榮航,Shipping / Logistics,2026-12-21,12.77,1.25,🔥 Overheated,15.94,0.7,5,0.55,
+2356,英業達,AI Server / ODM,2026-12-21,-14.94,-0.32,💰 Capital Leading,-26.41,-0.83,12,0.51,🎯 EARLY
+2376,技嘉,AI Server / ODM,2026-12-21,-14.94,-0.32,💰 Capital Leading,-26.29,-0.82,12,0.5,🎯 EARLY
+6526,達發,Optical Communication / AI Networking,2026-12-21,14.37,1.34,🚀 Confirmed,30.44,0.87,3,0.47,
+2412,中華電,Cloud / Data Center / Cybersecurity,2026-12-21,6.39,0.89,🚀 Confirmed,17.84,0.51,8,0.38,
+8046,南電,PCB / HDI / IC Substrate,2026-12-21,-22.96,-0.78,❄️ Weak,-40.42,-1.05,9,0.27,
+4958,臻鼎-KY,PCB / HDI / IC Substrate,2026-12-21,-22.96,-0.78,❄️ Weak,-39.82,-1.01,9,0.23,
+1303,南亞,CCL / High-Speed Materials,2026-12-21,7.84,0.97,⚠️ Price Leading,28.93,0.75,4,0.22,
+2059,川湖,AI Server / ODM,2026-12-21,-14.94,-0.32,💰 Capital Leading,-22.1,-0.52,12,0.2,🎯 EARLY
+2368,金像電,PCB / HDI / IC Substrate,2026-12-21,-22.96,-0.78,❄️ Weak,-38.63,-0.94,9,0.16,
+2337,旺宏,Memory / HBM,2026-12-21,-31.13,-1.24,💰 Capital Leading,-44.33,-1.37,4,0.13,🎯 EARLY
+2360,致茂,Data Center Power / PSU,2026-12-21,-23.56,-0.81,💰 Capital Leading,-38.79,-0.93,4,0.12,🎯 EARLY
+3189,景碩,Advanced Packaging,2026-12-21,-22.53,-0.76,❄️ Weak,-33.19,-0.8,7,0.04,
+6213,聯茂,CCL / High-Speed Materials,2026-12-21,7.84,0.97,⚠️ Price Leading,35.23,0.97,4,0.0,
+2395,研華,Robotics / Automation,2026-12-21,13.26,1.28,🔥 Overheated,56.72,1.3,4,-0.02,
+2360,致茂,EV / Auto Electronics,2026-12-21,-22.77,-0.77,💰 Capital Leading,-38.79,-0.65,4,-0.12,🎯 EARLY
+2379,瑞昱,AI / HPC Semiconductor,2026-12-21,1.82,0.63,⚠️ Price Leading,17.81,0.76,7,-0.13,
+3189,景碩,PCB / HDI / IC Substrate,2026-12-21,-22.96,-0.78,❄️ Weak,-33.19,-0.61,9,-0.17,
+8996,高力,Thermal / Liquid Cooling,2026-12-21,1.15,0.59,🔥 Overheated,19.39,0.79,5,-0.2,
+6139,亞翔,Semiconductor Equipment & Materials,2026-12-21,-16.17,-0.39,💰 Capital Leading,-19.63,-0.17,8,-0.22,🎯 EARLY
+2308,台達電,Data Center Power / PSU,2026-12-21,-23.56,-0.81,💰 Capital Leading,-32.95,-0.57,4,-0.24,🎯 EARLY
+3661,世芯-KY,AI / HPC Semiconductor,2026-12-21,1.82,0.63,⚠️ Price Leading,20.74,0.9,7,-0.27,
+3665,貿聯-KY,EV / Auto Electronics,2026-12-21,-22.77,-0.77,💰 Capital Leading,-33.55,-0.43,4,-0.34,🎯 EARLY
+2308,台達電,EV / Auto Electronics,2026-12-21,-22.77,-0.77,💰 Capital Leading,-32.95,-0.41,4,-0.36,🎯 EARLY
+2404,漢唐,Semiconductor Equipment & Materials,2026-12-21,-16.17,-0.39,💰 Capital Leading,-16.33,-0.01,8,-0.38,🎯 EARLY
+1605,華新,Smart Grid / Transformer,2026-12-21,-17.43,-0.47,💰 Capital Leading,-18.92,-0.09,4,-0.38,🎯 EARLY
+2382,廣達,AI Server / ODM,2026-12-21,-14.94,-0.32,💰 Capital Leading,-13.54,0.1,12,-0.42,
+6239,力成,Advanced Packaging,2026-12-21,-22.53,-0.76,❄️ Weak,-26.61,-0.31,7,-0.45,
+3653,健策,Thermal / Liquid Cooling,2026-12-21,1.15,0.59,🔥 Overheated,25.61,1.06,5,-0.47,
+2449,京元電子,Advanced Packaging,2026-12-21,-22.53,-0.76,❄️ Weak,-24.66,-0.16,7,-0.6,
+3443,創意,AI / HPC Semiconductor,2026-12-21,1.82,0.63,⚠️ Price Leading,28.36,1.27,7,-0.64,
+2347,聯強,Semiconductor Equipment & Materials,2026-12-21,-16.17,-0.39,💰 Capital Leading,-10.54,0.28,8,-0.67,
+3702,大聯大,Semiconductor Equipment & Materials,2026-12-21,-16.17,-0.39,💰 Capital Leading,-10.55,0.28,8,-0.67,
+3037,欣興,Advanced Packaging,2026-12-21,-22.53,-0.76,❄️ Weak,-22.54,0.0,7,-0.76,
+2409,友達,Display & Optical,2026-12-21,-15.54,-0.36,💰 Capital Leading,-10.99,0.44,3,-0.8,
+3037,欣興,PCB / HDI / IC Substrate,2026-12-21,-22.96,-0.78,❄️ Weak,-22.54,0.02,9,-0.8,
+2317,鴻海,AI Server / ODM,2026-12-21,-14.94,-0.32,💰 Capital Leading,-7.96,0.5,12,-0.82,
+1504,東元,Smart Grid / Transformer,2026-12-21,-17.43,-0.47,💰 Capital Leading,-10.92,0.41,4,-0.88,
+3036,文曄,Semiconductor Equipment & Materials,2026-12-21,-16.17,-0.39,💰 Capital Leading,-6.3,0.49,8,-0.88,
+3231,緯創,AI Server / ODM,2026-12-21,-14.94,-0.32,💰 Capital Leading,-6.83,0.59,12,-0.91,
+6415,矽力*-KY,Data Center Power / PSU,2026-12-21,-23.56,-0.81,💰 Capital Leading,-20.76,0.17,4,-0.98,
+2313,華通,PCB / HDI / IC Substrate,2026-12-21,-22.96,-0.78,❄️ Weak,-18.3,0.28,9,-1.06,
+3008,大立光,Display & Optical,2026-12-21,-15.54,-0.36,💰 Capital Leading,-8.26,0.7,3,-1.06,
+2383,台光電,PCB / HDI / IC Substrate,2026-12-21,-22.96,-0.78,❄️ Weak,-17.06,0.35,9,-1.13,
+2344,華邦電,Memory / HBM,2026-12-21,-31.13,-1.24,💰 Capital Leading,-31.88,-0.08,4,-1.16,🎯 EARLY
+2301,光寶科,AI Server / ODM,2026-12-21,-14.94,-0.32,💰 Capital Leading,-1.73,0.95,12,-1.27,
+2357,華碩,AI Server / ODM,2026-12-21,-14.94,-0.32,💰 Capital Leading,-1.61,0.96,12,-1.28,
+2395,研華,Cloud / Data Center / Cybersecurity,2026-12-21,6.39,0.89,🚀 Confirmed,56.72,2.24,8,-1.35,
+6669,緯穎,AI Server / ODM,2026-12-21,-14.94,-0.32,💰 Capital Leading,-0.47,1.05,12,-1.37,
+4938,和碩,AI Server / ODM,2026-12-21,-14.94,-0.32,💰 Capital Leading,-0.28,1.06,12,-1.38,
+1519,華城,Smart Grid / Transformer,2026-12-21,-17.43,-0.47,💰 Capital Leading,-1.08,1.02,4,-1.49,
+6770,力積電,Memory / HBM,2026-12-21,-31.13,-1.24,💰 Capital Leading,-25.73,0.56,4,-1.8,
+2330,台積電,Advanced Packaging,2026-12-21,-22.53,-0.76,❄️ Weak,-5.68,1.27,7,-2.03,
+3533,嘉澤,PCB / HDI / IC Substrate,2026-12-21,-22.96,-0.78,❄️ Weak,-1.35,1.29,9,-2.07,
+3711,日月光投控,Advanced Packaging,2026-12-21,-22.53,-0.76,❄️ Weak,-4.64,1.35,7,-2.11,
+2408,南亞科,Memory / HBM,2026-12-21,-31.13,-1.24,💰 Capital Leading,-22.58,0.89,4,-2.13,
+8996,高力,Semiconductor Equipment & Materials,2026-12-21,-16.17,-0.39,💰 Capital Leading,19.39,1.75,8,-2.14,
+2301,光寶科,Data Center Power / PSU,2026-12-21,-23.56,-0.81,💰 Capital Leading,-1.73,1.33,4,-2.14,
+2207,和泰車,EV / Auto Electronics,2026-12-21,-22.77,-0.77,💰 Capital Leading,14.21,1.49,4,-2.26,
+3044,健鼎,PCB / HDI / IC Substrate,2026-12-21,-22.96,-0.78,❄️ Weak,4.7,1.66,9,-2.44,
