@@ -1,0 +1,24 @@
+sector,as_of_date,stock_count,point,ret_4w,ret_13w,ret_26w,breadth_pct,breadth_up,breadth_total,inst_net_20d_shares,inst_net_20d_est_NTD_M,inst_net_20d_est_NTD_M_per_stock,point_5d_avg,acceleration,z_point,z_capital,cpd,cpd_quadrant,prev_cpd_quadrant,transition_label,transition_dir,market_state
+化學生技醫療,2026-12-22,1,32.77,23.26,10.88,48.47,100.0,1,1,6481101.0,8587.5,8587.5,22.54,10.23,2.01,0.71,-1.3,🚀 Confirmed,,(無前一日資料),NEW,🚀 Confirmed
+通信網路業,2026-12-22,1,24.19,59.26,23.4,7.05,100.0,1,1,48753336.0,13626.6,13626.6,16.06,8.13,1.49,1.14,-0.35,🚀 Confirmed,🚀 Confirmed,🚀 Confirmed（持平）,STEADY,🚀 Confirmed
+存託憑證,2026-12-22,1,19.02,-1.93,18.14,29.93,0.0,0,1,399000.0,11.2,11.2,16.78,2.24,1.18,-0.02,-1.2,⚠️ Price Leading,🚀 Confirmed,🚀 Confirmed → ⚠️ Price Leading,REVERSING,⚠️ Price Leading
+油電燃氣業,2026-12-22,1,15.75,-8.56,-14.5,43.03,0.0,0,1,19321079.0,1424.0,1424.0,14.03,1.72,0.98,0.1,-0.88,🚀 Confirmed,🚀 Confirmed,🚀 Confirmed（持平）,STEADY,🚀 Confirmed
+汽車工業,2026-12-22,1,14.82,9.42,6.95,21.45,100.0,1,1,1134839.0,645.7,645.7,11.37,3.45,0.93,0.04,-0.89,🚀 Confirmed,🚀 Confirmed,🚀 Confirmed（持平）,STEADY,🚀 Confirmed
+塑膠工業,2026-12-22,3,13.0,-4.62,-14.46,35.54,33.3,1,3,-32994670.0,-5103.299999999999,-1701.1,18.35,-5.35,0.82,-0.45,-1.27,⚠️ Price Leading,⚠️ Price Leading,⚠️ Price Leading（持平）,STEADY,⚠️ Price Leading
+航運業,2026-12-22,6,10.33,2.42,0.91,19.0,66.7,4,6,-10421031.0,1168.3999999999999,194.73,8.46,1.87,0.65,0.08,-0.57,🚀 Confirmed,🚀 Confirmed,🚀 Confirmed（持平）,STEADY,🚀 Confirmed
+食品工業,2026-12-22,1,3.18,-1.91,2.25,6.19,0.0,0,1,6238913.0,481.6,481.6,4.31,-1.13,0.22,0.02,-0.2,🚀 Confirmed,🚀 Confirmed,🚀 Confirmed（持平）,STEADY,🚀 Confirmed
+電機機械,2026-12-22,5,2.99,33.71,-5.95,-7.9,100.0,5,5,27757974.0,6211.099999999999,1242.22,-8.66,11.65,0.21,0.51,0.3,🚀 Confirmed,🚀 Confirmed,🚀 Confirmed（持平）,STEADY,🚀 Confirmed
+生技醫療業,2026-12-22,1,1.63,35.86,-0.36,-14.49,100.0,1,1,-2101913.0,-173.6,-173.6,6.2,-4.57,0.13,-0.03,-0.16,⚠️ Price Leading,🚀 Confirmed,🚀 Confirmed → ⚠️ Price Leading,REVERSING,⚠️ Price Leading
+水泥工業,2026-12-22,1,-1.66,-3.07,-3.27,-0.15,0.0,0,1,-36724844.0,-868.5,-868.5,-2.79,1.13,-0.07,-0.09,-0.02,❄️ Weak,💰 Capital Leading,💰 Capital Leading → ❄️ Weak,REVERSING,❄️ Weak
+電腦及週邊設備業,2026-12-22,10,-2.45,7.85,-18.03,0.2,70.0,7,10,100403763.0,37238.6,3723.86,-10.18,7.73,-0.12,3.15,3.27,💰 Capital Leading,💰 Capital Leading,💰 Capital Leading（持平）,STEADY,💰 Capital Leading
+紡織纖維,2026-12-22,1,-2.59,1.73,-6.05,-3.02,100.0,1,1,-17371070.0,-458.6,-458.6,-1.97,-0.62,-0.13,-0.06,0.07,❄️ Weak,💰 Capital Leading,💰 Capital Leading → ❄️ Weak,REVERSING,❄️ Weak
+鋼鐵工業,2026-12-22,1,-4.28,1.75,-6.95,-5.96,100.0,1,1,2828519.0,49.2,49.2,-0.37,-3.91,-0.23,-0.01,0.22,❄️ Weak,🚀 Confirmed,🚀 Confirmed → ❄️ Weak,REVERSING,❄️ Weak
+金融保險,2026-12-22,15,-6.25,-7.94,-19.09,1.01,0.0,0,15,-640361495.0,-28214.199999999997,-1880.95,-3.76,-2.49,-0.35,-2.42,-2.07,❄️ Weak,❄️ Weak,❄️ Weak（持平）,STEADY,❄️ Weak
+貿易百貨,2026-12-22,1,-6.83,-2.9,-7.59,-8.42,0.0,0,1,-2920999.0,-587.1,-587.1,-6.07,-0.76,-0.38,-0.07,0.32,❄️ Weak,💰 Capital Leading,💰 Capital Leading → ❄️ Weak,REVERSING,❄️ Weak
+電子通路業,2026-12-22,2,-6.97,13.01,-11.78,-14.57,100.0,2,2,3827317.0,1960.6,980.3,-12.28,5.31,-0.39,0.15,0.54,💰 Capital Leading,💰 Capital Leading,💰 Capital Leading（持平）,STEADY,💰 Capital Leading
+其他,2026-12-22,1,-11.77,-6.86,-15.18,-12.51,0.0,0,1,-43688184.0,-4150.4,-4150.4,-12.99,1.22,-0.68,-0.37,0.31,❄️ Weak,💰 Capital Leading,💰 Capital Leading → ❄️ Weak,REVERSING,❄️ Weak
+電子工業,2026-12-22,32,-12.25,5.5,-16.95,-18.77,71.9,23,32,390391433.0,935.0999999999985,29.22,-13.18,0.93,-0.71,0.06,0.77,💰 Capital Leading,❄️ Weak,❄️ Weak → 💰 Capital Leading,ADVANCING,💰 Capital Leading
+電子零組件業,2026-12-22,12,-16.35,3.4,-25.76,-21.52,75.0,9,12,-20841735.0,-20259.0,-1688.25,-14.92,-1.43,-0.96,-1.74,-0.78,❄️ Weak,❄️ Weak,❄️ Weak（持平）,STEADY,❄️ Weak
+玻璃陶瓷,2026-12-22,1,-16.37,-11.52,-9.4,-22.29,0.0,0,1,-174853027.0,-9267.2,-9267.2,-9.47,-6.9,-0.96,-0.81,0.15,❄️ Weak,❄️ Weak,❄️ Weak（持平）,STEADY,❄️ Weak
+電器電纜,2026-12-22,1,-16.42,5.0,-20.86,-24.9,100.0,1,1,-18140000.0,-533.3,-533.3,-17.02,0.6,-0.96,-0.06,0.9,❄️ Weak,💰 Capital Leading,💰 Capital Leading → ❄️ Weak,REVERSING,❄️ Weak
+其他電子業,2026-12-22,1,-44.37,-5.74,-54.34,-58.71,0.0,0,1,2174066.0,2069.7,2069.7,-18.42,-25.95,-2.66,0.16,2.81,💰 Capital Leading,💰 Capital Leading,💰 Capital Leading（持平）,STEADY,💰 Capital Leading
