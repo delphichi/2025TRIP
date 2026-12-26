@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>板塊研究日報 · 2026-12-24</title>
+<style>
+  :root {
+    --navy:#1b2a4a; --navy-d:#0f1930; --gold:#c9a24b; --gold-l:#e8d9ae;
+    --bg:#f4f5f7; --card:#ffffff; --line:#e2e5ea;
+    --text:#2a2f3a; --muted:#6b7280;
+    --green:#1e8449; --red:#c0392b; --amber:#d97706; --blue:#2563eb;
+  }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; padding:24px; background:var(--bg);
+    font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",-apple-system,sans-serif;
+    color:var(--text); line-height:1.55;
+  }
+  .sheet { max-width:1180px; margin:0 auto; }
+  .up { color:var(--green); font-weight:700; }
+  .down { color:var(--red); font-weight:700; }
+  .flat { color:var(--muted); font-weight:600; }
+  .dim { color:var(--muted); font-size:12px; }
+
+  .header {
+    background:var(--card); border-radius:10px; padding:22px 26px;
+    box-shadow:0 1px 3px rgba(0,0,0,.06); margin-bottom:14px;
+    display:flex; align-items:center; gap:20px; flex-wrap:wrap;
+  }
+  .logo {
+    width:56px; height:56px; border-radius:50%;
+    background:linear-gradient(135deg,var(--navy),var(--navy-d));
+    display:flex; align-items:center; justify-content:center;
+    color:var(--gold-l); font-weight:800; font-size:22px; border:2px solid var(--gold);
+  }
+  .htitle { flex:1; min-width:280px; }
+  .htitle .tag {
+    display:inline-block; background:var(--navy); color:var(--gold-l);
+    font-size:11px; padding:2px 10px; border-radius:12px; margin-bottom:6px; letter-spacing:1px;
+  }
+  .htitle h1 { margin:0 0 6px 0; font-size:22px; color:var(--navy); }
+  .htitle p { margin:0; font-size:13px; color:var(--muted); }
+
+  .tldr {
+    background:linear-gradient(90deg,#0f1930,#1b2a4a); color:#fef3c7;
+    padding:16px 22px; border-radius:10px; margin-bottom:14px;
+    font-size:14px; line-height:1.7; border-left:4px solid var(--gold);
+  }
+  .tldr b { color:#fff; }
+
+  .snap {
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+    gap:10px; margin-bottom:14px;
+  }
+  .snap-cell {
+    background:var(--card); padding:12px 14px; border-radius:8px;
+    box-shadow:0 1px 3px rgba(0,0,0,.05);
+  }
+  .snap-cell .l { font-size:10.5px; color:var(--muted); letter-spacing:.5px; text-transform:uppercase; }
+  .snap-cell .v { font-size:20px; font-weight:800; color:var(--navy); margin-top:2px; }
+  .snap-cell .s { font-size:11px; color:var(--muted); margin-top:2px; }
+
+  .card {
+    background:var(--card); border-radius:10px; overflow:hidden; margin-bottom:14px;
+    box-shadow:0 1px 3px rgba(0,0,0,.06);
+  }
+  .card-h {
+    background:var(--navy); color:#fff; padding:10px 18px; font-size:13.5px; font-weight:700;
+    letter-spacing:.5px; display:flex; justify-content:space-between; align-items:center;
+  }
+  .card-h .n { background:var(--gold); color:var(--navy-d); font-size:11px; padding:2px 8px; border-radius:10px; }
+  .card-b { padding:14px 18px; }
+
+  .quads {
+    display:grid; grid-template-columns:1fr 1fr; gap:12px;
+  }
+  @media(max-width:700px) { .quads { grid-template-columns:1fr; } }
+  .quad { padding:14px; border-radius:8px; min-height:110px; }
+  .quad-leading   { background:#dcfce7; border-left:4px solid var(--green); }
+  .quad-weakening { background:#fef3c7; border-left:4px solid var(--amber); }
+  .quad-improving { background:#dbeafe; border-left:4px solid var(--blue); }
+  .quad-lagging   { background:#fee2e2; border-left:4px solid var(--red); }
+  .q-head { display:flex; align-items:center; gap:8px; margin-bottom:8px; }
+  .q-emoji { font-size:18px; }
+  .q-head b { font-size:14px; }
+  .q-tag { font-size:11px; color:var(--muted); margin-left:auto; }
+  .q-body { display:flex; flex-wrap:wrap; gap:6px; }
+  .chip {
+    display:inline-flex; align-items:center; gap:4px;
+    padding:4px 10px; border-radius:14px; font-size:12px;
+    background:rgba(255,255,255,.7); color:var(--text);
+  }
+  .chip.big { background:#fef3c7; border:1px solid var(--gold); font-weight:700; }
+  .chip-acc { font-size:10.5px; color:var(--muted); margin-left:4px; font-variant-numeric:tabular-nums; }
+
+  .health-line { display:flex; flex-wrap:wrap; gap:8px; margin-top:6px; }
+  .hchip { padding:5px 12px; border-radius:14px; font-size:12.5px; }
+  .hchip b { font-size:14px; }
+  .hchip-overheated     { background:#fee2e2; color:#991b1b; }
+  .hchip-sweet_spot     { background:#dcfce7; color:#166534; font-weight:600; }
+  .hchip-early_reversal { background:#dbeafe; color:#1e40af; }
+  .hchip-coiling        { background:#fef3c7; color:#92400e; }
+  .hchip-cold           { background:#e2e8f0; color:#475569; }
+  .hchip-neutral        { background:#f3f4f6; color:#6b7280; }
+
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th {
+    text-align:left; padding:8px 10px; background:#f9fafb; color:var(--muted);
+    font-size:10.5px; text-transform:uppercase; letter-spacing:.5px;
+    border-bottom:2px solid var(--line); font-weight:600;
+  }
+  td { padding:7px 10px; border-bottom:1px solid var(--line); }
+  td.n { text-align:right; font-variant-numeric:tabular-nums; }
+  tr:last-child td { border-bottom:none; }
+  td.tag { text-align:center; font-size:15px; }
+  .empty { text-align:center; padding:16px; color:var(--muted); font-style:italic; }
+  .alert { background:#fef3c7; color:#92400e; padding:1px 8px; border-radius:10px; font-size:11px; }
+  .badge {
+    display:inline-block; padding:2px 10px; border-radius:12px; font-size:11.5px; font-weight:600;
+  }
+  .b-sweet_spot     { background:#dcfce7; color:#166534; }
+  .b-coiling        { background:#fef3c7; color:#92400e; }
+  .b-cold           { background:#e2e8f0; color:#475569; }
+  .b-overheated     { background:#fee2e2; color:#991b1b; }
+  .b-early_reversal { background:#dbeafe; color:#1e40af; }
+  .b-neutral        { background:#f3f4f6; color:#6b7280; }
+
+  /* Dow Theory 頭頭低/底底高 · 4 個狀態顏色 + 訊號衝突警示 */
+  .dow {
+    display:inline-block; padding:2px 8px; border-radius:10px; font-size:11px; font-weight:600;
+    white-space:nowrap;
+  }
+  .dow-long    { background:#dcfce7; color:#166534; }
+  .dow-short   { background:#fee2e2; color:#991b1b; }
+  .dow-squeeze { background:#fef3c7; color:#92400e; }
+  .dow-broaden { background:#ede9fe; color:#6d28d9; }
+  .dow-none    { color:#94a3b8; font-size:10px; }
+  .dow-sig    { font-size:10px; color:var(--muted); margin-left:4px; }
+  .dow-conflict {
+    display:inline-block; margin-left:4px; padding:1px 6px; border-radius:8px;
+    background:#fee2e2; color:#991b1b; font-size:10px; font-weight:700;
+    animation:pulse 1.5s infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.6} }
+
+  /* 量價象限判定 · 4W/13W/26W 三期價量狀態綜合 */
+  .pv {
+    display:inline-block; padding:2px 8px; border-radius:10px; font-size:11px; font-weight:600;
+    white-space:nowrap;
+  }
+  .pv-strong  { background:#dcfce7; color:#166534; border:1px solid #86efac; }
+  .pv-warn    { background:#fef3c7; color:#92400e; border:1px solid #fde68a; }
+  .pv-weak    { background:#fee2e2; color:#991b1b; border:1px solid #fecaca; }
+  .pv-early   { background:#dbeafe; color:#1e40af; border:1px solid #bfdbfe; }
+  .pv-neutral { background:#f3f4f6; color:#6b7280; }
+
+  /* 暴漲判定 · 4 分類 */
+  .exp {
+    display:inline-block; padding:2px 8px; border-radius:10px; font-size:11px; font-weight:700;
+    white-space:nowrap;
+  }
+  .exp-boom { background:#fef3c7; color:#92400e; border:1px solid #fbbf24; }
+  .exp-cand { background:#dbeafe; color:#1e40af; border:1px solid #93c5fd; }
+  .exp-risk { background:#fee2e2; color:#991b1b; border:1px solid #fca5a5; }
+  .exp-none { color:#94a3b8; }
+
+  /* 暴漲候選池 · 3 個 column */
+  .expcols {
+    display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px;
+  }
+  @media(max-width:800px) { .expcols { grid-template-columns:1fr; } }
+  .expcol {
+    background:#f9fafb; border-radius:8px; padding:10px 12px;
+    border-left:3px solid var(--muted);
+  }
+  .expcol.boom { border-left-color:#f59e0b; background:#fffbeb; }
+  .expcol.cand { border-left-color:#3b82f6; background:#eff6ff; }
+  .expcol.risk { border-left-color:#ef4444; background:#fef2f2; }
+  .expcol h4 { margin:0 0 6px 0; font-size:13px; color:var(--navy); }
+  .expcol .cnt { font-size:11px; color:var(--muted); margin-left:6px; }
+  .expcol ul { margin:0; padding-left:0; list-style:none; font-size:12px; }
+  .expcol li { padding:2px 0; display:flex; justify-content:space-between; }
+  .expcol li b { font-weight:600; }
+  .expcol .sec { color:var(--muted); font-size:10.5px; }
+  .expcol .empty { color:var(--muted); font-style:italic; font-size:11px; }
+
+  .mover {
+    background:linear-gradient(90deg,#fef3c7,#fde68a); padding:12px 18px; border-radius:8px;
+    border-left:4px solid var(--gold); margin-top:12px; font-size:13.5px;
+  }
+  .mover b { color:#92400e; }
+
+  .foot {
+    background:var(--card); border-radius:10px; padding:16px 20px;
+    margin-top:14px; box-shadow:0 1px 3px rgba(0,0,0,.06);
+    text-align:center; font-size:12px; color:var(--muted);
+  }
+  .foot a { color:var(--navy); text-decoration:none; border-bottom:1px dotted var(--navy); }
+  .conf {
+    display:flex; justify-content:center; gap:18px; flex-wrap:wrap;
+    margin:8px 0 10px; font-size:12.5px;
+  }
+  .conf b { color:var(--navy); }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <div class="header">
+    <div class="logo">📈</div>
+    <div class="htitle">
+      <span class="tag">DAILY SECTOR RESEARCH</span>
+      <h1>板塊研究日報 · 2026-12-24</h1>
+      <p>Layer 1.5 象限 + strong_buy + explosive · 11 樣本回測支持</p>
+    </div>
+  </div>
+
+  <div class="tldr">
+    <b>TL;DR：</b>領先：通訊服務、能源、房地產· 落後：材料· 最大位移 通訊服務 (+11.8) · 訊號共 13 支（💎 strong_buy 8 + 🚀 explosive 5）
+  </div>
+
+  <div class="snap">
+    <div class="snap-cell"><div class="l">SPY / VOO</div><div class="v">$680.68</div><div class="s">vs 60d: -2.58%</div></div>
+    <div class="snap-cell"><div class="l">VIX</div><div class="v">14.8</div><div class="s">✅ 正常</div></div>
+    <div class="snap-cell"><div class="l">10Y TNX</div><div class="v">5.03%</div><div class="s">🟡+🔴</div></div>
+    <div class="snap-cell"><div class="l">💎 strong_buy</div><div class="v" style="color:var(--gold);">8</div><div class="s">歷史 1y avg +45.9%</div></div>
+    <div class="snap-cell"><div class="l">🚀 explosive</div><div class="v" style="color:#7c3aed;">5</div><div class="s">歷史 1y avg +45.6%</div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-h">🧭 Layer 1.5 · 板塊輪動四象限</div>
+    <div class="card-b">
+      <div class="quads">
+        
+        <div class="quad quad-leading">
+          <div class="q-head"><span class="q-emoji">🟢</span><b>領先</b><span class="q-tag">資金持續流入、動能未退</span></div>
+          <div class="q-body"><span class="chip big">✨ 通訊服務<span class="chip-acc">+11.8</span></span><span class="chip">🌱 能源<span class="chip-acc">+6.0</span></span><span class="chip">✨ 房地產<span class="chip-acc">+4.9</span></span></div>
+        </div>
+        
+        <div class="quad quad-weakening">
+          <div class="q-head"><span class="q-emoji">🟠</span><b>減弱</b><span class="q-tag">高位但動能見頂</span></div>
+          <div class="q-body"><span class="chip">➡️ 醫療保健<span class="chip-acc">-0.3</span></span><span class="chip">➡️ 必需消費<span class="chip-acc">-0.0</span></span></div>
+        </div>
+        
+        <div class="quad quad-improving">
+          <div class="q-head"><span class="q-emoji">🔵</span><b>改善</b><span class="q-tag">落後翻轉候選</span></div>
+          <div class="q-body"><span class="chip">✨ 非必需消費<span class="chip-acc">+4.5</span></span><span class="chip">✨ 公用事業<span class="chip-acc">+4.3</span></span><span class="chip">🌱 工業<span class="chip-acc">+2.6</span></span><span class="chip">➡️ 資訊科技<span class="chip-acc">+0.6</span></span></div>
+        </div>
+        
+        <div class="quad quad-lagging">
+          <div class="q-head"><span class="q-emoji">🔴</span><b>落後</b><span class="q-tag">資金持續流出</span></div>
+          <div class="q-body"><span class="chip">🧊 材料<span class="chip-acc">-0.6</span></span></div>
+        </div>
+      </div>
+      <div class="mover">📍 <b>最大位移</b>：通訊服務 XLC · point 8.9 vs 5 日均 -2.9 · 加速度 <b>+11.8</b> · 進入「領先」象限</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-h">🩺 板塊健康度分佈 <span class="n">6 級標籤</span></div>
+    <div class="card-b">
+      <div class="health-line"><span class="hchip hchip-sweet_spot" title="通訊服務、房地產、非必需消費、公用事業">✨ 甜蜜點 · <b>4</b></span> <span class="hchip hchip-early_reversal" title="能源、工業">🌱 反轉初期 · <b>2</b></span> <span class="hchip hchip-cold" title="材料">🧊 冷凍 · <b>1</b></span> <span class="hchip hchip-neutral" title="醫療保健、資訊科技、必需消費">➡️ 中性 · <b>3</b></span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-h">💥 暴漲候選池 <span class="n">from all.csv · S&P 500 全掃</span></div>
+    <div class="card-b">
+      
+    <div class="expcols">
+      <div class="expcol boom"><h4>🚀 暴漲中<span class="cnt">(5)</span></h4><ul><li><span><b>PANW</b><a href="../../valuation/index.html?ticker=PANW" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span style="background:#dcfce7;color:#166534;padding:0 4px;border-radius:6px;font-size:9px;font-weight:700;" title="3 日內新訊號">🆕</span> <span class="sec">Inform</span></span><span class="dim">+52.4 · 26W +72%</span></li><li><span><b>BIIB</b><a href="../../valuation/index.html?ticker=BIIB" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span style="background:#dcfce7;color:#166534;padding:0 4px;border-radius:6px;font-size:9px;font-weight:700;" title="3 日內新訊號">🆕</span> <span class="sec">Health</span></span><span class="dim">+39.6 · 26W +54%</span></li><li><span><b>AMT</b><a href="../../valuation/index.html?ticker=AMT" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span style="background:#dcfce7;color:#166534;padding:0 4px;border-radius:6px;font-size:9px;font-weight:700;" title="3 日內新訊號">🆕</span> <span class="sec">Real E</span></span><span class="dim">+16.0 · 26W +15%</span></li><li><span><b>TRGP</b><a href="../../valuation/index.html?ticker=TRGP" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span style="background:#dcfce7;color:#166534;padding:0 4px;border-radius:6px;font-size:9px;font-weight:700;" title="3 日內新訊號">🆕</span> <span class="sec">Energy</span></span><span class="dim">+15.7 · 26W +19%</span></li><li><span><b>AVGO</b><a href="../../valuation/index.html?ticker=AVGO" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span style="background:#dcfce7;color:#166534;padding:0 4px;border-radius:6px;font-size:9px;font-weight:700;" title="3 日內新訊號">🆕</span> <span class="sec">Inform</span></span><span class="dim">+13.0 · 26W +5%</span></li></ul></div>
+      <div class="expcol cand"><h4>🎯 潛在暴漲<span class="cnt">(18)</span></h4><ul><li><span><b>LNG</b><a href="../../valuation/index.html?ticker=LNG" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span style="background:#dcfce7;color:#166534;padding:0 4px;border-radius:6px;font-size:9px;font-weight:700;" title="3 日內新訊號">🆕</span> <span class="sec">Energy</span></span><span class="dim">+21.8 · 26W +35%</span></li><li><span><b>CCL</b><a href="../../valuation/index.html?ticker=CCL" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span style="background:#dcfce7;color:#166534;padding:0 4px;border-radius:6px;font-size:9px;font-weight:700;" title="3 日內新訊號">🆕</span> <span class="sec">Consum</span></span><span class="dim">+15.9 · 26W +7%</span></li><li><span><b>CPRT</b><a href="../../valuation/index.html?ticker=CPRT" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span style="background:#dcfce7;color:#166534;padding:0 4px;border-radius:6px;font-size:9px;font-weight:700;" title="3 日內新訊號">🆕</span> <span class="sec">Indust</span></span><span class="dim">+13.8 · 26W +15%</span></li><li><span><b>GM</b><a href="../../valuation/index.html?ticker=GM" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span style="background:#dcfce7;color:#166534;padding:0 4px;border-radius:6px;font-size:9px;font-weight:700;" title="3 日內新訊號">🆕</span> <span class="sec">Consum</span></span><span class="dim">+13.8 · 26W +17%</span></li><li><span><b>CASY</b><a href="../../valuation/index.html?ticker=CASY" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span style="background:#dcfce7;color:#166534;padding:0 4px;border-radius:6px;font-size:9px;font-weight:700;" title="3 日內新訊號">🆕</span> <span class="sec">Consum</span></span><span class="dim">+7.3 · 26W -6%</span></li><li><span><b>KMI</b><a href="../../valuation/index.html?ticker=KMI" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span style="background:#dcfce7;color:#166534;padding:0 4px;border-radius:6px;font-size:9px;font-weight:700;" title="3 日內新訊號">🆕</span> <span class="sec">Energy</span></span><span class="dim">+7.3 · 26W +7%</span></li><li><span><b>T</b><a href="../../valuation/index.html?ticker=T" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span style="background:#dcfce7;color:#166534;padding:0 4px;border-radius:6px;font-size:9px;font-weight:700;" title="3 日內新訊號">🆕</span> <span class="sec">Commun</span></span><span class="dim">+5.5 · 26W +10%</span></li><li><span><b>DOC</b><a href="../../valuation/index.html?ticker=DOC" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span style="background:#dcfce7;color:#166534;padding:0 4px;border-radius:6px;font-size:9px;font-weight:700;" title="3 日內新訊號">🆕</span> <span class="sec">Real E</span></span><span class="dim">+4.1 · 26W +5%</span></li><li><span><b>EIX</b><a href="../../valuation/index.html?ticker=EIX" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span style="background:#dcfce7;color:#166534;padding:0 4px;border-radius:6px;font-size:9px;font-weight:700;" title="3 日內新訊號">🆕</span> <span class="sec">Utilit</span></span><span class="dim">+2.6 · 26W -9%</span></li><li><span><b>INVH</b><a href="../../valuation/index.html?ticker=INVH" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span style="background:#dcfce7;color:#166534;padding:0 4px;border-radius:6px;font-size:9px;font-weight:700;" title="3 日內新訊號">🆕</span> <span class="sec">Real E</span></span><span class="dim">+1.8 · 26W -1%</span></li><li><span><b>HWM</b><a href="../../valuation/index.html?ticker=HWM" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span style="background:#dcfce7;color:#166534;padding:0 4px;border-radius:6px;font-size:9px;font-weight:700;" title="3 日內新訊號">🆕</span> <span class="sec">Indust</span></span><span class="dim">+1.4 · 26W -9%</span></li><li><span><b>MAA</b><a href="../../valuation/index.html?ticker=MAA" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span style="background:#dcfce7;color:#166534;padding:0 4px;border-radius:6px;font-size:9px;font-weight:700;" title="3 日內新訊號">🆕</span> <span class="sec">Real E</span></span><span class="dim">+0.3 · 26W -5%</span></li><li><span><b>CPT</b><a href="../../valuation/index.html?ticker=CPT" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span style="background:#dcfce7;color:#166534;padding:0 4px;border-radius:6px;font-size:9px;font-weight:700;" title="3 日內新訊號">🆕</span> <span class="sec">Real E</span></span><span class="dim">+0.2 · 26W -5%</span></li><li><span><b>MNST</b><a href="../../valuation/index.html?ticker=MNST" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span style="background:#dcfce7;color:#166534;padding:0 4px;border-radius:6px;font-size:9px;font-weight:700;" title="3 日內新訊號">🆕</span> <span class="sec">Consum</span></span><span class="dim">-0.3 · 26W -5%</span></li><li><span><b>PLD</b><a href="../../valuation/index.html?ticker=PLD" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span style="background:#dcfce7;color:#166534;padding:0 4px;border-radius:6px;font-size:9px;font-weight:700;" title="3 日內新訊號">🆕</span> <span class="sec">Real E</span></span><span class="dim">-2.0 · 26W -7%</span></li></ul><div class="dim" style="font-size:10.5px;margin-top:4px;">... 另 3 支</div></div>
+      <div class="expcol risk"><h4>🔥 追高風險<span class="cnt">(2)</span></h4><ul><li><span><b>MRNA</b><a href="../../valuation/index.html?ticker=MRNA" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span style="background:#dcfce7;color:#166534;padding:0 4px;border-radius:6px;font-size:9px;font-weight:700;" title="3 日內新訊號">🆕</span> <span class="sec">Health</span></span><span class="dim">+165.2 · 26W +311%</span></li><li><span><b>FTNT</b><a href="../../valuation/index.html?ticker=FTNT" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span style="background:#dcfce7;color:#166534;padding:0 4px;border-radius:6px;font-size:9px;font-weight:700;" title="3 日內新訊號">🆕</span> <span class="sec">Inform</span></span><span class="dim">+32.8 · 26W +37%</span></li></ul></div>
+    </div>
+    
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-h">💎 strong_buy 訊號 <span class="n">8 · stage 2 as of 2026-12-24</span></div>
+    <div class="card-b" style="padding:0;">
+      <table>
+        <thead>
+          <tr><th></th><th>Symbol / Name</th><th>Sector</th><th class="n">Point</th><th class="n">vp</th><th class="n">4W</th><th class="n">26W</th><th>Alert</th><th title="Dow Theory 頭頭低/底底高 · ⚠ 頂區=擴散喇叭 · ⚠ 衝突=Dow 說空頭">Dow</th><th title="4W/13W/26W 三期價漲跌 × 量漲跌 綜合判定">量價</th><th title="綜合 momentum+Dow+pv+VCP 4 訊號 · 🚀 暴漲中/🎯 潛在/🔥 追高">暴漲</th></tr>
+        </thead>
+        <tbody>
+        <tr>
+          <td class="tag">💎</td>
+          <td><b>MRNA</b><a href="../../valuation/index.html?ticker=MRNA" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span class="dim">Moderna</span></td>
+          <td>Health Care</td>
+          <td class="n">165.2</td>
+          <td class="n">100</td>
+          <td class="n">+9.7%</td>
+          <td class="n">+311.2%</td>
+          <td> </td>
+          <td><span class="dow dow-long" title="頭頭高·底底高">📈 多頭</span></td>
+          <td><span class="pv pv-neutral" title="4W:P+V+ · 13W:P+V- · 26W:P+V+">➡️ 中性</span></td>
+          <td><span class="exp exp-risk">🔥 追高風險</span></td>
+        </tr>
+        <tr>
+          <td class="tag">💎</td>
+          <td><b>P</b><a href="../../valuation/index.html?ticker=P" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span class="dim">Everpure</span></td>
+          <td>Information Technology</td>
+          <td class="n">60.7</td>
+          <td class="n">100</td>
+          <td class="n">+38.7%</td>
+          <td class="n">+94.4%</td>
+          <td> </td>
+          <td><span class="dow dow-long" title="頭頭高·底底高 · 空轉多預警 / 多頭確認">📈 多頭</span><span class="dow-sig">空轉多預警 / 多頭確認</span></td>
+          <td><span class="pv pv-warn" title="4W:P+V- · 13W:P+V- · 26W:P+V+">⚠️ 頂部背離</span></td>
+          <td><span style="color:var(--text-dim)">—</span></td>
+        </tr>
+        <tr>
+          <td class="tag">💎</td>
+          <td><b>SN</b><a href="../../valuation/index.html?ticker=SN" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span class="dim">SharkNinja</span></td>
+          <td>Consumer Discretionary</td>
+          <td class="n">51.8</td>
+          <td class="n">100</td>
+          <td class="n">+3.8%</td>
+          <td class="n">+82.3%</td>
+          <td> </td>
+          <td><span class="dow dow-long" title="頭頭高·底底高">📈 多頭</span></td>
+          <td><span class="pv pv-neutral" title="4W:P+V+ · 13W:P+V- · 26W:P+V-">➡️ 中性</span></td>
+          <td><span style="color:var(--text-dim)">—</span></td>
+        </tr>
+        <tr>
+          <td class="tag">💎</td>
+          <td><b>CBOE</b><a href="../../valuation/index.html?ticker=CBOE" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span class="dim">Cboe Global Markets</span></td>
+          <td>Financials</td>
+          <td class="n">34.5</td>
+          <td class="n">100</td>
+          <td class="n">+6.6%</td>
+          <td class="n">+45.8%</td>
+          <td> </td>
+          <td><span class="dow dow-long" title="頭頭高·底底高">📈 多頭</span></td>
+          <td><span class="pv pv-warn" title="4W:P+V- · 13W:P+V+ · 26W:P+V+">⚠️ 頂部背離</span></td>
+          <td><span style="color:var(--text-dim)">—</span></td>
+        </tr>
+        <tr>
+          <td class="tag">💎</td>
+          <td><b>FOX</b><a href="../../valuation/index.html?ticker=FOX" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span class="dim">Fox Corporation (Class B)</span></td>
+          <td>Communication Services</td>
+          <td class="n">31.6</td>
+          <td class="n">100</td>
+          <td class="n">+12.4%</td>
+          <td class="n">+49.3%</td>
+          <td> </td>
+          <td><span class="dow dow-long" title="頭頭高·底底高 · 多頭確認">📈 多頭</span><span class="dow-sig">多頭確認</span></td>
+          <td><span class="pv pv-neutral" title="4W:P+V+ · 13W:P+V- · 26W:P+V-">➡️ 中性</span></td>
+          <td><span style="color:var(--text-dim)">—</span></td>
+        </tr>
+        <tr>
+          <td class="tag">💎</td>
+          <td><b>VLO</b><a href="../../valuation/index.html?ticker=VLO" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span class="dim">Valero Energy</span></td>
+          <td>Energy</td>
+          <td class="n">27.3</td>
+          <td class="n">100</td>
+          <td class="n">+11.0%</td>
+          <td class="n">+51.1%</td>
+          <td> </td>
+          <td><span class="dow dow-squeeze" title="頭頭低·底底高 · 空轉多預警 / 多頭確認">🔺 收斂</span><span class="dow-sig">空轉多預警 / 多頭確認</span></td>
+          <td><span class="pv pv-warn" title="4W:P+V- · 13W:P-V- · 26W:P+V-">⚠️ 量能背離</span></td>
+          <td><span style="color:var(--text-dim)">—</span></td>
+        </tr>
+        <tr>
+          <td class="tag">💎</td>
+          <td><b>CPRT</b><a href="../../valuation/index.html?ticker=CPRT" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span class="dim">Copart</span></td>
+          <td>Industrials</td>
+          <td class="n">13.8</td>
+          <td class="n">100</td>
+          <td class="n">+2.8%</td>
+          <td class="n">+15.3%</td>
+          <td><span class="alert">剛爆發</span> </td>
+          <td><span class="dow dow-squeeze" title="頭頭低·底底高 · 多轉空預警 / 空轉多預警 / 多頭確認">🔺 收斂</span><span class="dow-sig">多轉空預警 / 空轉多預警 / 多頭確認</span></td>
+          <td><span class="pv pv-strong" title="4W:P+V+ · 13W:P+V+ · 26W:P+V+">⭐⭐⭐ 完美多頭</span></td>
+          <td><span class="exp exp-cand">🎯 潛在暴漲</span></td>
+        </tr>
+        <tr>
+          <td class="tag">💎</td>
+          <td><b>CEG</b><a href="../../valuation/index.html?ticker=CEG" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span class="dim">Constellation Energy</span></td>
+          <td>Utilities</td>
+          <td class="n">8.4</td>
+          <td class="n">100</td>
+          <td class="n">+17.9%</td>
+          <td class="n">+4.2%</td>
+          <td> </td>
+          <td><span class="dow dow-short" title="頭頭低·底底低 · 多頭確認">📉 空頭</span><span class="dow-sig">多頭確認</span><span class="dow-conflict" title="動能訊號 + Dow 空頭 = 訊號衝突">⚠ 衝突</span></td>
+          <td><span class="pv pv-warn" title="4W:P+V- · 13W:P+V+ · 26W:P+V-">⚠️ 量能背離</span></td>
+          <td><span style="color:var(--text-dim)">—</span></td>
+        </tr></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-h">🚀 strong_buy_explosive 訊號 <span class="n">5</span></div>
+    <div class="card-b" style="padding:0;">
+      <table>
+        <thead>
+          <tr><th></th><th>Symbol / Name</th><th>Sector</th><th class="n">Point</th><th class="n">vp</th><th class="n">4W</th><th class="n">26W</th><th>L1+L2</th><th title="Dow Theory 頭頭低/底底高 · ⚠ 頂區=擴散喇叭 · ⚠ 衝突=Dow 說空頭">Dow</th></tr>
+        </thead>
+        <tbody>
+        <tr>
+          <td class="tag">🚀</td>
+          <td><b>SKYD</b><a href="../../valuation/index.html?ticker=SKYD" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span class="dim">Skydance</span></td>
+          <td>Communication Services</td>
+          <td class="n">-0.0</td>
+          <td class="n">100</td>
+          <td class="n">+32.5%</td>
+          <td class="n">-9.4%</td>
+          <td><span class="alert">剛爆發</span> <span class="dim">L1+L2 139%</span></td>
+          <td><span class="dow dow-short" title="頭頭低·底底低 · 多頭確認">📉 空頭</span><span class="dow-sig">多頭確認</span><span class="dow-conflict" title="動能訊號 + Dow 空頭 = 訊號衝突">⚠ 衝突</span></td>
+          <td><span class="pv pv-neutral" title="4W:P+V+ · 13W:P-V+ · 26W:P-V+">➡️ 中性</span></td>
+          <td><span style="color:var(--text-dim)">—</span></td>
+        </tr>
+        <tr>
+          <td class="tag">🚀</td>
+          <td><b>TKO</b><a href="../../valuation/index.html?ticker=TKO" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span class="dim">TKO Group Holdings</span></td>
+          <td>Communication Services</td>
+          <td class="n">16.6</td>
+          <td class="n">100</td>
+          <td class="n">+17.6%</td>
+          <td class="n">+12.9%</td>
+          <td><span class="alert">剛爆發</span> <span class="dim">L1+L2 44%</span></td>
+          <td><span class="dow dow-long" title="頭頭高·底底高 · 空轉多預警 / 多頭確認">📈 多頭</span><span class="dow-sig">空轉多預警 / 多頭確認</span></td>
+          <td><span class="pv pv-weak" title="4W:P+V- · 13W:P+V- · 26W:P+V-">⚠️ 量能衰竭</span></td>
+          <td><span style="color:var(--text-dim)">—</span></td>
+        </tr>
+        <tr>
+          <td class="tag">🚀</td>
+          <td><b>NCLH</b><a href="../../valuation/index.html?ticker=NCLH" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span class="dim">Norwegian Cruise Line Holdings</span></td>
+          <td>Consumer Discretionary</td>
+          <td class="n">4.9</td>
+          <td class="n">96</td>
+          <td class="n">+8.7%</td>
+          <td class="n">-9.5%</td>
+          <td><span class="alert">剛爆發</span> <span class="dim">L1+L2 42%</span></td>
+          <td><span class="dow dow-long" title="頭頭高·底底高">📈 多頭</span></td>
+          <td><span class="pv pv-neutral" title="4W:P+V- · 13W:P+V+ · 26W:P-V-">➡️ 中性</span></td>
+          <td><span style="color:var(--text-dim)">—</span></td>
+        </tr>
+        <tr>
+          <td class="tag">🚀</td>
+          <td><b>RTX</b><a href="../../valuation/index.html?ticker=RTX" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span class="dim">RTX Corporation</span></td>
+          <td>Industrials</td>
+          <td class="n">11.9</td>
+          <td class="n">100</td>
+          <td class="n">+6.5%</td>
+          <td class="n">+14.2%</td>
+          <td><span class="alert">剛爆發</span> <span class="dim">L1+L2 41%</span></td>
+          <td><span class="dow dow-long" title="頭頭高·底底高 · 多頭確認">📈 多頭</span><span class="dow-sig">多頭確認</span></td>
+          <td><span class="pv pv-warn" title="4W:P+V- · 13W:P+V+ · 26W:P+V-">⚠️ 量能背離</span></td>
+          <td><span style="color:var(--text-dim)">—</span></td>
+        </tr>
+        <tr>
+          <td class="tag">🚀</td>
+          <td><b>EQIX</b><a href="../../valuation/index.html?ticker=EQIX" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span class="dim">Equinix</span></td>
+          <td>Real Estate</td>
+          <td class="n">1.8</td>
+          <td class="n">97</td>
+          <td class="n">+8.9%</td>
+          <td class="n">-2.9%</td>
+          <td><span class="alert">剛爆發</span> <span class="dim">L1+L2 38%</span></td>
+          <td><span class="dow dow-squeeze" title="頭頭低·底底高 · 多轉空預警 / 多頭確認">🔺 收斂</span><span class="dow-sig">多轉空預警 / 多頭確認</span></td>
+          <td><span class="pv pv-neutral" title="4W:P+V- · 13W:P+V+ · 26W:P-V+">➡️ 中性</span></td>
+          <td><span style="color:var(--text-dim)">—</span></td>
+        </tr></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-h">📊 11 Sector 深度儀表板 · 依 90d 百分位排序</div>
+    <div class="card-b" style="padding:0;">
+      <table>
+        <thead>
+          <tr><th>Sector</th><th class="n">Point</th><th class="n">加速度</th><th class="n" title="Point > 0 連續天數 · 抓動能持續">連續</th><th class="n" title="30 日資金流向 · net/gross · +% = 淨買入 · -% = 淨賣出">30d 流向</th><th class="n">30d</th><th class="n">90d</th><th class="n">365d</th><th class="n">寬度</th><th>健康度</th></tr>
+        </thead>
+        <tbody>
+        <tr>
+          <td><b>通訊服務</b> <span class="dim">XLC</span></td>
+          <td class="n">8.89</td>
+          <td class="n up">+11.78</td>
+          <td class="n"><span>2</span></td>
+          <td class="n"><span class="up" title="30d net +5010M · gross 21138M">▲ +23.7%</span></td>
+          <td class="n">100.0</td>
+          <td class="n">100.0</td>
+          <td class="n">100.0</td>
+          <td class="n">59.1%</td>
+          <td><span class="badge b-sweet_spot">✨ 甜蜜點</span></td>
+        </tr>
+        <tr>
+          <td><b>能源</b> <span class="dim">XLE</span></td>
+          <td class="n">8.01</td>
+          <td class="n up">+5.99</td>
+          <td class="n"><span>1</span></td>
+          <td class="n"><span class="flat" title="30d net +1706M · gross 55595M">▲ +3.1%</span></td>
+          <td class="n">100.0</td>
+          <td class="n">100.0</td>
+          <td class="n">26.1</td>
+          <td class="n">4.8%</td>
+          <td><span class="badge b-early_reversal">🌱 反轉初期</span></td>
+        </tr>
+        <tr>
+          <td><b>房地產</b> <span class="dim">XLRE</span></td>
+          <td class="n">4.73</td>
+          <td class="n up">+4.87</td>
+          <td class="n"><span>1</span></td>
+          <td class="n"><span class="up" title="30d net +1339M · gross 9239M">▲ +14.5%</span></td>
+          <td class="n">100.0</td>
+          <td class="n">100.0</td>
+          <td class="n">78.3</td>
+          <td class="n">26.7%</td>
+          <td><span class="badge b-sweet_spot">✨ 甜蜜點</span></td>
+        </tr>
+        <tr>
+          <td><b>非必需消費</b> <span class="dim">XLY</span></td>
+          <td class="n">4.43</td>
+          <td class="n up">+4.46</td>
+          <td class="n"><span>1</span></td>
+          <td class="n"><span class="down" title="30d net -2973M · gross 27365M">▼ -10.9%</span></td>
+          <td class="n">100.0</td>
+          <td class="n">100.0</td>
+          <td class="n">95.7</td>
+          <td class="n">31.2%</td>
+          <td><span class="badge b-sweet_spot">✨ 甜蜜點</span></td>
+        </tr>
+        <tr>
+          <td><b>資訊科技</b> <span class="dim">XLK</span></td>
+          <td class="n">-6.65</td>
+          <td class="n up">+0.57</td>
+          <td class="n"><span class="dim">0</span></td>
+          <td class="n"><span class="down" title="30d net -7594M · gross 67174M">▼ -11.3%</span></td>
+          <td class="n">100.0</td>
+          <td class="n">100.0</td>
+          <td class="n">17.4</td>
+          <td class="n">22.4%</td>
+          <td><span class="badge b-neutral">➡️ 中性</span></td>
+        </tr>
+        <tr>
+          <td><b>工業</b> <span class="dim">XLI</span></td>
+          <td class="n">-1.19</td>
+          <td class="n up">+2.64</td>
+          <td class="n"><span class="dim">0</span></td>
+          <td class="n"><span class="flat" title="30d net -1225M · gross 42630M">▼ -2.9%</span></td>
+          <td class="n">66.7</td>
+          <td class="n">75.0</td>
+          <td class="n">34.8</td>
+          <td class="n">32.9%</td>
+          <td><span class="badge b-early_reversal">🌱 反轉初期</span></td>
+        </tr>
+        <tr>
+          <td><b>公用事業</b> <span class="dim">XLU</span></td>
+          <td class="n">2.39</td>
+          <td class="n up">+4.30</td>
+          <td class="n"><span>1</span></td>
+          <td class="n"><span class="up" title="30d net +4138M · gross 27705M">▲ +14.9%</span></td>
+          <td class="n">66.7</td>
+          <td class="n">75.0</td>
+          <td class="n">87.0</td>
+          <td class="n">10.0%</td>
+          <td><span class="badge b-sweet_spot">✨ 甜蜜點</span></td>
+        </tr>
+        <tr>
+          <td><b>醫療保健</b> <span class="dim">XLV</span></td>
+          <td class="n">11.64</td>
+          <td class="n down">-0.27</td>
+          <td class="n"><span style="color:var(--green);font-weight:700;">🔥 23</span></td>
+          <td class="n"><span class="down" title="30d net -15901M · gross 62582M">▼ -25.4%</span></td>
+          <td class="n">33.3</td>
+          <td class="n">50.0</td>
+          <td class="n">77.3</td>
+          <td class="n">20.3%</td>
+          <td><span class="badge b-neutral">➡️ 中性</span></td>
+        </tr>
+        <tr>
+          <td><b>材料</b> <span class="dim">XLB</span></td>
+          <td class="n">-1.22</td>
+          <td class="n down">-0.60</td>
+          <td class="n"><span class="dim">0</span></td>
+          <td class="n"><span class="down" title="30d net -2372M · gross 17581M">▼ -13.5%</span></td>
+          <td class="n">33.3</td>
+          <td class="n">50.0</td>
+          <td class="n">8.7</td>
+          <td class="n">16.7%</td>
+          <td><span class="badge b-cold">🧊 冷凍</span></td>
+        </tr>
+        <tr>
+          <td><b>必需消費</b> <span class="dim">XLP</span></td>
+          <td class="n">5.81</td>
+          <td class="n down">-0.02</td>
+          <td class="n"><span style="color:var(--green);font-weight:600;">5</span></td>
+          <td class="n"><span class="down" title="30d net -4703M · gross 47833M">▼ -9.8%</span></td>
+          <td class="n">33.3</td>
+          <td class="n">50.0</td>
+          <td class="n">81.8</td>
+          <td class="n">31.2%</td>
+          <td><span class="badge b-neutral">➡️ 中性</span></td>
+        </tr></tbody>
+      </table>
+    </div>
+  </div>
+
+  
+  <div class="card">
+    <div class="card-h">📊 Layer 2.1 · 加速度歷史百分位 <span class="n">30d / 90d / 365d · 依 90d 排序</span></div>
+    <div class="card-b" style="padding:0;">
+      <table>
+        <thead>
+          <tr><th>Sector</th><th class="n">Point</th><th class="n">加速度</th>
+              <th class="n" title="當前加速度在過去 30 日中的相對位置">30d 百分位</th>
+              <th class="n" title="90 日百分位">90d 百分位</th>
+              <th class="n" title="365 日百分位">365d 百分位</th>
+              <th title="健康度標籤">健</th></tr>
+        </thead>
+        <tbody><tr><td><b>通訊服務</b> <span class="dim">XLC</span></td><td class="n">8.89</td><td class="n up">+11.78</td><td class="n dim">—</td><td class="n dim">—</td><td class="n dim">—</td><td>✨</td></tr><tr><td><b>能源</b> <span class="dim">XLE</span></td><td class="n">8.01</td><td class="n up">+5.99</td><td class="n dim">—</td><td class="n dim">—</td><td class="n dim">—</td><td>🌱</td></tr><tr><td><b>房地產</b> <span class="dim">XLRE</span></td><td class="n">4.73</td><td class="n up">+4.87</td><td class="n dim">—</td><td class="n dim">—</td><td class="n dim">—</td><td>✨</td></tr><tr><td><b>醫療保健</b> <span class="dim">XLV</span></td><td class="n">11.64</td><td class="n down">-0.27</td><td class="n dim">—</td><td class="n dim">—</td><td class="n dim">—</td><td>➡️</td></tr><tr><td><b>工業</b> <span class="dim">XLI</span></td><td class="n">-1.19</td><td class="n up">+2.64</td><td class="n dim">—</td><td class="n dim">—</td><td class="n dim">—</td><td>🌱</td></tr><tr><td><b>非必需消費</b> <span class="dim">XLY</span></td><td class="n">4.43</td><td class="n up">+4.46</td><td class="n dim">—</td><td class="n dim">—</td><td class="n dim">—</td><td>✨</td></tr><tr><td><b>公用事業</b> <span class="dim">XLU</span></td><td class="n">2.39</td><td class="n up">+4.30</td><td class="n dim">—</td><td class="n dim">—</td><td class="n dim">—</td><td>✨</td></tr><tr><td><b>資訊科技</b> <span class="dim">XLK</span></td><td class="n">-6.65</td><td class="n up">+0.57</td><td class="n dim">—</td><td class="n dim">—</td><td class="n dim">—</td><td>➡️</td></tr><tr><td><b>材料</b> <span class="dim">XLB</span></td><td class="n">-1.22</td><td class="n down">-0.60</td><td class="n dim">—</td><td class="n dim">—</td><td class="n dim">—</td><td>🧊</td></tr><tr><td><b>必需消費</b> <span class="dim">XLP</span></td><td class="n">5.81</td><td class="n down">-0.02</td><td class="n dim">—</td><td class="n dim">—</td><td class="n dim">—</td><td>➡️</td></tr></tbody>
+      </table>
+      <div class="dim" style="padding:8px 14px;font-size:11px;">🔥 ≥80 過熱 · ▲ ≥60 偏強 · ▼ ≤40 偏弱 · ❄ ≤20 過冷</div>
+    </div>
+  </div>
+
+  
+  <div class="card">
+    <div class="card-h">🗺️ ETF 位階地圖 <span class="n">距 MA · RSI14 · 20 日區間位置</span></div>
+    <div class="card-b" style="padding:0;">
+      <table>
+        <thead>
+          <tr><th>Sector ETF</th>
+              <th class="n" title="收盤距 20MA %">距 20MA</th>
+              <th class="n" title="收盤距 50MA %">距 50MA</th>
+              <th class="n" title="Wilder RSI(14)">RSI14</th>
+              <th class="n" title="收盤在近 20 日 low ~ high 的位置">20d 位階</th>
+              <th class="n" title="近 20 日最高">壓力</th>
+              <th class="n" title="近 20 日最低">支撐</th></tr>
+        </thead>
+        <tbody><tr><td><b>房地產</b> <span class="dim">XLRE</span></td><td class="n up">▲ +3.4%</td><td class="n up">▲ +4.6%</td><td class="n up">🔥 70</td><td class="n"><div style="display:inline-block;width:60px;height:8px;background:#e2e5ea;border-radius:4px;overflow:hidden;vertical-align:middle;position:relative;"><div style="width:100%;height:100%;background:#1e8449;"></div></div> <span class="dim" style="font-size:11px;">100</span></td><td class="n dim">45.17</td><td class="n dim">42.95</td></tr><tr><td><b>通訊服務</b> <span class="dim">XLC</span></td><td class="n up">▲ +6.3%</td><td class="n up">▲ +9.8%</td><td class="n up">🔥 70</td><td class="n"><div style="display:inline-block;width:60px;height:8px;background:#e2e5ea;border-radius:4px;overflow:hidden;vertical-align:middle;position:relative;"><div style="width:100%;height:100%;background:#1e8449;"></div></div> <span class="dim" style="font-size:11px;">100</span></td><td class="n dim">118.03</td><td class="n dim">107.13</td></tr><tr><td><b>公用事業</b> <span class="dim">XLU</span></td><td class="n up">▲ +1.6%</td><td class="n up">▲ +2.0%</td><td class="n">59</td><td class="n"><div style="display:inline-block;width:60px;height:8px;background:#e2e5ea;border-radius:4px;overflow:hidden;vertical-align:middle;position:relative;"><div style="width:79%;height:100%;background:#1e8449;"></div></div> <span class="dim" style="font-size:11px;">79</span></td><td class="n dim">44.29</td><td class="n dim">41.47</td></tr><tr><td><b>工業</b> <span class="dim">XLI</span></td><td class="n up">▲ +2.2%</td><td class="n up">▲ +2.3%</td><td class="n">58</td><td class="n"><div style="display:inline-block;width:60px;height:8px;background:#e2e5ea;border-radius:4px;overflow:hidden;vertical-align:middle;position:relative;"><div style="width:84%;height:100%;background:#1e8449;"></div></div> <span class="dim" style="font-size:11px;">84</span></td><td class="n dim">171.73</td><td class="n dim">158.67</td></tr><tr><td><b>非必需消費</b> <span class="dim">XLY</span></td><td class="n up">▲ +1.3%</td><td class="n up">▲ +1.8%</td><td class="n">57</td><td class="n"><div style="display:inline-block;width:60px;height:8px;background:#e2e5ea;border-radius:4px;overflow:hidden;vertical-align:middle;position:relative;"><div style="width:74%;height:100%;background:#1e8449;"></div></div> <span class="dim" style="font-size:11px;">74</span></td><td class="n dim">121.13</td><td class="n dim">113.07</td></tr><tr><td><b>能源</b> <span class="dim">XLE</span></td><td class="n up">▲ +2.2%</td><td class="n down">▼ -1.5%</td><td class="n">55</td><td class="n"><div style="display:inline-block;width:60px;height:8px;background:#e2e5ea;border-radius:4px;overflow:hidden;vertical-align:middle;position:relative;"><div style="width:83%;height:100%;background:#1e8449;"></div></div> <span class="dim" style="font-size:11px;">83</span></td><td class="n dim">63.22</td><td class="n dim">56.58</td></tr><tr><td><b>資訊科技</b> <span class="dim">XLK</span></td><td class="n up">▲ +3.9%</td><td class="n down">▼ -0.8%</td><td class="n">54</td><td class="n"><div style="display:inline-block;width:60px;height:8px;background:#e2e5ea;border-radius:4px;overflow:hidden;vertical-align:middle;position:relative;"><div style="width:94%;height:100%;background:#1e8449;"></div></div> <span class="dim" style="font-size:11px;">94</span></td><td class="n dim">168.59</td><td class="n dim">151.77</td></tr><tr><td><b>醫療保健</b> <span class="dim">XLV</span></td><td class="n up">▲ +0.7%</td><td class="n up">▲ +0.1%</td><td class="n">54</td><td class="n"><div style="display:inline-block;width:60px;height:8px;background:#e2e5ea;border-radius:4px;overflow:hidden;vertical-align:middle;position:relative;"><div style="width:67%;height:100%;background:#1e8449;"></div></div> <span class="dim" style="font-size:11px;">67</span></td><td class="n dim">184.64</td><td class="n dim">175.18</td></tr><tr><td><b>必需消費</b> <span class="dim">XLP</span></td><td class="n down">▼ -0.3%</td><td class="n down">▼ -0.1%</td><td class="n">51</td><td class="n"><div style="display:inline-block;width:60px;height:8px;background:#e2e5ea;border-radius:4px;overflow:hidden;vertical-align:middle;position:relative;"><div style="width:44%;height:100%;background:#6b7280;"></div></div> <span class="dim" style="font-size:11px;">44</span></td><td class="n dim">91.75</td><td class="n dim">86.84</td></tr><tr><td><b>材料</b> <span class="dim">XLB</span></td><td class="n down">▼ -0.4%</td><td class="n down">▼ -1.9%</td><td class="n">50</td><td class="n"><div style="display:inline-block;width:60px;height:8px;background:#e2e5ea;border-radius:4px;overflow:hidden;vertical-align:middle;position:relative;"><div style="width:47%;height:100%;background:#6b7280;"></div></div> <span class="dim" style="font-size:11px;">47</span></td><td class="n dim">52.16</td><td class="n dim">47.55</td></tr></tbody>
+      </table>
+      <div class="dim" style="padding:8px 14px;font-size:11px;">🔥 RSI≥70 過買 · ❄ RSI≤30 過賣 · 20d 位階 &gt;60 靠近壓力 · &lt;40 靠近支撐</div>
+    </div>
+  </div>
+
+  
+  <div class="card">
+    <div class="card-h">💰 板塊 30 日資金流向 <span class="n">Σ 成交金額 × 方向 · 30 交易日</span></div>
+    <div class="card-b" style="padding:0;">
+      <table>
+        <thead>
+          <tr><th>Sector ETF</th>
+              <th class="n" title="近 5 交易日報酬">5d</th>
+              <th class="n" title="近 20 交易日 (~1 月) 報酬">20d</th>
+              <th class="n" title="近 65 交易日 (~3 月) 報酬">65d</th>
+              <th class="n" title="Σ(volume × close × sign(Δclose)) · +淨買入 / -淨賣出">淨流入 $M</th>
+              <th class="n" title="Σ(volume × close) · 30 日總成交金額">總成交 $M</th>
+              <th class="n" title="net / gross · -100% ~ +100% · 跨 sector 可比">流向比</th>
+              <th class="n" title="30 日中 ETF 收盤上漲的天數 %">ETF 上漲天</th></tr>
+        </thead>
+        <tbody><tr><td><b>通訊服務</b> <span class="dim">XLC</span></td><td class="n up">+6.6%</td><td class="n up">+12.4%</td><td class="n up">+3.9%</td><td class="n up">+5,010M</td><td class="n dim">21,138M</td><td class="n up">🟢 +23.7%</td><td class="n up">60%</td></tr><tr><td><b>公用事業</b> <span class="dim">XLU</span></td><td class="n up">+3.1%</td><td class="n up">+1.0%</td><td class="n up">+11.9%</td><td class="n up">+4,138M</td><td class="n dim">27,705M</td><td class="n up">▲ +14.9%</td><td class="n up">60%</td></tr><tr><td><b>房地產</b> <span class="dim">XLRE</span></td><td class="n up">+3.2%</td><td class="n up">+4.0%</td><td class="n up">+9.5%</td><td class="n up">+1,339M</td><td class="n dim">9,239M</td><td class="n up">▲ +14.5%</td><td class="n up">60%</td></tr><tr><td><b>能源</b> <span class="dim">XLE</span></td><td class="n up">+6.5%</td><td class="n up">+2.6%</td><td class="n down">-0.2%</td><td class="n up">+1,706M</td><td class="n dim">55,595M</td><td class="n flat">▪ +3.1%</td><td class="n up">60%</td></tr><tr><td><b>工業</b> <span class="dim">XLI</span></td><td class="n up">+4.0%</td><td class="n up">+4.5%</td><td class="n up">+0.8%</td><td class="n down">-1,225M</td><td class="n dim">42,630M</td><td class="n flat">▪ -2.9%</td><td class="n flat">50%</td></tr><tr><td><b>必需消費</b> <span class="dim">XLP</span></td><td class="n up">+2.1%</td><td class="n down">-2.6%</td><td class="n up">+10.1%</td><td class="n down">-4,703M</td><td class="n dim">47,833M</td><td class="n down">▼ -9.8%</td><td class="n flat">47%</td></tr><tr><td><b>非必需消費</b> <span class="dim">XLY</span></td><td class="n up">+3.4%</td><td class="n up">+1.5%</td><td class="n up">+8.1%</td><td class="n down">-2,973M</td><td class="n dim">27,365M</td><td class="n down">▼ -10.9%</td><td class="n flat">47%</td></tr><tr><td><b>資訊科技</b> <span class="dim">XLK</span></td><td class="n up">+1.4%</td><td class="n up">+7.7%</td><td class="n down">-13.8%</td><td class="n down">-7,594M</td><td class="n dim">67,174M</td><td class="n down">▼ -11.3%</td><td class="n flat">50%</td></tr><tr><td><b>材料</b> <span class="dim">XLB</span></td><td class="n up">+3.5%</td><td class="n down">-2.1%</td><td class="n up">+0.9%</td><td class="n down">-2,372M</td><td class="n dim">17,581M</td><td class="n down">▼ -13.5%</td><td class="n flat">47%</td></tr><tr><td><b>醫療保健</b> <span class="dim">XLV</span></td><td class="n up">+2.5%</td><td class="n down">-0.8%</td><td class="n up">+7.3%</td><td class="n down">-15,901M</td><td class="n dim">62,582M</td><td class="n down">🔴 -25.4%</td><td class="n down">43%</td></tr></tbody>
+      </table>
+      <div class="dim" style="padding:8px 14px;font-size:11px;">🟢 ≥+15% 強力吸金 · ▲ ≥+5% 溫和流入 · ▪ 中性 · ▼ ≤-5% 流出 · 🔴 ≤-15% 強力賣壓</div>
+    </div>
+  </div>
+
+  
+  <div class="card">
+    <div class="card-h">📐 SPMO 動能選股 <span class="n" title="Invesco S&P 500 Momentum ETF 官方選股邏輯：12個月報酬（排除最近1個月）÷ 過去1年週報酬年化波動度">風險調整動能 Top 10</span></div>
+    <div class="card-b">
+    <table style="font-size:12px;">
+      <thead><tr>
+        <th>#</th><th>Symbol</th><th>Sector</th><th class="n">價</th>
+        <th class="n" title="12個月報酬，排除最近1個月">12-1 動能</th>
+        <th class="n" title="過去1年週報酬年化標準差">年化波動</th>
+        <th class="n" title="12-1動能 ÷ 年化波動 · SPMO 官方選股排序依據">SPMO Score</th>
+      </tr></thead>
+      <tbody><tr><td class="n dim">1</td><td><b>TGT</b> <span class="dim">Target Corporation</span></td><td class="dim">Consumer Staples</td><td class="n">157.95</td><td class="n up">+84.6%</td><td class="n">24.8%</td><td class="n"><b>3.41</b></td></tr><tr><td class="n dim">2</td><td><b>MRNA</b> <span class="dim">Moderna</span></td><td class="dim">Health Care</td><td class="n">250.86</td><td class="n up">+574.3%</td><td class="n">189.9%</td><td class="n"><b>3.02</b></td></tr><tr><td class="n dim">3</td><td><b>VLO</b> <span class="dim">Valero Energy</span></td><td class="dim">Energy</td><td class="n">365.52</td><td class="n up">+100.0%</td><td class="n">38.4%</td><td class="n"><b>2.60</b></td></tr><tr><td class="n dim">4</td><td><b>SN</b> <span class="dim">SharkNinja</span></td><td class="dim">Consumer Discretionary</td><td class="n">245.93</td><td class="n up">+106.0%</td><td class="n">42.3%</td><td class="n"><b>2.51</b></td></tr><tr><td class="n dim">5</td><td><b>MPC</b> <span class="dim">Marathon Petroleum</span></td><td class="dim">Energy</td><td class="n">366.14</td><td class="n up">+112.0%</td><td class="n">45.9%</td><td class="n"><b>2.44</b></td></tr><tr><td class="n dim">6</td><td><b>PSX</b> <span class="dim">Phillips 66</span></td><td class="dim">Energy</td><td class="n">252.81</td><td class="n up">+88.7%</td><td class="n">38.0%</td><td class="n"><b>2.33</b></td></tr><tr><td class="n dim">7</td><td><b>KO</b> <span class="dim">Coca-Cola Company (The)</span></td><td class="dim">Consumer Staples</td><td class="n">94.07</td><td class="n up">+41.9%</td><td class="n">18.2%</td><td class="n"><b>2.30</b></td></tr><tr><td class="n dim">8</td><td><b>DGX</b> <span class="dim">Quest Diagnostics</span></td><td class="dim">Health Care</td><td class="n">271.21</td><td class="n up">+53.5%</td><td class="n">25.5%</td><td class="n"><b>2.10</b></td></tr><tr><td class="n dim">9</td><td><b>VTRS</b> <span class="dim">Viatris</span></td><td class="dim">Health Care</td><td class="n">19.58</td><td class="n up">+66.8%</td><td class="n">33.5%</td><td class="n"><b>1.99</b></td></tr><tr><td class="n dim">10</td><td><b>CSX</b> <span class="dim">CSX Corporation</span></td><td class="dim">Industrials</td><td class="n">49.51</td><td class="n up">+40.4%</td><td class="n">20.9%</td><td class="n"><b>1.93</b></td></tr></tbody>
+    </table>
+    <div class="dim" style="font-size:11px;margin-top:10px;line-height:1.6;">
+      <b>SPMO 選股邏輯</b>（Invesco S&amp;P 500 Momentum ETF 官方方法論）：
+      風險調整動能分數 = 12個月報酬（排除最近1個月，避免短期反轉雜訊）÷ 過去1年
+      週報酬年化波動度。分數越高代表「漲得又穩又久」，不是單純漲最多——這是
+      Top 10，示意排序清單，不是真正 SPMO 基金的完整持股或權重。
+    </div>
+    </div>
+  </div>
+
+  
+  <div class="card">
+    <div class="card-h">💵 個股層 20 日資金流向 Top 榜 <span class="n">from all.csv · ud_ratio 排序</span></div>
+    <div class="card-b" style="padding:14px 18px;">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+        <div>
+          <h4 style="margin:0 0 8px;color:var(--green);font-size:13px;">
+            🟢 資金流入 Top 15
+            <span class="dim" style="font-weight:400;font-size:11px;">· ud≥1.5 + 上漲天≥12</span>
+          </h4>
+          <table style="font-size:12px;">
+            <thead><tr>
+              <th>Symbol</th><th>Sec</th><th class="n">價</th>
+              <th class="n">20d</th><th class="n" title="上漲天/下跌天">漲/跌天</th>
+              <th class="n" title="上漲日均量/下跌日均量 · &gt;1 = 買方壓過賣方">u/d</th>
+            </tr></thead>
+            <tbody><tr><td><b>TKO</b><a href="../../valuation/index.html?ticker=TKO" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span class="dim">TKO Group Hold</span></td><td class="dim">Communic</td><td class="n">227.05</td><td class="n up">+19.0%</td><td class="n"><span class="up">17</span>/<span class="dim">3</span></td><td class="n"><span class="up">▲ 5.67</span></td></tr><tr><td><b>FTNT</b><a href="../../valuation/index.html?ticker=FTNT" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span class="dim">Fortinet</span></td><td class="dim">Informat</td><td class="n">202.14</td><td class="n up">+49.8%</td><td class="n"><span class="up">16</span>/<span class="dim">4</span></td><td class="n"><span class="up">▲ 4.00</span></td></tr><tr><td><b>CSCO</b><a href="../../valuation/index.html?ticker=CSCO" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span class="dim">Cisco</span></td><td class="dim">Informat</td><td class="n">133.23</td><td class="n up">+41.4%</td><td class="n"><span class="up">16</span>/<span class="dim">4</span></td><td class="n"><span class="up">▲ 4.00</span></td></tr><tr><td><b>DIS</b><a href="../../valuation/index.html?ticker=DIS" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span class="dim">Walt Disney Co</span></td><td class="dim">Communic</td><td class="n">136.27</td><td class="n up">+9.3%</td><td class="n"><span class="up">15</span>/<span class="dim">5</span></td><td class="n"><span class="up">▲ 3.00</span></td></tr><tr><td><b>APP</b><a href="../../valuation/index.html?ticker=APP" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span class="dim">AppLovin</span></td><td class="dim">Communic</td><td class="n">505.65</td><td class="n up">+33.4%</td><td class="n"><span class="up">15</span>/<span class="dim">5</span></td><td class="n"><span class="up">▲ 3.00</span></td></tr><tr><td><b>P</b><a href="../../valuation/index.html?ticker=P" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span class="dim">Everpure</span></td><td class="dim">Informat</td><td class="n">140.69</td><td class="n up">+48.6%</td><td class="n"><span class="up">15</span>/<span class="dim">5</span></td><td class="n"><span class="up">▲ 3.00</span></td></tr><tr><td><b>ANET</b><a href="../../valuation/index.html?ticker=ANET" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span class="dim">Arista Network</span></td><td class="dim">Informat</td><td class="n">234.54</td><td class="n up">+43.0%</td><td class="n"><span class="up">15</span>/<span class="dim">5</span></td><td class="n"><span class="up">▲ 3.00</span></td></tr><tr><td><b>AMT</b><a href="../../valuation/index.html?ticker=AMT" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span class="dim">American Tower</span></td><td class="dim">Real Est</td><td class="n">204.29</td><td class="n up">+10.7%</td><td class="n"><span class="up">15</span>/<span class="dim">5</span></td><td class="n"><span class="up">▲ 3.00</span></td></tr><tr><td><b>IRM</b><a href="../../valuation/index.html?ticker=IRM" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span class="dim">Iron Mountain</span></td><td class="dim">Real Est</td><td class="n">115.56</td><td class="n up">+12.1%</td><td class="n"><span class="up">15</span>/<span class="dim">5</span></td><td class="n"><span class="up">▲ 3.00</span></td></tr><tr><td><b>NWS</b><a href="../../valuation/index.html?ticker=NWS" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span class="dim">News Corp (Cla</span></td><td class="dim">Communic</td><td class="n">30.42</td><td class="n up">+5.1%</td><td class="n"><span class="up">14</span>/<span class="dim">6</span></td><td class="n"><span class="up">▲ 2.33</span></td></tr><tr><td><b>NFLX</b><a href="../../valuation/index.html?ticker=NFLX" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span class="dim">Netflix</span></td><td class="dim">Communic</td><td class="n">65.59</td><td class="n up">+10.4%</td><td class="n"><span class="up">14</span>/<span class="dim">6</span></td><td class="n"><span class="up">▲ 2.33</span></td></tr><tr><td><b>CASY</b><a href="../../valuation/index.html?ticker=CASY" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span class="dim">Casey&#x27;s</span></td><td class="dim">Consumer</td><td class="n">783.73</td><td class="n up">+12.2%</td><td class="n"><span class="up">14</span>/<span class="dim">6</span></td><td class="n"><span class="up">▲ 2.33</span></td></tr><tr><td><b>XOM</b><a href="../../valuation/index.html?ticker=XOM" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span class="dim">ExxonMobil</span></td><td class="dim">Energy</td><td class="n">160.16</td><td class="n up">+1.3%</td><td class="n"><span class="up">14</span>/<span class="dim">6</span></td><td class="n"><span class="up">▲ 2.33</span></td></tr><tr><td><b>CBOE</b><a href="../../valuation/index.html?ticker=CBOE" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span class="dim">Cboe Global Ma</span></td><td class="dim">Financia</td><td class="n">373.37</td><td class="n up">+6.4%</td><td class="n"><span class="up">14</span>/<span class="dim">6</span></td><td class="n"><span class="up">▲ 2.33</span></td></tr><tr><td><b>CME</b><a href="../../valuation/index.html?ticker=CME" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span class="dim">CME Group</span></td><td class="dim">Financia</td><td class="n">321.96</td><td class="n up">+3.7%</td><td class="n"><span class="up">14</span>/<span class="dim">6</span></td><td class="n"><span class="up">▲ 2.33</span></td></tr></tbody>
+          </table>
+        </div>
+        <div>
+          <h4 style="margin:0 0 8px;color:var(--red);font-size:13px;">
+            🔴 資金流出 Top 15
+            <span class="dim" style="font-weight:400;font-size:11px;">· ud≤0.7 + 下跌天≥12</span>
+          </h4>
+          <table style="font-size:12px;">
+            <thead><tr>
+              <th>Symbol</th><th>Sec</th><th class="n">價</th>
+              <th class="n">20d</th><th class="n" title="上漲天/下跌天">漲/跌天</th>
+              <th class="n" title="上漲日均量/下跌日均量 · &lt;1 = 賣方壓過買方">u/d</th>
+            </tr></thead>
+            <tbody><tr><td><b>CHD</b><a href="../../valuation/index.html?ticker=CHD" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span class="dim">Church &amp; Dwigh</span></td><td class="dim">Consumer</td><td class="n">110.75</td><td class="n down">-2.3%</td><td class="n"><span class="dim">7</span>/<span class="down">13</span></td><td class="n"><span class="down">▼ 0.54</span></td></tr><tr><td><b>BRO</b><a href="../../valuation/index.html?ticker=BRO" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span class="dim">Brown &amp; Brown</span></td><td class="dim">Financia</td><td class="n">74.20</td><td class="n down">-5.4%</td><td class="n"><span class="dim">7</span>/<span class="down">13</span></td><td class="n"><span class="down">▼ 0.54</span></td></tr><tr><td><b>EW</b><a href="../../valuation/index.html?ticker=EW" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span class="dim">Edwards Lifesc</span></td><td class="dim">Health C</td><td class="n">106.12</td><td class="n down">-0.2%</td><td class="n"><span class="dim">7</span>/<span class="down">13</span></td><td class="n"><span class="down">▼ 0.54</span></td></tr><tr><td><b>RSG</b><a href="../../valuation/index.html?ticker=RSG" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span class="dim">Republic Servi</span></td><td class="dim">Industri</td><td class="n">248.44</td><td class="n down">-2.2%</td><td class="n"><span class="dim">7</span>/<span class="down">13</span></td><td class="n"><span class="down">▼ 0.54</span></td></tr><tr><td><b>TYL</b><a href="../../valuation/index.html?ticker=TYL" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span class="dim">Tyler Technolo</span></td><td class="dim">Informat</td><td class="n">409.25</td><td class="n down">-2.6%</td><td class="n"><span class="dim">7</span>/<span class="down">13</span></td><td class="n"><span class="down">▼ 0.54</span></td></tr><tr><td><b>CMCSA</b><a href="../../valuation/index.html?ticker=CMCSA" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span class="dim">Comcast</span></td><td class="dim">Communic</td><td class="n">27.36</td><td class="n up">+6.3%</td><td class="n"><span class="dim">8</span>/<span class="down">12</span></td><td class="n"><span class="down">▼ 0.67</span></td></tr><tr><td><b>EL</b><a href="../../valuation/index.html?ticker=EL" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span class="dim">Estée Lauder C</span></td><td class="dim">Consumer</td><td class="n">104.07</td><td class="n down">-4.8%</td><td class="n"><span class="dim">8</span>/<span class="down">12</span></td><td class="n"><span class="down">▼ 0.67</span></td></tr><tr><td><b>TGT</b><a href="../../valuation/index.html?ticker=TGT" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span class="dim">Target Corpora</span></td><td class="dim">Consumer</td><td class="n">157.95</td><td class="n down">-8.3%</td><td class="n"><span class="dim">8</span>/<span class="down">12</span></td><td class="n"><span class="down">▼ 0.67</span></td></tr><tr><td><b>WMT</b><a href="../../valuation/index.html?ticker=WMT" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span class="dim">Walmart</span></td><td class="dim">Consumer</td><td class="n">124.71</td><td class="n down">-5.3%</td><td class="n"><span class="dim">8</span>/<span class="down">12</span></td><td class="n"><span class="down">▼ 0.67</span></td></tr><tr><td><b>PEP</b><a href="../../valuation/index.html?ticker=PEP" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span class="dim">PepsiCo</span></td><td class="dim">Consumer</td><td class="n">141.93</td><td class="n down">-0.3%</td><td class="n"><span class="dim">8</span>/<span class="down">12</span></td><td class="n"><span class="down">▼ 0.67</span></td></tr><tr><td><b>FDS</b><a href="../../valuation/index.html?ticker=FDS" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span class="dim">FactSet</span></td><td class="dim">Financia</td><td class="n">310.44</td><td class="n down">-4.0%</td><td class="n"><span class="dim">8</span>/<span class="down">12</span></td><td class="n"><span class="down">▼ 0.67</span></td></tr><tr><td><b>JKHY</b><a href="../../valuation/index.html?ticker=JKHY" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span class="dim">Jack Henry &amp; A</span></td><td class="dim">Financia</td><td class="n">158.80</td><td class="n down">-12.5%</td><td class="n"><span class="dim">8</span>/<span class="down">12</span></td><td class="n"><span class="down">▼ 0.67</span></td></tr><tr><td><b>ZBH</b><a href="../../valuation/index.html?ticker=ZBH" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span class="dim">Zimmer Biomet</span></td><td class="dim">Health C</td><td class="n">106.63</td><td class="n down">-3.1%</td><td class="n"><span class="dim">8</span>/<span class="down">12</span></td><td class="n"><span class="down">▼ 0.67</span></td></tr><tr><td><b>PAYX</b><a href="../../valuation/index.html?ticker=PAYX" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span class="dim">Paychex</span></td><td class="dim">Industri</td><td class="n">112.92</td><td class="n down">-4.7%</td><td class="n"><span class="dim">8</span>/<span class="down">12</span></td><td class="n"><span class="down">▼ 0.67</span></td></tr><tr><td><b>ROP</b><a href="../../valuation/index.html?ticker=ROP" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span class="dim">Roper Technolo</span></td><td class="dim">Informat</td><td class="n">452.13</td><td class="n down">-6.4%</td><td class="n"><span class="dim">8</span>/<span class="down">12</span></td><td class="n"><span class="down">▼ 0.67</span></td></tr></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="dim" style="font-size:11px;margin-top:10px;line-height:1.6;">
+        <b>ud_ratio</b> = 20 日中「上漲日的平均成交量」÷「下跌日的平均成交量」·
+        &gt;1 表示買方成交量壓過賣方 (accumulation) · &lt;1 表示賣方壓過買方 (distribution) ·
+        比 net dollar volume 更能濾掉單日爆量雜訊
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="card">
+    <div class="card-h">🎯 每 Sector 資金流入 Top 3 <span class="n">多頭比 &gt; 50% · ud_ratio 排序</span></div>
+    <div class="card-b">
+      <div class="dim" style="font-size:11.5px;margin-bottom:10px;line-height:1.5;">
+        只列出 <b>30 日訊號比多頭比 &gt; 50%</b> 的 sector · 每 sector 挑 3 支資金流入最強個股（ud_ratio 大） ·
+        用「bottom-up」找 healthy sector 內的具體標的 · 迴避 XLU / XLRE 這種空頭主導 sector 的個股
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:10px;">
+        
+        <div style="background:#f9fafb;border-radius:8px;padding:10px 12px;border-left:3px solid #166534;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <div style="font-size:13px;font-weight:700;">必需消費 <span class="dim" style="font-weight:400;">XLP</span></div>
+            <div style="font-size:11px;color:#166534;font-weight:700;">多頭比 98.0%</div>
+          </div>
+          
+            <table style="font-size:11.5px;">
+              <thead>
+                <tr>
+                  <th>Symbol</th><th class="n">價</th>
+                  <th class="n">5d</th><th class="n">20d</th>
+                  <th class="n" title="上漲天/下跌天">漲/跌</th>
+                  <th class="n" title="ud_ratio">u/d</th>
+                </tr>
+              </thead>
+              <tbody><tr><td><b>CASY</b><a href="../../valuation/index.html?ticker=CASY" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span class="dim" style="font-size:11px;">Casey&#x27;s</span></td><td class="n">783.73</td><td class="n up">+4.1%</td><td class="n up">+12.2%</td><td class="n dim">14/6</td><td class="n up">▲ 2.33</td></tr><tr><td><b>MNST</b><a href="../../valuation/index.html?ticker=MNST" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span class="dim" style="font-size:11px;">Monster Beverage</span></td><td class="n">44.52</td><td class="n up">+1.6%</td><td class="n up">+4.5%</td><td class="n dim">12/8</td><td class="n up">▲ 1.50</td></tr></tbody>
+            </table>
+        </div>
+        <div style="background:#f9fafb;border-radius:8px;padding:10px 12px;border-left:3px solid #166534;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <div style="font-size:13px;font-weight:700;">公用事業 <span class="dim" style="font-weight:400;">XLU</span></div>
+            <div style="font-size:11px;color:#166534;font-weight:700;">多頭比 92.3%</div>
+          </div>
+          
+            <table style="font-size:11.5px;">
+              <thead>
+                <tr>
+                  <th>Symbol</th><th class="n">價</th>
+                  <th class="n">5d</th><th class="n">20d</th>
+                  <th class="n" title="上漲天/下跌天">漲/跌</th>
+                  <th class="n" title="ud_ratio">u/d</th>
+                </tr>
+              </thead>
+              <tbody><tr><td><b>VST</b><a href="../../valuation/index.html?ticker=VST" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span class="dim" style="font-size:11px;">Vistra Corp.</span></td><td class="n">148.74</td><td class="n up">+9.9%</td><td class="n up">+22.8%</td><td class="n dim">14/6</td><td class="n up">▲ 2.33</td></tr><tr><td><b>NRG</b><a href="../../valuation/index.html?ticker=NRG" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span class="dim" style="font-size:11px;">NRG Energy</span></td><td class="n">109.45</td><td class="n up">+3.1%</td><td class="n up">+19.1%</td><td class="n dim">14/6</td><td class="n up">▲ 2.33</td></tr><tr><td><b>CEG</b><a href="../../valuation/index.html?ticker=CEG" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span class="dim" style="font-size:11px;">Constellation Energy</span></td><td class="n">280.65</td><td class="n up">+4.7%</td><td class="n up">+19.3%</td><td class="n dim">13/7</td><td class="n up">▲ 1.86</td></tr></tbody>
+            </table>
+        </div>
+        <div style="background:#f9fafb;border-radius:8px;padding:10px 12px;border-left:3px solid #166534;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <div style="font-size:13px;font-weight:700;">醫療保健 <span class="dim" style="font-weight:400;">XLV</span></div>
+            <div style="font-size:11px;color:#166534;font-weight:700;">多頭比 89.7%</div>
+          </div>
+          
+            <table style="font-size:11.5px;">
+              <thead>
+                <tr>
+                  <th>Symbol</th><th class="n">價</th>
+                  <th class="n">5d</th><th class="n">20d</th>
+                  <th class="n" title="上漲天/下跌天">漲/跌</th>
+                  <th class="n" title="ud_ratio">u/d</th>
+                </tr>
+              </thead>
+              <tbody><tr><td><b>REGN</b><a href="../../valuation/index.html?ticker=REGN" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span class="dim" style="font-size:11px;">Regeneron Pharmaceut</span></td><td class="n">1049.51</td><td class="n up">+2.5%</td><td class="n up">+6.9%</td><td class="n dim">14/6</td><td class="n up">▲ 2.33</td></tr><tr><td><b>HCA</b><a href="../../valuation/index.html?ticker=HCA" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span class="dim" style="font-size:11px;">HCA Healthcare</span></td><td class="n">515.47</td><td class="n up">+6.6%</td><td class="n up">+5.2%</td><td class="n dim">14/6</td><td class="n up">▲ 2.33</td></tr><tr><td><b>WST</b><a href="../../valuation/index.html?ticker=WST" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span class="dim" style="font-size:11px;">West Pharmaceutical </span></td><td class="n">383.56</td><td class="n up">+2.3%</td><td class="n up">+2.9%</td><td class="n dim">14/6</td><td class="n up">▲ 2.33</td></tr></tbody>
+            </table>
+        </div>
+        <div style="background:#f9fafb;border-radius:8px;padding:10px 12px;border-left:3px solid #166534;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <div style="font-size:13px;font-weight:700;">房地產 <span class="dim" style="font-weight:400;">XLRE</span></div>
+            <div style="font-size:11px;color:#166534;font-weight:700;">多頭比 83.3%</div>
+          </div>
+          
+            <table style="font-size:11.5px;">
+              <thead>
+                <tr>
+                  <th>Symbol</th><th class="n">價</th>
+                  <th class="n">5d</th><th class="n">20d</th>
+                  <th class="n" title="上漲天/下跌天">漲/跌</th>
+                  <th class="n" title="ud_ratio">u/d</th>
+                </tr>
+              </thead>
+              <tbody><tr><td><b>AMT</b><a href="../../valuation/index.html?ticker=AMT" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span class="dim" style="font-size:11px;">American Tower</span></td><td class="n">204.29</td><td class="n up">+4.2%</td><td class="n up">+10.7%</td><td class="n dim">15/5</td><td class="n up">▲ 3.00</td></tr><tr><td><b>IRM</b><a href="../../valuation/index.html?ticker=IRM" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span class="dim" style="font-size:11px;">Iron Mountain</span></td><td class="n">115.56</td><td class="n up">+3.8%</td><td class="n up">+12.1%</td><td class="n dim">15/5</td><td class="n up">▲ 3.00</td></tr><tr><td><b>WELL</b><a href="../../valuation/index.html?ticker=WELL" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span class="dim" style="font-size:11px;">Welltower</span></td><td class="n">266.81</td><td class="n up">+4.9%</td><td class="n up">+8.4%</td><td class="n dim">13/7</td><td class="n up">▲ 1.86</td></tr></tbody>
+            </table>
+        </div>
+        <div style="background:#f9fafb;border-radius:8px;padding:10px 12px;border-left:3px solid #166534;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <div style="font-size:13px;font-weight:700;">非必需消費 <span class="dim" style="font-weight:400;">XLY</span></div>
+            <div style="font-size:11px;color:#166534;font-weight:700;">多頭比 81.4%</div>
+          </div>
+          
+            <table style="font-size:11.5px;">
+              <thead>
+                <tr>
+                  <th>Symbol</th><th class="n">價</th>
+                  <th class="n">5d</th><th class="n">20d</th>
+                  <th class="n" title="上漲天/下跌天">漲/跌</th>
+                  <th class="n" title="ud_ratio">u/d</th>
+                </tr>
+              </thead>
+              <tbody><tr><td><b>CVNA</b><a href="../../valuation/index.html?ticker=CVNA" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span class="dim" style="font-size:11px;">Carvana</span></td><td class="n">80.65</td><td class="n up">+4.2%</td><td class="n up">+18.9%</td><td class="n dim">13/7</td><td class="n up">▲ 1.86</td></tr><tr><td><b>AMZN</b><a href="../../valuation/index.html?ticker=AMZN" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span class="dim" style="font-size:11px;">Amazon</span></td><td class="n">274.21</td><td class="n up">+5.7%</td><td class="n up">+12.2%</td><td class="n dim">13/7</td><td class="n up">▲ 1.86</td></tr><tr><td><b>SN</b><a href="../../valuation/index.html?ticker=SN" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span class="dim" style="font-size:11px;">SharkNinja</span></td><td class="n">245.93</td><td class="n down">-1.0%</td><td class="n up">+5.8%</td><td class="n dim">12/8</td><td class="n up">▲ 1.50</td></tr></tbody>
+            </table>
+        </div>
+        <div style="background:#f9fafb;border-radius:8px;padding:10px 12px;border-left:3px solid #166534;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <div style="font-size:13px;font-weight:700;">工業 <span class="dim" style="font-weight:400;">XLI</span></div>
+            <div style="font-size:11px;color:#166534;font-weight:700;">多頭比 77.2%</div>
+          </div>
+          
+            <table style="font-size:11.5px;">
+              <thead>
+                <tr>
+                  <th>Symbol</th><th class="n">價</th>
+                  <th class="n">5d</th><th class="n">20d</th>
+                  <th class="n" title="上漲天/下跌天">漲/跌</th>
+                  <th class="n" title="ud_ratio">u/d</th>
+                </tr>
+              </thead>
+              <tbody><tr><td><b>CPRT</b><a href="../../valuation/index.html?ticker=CPRT" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span class="dim" style="font-size:11px;">Copart</span></td><td class="n">34.14</td><td class="n up">+4.8%</td><td class="n up">+2.9%</td><td class="n dim">14/6</td><td class="n up">▲ 2.33</td></tr><tr><td><b>RTX</b><a href="../../valuation/index.html?ticker=RTX" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span class="dim" style="font-size:11px;">RTX Corporation</span></td><td class="n">211.38</td><td class="n up">+7.5%</td><td class="n up">+7.7%</td><td class="n dim">14/6</td><td class="n up">▲ 2.33</td></tr><tr><td><b>GEV</b><a href="../../valuation/index.html?ticker=GEV" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span class="dim" style="font-size:11px;">GE Vernova</span></td><td class="n">813.74</td><td class="n up">+1.1%</td><td class="n up">+13.8%</td><td class="n dim">14/6</td><td class="n up">▲ 2.33</td></tr></tbody>
+            </table>
+        </div>
+        <div style="background:#f9fafb;border-radius:8px;padding:10px 12px;border-left:3px solid #1e40af;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <div style="font-size:13px;font-weight:700;">通訊服務 <span class="dim" style="font-weight:400;">XLC</span></div>
+            <div style="font-size:11px;color:#1e40af;font-weight:700;">多頭比 66.7%</div>
+          </div>
+          
+            <table style="font-size:11.5px;">
+              <thead>
+                <tr>
+                  <th>Symbol</th><th class="n">價</th>
+                  <th class="n">5d</th><th class="n">20d</th>
+                  <th class="n" title="上漲天/下跌天">漲/跌</th>
+                  <th class="n" title="ud_ratio">u/d</th>
+                </tr>
+              </thead>
+              <tbody><tr><td><b>TKO</b><a href="../../valuation/index.html?ticker=TKO" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span class="dim" style="font-size:11px;">TKO Group Holdings</span></td><td class="n">227.05</td><td class="n up">+7.8%</td><td class="n up">+19.0%</td><td class="n dim">17/3</td><td class="n up">▲ 5.67</td></tr><tr><td><b>DIS</b><a href="../../valuation/index.html?ticker=DIS" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span class="dim" style="font-size:11px;">Walt Disney Company </span></td><td class="n">136.27</td><td class="n up">+7.8%</td><td class="n up">+9.3%</td><td class="n dim">15/5</td><td class="n up">▲ 3.00</td></tr><tr><td><b>APP</b><a href="../../valuation/index.html?ticker=APP" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span class="dim" style="font-size:11px;">AppLovin</span></td><td class="n">505.65</td><td class="n up">+12.3%</td><td class="n up">+33.4%</td><td class="n dim">15/5</td><td class="n up">▲ 3.00</td></tr></tbody>
+            </table>
+        </div>
+        <div style="background:#f9fafb;border-radius:8px;padding:10px 12px;border-left:3px solid #1e40af;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <div style="font-size:13px;font-weight:700;">材料 <span class="dim" style="font-weight:400;">XLB</span></div>
+            <div style="font-size:11px;color:#1e40af;font-weight:700;">多頭比 66.7%</div>
+          </div>
+          
+            <table style="font-size:11.5px;">
+              <thead>
+                <tr>
+                  <th>Symbol</th><th class="n">價</th>
+                  <th class="n">5d</th><th class="n">20d</th>
+                  <th class="n" title="上漲天/下跌天">漲/跌</th>
+                  <th class="n" title="ud_ratio">u/d</th>
+                </tr>
+              </thead>
+              <tbody><tr><td><b>ECL</b><a href="../../valuation/index.html?ticker=ECL" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span class="dim" style="font-size:11px;">Ecolab</span></td><td class="n">306.82</td><td class="n up">+2.7%</td><td class="n down">-0.4%</td><td class="n dim">13/7</td><td class="n up">▲ 1.86</td></tr><tr><td><b>NUE</b><a href="../../valuation/index.html?ticker=NUE" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span class="dim" style="font-size:11px;">Nucor</span></td><td class="n">275.76</td><td class="n up">+8.7%</td><td class="n up">+11.0%</td><td class="n dim">12/8</td><td class="n up">▲ 1.50</td></tr><tr><td><b>NEM</b><a href="../../valuation/index.html?ticker=NEM" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span class="dim" style="font-size:11px;">Newmont</span></td><td class="n">108.69</td><td class="n up">+3.8%</td><td class="n up">+7.2%</td><td class="n dim">12/8</td><td class="n up">▲ 1.50</td></tr></tbody>
+            </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="card">
+    <div class="card-h">📖 投資 Playbook · 分類 + 3 種組合 <span class="n">Universe: 每 sector Top 3 (9 sector × 3 = 27 支)</span></div>
+    <div class="card-b">
+      <div class="dim" style="font-size:11.5px;margin-bottom:10px;line-height:1.5;">
+        從上方「每 sector Top 3」的 27 支健康個股 pool 中 · 依固定門檻自動分類與組合 ·
+        <b>分類</b>幫你認清每支個股的狀態；<b>組合</b>幫你直接執行不同時間框架的策略。
+        建議倉位為等權重 · 實際下單前需自行檢查基本面 / 財報 / 停損位。
+      </div>
+      <div style="font-size:12px;font-weight:600;color:var(--navy);margin-bottom:6px;">🔬 個股分類（互斥門檻）</div>
+      
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:10px;margin-bottom:12px;">
+        
+        <div style="background:#fffbeb;padding:10px 12px;border-radius:8px;border-left:3px solid #92400e;">
+          <div style="font-size:13px;font-weight:700;color:#92400e;margin-bottom:2px;">🏆 主升段龍頭
+            <span style="font-weight:400;font-size:11px;">(6)</span></div>
+          <div class="dim" style="font-size:10.5px;margin-bottom:6px;">20d ≥ +15% + ud ≥ 1.7</div>
+          <div style="font-size:11.5px;color:#92400e;margin-bottom:6px;line-height:1.4;">動能已確認 · 資金持續 accumulation · 適合順勢持有 · 但已在高位 · 追高有拉回風險</div>
+          
+        <table style="font-size:11.5px;">
+          <thead>
+            <tr>
+              <th>Symbol</th><th>Sector</th>
+              <th class="n">5d</th><th class="n">20d</th>
+              <th class="n">ud</th>
+              <th class="n" title="進場後 4 週實際報酬（回測驗證用 · 未滿週期或缺資料顯示 —）">4W後</th>
+              <th class="n" title="進場後 13 週實際報酬">13W後</th>
+              <th class="n" title="進場後 52 週實際報酬">52W後</th>
+              
+            </tr>
+          </thead>
+          <tbody><tr><td><b>APP</b><a href="../../valuation/index.html?ticker=APP" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a></td><td class="dim" style="font-size:11px;">通訊服務 XLC</td><td class="n up">+12.3%</td><td class="n up">+33.4%</td><td class="n up">▲ 3.00</td><td class="n dim">—</td><td class="n dim">—</td><td class="n dim">—</td></tr><tr><td><b>VST</b><a href="../../valuation/index.html?ticker=VST" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a></td><td class="dim" style="font-size:11px;">公用事業 XLU</td><td class="n up">+9.9%</td><td class="n up">+22.8%</td><td class="n up">▲ 2.33</td><td class="n dim">—</td><td class="n dim">—</td><td class="n dim">—</td></tr><tr><td><b>CEG</b><a href="../../valuation/index.html?ticker=CEG" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a></td><td class="dim" style="font-size:11px;">公用事業 XLU</td><td class="n up">+4.7%</td><td class="n up">+19.3%</td><td class="n up">▲ 1.86</td><td class="n dim">—</td><td class="n dim">—</td><td class="n dim">—</td></tr><tr><td><b>NRG</b><a href="../../valuation/index.html?ticker=NRG" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a></td><td class="dim" style="font-size:11px;">公用事業 XLU</td><td class="n up">+3.1%</td><td class="n up">+19.1%</td><td class="n up">▲ 2.33</td><td class="n dim">—</td><td class="n dim">—</td><td class="n dim">—</td></tr><tr><td><b>TKO</b><a href="../../valuation/index.html?ticker=TKO" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a></td><td class="dim" style="font-size:11px;">通訊服務 XLC</td><td class="n up">+7.8%</td><td class="n up">+19.0%</td><td class="n up">▲ 5.67</td><td class="n dim">—</td><td class="n dim">—</td><td class="n dim">—</td></tr><tr><td><b>CVNA</b><a href="../../valuation/index.html?ticker=CVNA" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a></td><td class="dim" style="font-size:11px;">非必需消費 XLY</td><td class="n up">+4.2%</td><td class="n up">+18.9%</td><td class="n up">▲ 1.86</td><td class="n dim">—</td><td class="n dim">—</td><td class="n dim">—</td></tr></tbody>
+        </table>
+          
+        </div>
+        
+        <div style="background:#eff6ff;padding:10px 12px;border-radius:8px;border-left:3px solid #1e40af;">
+          <div style="font-size:13px;font-weight:700;color:#1e40af;margin-bottom:2px;">🚀 剛啟動 5d 爆量
+            <span style="font-weight:400;font-size:11px;">(8)</span></div>
+          <div class="dim" style="font-size:10.5px;margin-bottom:6px;">5d ≥ +4% + ud ≥ 1.7 · 未在主升段</div>
+          <div style="font-size:11.5px;color:#1e40af;margin-bottom:6px;line-height:1.4;">近 1 週突然放量上漲 · 可能是新一波啟動 · 適合短線追動能 · 但需 confirm 續強</div>
+          
+        <table style="font-size:11.5px;">
+          <thead>
+            <tr>
+              <th>Symbol</th><th>Sector</th>
+              <th class="n">5d</th><th class="n">20d</th>
+              <th class="n">ud</th>
+              <th class="n" title="進場後 4 週實際報酬（回測驗證用 · 未滿週期或缺資料顯示 —）">4W後</th>
+              <th class="n" title="進場後 13 週實際報酬">13W後</th>
+              <th class="n" title="進場後 52 週實際報酬">52W後</th>
+              
+            </tr>
+          </thead>
+          <tbody><tr><td><b>DIS</b><a href="../../valuation/index.html?ticker=DIS" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a></td><td class="dim" style="font-size:11px;">通訊服務 XLC</td><td class="n up">+7.8%</td><td class="n up">+9.3%</td><td class="n up">▲ 3.00</td><td class="n dim">—</td><td class="n dim">—</td><td class="n dim">—</td></tr><tr><td><b>RTX</b><a href="../../valuation/index.html?ticker=RTX" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a></td><td class="dim" style="font-size:11px;">工業 XLI</td><td class="n up">+7.5%</td><td class="n up">+7.7%</td><td class="n up">▲ 2.33</td><td class="n dim">—</td><td class="n dim">—</td><td class="n dim">—</td></tr><tr><td><b>HCA</b><a href="../../valuation/index.html?ticker=HCA" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a></td><td class="dim" style="font-size:11px;">醫療保健 XLV</td><td class="n up">+6.6%</td><td class="n up">+5.2%</td><td class="n up">▲ 2.33</td><td class="n dim">—</td><td class="n dim">—</td><td class="n dim">—</td></tr><tr><td><b>AMZN</b><a href="../../valuation/index.html?ticker=AMZN" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a></td><td class="dim" style="font-size:11px;">非必需消費 XLY</td><td class="n up">+5.7%</td><td class="n up">+12.2%</td><td class="n up">▲ 1.86</td><td class="n dim">—</td><td class="n dim">—</td><td class="n dim">—</td></tr><tr><td><b>WELL</b><a href="../../valuation/index.html?ticker=WELL" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a></td><td class="dim" style="font-size:11px;">房地產 XLRE</td><td class="n up">+4.9%</td><td class="n up">+8.4%</td><td class="n up">▲ 1.86</td><td class="n dim">—</td><td class="n dim">—</td><td class="n dim">—</td></tr><tr><td><b>CPRT</b><a href="../../valuation/index.html?ticker=CPRT" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a></td><td class="dim" style="font-size:11px;">工業 XLI</td><td class="n up">+4.8%</td><td class="n up">+2.9%</td><td class="n up">▲ 2.33</td><td class="n dim">—</td><td class="n dim">—</td><td class="n dim">—</td></tr><tr><td><b>AMT</b><a href="../../valuation/index.html?ticker=AMT" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a></td><td class="dim" style="font-size:11px;">房地產 XLRE</td><td class="n up">+4.2%</td><td class="n up">+10.7%</td><td class="n up">▲ 3.00</td><td class="n dim">—</td><td class="n dim">—</td><td class="n dim">—</td></tr><tr><td><b>CASY</b><a href="../../valuation/index.html?ticker=CASY" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a></td><td class="dim" style="font-size:11px;">必需消費 XLP</td><td class="n up">+4.1%</td><td class="n up">+12.2%</td><td class="n up">▲ 2.33</td><td class="n dim">—</td><td class="n dim">—</td><td class="n dim">—</td></tr></tbody>
+        </table>
+          
+        </div>
+        
+        <div style="background:#fef2f2;padding:10px 12px;border-radius:8px;border-left:3px solid #991b1b;">
+          <div style="font-size:13px;font-weight:700;color:#991b1b;margin-bottom:2px;">⚠️ 動能疲軟需觀察
+            <span style="font-weight:400;font-size:11px;">(0)</span></div>
+          <div class="dim" style="font-size:10.5px;margin-bottom:6px;">5d ≤ -1.5% + 20d ≥ +5%</div>
+          <div style="font-size:11.5px;color:#991b1b;margin-bottom:6px;line-height:1.4;">20d 賺了不少但近週開始拉回 · 可能是短線頂 · 減碼 / 停利觀察 · 別追高</div>
+          <div class="empty" style="padding:8px;font-size:11.5px;">無符合條件</div>
+          
+        </div>
+      </div>
+      <div style="font-size:12px;font-weight:600;color:var(--navy);margin-bottom:6px;margin-top:6px;">📦 可執行投資組合（等權重）</div>
+      
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:10px;">
+        
+        <div style="background:#fef3c7;padding:10px 12px;border-radius:8px;border-left:3px solid #92400e;">
+          <div style="font-size:13px;font-weight:700;color:#92400e;margin-bottom:2px;">💨 組合 A · 短線動能追漲
+            <span style="font-weight:400;font-size:11px;">(6)</span></div>
+          <div class="dim" style="font-size:10.5px;margin-bottom:6px;">leaders + breakouts 中 5d 正 · 按 5d desc Top 6</div>
+          <div style="font-size:11.5px;color:#92400e;margin-bottom:6px;line-height:1.4;">持有天期 5-10 天 · 追短期爆發個股 · 停利設 +8% / 停損 -4%</div>
+          
+        <table style="font-size:11.5px;">
+          <thead>
+            <tr>
+              <th>Symbol</th><th>Sector</th>
+              <th class="n">5d</th><th class="n">20d</th>
+              <th class="n">ud</th>
+              <th class="n" title="進場後 4 週實際報酬（回測驗證用 · 未滿週期或缺資料顯示 —）">4W後</th>
+              <th class="n" title="進場後 13 週實際報酬">13W後</th>
+              <th class="n" title="進場後 52 週實際報酬">52W後</th>
+              <th class="n" title="等權重建議倉位">建議 %</th>
+            </tr>
+          </thead>
+          <tbody><tr><td><b>APP</b><a href="../../valuation/index.html?ticker=APP" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a></td><td class="dim" style="font-size:11px;">通訊服務 XLC</td><td class="n up">+12.3%</td><td class="n up">+33.4%</td><td class="n up">▲ 3.00</td><td class="n dim">—</td><td class="n dim">—</td><td class="n dim">—</td><td class="n">17%</td></tr><tr><td><b>VST</b><a href="../../valuation/index.html?ticker=VST" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a></td><td class="dim" style="font-size:11px;">公用事業 XLU</td><td class="n up">+9.9%</td><td class="n up">+22.8%</td><td class="n up">▲ 2.33</td><td class="n dim">—</td><td class="n dim">—</td><td class="n dim">—</td><td class="n">17%</td></tr><tr><td><b>TKO</b><a href="../../valuation/index.html?ticker=TKO" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a></td><td class="dim" style="font-size:11px;">通訊服務 XLC</td><td class="n up">+7.8%</td><td class="n up">+19.0%</td><td class="n up">▲ 5.67</td><td class="n dim">—</td><td class="n dim">—</td><td class="n dim">—</td><td class="n">17%</td></tr><tr><td><b>DIS</b><a href="../../valuation/index.html?ticker=DIS" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a></td><td class="dim" style="font-size:11px;">通訊服務 XLC</td><td class="n up">+7.8%</td><td class="n up">+9.3%</td><td class="n up">▲ 3.00</td><td class="n dim">—</td><td class="n dim">—</td><td class="n dim">—</td><td class="n">17%</td></tr><tr><td><b>RTX</b><a href="../../valuation/index.html?ticker=RTX" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a></td><td class="dim" style="font-size:11px;">工業 XLI</td><td class="n up">+7.5%</td><td class="n up">+7.7%</td><td class="n up">▲ 2.33</td><td class="n dim">—</td><td class="n dim">—</td><td class="n dim">—</td><td class="n">17%</td></tr><tr><td><b>HCA</b><a href="../../valuation/index.html?ticker=HCA" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a></td><td class="dim" style="font-size:11px;">醫療保健 XLV</td><td class="n up">+6.6%</td><td class="n up">+5.2%</td><td class="n up">▲ 2.33</td><td class="n dim">—</td><td class="n dim">—</td><td class="n dim">—</td><td class="n">17%</td></tr></tbody>
+        </table>
+          <div class="dim" style="font-size:10.5px;margin-top:4px;">等權重 · 每支 17%</div>
+        </div>
+        
+        <div style="background:#dcfce7;padding:10px 12px;border-radius:8px;border-left:3px solid #166534;">
+          <div style="font-size:13px;font-weight:700;color:#166534;margin-bottom:2px;">⚖️ 組合 B · 中線分散配置
+            <span style="font-weight:400;font-size:11px;">(8)</span></div>
+          <div class="dim" style="font-size:10.5px;margin-bottom:6px;">每 sector 挑 ud 最高一支 · 分散 9 板塊</div>
+          <div style="font-size:11.5px;color:#166534;margin-bottom:6px;line-height:1.4;">持有天期 1-3 個月 · 跨 sector 分散風險 · 對抗單一板塊 rotation</div>
+          
+        <table style="font-size:11.5px;">
+          <thead>
+            <tr>
+              <th>Symbol</th><th>Sector</th>
+              <th class="n">5d</th><th class="n">20d</th>
+              <th class="n">ud</th>
+              <th class="n" title="進場後 4 週實際報酬（回測驗證用 · 未滿週期或缺資料顯示 —）">4W後</th>
+              <th class="n" title="進場後 13 週實際報酬">13W後</th>
+              <th class="n" title="進場後 52 週實際報酬">52W後</th>
+              <th class="n" title="等權重建議倉位">建議 %</th>
+            </tr>
+          </thead>
+          <tbody><tr><td><b>TKO</b><a href="../../valuation/index.html?ticker=TKO" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a></td><td class="dim" style="font-size:11px;">通訊服務 XLC</td><td class="n up">+7.8%</td><td class="n up">+19.0%</td><td class="n up">▲ 5.67</td><td class="n dim">—</td><td class="n dim">—</td><td class="n dim">—</td><td class="n">12%</td></tr><tr><td><b>AMT</b><a href="../../valuation/index.html?ticker=AMT" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a></td><td class="dim" style="font-size:11px;">房地產 XLRE</td><td class="n up">+4.2%</td><td class="n up">+10.7%</td><td class="n up">▲ 3.00</td><td class="n dim">—</td><td class="n dim">—</td><td class="n dim">—</td><td class="n">12%</td></tr><tr><td><b>CASY</b><a href="../../valuation/index.html?ticker=CASY" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a></td><td class="dim" style="font-size:11px;">必需消費 XLP</td><td class="n up">+4.1%</td><td class="n up">+12.2%</td><td class="n up">▲ 2.33</td><td class="n dim">—</td><td class="n dim">—</td><td class="n dim">—</td><td class="n">12%</td></tr><tr><td><b>VST</b><a href="../../valuation/index.html?ticker=VST" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a></td><td class="dim" style="font-size:11px;">公用事業 XLU</td><td class="n up">+9.9%</td><td class="n up">+22.8%</td><td class="n up">▲ 2.33</td><td class="n dim">—</td><td class="n dim">—</td><td class="n dim">—</td><td class="n">12%</td></tr><tr><td><b>REGN</b><a href="../../valuation/index.html?ticker=REGN" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a></td><td class="dim" style="font-size:11px;">醫療保健 XLV</td><td class="n up">+2.5%</td><td class="n up">+6.9%</td><td class="n up">▲ 2.33</td><td class="n dim">—</td><td class="n dim">—</td><td class="n dim">—</td><td class="n">12%</td></tr><tr><td><b>CPRT</b><a href="../../valuation/index.html?ticker=CPRT" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a></td><td class="dim" style="font-size:11px;">工業 XLI</td><td class="n up">+4.8%</td><td class="n up">+2.9%</td><td class="n up">▲ 2.33</td><td class="n dim">—</td><td class="n dim">—</td><td class="n dim">—</td><td class="n">12%</td></tr><tr><td><b>CVNA</b><a href="../../valuation/index.html?ticker=CVNA" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a></td><td class="dim" style="font-size:11px;">非必需消費 XLY</td><td class="n up">+4.2%</td><td class="n up">+18.9%</td><td class="n up">▲ 1.86</td><td class="n dim">—</td><td class="n dim">—</td><td class="n dim">—</td><td class="n">12%</td></tr><tr><td><b>ECL</b><a href="../../valuation/index.html?ticker=ECL" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a></td><td class="dim" style="font-size:11px;">材料 XLB</td><td class="n up">+2.7%</td><td class="n down">-0.4%</td><td class="n up">▲ 1.86</td><td class="n dim">—</td><td class="n dim">—</td><td class="n dim">—</td><td class="n">12%</td></tr></tbody>
+        </table>
+          <div class="dim" style="font-size:10.5px;margin-top:4px;">等權重 · 每支 12%</div>
+        </div>
+        
+        <div style="background:#dbeafe;padding:10px 12px;border-radius:8px;border-left:3px solid #1e40af;">
+          <div style="font-size:13px;font-weight:700;color:#1e40af;margin-bottom:2px;">🌱 組合 C · 底部反轉
+            <span style="font-weight:400;font-size:11px;">(6)</span></div>
+          <div class="dim" style="font-size:10.5px;margin-bottom:6px;">20d 尚未大漲 (0-8%) + ud ≥ 1.5</div>
+          <div style="font-size:11.5px;color:#1e40af;margin-bottom:6px;line-height:1.4;">持有天期 3-6 個月 · 低位健康 accumulation · 潛在補漲 · 適合逆勢</div>
+          
+        <table style="font-size:11.5px;">
+          <thead>
+            <tr>
+              <th>Symbol</th><th>Sector</th>
+              <th class="n">5d</th><th class="n">20d</th>
+              <th class="n">ud</th>
+              <th class="n" title="進場後 4 週實際報酬（回測驗證用 · 未滿週期或缺資料顯示 —）">4W後</th>
+              <th class="n" title="進場後 13 週實際報酬">13W後</th>
+              <th class="n" title="進場後 52 週實際報酬">52W後</th>
+              <th class="n" title="等權重建議倉位">建議 %</th>
+            </tr>
+          </thead>
+          <tbody><tr><td><b>REGN</b><a href="../../valuation/index.html?ticker=REGN" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a></td><td class="dim" style="font-size:11px;">醫療保健 XLV</td><td class="n up">+2.5%</td><td class="n up">+6.9%</td><td class="n up">▲ 2.33</td><td class="n dim">—</td><td class="n dim">—</td><td class="n dim">—</td><td class="n">17%</td></tr><tr><td><b>HCA</b><a href="../../valuation/index.html?ticker=HCA" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a></td><td class="dim" style="font-size:11px;">醫療保健 XLV</td><td class="n up">+6.6%</td><td class="n up">+5.2%</td><td class="n up">▲ 2.33</td><td class="n dim">—</td><td class="n dim">—</td><td class="n dim">—</td><td class="n">17%</td></tr><tr><td><b>WST</b><a href="../../valuation/index.html?ticker=WST" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a></td><td class="dim" style="font-size:11px;">醫療保健 XLV</td><td class="n up">+2.3%</td><td class="n up">+2.9%</td><td class="n up">▲ 2.33</td><td class="n dim">—</td><td class="n dim">—</td><td class="n dim">—</td><td class="n">17%</td></tr><tr><td><b>CPRT</b><a href="../../valuation/index.html?ticker=CPRT" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a></td><td class="dim" style="font-size:11px;">工業 XLI</td><td class="n up">+4.8%</td><td class="n up">+2.9%</td><td class="n up">▲ 2.33</td><td class="n dim">—</td><td class="n dim">—</td><td class="n dim">—</td><td class="n">17%</td></tr><tr><td><b>RTX</b><a href="../../valuation/index.html?ticker=RTX" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a></td><td class="dim" style="font-size:11px;">工業 XLI</td><td class="n up">+7.5%</td><td class="n up">+7.7%</td><td class="n up">▲ 2.33</td><td class="n dim">—</td><td class="n dim">—</td><td class="n dim">—</td><td class="n">17%</td></tr><tr><td><b>MNST</b><a href="../../valuation/index.html?ticker=MNST" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a></td><td class="dim" style="font-size:11px;">必需消費 XLP</td><td class="n up">+1.6%</td><td class="n up">+4.5%</td><td class="n up">▲ 1.50</td><td class="n dim">—</td><td class="n dim">—</td><td class="n dim">—</td><td class="n">17%</td></tr></tbody>
+        </table>
+          <div class="dim" style="font-size:10.5px;margin-top:4px;">等權重 · 每支 17%</div>
+        </div>
+      </div>
+      <div class="dim" style="font-size:10.5px;margin-top:10px;line-height:1.5;">
+        <b>方法論</b>：組合 A 從「主升段龍頭 + 剛啟動」中挑 5d 正的 → 追爆發動能 ·
+        組合 B 從 27 支每 sector 挑 ud 最高一支 → 跨 sector 均衡 ·
+        組合 C 從 20d &lt; 8% 但 ud ≥ 1.5 的 → 尚未起漲但已 accumulation 的候選<br>
+        <b>👔 內部人加持 badge</b>（近 90 天 SEC Form 4 · Yahoo Finance）：
+        <span style="background:#dcfce7;color:#166534;padding:1px 5px;border-radius:6px;font-size:10px;">🔥 ≥+1M + officer buy</span> 極強 ·
+        <span style="background:#dcfce7;color:#166534;padding:1px 5px;border-radius:6px;font-size:10px;">👔 ≥+0.3M + officer</span> 強 ·
+        <span style="background:#dbeafe;color:#1e40af;padding:1px 5px;border-radius:6px;font-size:10px;">▲ ≥+0.1M</span> 中 ·
+        <span style="background:#fee2e2;color:#991b1b;padding:1px 5px;border-radius:6px;font-size:10px;">▼ ≤-1M</span> 派發警訊<br>
+        <b>📈 4W/13W/52W 後</b>：這批個股被 pool 選中「當時」之後的實際報酬 · 用來回測驗證這套
+        分類/組合邏輯準不準 · 由 enrich_forward_returns.py 隨 Stage 2（週五）執行後回填 ·
+        未滿週期或缺資料顯示 —，不是 0%
+      </div>
+    </div>
+  </div>
+
+  
+
+  
+  <div class="card">
+    <div class="card-h">📶 板塊 30 日訊號比 <span class="n">stage 2 個股 · 多頭 vs 空頭</span></div>
+    <div class="card-b" style="padding:0;">
+      <table>
+        <thead>
+          <tr><th>Sector</th>
+              <th class="n" title="過去 30 日 stage 2 個股 trend_state=多頭 累計次數">多頭訊號</th>
+              <th class="n" title="過去 30 日 trend_state=空頭 累計">空頭訊號</th>
+              <th class="n">總計</th>
+              <th class="n" title="up / (up+down) · 板塊過去 30 日訊號寬度">多頭比</th>
+              <th class="n" title="ETF 收盤上漲天數 % · 從資金流向表拉">ETF 上漲天</th>
+              <th title="比對 個股多頭比 vs ETF 上漲天 · 判 5 種情境">背離判定</th></tr>
+        </thead>
+        <tbody><tr><td><b>必需消費</b> <span class="dim">XLP</span></td><td class="n up">49</td><td class="n down">1</td><td class="n dim">50</td><td class="n up">🟢 98.0%</td><td class="n dim">47%</td><td><span class="badge b-early_reversal" title="個股寬度領先 ETF +51% · 中小型廣泛走多但權值股卡住 · 等 catch up · 底部反轉候選">🔵 健康補漲</span></td></tr><tr><td><b>公用事業</b> <span class="dim">XLU</span></td><td class="n up">36</td><td class="n down">3</td><td class="n dim">39</td><td class="n up">🟢 92.3%</td><td class="n dim">60%</td><td><span class="badge b-early_reversal" title="個股寬度領先 ETF +32% · 中小型廣泛走多但權值股卡住 · 等 catch up · 底部反轉候選">🔵 健康補漲</span></td></tr><tr><td><b>醫療保健</b> <span class="dim">XLV</span></td><td class="n up">52</td><td class="n down">6</td><td class="n dim">58</td><td class="n up">🟢 89.7%</td><td class="n dim">43%</td><td><span class="badge b-early_reversal" title="個股寬度領先 ETF +46% · 中小型廣泛走多但權值股卡住 · 等 catch up · 底部反轉候選">🔵 健康補漲</span></td></tr><tr><td><b>房地產</b> <span class="dim">XLRE</span></td><td class="n up">25</td><td class="n down">5</td><td class="n dim">30</td><td class="n up">🟢 83.3%</td><td class="n dim">60%</td><td><span class="badge b-early_reversal" title="個股寬度領先 ETF +23% · 中小型廣泛走多但權值股卡住 · 等 catch up · 底部反轉候選">🔵 健康補漲</span></td></tr><tr><td><b>非必需消費</b> <span class="dim">XLY</span></td><td class="n up">48</td><td class="n down">11</td><td class="n dim">59</td><td class="n up">🟢 81.4%</td><td class="n dim">47%</td><td><span class="badge b-early_reversal" title="個股寬度領先 ETF +35% · 中小型廣泛走多但權值股卡住 · 等 catch up · 底部反轉候選">🔵 健康補漲</span></td></tr><tr><td><b>工業</b> <span class="dim">XLI</span></td><td class="n up">44</td><td class="n down">13</td><td class="n dim">57</td><td class="n up">🟢 77.2%</td><td class="n dim">50%</td><td><span class="badge b-early_reversal" title="個股寬度領先 ETF +27% · 中小型廣泛走多但權值股卡住 · 等 catch up · 底部反轉候選">🔵 健康補漲</span></td></tr><tr><td><b>通訊服務</b> <span class="dim">XLC</span></td><td class="n up">28</td><td class="n down">14</td><td class="n dim">42</td><td class="n up">🔵 66.7%</td><td class="n dim">60%</td><td><span class="badge b-sweet_spot" title="個股 + ETF 一致偏多 · 健康趨勢">🟢 齊步多頭</span></td></tr><tr><td><b>材料</b> <span class="dim">XLB</span></td><td class="n up">20</td><td class="n down">10</td><td class="n dim">30</td><td class="n up">🔵 66.7%</td><td class="n dim">47%</td><td><span class="badge b-early_reversal" title="個股寬度領先 ETF +20% · 中小型廣泛走多但權值股卡住 · 等 catch up · 底部反轉候選">🔵 健康補漲</span></td></tr><tr><td><b>資訊科技</b> <span class="dim">XLK</span></td><td class="n up">25</td><td class="n down">34</td><td class="n dim">59</td><td class="n down">🔴 42.4%</td><td class="n dim">50%</td><td><span class="badge b-neutral" title="個股 + ETF 一致中性 · 觀望">⚪ 中性</span></td></tr><tr><td><b>能源</b> <span class="dim">XLE</span></td><td class="n up">6</td><td class="n down">26</td><td class="n dim">32</td><td class="n down">🔴 18.8%</td><td class="n dim">60%</td><td><span class="badge b-overheated" title="ETF 上漲天領先個股寬度 +41% · 幾支權值股獨撐 · 中小型走弱 · 頂部背離警訊">🟠 多頭衰竭</span></td></tr></tbody>
+      </table>
+      <div class="dim" style="padding:8px 14px;font-size:11px;line-height:1.6;">
+        <b>多頭比：</b>🟢 ≥70% 強勢上升 · 🔵 ≥55% 上升主導 · ⚪ 中性 · 🔴 &lt;45% 空頭主導<br>
+        <b>背離判定（個股多頭比 vs ETF 上漲天）：</b>
+        <span style="color:#1e40af;">🔵 <b>健康補漲</b></span> 個股領先≥15% + 偏多 · 等權值 catch up ·
+        <span style="color:#991b1b;">🟠 <b>多頭衰竭</b></span> ETF 領先≥15% + 表面強 · 權值獨撐 頂部背離 ·
+        <span style="color:#166534;">🟢 <b>齊步多頭</b></span> 兩者一致偏多 ·
+        <span style="color:#475569;">🔴 <b>齊步空頭</b></span> 兩者一致偏空 ·
+        <span style="color:#92400e;">🟠 <b>板塊分化</b></span> 差距大但整體弱 · 板塊分化
+      </div>
+      <div style="padding:8px 14px;"><div class="dim" style="font-size:11px;margin-bottom:6px;font-weight:600;">🔍 重點解讀（按情境分組 · 僅列 actionable 訊號）</div><div style="background:#dbeafe;padding:10px 14px;border-radius:8px;border-left:4px solid #1e40af;margin:8px 0;"><div style="font-size:13px;font-weight:700;color:#1e40af;margin-bottom:4px;">🔵 健康補漲 (7)</div><div style="font-size:11.5px;color:#1e40af;margin-bottom:6px;">個股寬度領先 ETF 15% 以上 · 中小型廣泛走多但權值股卡住 → **底部反轉候選**（等權值 catch up）</div><ul style="margin:0;padding-left:16px;font-size:12px;"><li style="margin:4px 0;line-height:1.5;"><b style="color:#1e40af;">必需消費</b> <span class="dim">XLP</span> · 個股多頭比 <b>98.0%</b> vs ETF 上漲天 <b>47%</b><div style="color:#4b5563;font-size:11.5px;margin-left:12px;margin-top:2px;">個股寬度領先 ETF +51% · 中小型廣泛走多但權值股卡住 · 等 catch up · 底部反轉候選</div></li><li style="margin:4px 0;line-height:1.5;"><b style="color:#1e40af;">公用事業</b> <span class="dim">XLU</span> · 個股多頭比 <b>92.3%</b> vs ETF 上漲天 <b>60%</b><div style="color:#4b5563;font-size:11.5px;margin-left:12px;margin-top:2px;">個股寬度領先 ETF +32% · 中小型廣泛走多但權值股卡住 · 等 catch up · 底部反轉候選</div></li><li style="margin:4px 0;line-height:1.5;"><b style="color:#1e40af;">醫療保健</b> <span class="dim">XLV</span> · 個股多頭比 <b>89.7%</b> vs ETF 上漲天 <b>43%</b><div style="color:#4b5563;font-size:11.5px;margin-left:12px;margin-top:2px;">個股寬度領先 ETF +46% · 中小型廣泛走多但權值股卡住 · 等 catch up · 底部反轉候選</div></li><li style="margin:4px 0;line-height:1.5;"><b style="color:#1e40af;">房地產</b> <span class="dim">XLRE</span> · 個股多頭比 <b>83.3%</b> vs ETF 上漲天 <b>60%</b><div style="color:#4b5563;font-size:11.5px;margin-left:12px;margin-top:2px;">個股寬度領先 ETF +23% · 中小型廣泛走多但權值股卡住 · 等 catch up · 底部反轉候選</div></li><li style="margin:4px 0;line-height:1.5;"><b style="color:#1e40af;">非必需消費</b> <span class="dim">XLY</span> · 個股多頭比 <b>81.4%</b> vs ETF 上漲天 <b>47%</b><div style="color:#4b5563;font-size:11.5px;margin-left:12px;margin-top:2px;">個股寬度領先 ETF +35% · 中小型廣泛走多但權值股卡住 · 等 catch up · 底部反轉候選</div></li><li style="margin:4px 0;line-height:1.5;"><b style="color:#1e40af;">工業</b> <span class="dim">XLI</span> · 個股多頭比 <b>77.2%</b> vs ETF 上漲天 <b>50%</b><div style="color:#4b5563;font-size:11.5px;margin-left:12px;margin-top:2px;">個股寬度領先 ETF +27% · 中小型廣泛走多但權值股卡住 · 等 catch up · 底部反轉候選</div></li><li style="margin:4px 0;line-height:1.5;"><b style="color:#1e40af;">材料</b> <span class="dim">XLB</span> · 個股多頭比 <b>66.7%</b> vs ETF 上漲天 <b>47%</b><div style="color:#4b5563;font-size:11.5px;margin-left:12px;margin-top:2px;">個股寬度領先 ETF +20% · 中小型廣泛走多但權值股卡住 · 等 catch up · 底部反轉候選</div></li></ul></div><div style="background:#fee2e2;padding:10px 14px;border-radius:8px;border-left:4px solid #991b1b;margin:8px 0;"><div style="font-size:13px;font-weight:700;color:#991b1b;margin-bottom:4px;">🟠 多頭衰竭 (1)</div><div style="font-size:11.5px;color:#991b1b;margin-bottom:6px;">ETF 上漲天領先個股寬度 15% 以上 · 幾支權值股獨撐 · 中小型走弱 → **頂部背離警訊**</div><ul style="margin:0;padding-left:16px;font-size:12px;"><li style="margin:4px 0;line-height:1.5;"><b style="color:#991b1b;">能源</b> <span class="dim">XLE</span> · 個股多頭比 <b>18.8%</b> vs ETF 上漲天 <b>60%</b><div style="color:#4b5563;font-size:11.5px;margin-left:12px;margin-top:2px;">ETF 上漲天領先個股寬度 +41% · 幾支權值股獨撐 · 中小型走弱 · 頂部背離警訊</div></li></ul></div><div style="background:#dcfce7;padding:10px 14px;border-radius:8px;border-left:4px solid #166534;margin:8px 0;"><div style="font-size:13px;font-weight:700;color:#166534;margin-bottom:4px;">🟢 齊步多頭 (1)</div><div style="font-size:11.5px;color:#166534;margin-bottom:6px;">個股 + ETF 一致偏多（都 ≥55%）→ 健康趨勢 · 順勢持有</div><ul style="margin:0;padding-left:16px;font-size:12px;"><li style="margin:4px 0;line-height:1.5;"><b style="color:#166534;">通訊服務</b> <span class="dim">XLC</span> · 個股多頭比 <b>66.7%</b> vs ETF 上漲天 <b>60%</b><div style="color:#4b5563;font-size:11.5px;margin-left:12px;margin-top:2px;">個股 + ETF 一致偏多 · 健康趨勢</div></li></ul></div></div>
+    </div>
+  </div>
+
+  
+  <div class="card">
+    <div class="card-h">📈 歷史相同市況統計 <span class="n">SPY 10y · 4 級 regime</span></div>
+    <div class="card-b">
+      <div style="background:#fef3c7;padding:10px 14px;border-radius:8px;margin-bottom:10px;border-left:4px solid var(--gold);">
+        <div style="font-size:13px;"><b>今日：🟠 警戒</b> · 歷史出現 <b>293</b> 次</div>
+        <div style="font-size:14px;margin-top:6px;">
+          SPY 20 日後 · 平均 <span class="up"><b>+0.42%</b></span>
+          · 勝率 <b>55.3%</b>
+        </div>
+        <div class="dim" style="margin-top:4px;font-size:11px;">SPY 740.23 vs 60d 前 760.15 (↓) · 50MA 736.45 (↓) · 200MA 732.85 (↑)</div>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Regime</th><th class="n">n</th><th class="n">平均 20d</th><th class="n">勝率</th><th class="n">P25/P50/P75</th><th class="n">最差~最好</th></tr>
+        </thead>
+        <tbody><tr style=""><td>🟢 多頭</td><td class="n">1566</td><td class="n up">+1.03%</td><td class="n">71.0%</td><td class="n dim">-0.5 / +1.8 / +3.3</td><td class="n dim">-31.0 ~ +7.7</td></tr><tr style=""><td>🟡 中性</td><td class="n">222</td><td class="n down">-0.03%</td><td class="n">57.7%</td><td class="n dim">-3.8 / +1.2 / +4.2</td><td class="n dim">-21.8 ~ +9.2</td></tr><tr style="background:#fef3c7;font-weight:700;"><td>🟠 警戒</td><td class="n">293</td><td class="n up">+0.42%</td><td class="n">55.3%</td><td class="n dim">-3.4 / +1.0 / +5.1</td><td class="n dim">-20.3 ~ +12.8</td></tr><tr style=""><td>🔴 空頭</td><td class="n">202</td><td class="n up">+4.35%</td><td class="n">73.8%</td><td class="n dim">-0.3 / +5.3 / +8.0</td><td class="n dim">-8.6 ~ +23.1</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+
+  
+  <div class="card">
+    <div class="card-h">🎯 感測器投資建議 · Opportunity Score<span class="n">14</span></div>
+    <div class="card-b" style="padding:0;">
+      <div style="padding:12px 14px 0;font-size:12.5px;color:var(--muted);line-height:1.6;">
+        找「資金正在進入、但價格還沒完全反映」的地方：<b>S1 板塊變強</b> + <b>S2 個股變強</b> + <b>S3 成交量確認</b> +
+        <b>S4 趨勢沒破壞</b> + <b>S5 還沒過度遠離合理進場位置</b>，五個同時成立才算真正機會。
+        <b>訊號矛盾（強動能但 Dow 結構已破壞 / 已列追高風險）直接扣總分，不是平均掉</b>——表面很強但結構有問題的標的會被攔進 AVOID。
+        <b>4W/13W/52W 後</b>是這檔股票被列入這組「當時」之後的實際報酬，由 enrich_forward_returns.py 隨 Stage 2
+        （週五）回填，用來檢驗 TODAY/TRIGGER/AVOID 這套分類準不準——未滿週期或缺資料顯示 —，不是 0%。
+      </div>
+      <div style="padding:14px 14px 4px;font-weight:700;">🟢 TODAY · 已形成機會</div>
+      <table>
+          <thead>
+            <tr>
+              <th></th><th>Symbol / Name</th><th>Sector</th>
+              <th class="n" title="板塊強度：quadrant + 30d 資金流向 + 30d 訊號寬度">S1</th>
+              <th class="n" title="個股強度：sector 內排名 + 動能方向 + 量價分數">S2</th>
+              <th class="n" title="成交量確認：pv_verdict + 上漲/下跌日均量比">S3</th>
+              <th class="n" title="趨勢完整性：Dow 型態 + 訊號">S4</th>
+              <th class="n" title="位置/空間：離 52w 高點距離 + 暴漲判定 + gap alert">S5</th>
+              <th class="n" title="S1+S2+S3+S4+S5，矛盾另外扣分（不平均掉）">Total</th>
+              <th class="n" title="進場（被列入這組候選）後 4 週實際報酬（回測驗證用 · 未滿週期或缺資料顯示 —）">4W後</th>
+              <th class="n" title="進場後 13 週實際報酬">13W後</th>
+              <th class="n" title="進場後 52 週實際報酬">52W後</th>
+              <th>備註</th>
+            </tr>
+          </thead>
+          <tbody>
+        <tr>
+          <td class="n">1</td>
+          <td><b>P</b><a href="../../valuation/index.html?ticker=P" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span class="dim">Everpure</span></td>
+          <td>Information Technology</td>
+          <td class="n">12</td>
+          <td class="n">20</td>
+          <td class="n">8</td>
+          <td class="n">20</td>
+          <td class="n">13</td>
+          <td class="n"><b>73</b></td>
+          <td class="n dim">—</td><td class="n dim">—</td><td class="n dim">—</td>
+          <td><span class="dim">⚠️ 頂部背離</span></td>
+        </tr>
+        <tr>
+          <td class="n">2</td>
+          <td><b>TKO</b><a href="../../valuation/index.html?ticker=TKO" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span class="dim">TKO Group Holdings</span></td>
+          <td>Communication Services</td>
+          <td class="n">16</td>
+          <td class="n">14</td>
+          <td class="n">6</td>
+          <td class="n">20</td>
+          <td class="n">11</td>
+          <td class="n"><b>67</b></td>
+          <td class="n dim">—</td><td class="n dim">—</td><td class="n dim">—</td>
+          <td><span class="dim">剛爆發</span></td>
+        </tr>
+        <tr>
+          <td class="n">3</td>
+          <td><b>CBOE</b><a href="../../valuation/index.html?ticker=CBOE" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span class="dim">Cboe Global Markets</span></td>
+          <td>Financials</td>
+          <td class="n">10</td>
+          <td class="n">18</td>
+          <td class="n">7</td>
+          <td class="n">14</td>
+          <td class="n">15</td>
+          <td class="n"><b>64</b></td>
+          <td class="n dim">—</td><td class="n dim">—</td><td class="n dim">—</td>
+          <td><span class="dim">⚠️ 頂部背離</span></td>
+        </tr>
+        <tr>
+          <td class="n">4</td>
+          <td><b>VLO</b><a href="../../valuation/index.html?ticker=VLO" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span class="dim">Valero Energy</span></td>
+          <td>Energy</td>
+          <td class="n">12</td>
+          <td class="n">18</td>
+          <td class="n">7</td>
+          <td class="n">15</td>
+          <td class="n">10</td>
+          <td class="n"><b>62</b></td>
+          <td class="n dim">—</td><td class="n dim">—</td><td class="n dim">—</td>
+          <td><span class="dim">⚠️ 量能背離</span></td>
+        </tr>
+        <tr>
+          <td class="n">5</td>
+          <td><b>NCLH</b><a href="../../valuation/index.html?ticker=NCLH" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span class="dim">Norwegian Cruise Line Ho</span></td>
+          <td>Consumer Discretionary</td>
+          <td class="n">14</td>
+          <td class="n">12</td>
+          <td class="n">7</td>
+          <td class="n">14</td>
+          <td class="n">12</td>
+          <td class="n"><b>59</b></td>
+          <td class="n dim">—</td><td class="n dim">—</td><td class="n dim">—</td>
+          <td><span class="dim">剛爆發</span></td>
+        </tr></tbody>
+        </table>
+      <div style="padding:16px 14px 4px;font-weight:700;">🔵 TRIGGER · 等待確認</div>
+      <table>
+          <thead>
+            <tr>
+              <th></th><th>Symbol / Name</th><th>Sector</th>
+              <th class="n" title="板塊強度：quadrant + 30d 資金流向 + 30d 訊號寬度">S1</th>
+              <th class="n" title="個股強度：sector 內排名 + 動能方向 + 量價分數">S2</th>
+              <th class="n" title="成交量確認：pv_verdict + 上漲/下跌日均量比">S3</th>
+              <th class="n" title="趨勢完整性：Dow 型態 + 訊號">S4</th>
+              <th class="n" title="位置/空間：離 52w 高點距離 + 暴漲判定 + gap alert">S5</th>
+              <th class="n" title="S1+S2+S3+S4+S5，矛盾另外扣分（不平均掉）">Total</th>
+              <th class="n" title="進場（被列入這組候選）後 4 週實際報酬（回測驗證用 · 未滿週期或缺資料顯示 —）">4W後</th>
+              <th class="n" title="進場後 13 週實際報酬">13W後</th>
+              <th class="n" title="進場後 52 週實際報酬">52W後</th>
+              <th>Trigger（升級 TODAY 需要的條件）</th>
+            </tr>
+          </thead>
+          <tbody>
+        <tr>
+          <td class="n">1</td>
+          <td><b>CPRT</b><a href="../../valuation/index.html?ticker=CPRT" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span class="dim">Copart</span></td>
+          <td>Industrials</td>
+          <td class="n">14</td>
+          <td class="n">16</td>
+          <td class="n">19</td>
+          <td class="n">15</td>
+          <td class="n">18</td>
+          <td class="n"><b>82</b></td>
+          <td class="n dim">—</td><td class="n dim">—</td><td class="n dim">—</td>
+          <td><span class="dim">🎯 Dow 收斂 → 突破確認多頭</span></td>
+        </tr>
+        <tr>
+          <td class="n">2</td>
+          <td><b>RTX</b><a href="../../valuation/index.html?ticker=RTX" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span class="dim">RTX Corporation</span></td>
+          <td>Industrials</td>
+          <td class="n">14</td>
+          <td class="n">16</td>
+          <td class="n">8</td>
+          <td class="n">20</td>
+          <td class="n">17</td>
+          <td class="n"><b>75</b></td>
+          <td class="n dim">—</td><td class="n dim">—</td><td class="n dim">—</td>
+          <td><span class="dim">🎯 量價轉強（⚠️ 量能背離 → 健康多頭）</span></td>
+        </tr>
+        <tr>
+          <td class="n">3</td>
+          <td><b>FOX</b><a href="../../valuation/index.html?ticker=FOX" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span class="dim">Fox Corporation (Class B</span></td>
+          <td>Communication Services</td>
+          <td class="n">16</td>
+          <td class="n">18</td>
+          <td class="n">8</td>
+          <td class="n">20</td>
+          <td class="n">9</td>
+          <td class="n"><b>71</b></td>
+          <td class="n dim">—</td><td class="n dim">—</td><td class="n dim">—</td>
+          <td><span class="dim">🎯 量價轉強（➡️ 中性 → 健康多頭）</span></td>
+        </tr>
+        <tr>
+          <td class="n">4</td>
+          <td><b>EQIX</b><a href="../../valuation/index.html?ticker=EQIX" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span class="dim">Equinix</span></td>
+          <td>Real Estate</td>
+          <td class="n">16</td>
+          <td class="n">12</td>
+          <td class="n">10</td>
+          <td class="n">15</td>
+          <td class="n">17</td>
+          <td class="n"><b>70</b></td>
+          <td class="n dim">—</td><td class="n dim">—</td><td class="n dim">—</td>
+          <td><span class="dim">🎯 Dow 收斂 → 突破確認多頭 + 量價轉強（➡️ 中性 → 健康多頭）</span></td>
+        </tr>
+        <tr>
+          <td class="n">5</td>
+          <td><b>SN</b><a href="../../valuation/index.html?ticker=SN" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span class="dim">SharkNinja</span></td>
+          <td>Consumer Discretionary</td>
+          <td class="n">14</td>
+          <td class="n">16</td>
+          <td class="n">10</td>
+          <td class="n">14</td>
+          <td class="n">15</td>
+          <td class="n"><b>69</b></td>
+          <td class="n dim">—</td><td class="n dim">—</td><td class="n dim">—</td>
+          <td><span class="dim">🎯 量價轉強（➡️ 中性 → 健康多頭）</span></td>
+        </tr></tbody>
+        </table>
+      <div style="padding:16px 14px 4px;font-weight:700;">🔴 AVOID · 訊號矛盾或風險過高</div>
+      <table>
+          <thead>
+            <tr>
+              <th></th><th>Symbol / Name</th><th>Sector</th>
+              <th class="n" title="板塊強度：quadrant + 30d 資金流向 + 30d 訊號寬度">S1</th>
+              <th class="n" title="個股強度：sector 內排名 + 動能方向 + 量價分數">S2</th>
+              <th class="n" title="成交量確認：pv_verdict + 上漲/下跌日均量比">S3</th>
+              <th class="n" title="趨勢完整性：Dow 型態 + 訊號">S4</th>
+              <th class="n" title="位置/空間：離 52w 高點距離 + 暴漲判定 + gap alert">S5</th>
+              <th class="n" title="S1+S2+S3+S4+S5，矛盾另外扣分（不平均掉）">Total</th>
+              <th class="n" title="進場（被列入這組候選）後 4 週實際報酬（回測驗證用 · 未滿週期或缺資料顯示 —）">4W後</th>
+              <th class="n" title="進場後 13 週實際報酬">13W後</th>
+              <th class="n" title="進場後 52 週實際報酬">52W後</th>
+              <th>矛盾 / 風險</th>
+            </tr>
+          </thead>
+          <tbody>
+        <tr>
+          <td class="n">1</td>
+          <td><b>CEG</b><a href="../../valuation/index.html?ticker=CEG" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span class="dim">Constellation Energy</span></td>
+          <td>Utilities</td>
+          <td class="n">15</td>
+          <td class="n">20</td>
+          <td class="n">7</td>
+          <td class="n">6</td>
+          <td class="n">10</td>
+          <td class="n"><b>43</b> <span class="dim">(-15)</span></td>
+          <td class="n dim">—</td><td class="n dim">—</td><td class="n dim">—</td>
+          <td><span class="dow-conflict">⚠ 訊號衝突（動能強但 Dow 空頭）</span></td>
+        </tr>
+        <tr>
+          <td class="n">2</td>
+          <td><b>SKYD</b><a href="../../valuation/index.html?ticker=SKYD" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span class="dim">Skydance</span></td>
+          <td>Communication Services</td>
+          <td class="n">16</td>
+          <td class="n">12</td>
+          <td class="n">10</td>
+          <td class="n">6</td>
+          <td class="n">9</td>
+          <td class="n"><b>38</b> <span class="dim">(-15)</span></td>
+          <td class="n dim">—</td><td class="n dim">—</td><td class="n dim">—</td>
+          <td><span class="dow-conflict">⚠ 訊號衝突（動能強但 Dow 空頭）</span></td>
+        </tr>
+        <tr>
+          <td class="n">3</td>
+          <td><b>FTNT</b><a href="../../valuation/index.html?ticker=FTNT" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span class="dim">Fortinet</span></td>
+          <td>Information Technology</td>
+          <td class="n">12</td>
+          <td class="n">14</td>
+          <td class="n">9</td>
+          <td class="n">20</td>
+          <td class="n">6</td>
+          <td class="n"><b>51</b> <span class="dim">(-10)</span></td>
+          <td class="n dim">—</td><td class="n dim">—</td><td class="n dim">—</td>
+          <td><span class="dow-conflict">⚠ 追高風險</span></td>
+        </tr>
+        <tr>
+          <td class="n">4</td>
+          <td><b>MRNA</b><a href="../../valuation/index.html?ticker=MRNA" target="_blank" title="開啟估值分析器 · PE / PBR / EPS / 現金流 / 內部人（新分頁）" style="text-decoration:none;margin-left:3px;font-size:10px;opacity:0.7;">📊</a> <span class="dim">Moderna</span></td>
+          <td>Health Care</td>
+          <td class="n">10</td>
+          <td class="n">18</td>
+          <td class="n">8</td>
+          <td class="n">14</td>
+          <td class="n">8</td>
+          <td class="n"><b>48</b> <span class="dim">(-10)</span></td>
+          <td class="n dim">—</td><td class="n dim">—</td><td class="n dim">—</td>
+          <td><span class="dow-conflict">⚠ 追高風險</span></td>
+        </tr></tbody>
+        </table>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div class="conf">
+      💎 <b>strong_buy</b> · 11-sample 1y avg <b>+45.9%</b> / 命中 <b>90.2%</b> (n=61)
+      &nbsp;·&nbsp;
+      🚀 <b>explosive</b> · 1y avg <b>+45.6%</b> / 命中 <b>75.0%</b> (n=40)
+    </div>
+    產生時間 2026-12-26 02:00 UTC · <a href="../index.html">回主頁</a> · <a href="8-sample-analysis.html">看回測方法論</a> · <a href="backtest-summary.html">看 pipeline 回測</a> · <a href="daily-tw-latest.html">看台股板塊報表</a>
+    <br><br>
+    <span style="color:#94a3b8;">投資有風險 · 本報告為系統化訊號記錄 · 不構成投資建議</span>
+  </div>
+
+</div>
+</body>
+</html>

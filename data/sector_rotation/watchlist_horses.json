@@ -1,12 +1,20 @@
 {
   "horses": [
     {
-      "sector": "XLE",
-      "sector_name": "能源",
-      "point_rank": 8,
-      "vp_score_rank": 8,
-      "vol_rank": 1,
-      "added_at": "2026-12-12T11:41:01.195986+00:00"
+      "sector": "XLRE",
+      "sector_name": "房地產",
+      "point_rank": 5,
+      "vp_score_rank": 5,
+      "vol_rank": 2,
+      "added_at": "2026-12-26T01:59:59.979093+00:00"
+    },
+    {
+      "sector": "XLY",
+      "sector_name": "非必需消費",
+      "point_rank": 6,
+      "vp_score_rank": 7,
+      "vol_rank": 3,
+      "added_at": "2026-12-26T01:59:59.979093+00:00"
     }
   ],
   "history": [
@@ -452,6 +460,38 @@
           "vp_score_rank": 8,
           "vol_rank": 1,
           "added_at": "2026-12-12T11:41:01.195986+00:00"
+        }
+      ]
+    },
+    {
+      "as_of": "2026-12-26T01:59:59.979093+00:00",
+      "promoted": [
+        {
+          "sector": "XLE",
+          "sector_name": "能源",
+          "point_rank": 8,
+          "vp_score_rank": 8,
+          "vol_rank": 1,
+          "added_at": "2026-12-12T11:41:01.195986+00:00",
+          "_status": "promoted"
+        }
+      ],
+      "new": [
+        {
+          "sector": "XLRE",
+          "sector_name": "房地產",
+          "point_rank": 5,
+          "vp_score_rank": 5,
+          "vol_rank": 2,
+          "added_at": "2026-12-26T01:59:59.979093+00:00"
+        },
+        {
+          "sector": "XLY",
+          "sector_name": "非必需消費",
+          "point_rank": 6,
+          "vp_score_rank": 7,
+          "vol_rank": 3,
+          "added_at": "2026-12-26T01:59:59.979093+00:00"
         }
       ]
     }

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>市值加權動能比較 · 2026-12-11</title>
+<title>市值加權動能比較 · 2026-12-24</title>
 <style>
   .empty { text-align:center; padding:16px; color:var(--muted,#6b7280); font-style:italic; }
   table { width:100%; border-collapse:collapse; }
@@ -21,7 +21,7 @@
     <div class="logo">US</div>
     <div class="htitle">
       <span class="tag">加權 vs 不加權 · 實驗版</span>
-      <h1>⚖️ 市值加權動能比較 · 2026-12-11</h1>
+      <h1>⚖️ 市值加權動能比較 · 2026-12-24</h1>
       <p>9/6 用 2026-02-27 資料回測真實 SPMO 3 月調倉發現：我們的分數排名能抓到「誰該入選」（MU/GOOGL/JNJ
          都命中），但抓不到「誰的權重該最大」（真實權重最大的 NVDA/AVGO 分數只排 #64/#69）——因為真實指數
          權重 = 動能分數 × 市值，不是純分數排名。這份報表把 SPMO 的兩種排法並排比較。9/7 跟使用者確認過：
@@ -53,14 +53,14 @@
         <h4 style="margin:0 0 8px;font-size:13px;">不加權（純 📐 SPMO Score 排名）</h4>
         <table style="font-size:12px;">
           <thead><tr><th>#</th><th>Symbol</th><th>Sector</th><th class="n">Score</th></tr></thead>
-          <tbody><tr><td class="n dim">1</td><td><b>MRNA</b></td><td class="dim">Health Care</td><td class="n">5.01</td></tr><tr><td class="n dim">2</td><td><b>VLO</b></td><td class="dim">Energy</td><td class="n">2.97</td></tr><tr><td class="n dim">3</td><td><b>VTRS</b></td><td class="dim">Health Care</td><td class="n">2.72</td></tr><tr><td class="n dim">4</td><td><b>MPC</b></td><td class="dim">Energy</td><td class="n">2.60</td></tr><tr><td class="n dim">5</td><td><b>SNDK</b></td><td class="dim">Information Technolo</td><td class="n">2.56</td></tr><tr><td class="n dim">6</td><td><b>TGT</b></td><td class="dim">Consumer Staples</td><td class="n">2.46</td></tr><tr><td class="n dim">7</td><td><b>MU</b></td><td class="dim">Information Technolo</td><td class="n">2.33</td></tr><tr><td class="n dim">8</td><td><b>PSX</b></td><td class="dim">Energy</td><td class="n">2.30</td></tr><tr><td class="n dim">9</td><td><b>HST</b></td><td class="dim">Real Estate</td><td class="n">2.26</td></tr><tr><td class="n dim">10</td><td><b>AMD</b></td><td class="dim">Information Technolo</td><td class="n">2.24</td></tr></tbody>
+          <tbody><tr><td class="n dim">1</td><td><b>TGT</b></td><td class="dim">Consumer Staples</td><td class="n">3.41</td></tr><tr><td class="n dim">2</td><td><b>MRNA</b></td><td class="dim">Health Care</td><td class="n">3.02</td></tr><tr><td class="n dim">3</td><td><b>VLO</b></td><td class="dim">Energy</td><td class="n">2.60</td></tr><tr><td class="n dim">4</td><td><b>SN</b></td><td class="dim">Consumer Discretiona</td><td class="n">2.51</td></tr><tr><td class="n dim">5</td><td><b>MPC</b></td><td class="dim">Energy</td><td class="n">2.44</td></tr><tr><td class="n dim">6</td><td><b>PSX</b></td><td class="dim">Energy</td><td class="n">2.33</td></tr><tr><td class="n dim">7</td><td><b>KO</b></td><td class="dim">Consumer Staples</td><td class="n">2.30</td></tr><tr><td class="n dim">8</td><td><b>DGX</b></td><td class="dim">Health Care</td><td class="n">2.10</td></tr><tr><td class="n dim">9</td><td><b>VTRS</b></td><td class="dim">Health Care</td><td class="n">1.99</td></tr><tr><td class="n dim">10</td><td><b>CSX</b></td><td class="dim">Industrials</td><td class="n">1.93</td></tr></tbody>
         </table>
       </div>
       <div>
         <h4 style="margin:0 0 8px;font-size:13px;">市值加權（score × market cap，入選池前 100 檔內再排）</h4>
         <table style="font-size:12px;">
           <thead><tr><th>#</th><th>Symbol</th><th>Sector</th><th class="n">權重</th><th></th></tr></thead>
-          <tbody><tr><td class="n dim">1</td><td><b>AAPL</b></td><td class="dim">Information Technolo</td><td class="n">20.07%</td><td class="dim" style="font-size:11px;">（分數排名 #87）</td></tr><tr><td class="n dim">2</td><td><b>MU</b></td><td class="dim">Information Technolo</td><td class="n">7.08%</td><td class="dim" style="font-size:11px;">（分數排名 #7）</td></tr><tr><td class="n dim">3</td><td><b>LLY</b></td><td class="dim">Health Care</td><td class="n">5.54%</td><td class="dim" style="font-size:11px;">（分數排名 #72）</td></tr><tr><td class="n dim">4</td><td><b>AMD</b></td><td class="dim">Information Technolo</td><td class="n">5.53%</td><td class="dim" style="font-size:11px;">（分數排名 #10）</td></tr><tr><td class="n dim">5</td><td><b>BRK-B</b></td><td class="dim">Financials</td><td class="n">5.23%</td><td class="dim" style="font-size:11px;">（分數排名 #76）</td></tr><tr><td class="n dim">6</td><td><b>JNJ</b></td><td class="dim">Health Care</td><td class="n">3.78%</td><td class="dim" style="font-size:11px;">（分數排名 #33）</td></tr><tr><td class="n dim">7</td><td><b>XOM</b></td><td class="dim">Energy</td><td class="n">3.27%</td><td class="dim" style="font-size:11px;">（分數排名 #50）</td></tr><tr><td class="n dim">8</td><td><b>ABBV</b></td><td class="dim">Health Care</td><td class="n">3.08%</td><td class="dim" style="font-size:11px;">（分數排名 #34）</td></tr><tr><td class="n dim">9</td><td><b>KO</b></td><td class="dim">Consumer Staples</td><td class="n">3.05%</td><td class="dim" style="font-size:11px;">（分數排名 #11）</td></tr><tr><td class="n dim">10</td><td><b>CVX</b></td><td class="dim">Energy</td><td class="n">2.39%</td><td class="dim" style="font-size:11px;">（分數排名 #30）</td></tr></tbody>
+          <tbody><tr><td class="n dim">1</td><td><b>AAPL</b></td><td class="dim">Information Technolo</td><td class="n">27.70%</td><td class="dim" style="font-size:11px;">（分數排名 #58）</td></tr><tr><td class="n dim">2</td><td><b>MU</b></td><td class="dim">Information Technolo</td><td class="n">4.41%</td><td class="dim" style="font-size:11px;">（分數排名 #73）</td></tr><tr><td class="n dim">3</td><td><b>JNJ</b></td><td class="dim">Health Care</td><td class="n">4.24%</td><td class="dim" style="font-size:11px;">（分數排名 #28）</td></tr><tr><td class="n dim">4</td><td><b>KO</b></td><td class="dim">Consumer Staples</td><td class="n">4.05%</td><td class="dim" style="font-size:11px;">（分數排名 #7）</td></tr><tr><td class="n dim">5</td><td><b>XOM</b></td><td class="dim">Energy</td><td class="n">3.55%</td><td class="dim" style="font-size:11px;">（分數排名 #61）</td></tr><tr><td class="n dim">6</td><td><b>ABBV</b></td><td class="dim">Health Care</td><td class="n">3.08%</td><td class="dim" style="font-size:11px;">（分數排名 #45）</td></tr><tr><td class="n dim">7</td><td><b>CVX</b></td><td class="dim">Energy</td><td class="n">3.05%</td><td class="dim" style="font-size:11px;">（分數排名 #19）</td></tr><tr><td class="n dim">8</td><td><b>COST</b></td><td class="dim">Consumer Staples</td><td class="n">2.79%</td><td class="dim" style="font-size:11px;">（分數排名 #44）</td></tr><tr><td class="n dim">9</td><td><b>PANW</b></td><td class="dim">Information Technolo</td><td class="n">2.60%</td><td class="dim" style="font-size:11px;">（分數排名 #36）</td></tr><tr><td class="n dim">10</td><td><b>PG</b></td><td class="dim">Consumer Staples</td><td class="n">2.23%</td><td class="dim" style="font-size:11px;">（分數排名 #60）</td></tr></tbody>
         </table>
       </div>
     </div>
@@ -70,7 +70,7 @@
   </div>
 
   <div class="foot">
-    產生時間 2026-12-12 11:41 UTC ·
+    產生時間 2026-12-26 02:00 UTC ·
     <a href="daily-latest.html">看美股報表</a> · <a href="daily-v2-latest.html">看美股 V2 報表</a>
     <br><br>
     <span style="color:#94a3b8;">投資有風險 · 本報告為系統化訊號記錄 · 不構成投資建議</span>
