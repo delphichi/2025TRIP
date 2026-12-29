@@ -1,0 +1,21 @@
+supply_chain,as_of_date,stock_count,point,breadth_pct,breadth_up,breadth_total,inst_net_20d_est_NTD_M,inst_net_20d_est_NTD_M_per_stock,node_count,resonance_pct,z_point,z_capital,cpd,cpd_quadrant,prev_cpd_quadrant,transition_label,transition_dir,market_state
+Shipping / Logistics,2026-12-28,4,10.46,75.0,3,4,3789.1,947.28,2,50.0,1.55,-0.07,-1.62,⚠️ Price Leading,⚠️ Price Leading,⚠️ Price Leading（持平）,STEADY,⚠️ Price Leading
+Biotech / Innovative Drug / CDMO,2026-12-28,2,8.2,100.0,2,2,8565.5,4282.75,2,50.0,1.43,0.11,-1.32,🚀 Confirmed,🚀 Confirmed,🚀 Confirmed（持平）,STEADY,🚀 Confirmed
+Robotics / Automation,2026-12-28,4,7.9,75.0,3,4,6808.5,1702.12,2,50.0,1.41,0.04,-1.37,🚀 Confirmed,🚀 Confirmed,🚀 Confirmed（持平）,STEADY,🔥 Overheated
+Optical Communication / AI Networking,2026-12-28,3,3.6,100.0,3,3,21704.7,7234.9,3,66.7,1.18,0.59,-0.58,🚀 Confirmed,🚀 Confirmed,🚀 Confirmed（持平）,STEADY,🚀 Confirmed
+Cloud / Data Center / Cybersecurity,2026-12-28,8,0.91,50.0,4,8,67904.3,8488.04,4,50.0,1.03,2.3,1.27,🚀 Confirmed,🚀 Confirmed,🚀 Confirmed（持平）,STEADY,🔥 Overheated
+Steel,2026-12-28,2,-0.32,50.0,1,2,-446.3,-223.15,2,50.0,0.96,-0.22,-1.19,⚠️ Price Leading,⚠️ Price Leading,⚠️ Price Leading（持平）,STEADY,⚠️ Price Leading
+Thermal / Liquid Cooling,2026-12-28,4,-10.09,0.0,0,4,9751.1,2437.77,2,0.0,0.43,0.15,-0.28,🚀 Confirmed,⚠️ Price Leading,⚠️ Price Leading → 🚀 Confirmed,ADVANCING,🚀 Confirmed
+AI / HPC Semiconductor,2026-12-28,7,-11.09,28.6,2,7,-17782.3,-2540.33,6,33.3,0.37,-0.86,-1.24,⚠️ Price Leading,⚠️ Price Leading,⚠️ Price Leading（持平）,STEADY,⚠️ Price Leading
+CCL / High-Speed Materials,2026-12-28,4,-14.31,0.0,0,4,-7641.5,-1910.38,3,0.0,0.2,-0.49,-0.69,⚠️ Price Leading,⚠️ Price Leading,⚠️ Price Leading（持平）,STEADY,⚠️ Price Leading
+AI Server / ODM,2026-12-28,12,-18.41,25.0,3,12,59171.7,4930.97,6,16.7,-0.03,1.98,2.0,💰 Capital Leading,💰 Capital Leading,💰 Capital Leading（持平）,STEADY,💰 Capital Leading
+Semiconductor Equipment & Materials,2026-12-28,7,-21.89,28.6,2,7,9613.0,1373.29,5,0.0,-0.22,0.15,0.36,💰 Capital Leading,💰 Capital Leading,💰 Capital Leading（持平）,STEADY,💰 Capital Leading
+Smart Grid / Transformer,2026-12-28,4,-24.09,25.0,1,4,5247.4,1311.85,3,0.0,-0.34,-0.01,0.32,❄️ Weak,❄️ Weak,❄️ Weak（持平）,STEADY,❄️ Weak
+EV / Auto Electronics,2026-12-28,4,-31.02,25.0,1,4,3105.7,776.43,3,0.0,-0.71,-0.09,0.62,❄️ Weak,❄️ Weak,❄️ Weak（持平）,STEADY,❄️ Weak
+Display & Optical,2026-12-28,3,-32.03,0.0,0,3,2297.1,765.7,2,0.0,-0.77,-0.12,0.65,❄️ Weak,❄️ Weak,❄️ Weak（持平）,STEADY,❄️ Weak
+Memory / HBM,2026-12-28,5,-32.07,20.0,1,5,7925.5,1585.1,5,20.0,-0.77,0.08,0.86,💰 Capital Leading,💰 Capital Leading,💰 Capital Leading（持平）,STEADY,💰 Capital Leading
+Data Center Power / PSU,2026-12-28,4,-34.45,25.0,1,4,4238.8,1059.7,4,0.0,-0.9,-0.05,0.85,❄️ Weak,❄️ Weak,❄️ Weak（持平）,STEADY,❄️ Weak
+PCB / HDI / IC Substrate,2026-12-28,9,-35.68,11.1,1,9,1925.1,213.9,7,0.0,-0.97,-0.14,0.83,❄️ Weak,❄️ Weak,❄️ Weak（持平）,STEADY,❄️ Weak
+Advanced Packaging,2026-12-28,7,-36.53,0.0,0,7,-71975.5,-10282.21,2,0.0,-1.02,-2.86,-1.85,❄️ Weak,❄️ Weak,❄️ Weak（持平）,STEADY,❄️ Weak
+Energy Storage / Battery,2026-12-28,1,-39.52,0.0,0,1,-2738.1,-2738.1,1,,-1.18,-0.31,0.87,❄️ Weak,❄️ Weak,❄️ Weak（持平）,STEADY,❄️ Weak
+Passive Components,2026-12-28,1,-48.41,0.0,0,1,1008.1,1008.1,1,,-1.67,-0.17,1.5,❄️ Weak,❄️ Weak,❄️ Weak（持平）,STEADY,❄️ Weak
