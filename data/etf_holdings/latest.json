@@ -1,18 +1,49 @@
 {
-  "date": "2026-12-29",
-  "generated_at": "2026-12-30T02:11:52+08:00",
-  "consensus_date": "2026-12-29",
+  "date": "2026-12-30",
+  "generated_at": "2026-12-31T01:52:51+08:00",
+  "consensus_date": "2026-12-30",
   "funds": [
     {
       "code": "00991A",
       "name": "復華未來50",
-      "snapshot": "00991A_20261229.csv",
-      "snapshot_date": "2026-12-29",
+      "snapshot": "00991A_20261230.csv",
+      "snapshot_date": "2026-12-30",
       "holdings_count": 50,
       "actions": {
         "new": [],
         "drop": [],
-        "add": [],
+        "add": [
+          {
+            "code": "3044",
+            "name": "健鼎科技",
+            "pct": 44.0,
+            "weight": 0.345
+          },
+          {
+            "code": "2618",
+            "name": "長榮航空",
+            "pct": 33.33333333333333,
+            "weight": 0.364
+          },
+          {
+            "code": "2404",
+            "name": "漢唐集成",
+            "pct": 26.666666666666668,
+            "weight": 0.344
+          },
+          {
+            "code": "2603",
+            "name": "長榮海運",
+            "pct": 16.666666666666664,
+            "weight": 0.361
+          },
+          {
+            "code": "3293",
+            "name": "鈊象電子",
+            "pct": 15.789473684210526,
+            "weight": 0.342
+          }
+        ],
         "reduce": [],
         "build": []
       }
@@ -84,33 +115,67 @@
     {
       "code": "00403A",
       "name": "統一升級50",
-      "snapshot": "00403A_20261229.csv",
-      "snapshot_date": "2026-12-29",
+      "snapshot": "00403A_20261230.csv",
+      "snapshot_date": "2026-12-30",
       "holdings_count": 50,
       "actions": {
-        "new": [],
-        "drop": [],
+        "new": [
+          {
+            "code": "2308",
+            "name": "台達電",
+            "weight": 0.05
+          },
+          {
+            "code": "2059",
+            "name": "川湖",
+            "weight": 0.1
+          }
+        ],
+        "drop": [
+          {
+            "code": "6196",
+            "name": "帆宣",
+            "weight": 0.0
+          },
+          {
+            "code": "6285",
+            "name": "啟碁",
+            "weight": 0.05
+          }
+        ],
         "add": [
           {
-            "code": "2379",
-            "name": "瑞昱",
-            "pct": 30.0,
-            "weight": 0.55
+            "code": "2891",
+            "name": "中信金",
+            "pct": 15.0,
+            "weight": 0.6
+          },
+          {
+            "code": "2313",
+            "name": "華通",
+            "pct": 8.771929824561402,
+            "weight": 1.08
+          },
+          {
+            "code": "2345",
+            "name": "智邦",
+            "pct": 6.790123456790123,
+            "weight": 2.7
           }
         ],
         "reduce": [
           {
             "code": "6805",
             "name": "富世達",
-            "pct": -21.951219512195124,
-            "weight": 0.37
+            "pct": -50.0,
+            "weight": 0.19
           }
         ],
         "build": [
           {
-            "code": "6285",
-            "name": "啟碁",
-            "weight": 0.05
+            "code": "8299",
+            "name": "群聯",
+            "weight": 0.02
           }
         ]
       }
@@ -118,21 +183,14 @@
     {
       "code": "00988A",
       "name": "統一全球創新",
-      "snapshot": "00988A_20261229.csv",
-      "snapshot_date": "2026-12-29",
+      "snapshot": "00988A_20261230.csv",
+      "snapshot_date": "2026-12-30",
       "holdings_count": 6,
       "actions": {
         "new": [],
         "drop": [],
         "add": [],
-        "reduce": [
-          {
-            "code": "2454",
-            "name": "聯發科",
-            "pct": -24.154589371980677,
-            "weight": 1.49
-          }
-        ],
+        "reduce": [],
         "build": []
       }
     }
