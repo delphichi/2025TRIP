@@ -1,0 +1,23 @@
+sector,as_of_date,stock_count,point,ret_4w,ret_13w,ret_26w,breadth_pct,breadth_up,breadth_total,inst_net_20d_shares,inst_net_20d_est_NTD_M,inst_net_20d_est_NTD_M_per_stock,point_5d_avg,acceleration,z_point,z_capital,cpd,cpd_quadrant,prev_cpd_quadrant,transition_label,transition_dir,market_state
+存託憑證,2026-12-31,1,27.52,5.39,25.16,39.76,100.0,1,1,307100.0,9.0,9.0,23.36,4.16,2.33,-0.12,-2.45,⚠️ Price Leading,⚠️ Price Leading,⚠️ Price Leading（持平）,STEADY,⚠️ Price Leading
+汽車工業,2026-12-31,1,15.1,10.25,12.65,18.75,100.0,1,1,1305957.0,744.4,744.4,13.07,2.03,1.36,-0.07,-1.43,⚠️ Price Leading,⚠️ Price Leading,⚠️ Price Leading（持平）,STEADY,⚠️ Price Leading
+油電燃氣業,2026-12-31,1,13.96,-11.99,-15.91,41.86,0.0,0,1,2358076.0,187.0,187.0,16.99,-3.03,1.27,-0.11,-1.38,⚠️ Price Leading,⚠️ Price Leading,⚠️ Price Leading（持平）,STEADY,⚠️ Price Leading
+航運業,2026-12-31,6,12.88,2.29,7.24,20.99,83.3,5,6,-2902576.0,4596.0,766.0,9.37,3.51,1.19,0.18,-1.01,🚀 Confirmed,🚀 Confirmed,🚀 Confirmed（持平）,STEADY,🚀 Confirmed
+生技醫療業,2026-12-31,2,9.54,13.54,10.4,7.12,100.0,2,2,2889311.0,8684.5,4342.25,12.91,-3.37,0.93,0.44,-0.48,🚀 Confirmed,🚀 Confirmed,🚀 Confirmed（持平）,STEADY,🚀 Confirmed
+食品工業,2026-12-31,1,6.4,2.61,6.5,8.25,100.0,1,1,7649297.0,602.0,602.0,4.17,2.23,0.68,-0.08,-0.76,⚠️ Price Leading,⚠️ Price Leading,⚠️ Price Leading（持平）,STEADY,⚠️ Price Leading
+鋼鐵工業,2026-12-31,2,2.04,0.04,-4.42,6.27,50.0,1,2,1717488.0,102.1,51.05,1.92,0.12,0.34,-0.11,-0.46,⚠️ Price Leading,⚠️ Price Leading,⚠️ Price Leading（持平）,STEADY,⚠️ Price Leading
+水泥工業,2026-12-31,1,-0.8,-3.0,-4.15,1.97,0.0,0,1,-41039793.0,-995.2,-995.2,-0.85,0.05,0.12,-0.18,-0.3,⚠️ Price Leading,⚠️ Price Leading,⚠️ Price Leading（持平）,STEADY,⚠️ Price Leading
+通信網路業,2026-12-31,1,-0.95,0.49,-1.44,-1.42,100.0,1,1,-1966088.0,-202.5,-202.5,2.39,-3.34,0.11,-0.13,-0.24,⚠️ Price Leading,⚠️ Price Leading,⚠️ Price Leading（持平）,STEADY,⚠️ Price Leading
+電機機械,2026-12-31,4,-1.35,12.84,-3.4,-7.42,75.0,3,4,22389584.0,3712.8999999999996,928.22,-2.42,1.07,0.08,0.12,0.04,🚀 Confirmed,💰 Capital Leading,💰 Capital Leading → 🚀 Confirmed,ADVANCING,🚀 Confirmed
+貿易百貨,2026-12-31,1,-2.71,1.22,-2.36,-4.85,100.0,1,1,1274714.0,263.9,263.9,-5.55,2.84,-0.03,-0.1,-0.07,❄️ Weak,❄️ Weak,❄️ Weak（持平）,STEADY,❄️ Weak
+紡織纖維,2026-12-31,1,-3.22,-0.57,-5.23,-3.55,0.0,0,1,-12277850.0,-322.9,-322.9,-3.06,-0.16,-0.07,-0.14,-0.07,❄️ Weak,❄️ Weak,❄️ Weak（持平）,STEADY,❄️ Weak
+塑膠工業,2026-12-31,3,-4.32,-16.3,-15.34,7.17,0.0,0,3,-79145339.0,-9913.6,-3304.53,3.68,-8.0,-0.16,-0.76,-0.61,❄️ Weak,⚠️ Price Leading,⚠️ Price Leading → ❄️ Weak,REVERSING,❄️ Weak
+金融保險,2026-12-31,15,-7.65,-9.83,-16.43,-2.17,0.0,0,15,-934206940.0,-40883.399999999994,-2725.56,-7.46,-0.19,-0.42,-2.78,-2.36,❄️ Weak,❄️ Weak,❄️ Weak（持平）,STEADY,❄️ Weak
+電腦及週邊設備業,2026-12-31,8,-8.54,-5.25,-20.97,-3.98,12.5,1,8,79069780.0,34143.2,4267.9,-10.02,1.48,-0.49,2.1,2.58,💰 Capital Leading,💰 Capital Leading,💰 Capital Leading（持平）,STEADY,💰 Capital Leading
+電子通路業,2026-12-31,3,-8.79,8.03,-16.11,-13.55,66.7,2,3,36558327.0,6700.800000000001,2233.6,-5.37,-3.42,-0.5,0.32,0.82,💰 Capital Leading,💰 Capital Leading,💰 Capital Leading（持平）,STEADY,💰 Capital Leading
+其他,2026-12-31,1,-9.57,-3.26,-11.31,-11.85,0.0,0,1,-14782298.0,-1402.8,-1402.8,-10.43,0.86,-0.57,-0.21,0.35,❄️ Weak,❄️ Weak,❄️ Weak（持平）,STEADY,❄️ Weak
+電器電纜,2026-12-31,1,-13.12,0.99,-15.82,-18.83,100.0,1,1,-21433529.0,-655.9,-655.9,-18.68,5.56,-0.84,-0.16,0.68,❄️ Weak,❄️ Weak,❄️ Weak（持平）,STEADY,❄️ Weak
+半導體業,2026-12-31,3,-14.99,-3.28,-21.0,-17.84,33.3,1,3,6035167.0,3957.1000000000004,1319.03,-24.81,9.82,-0.99,0.14,1.13,💰 Capital Leading,💰 Capital Leading,💰 Capital Leading（持平）,STEADY,💰 Capital Leading
+電子工業,2026-12-31,31,-17.28,-6.48,-21.29,-20.69,32.3,10,31,363003294.0,43147.90000000001,1391.87,-17.19,-0.09,-1.17,2.69,3.85,💰 Capital Leading,💰 Capital Leading,💰 Capital Leading（持平）,STEADY,💰 Capital Leading
+玻璃陶瓷,2026-12-31,1,-21.76,-24.89,-10.42,-25.86,0.0,0,1,-118851095.0,-6132.7,-6132.7,-22.41,0.65,-1.52,-0.52,1.0,❄️ Weak,❄️ Weak,❄️ Weak（持平）,STEADY,❄️ Weak
+電子零組件業,2026-12-31,12,-23.77,-18.51,-31.97,-22.31,16.7,2,12,-47524343.0,-5663.000000000001,-471.92,-25.86,2.09,-1.68,-0.49,1.19,❄️ Weak,❄️ Weak,❄️ Weak（持平）,STEADY,❄️ Weak
