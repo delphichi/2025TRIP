@@ -1,20 +1,20 @@
 {
-  "generated_at": "2026-12-26T01:59:59.980433+00:00",
-  "as_of_date": "2026-12-24",
+  "generated_at": "2027-01-02T02:23:43.282078+00:00",
+  "as_of_date": "2026-12-31",
   "market_context": {
-    "as_of_date": "2026-12-24",
+    "as_of_date": "2026-12-31",
     "voo": {
-      "price": 680.68,
-      "vs_60d_pct": -2.58,
-      "ma50": 677.13,
-      "vs_50ma_pct": 0.52
+      "price": 665.01,
+      "vs_60d_pct": -6.86,
+      "ma50": 674.69,
+      "vs_50ma_pct": -1.43
     },
     "vix": {
-      "value": 14.82
+      "value": 17.69
     },
     "tnx": {
-      "value": 5.03,
-      "raw": 5.03
+      "value": 5.2,
+      "raw": 5.2
     },
     "trend_label": "🔴",
     "vs_50ma_label": "🟡",
@@ -37,16 +37,16 @@
       "XLU"
     ],
     "notes": [
-      "📈 TNX=5.03% > 4.0% · 利多 XLE/XLF/XLV · 利空 XLK/XLRE/XLU"
+      "📈 TNX=5.20% > 4.0% · 利多 XLE/XLF/XLV · 利空 XLK/XLRE/XLU"
     ],
     "regime_stats": {
       "historical": {
         "🟢 多頭": {
-          "n": 1566,
+          "n": 1562,
           "mean": 1.03,
-          "win_rate": 71.0,
-          "p25": -0.52,
-          "p50": 1.78,
+          "win_rate": 70.9,
+          "p25": -0.54,
+          "p50": 1.77,
           "p75": 3.33,
           "worst": -30.99,
           "best": 7.72
@@ -62,12 +62,12 @@
           "best": 9.15
         },
         "🟠 警戒": {
-          "n": 293,
+          "n": 297,
           "mean": 0.42,
-          "win_rate": 55.3,
-          "p25": -3.37,
-          "p50": 0.97,
-          "p75": 5.13,
+          "win_rate": 55.2,
+          "p25": -3.36,
+          "p50": 0.95,
+          "p75": 5.09,
           "worst": -20.31,
           "best": 12.79
         },
@@ -84,30 +84,30 @@
       },
       "current_regime": "🟠 警戒",
       "current_conditions": {
-        "spy_price": 740.23,
-        "spy_60d_ago": 760.15,
+        "spy_price": 723.41,
+        "spy_60d_ago": 776.56,
         "price_up_60d": false,
-        "ma50": 736.45,
+        "ma50": 733.79,
         "ma50_up": false,
-        "ma200": 732.85,
+        "ma200": 734.29,
         "ma200_up": true
       },
       "current": {
-        "n": 293,
+        "n": 297,
         "mean": 0.42,
-        "win_rate": 55.3,
-        "p25": -3.37,
-        "p50": 0.97,
-        "p75": 5.13,
+        "win_rate": 55.2,
+        "p25": -3.36,
+        "p50": 0.95,
+        "p75": 5.09,
         "worst": -20.31,
         "best": 12.79
       },
       "unconditional": {
         "n": 2283,
         "mean": 1.14,
-        "win_rate": 67.9,
-        "p25": -1.09,
-        "p50": 1.83,
+        "win_rate": 67.8,
+        "p25": -1.11,
+        "p50": 1.82,
         "p75": 3.82,
         "worst": -30.99,
         "best": 23.07
@@ -116,27 +116,27 @@
   },
   "effective_sectors": [
     {
-      "sector": "XLC",
-      "sector_name": "通訊服務",
-      "composite_rank": 1,
-      "point_rank": 2,
-      "cms_a": 2.9,
-      "tnx_flag": null
-    },
-    {
       "sector": "XLE",
       "sector_name": "能源",
-      "composite_rank": 2,
-      "point_rank": 3,
-      "cms_a": 5.6,
+      "composite_rank": 1,
+      "point_rank": 1,
+      "cms_a": 4.1,
       "tnx_flag": "boost"
+    },
+    {
+      "sector": "XLC",
+      "sector_name": "通訊服務",
+      "composite_rank": 3,
+      "point_rank": 3,
+      "cms_a": 3.2,
+      "tnx_flag": null
     },
     {
       "sector": "XLV",
       "sector_name": "醫療保健",
       "composite_rank": 4,
-      "point_rank": 1,
-      "cms_a": 5.7,
+      "point_rank": 2,
+      "cms_a": 3.9,
       "tnx_flag": "boost"
     }
   ],
@@ -161,118 +161,74 @@
         "name": "Targa Resources",
         "sector": "Energy",
         "sector_etf": "XLE",
-        "point": 15.67,
-        "cms_a": 2.7,
+        "point": 12.45,
+        "cms_a": 3.9,
         "di": 1.0,
-        "cum_ret_4w": 12.82,
-        "cum_ret_13w": 12.23,
-        "cum_ret_26w": 18.81,
+        "cum_ret_4w": 2.71,
+        "cum_ret_13w": 15.63,
+        "cum_ret_26w": 15.73,
         "vcp": false,
-        "vp_ratio_stock": 1.342,
-        "pct_from_high": -0.53,
-        "high_52w": 318.2,
+        "vp_ratio_stock": 1.02,
+        "pct_from_high": -3.01,
+        "high_52w": 320.97,
         "surprise_l1": 3.6,
         "surprise_l2": 14.25,
         "pre_earnings_14d": false,
         "tier": "momentum",
-        "reason": "TNX順風 + VP 1.34 + 4W +12.8%",
-        "weight_pct": 3.75
+        "reason": "TNX順風 + VP 1.02 + 4W +2.7%",
+        "weight_pct": 7.5
       },
       {
-        "symbol": "BIIB",
-        "name": "Biogen",
-        "sector": "Health Care",
-        "sector_etf": "XLV",
-        "point": 39.62,
-        "cms_a": 2.7,
+        "symbol": "COP",
+        "name": "ConocoPhillips",
+        "sector": "Energy",
+        "sector_etf": "XLE",
+        "point": 21.17,
+        "cms_a": 5.7,
         "di": 1.0,
-        "cum_ret_4w": 15.23,
-        "cum_ret_13w": 34.49,
-        "cum_ret_26w": 54.38,
+        "cum_ret_4w": 1.39,
+        "cum_ret_13w": 12.14,
+        "cum_ret_26w": 35.58,
         "vcp": false,
-        "vp_ratio_stock": 1.34,
-        "pct_from_high": -2.06,
-        "high_52w": 310.84,
-        "surprise_l1": 31.53,
-        "surprise_l2": 77.38,
+        "vp_ratio_stock": 1.001,
+        "pct_from_high": -9.04,
+        "high_52w": 153.27,
+        "surprise_l1": 7.31,
+        "surprise_l2": 10.58,
         "pre_earnings_14d": false,
         "tier": "momentum",
-        "reason": "TNX順風 + VP 1.34 + 4W +15.2%",
-        "weight_pct": 3.75
-      },
+        "reason": "TNX順風 + VP 1.00 + 4W +1.4%",
+        "weight_pct": 7.5
+      }
+    ],
+    "sprint": [
       {
         "symbol": "MRNA",
         "name": "Moderna",
         "sector": "Health Care",
         "sector_etf": "XLV",
-        "point": 165.24,
-        "cms_a": 3.4,
+        "point": 141.96,
+        "cms_a": 7.9,
         "di": 1.0,
-        "cum_ret_4w": 9.72,
-        "cum_ret_13w": 28.77,
-        "cum_ret_26w": 311.25,
+        "cum_ret_4w": 3.68,
+        "cum_ret_13w": 32.42,
+        "cum_ret_26w": 265.87,
         "vcp": false,
-        "vp_ratio_stock": 1.648,
-        "pct_from_high": -11.2,
+        "vp_ratio_stock": 1.374,
+        "pct_from_high": -9.73,
         "high_52w": 282.5,
         "surprise_l1": 130.29,
         "surprise_l2": 4.33,
         "pre_earnings_14d": false,
-        "tier": "momentum",
-        "reason": "TNX順風 + VP 1.65 + 4W +9.7%",
-        "weight_pct": 3.75
-      },
-      {
-        "symbol": "WMB",
-        "name": "Williams Companies",
-        "sector": "Energy",
-        "sector_etf": "XLE",
-        "point": 4.84,
-        "cms_a": 5.2,
-        "di": 1.0,
-        "cum_ret_4w": 12.27,
-        "cum_ret_13w": 6.78,
-        "cum_ret_26w": 0.16,
-        "vcp": false,
-        "vp_ratio_stock": 1.025,
-        "pct_from_high": -4.5,
-        "high_52w": 78.34,
-        "surprise_l1": 0.42,
-        "surprise_l2": 0.25,
-        "pre_earnings_14d": false,
-        "tier": "momentum",
-        "reason": "TNX順風 + VP 1.02 + 4W +12.3%",
-        "weight_pct": 3.75
-      }
-    ],
-    "sprint": [
-      {
-        "symbol": "APP",
-        "name": "AppLovin",
-        "sector": "Communication Services",
-        "sector_etf": "XLC",
-        "point": 26.26,
-        "cms_a": 3.7,
-        "di": 1.0,
-        "cum_ret_4w": 26.66,
-        "cum_ret_13w": 61.82,
-        "cum_ret_26w": 8.27,
-        "vcp": false,
-        "vp_ratio_stock": 1.416,
-        "pct_from_high": -30.92,
-        "high_52w": 732.0,
-        "surprise_l1": 6.68,
-        "surprise_l2": 0.43,
-        "pre_earnings_14d": false,
         "tier": "sprint",
-        "reason": "距高點 -30.9% 深度反彈 · 只能衝刺"
+        "reason": "破格 · 全場 Point 最高(142.0)且領先池內第 3 名 50%+"
       }
     ],
     "hold_earnings": []
   },
   "totals": {
     "core_count": 0,
-    "momentum_count": 4,
+    "momentum_count": 2,
     "sprint_count": 1,
     "hold_count": 0
   },
@@ -285,27 +241,12 @@
       "msg": "✅ XLV 與多數板塊低相關 · 分散配置佳"
     }
   ],
-  "dark_horses": [
+  "dark_horses": [],
+  "watchlist_promoted": [
     {
       "sector": "XLRE",
       "sector_name": "房地產",
-      "point_rank": 5,
-      "vp_score_rank": 5,
-      "vol_rank": 2
-    },
-    {
-      "sector": "XLY",
-      "sector_name": "非必需消費",
-      "point_rank": 6,
-      "vp_score_rank": 7,
-      "vol_rank": 3
-    }
-  ],
-  "watchlist_promoted": [
-    {
-      "sector": "XLE",
-      "sector_name": "能源",
-      "added_at": "2026-12-12T11:41:01.195986+00:00"
+      "added_at": "2026-12-26T01:59:59.979093+00:00"
     }
   ],
   "notes": [

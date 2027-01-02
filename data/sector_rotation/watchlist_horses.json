@@ -1,22 +1,5 @@
 {
-  "horses": [
-    {
-      "sector": "XLRE",
-      "sector_name": "房地產",
-      "point_rank": 5,
-      "vp_score_rank": 5,
-      "vol_rank": 2,
-      "added_at": "2026-12-26T01:59:59.979093+00:00"
-    },
-    {
-      "sector": "XLY",
-      "sector_name": "非必需消費",
-      "point_rank": 6,
-      "vp_score_rank": 7,
-      "vol_rank": 3,
-      "added_at": "2026-12-26T01:59:59.979093+00:00"
-    }
-  ],
+  "horses": [],
   "history": [
     {
       "as_of": "2026-08-03T17:35:09.139307+00:00",
@@ -494,6 +477,21 @@
           "added_at": "2026-12-26T01:59:59.979093+00:00"
         }
       ]
+    },
+    {
+      "as_of": "2027-01-02T02:23:43.281316+00:00",
+      "promoted": [
+        {
+          "sector": "XLRE",
+          "sector_name": "房地產",
+          "point_rank": 5,
+          "vp_score_rank": 5,
+          "vol_rank": 2,
+          "added_at": "2026-12-26T01:59:59.979093+00:00",
+          "_status": "promoted"
+        }
+      ],
+      "new": []
     }
   ]
 }
